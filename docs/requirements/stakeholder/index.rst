@@ -212,141 +212,127 @@ Vehicle Time
 """"""""""""
 Common synchronized time across the vehicle/distributed ECUs.
 
-
-.. stkh_req:: Vehicle Time Base Synchronization
+.. stkh_req:: Vehicle Time
    :id: stkh_req__time__vehicle_time_sync
    :reqtype: Functional
    :security: NO
    :safety: QM
-   :rationale: A synchronized vehicle time base enables events occurring across distributed vehicle systems to be consistently timestamped, correlated, and ordered.
+   :rationale: Enables applications to correlate their data with a common vehicle-internal time reference and to compare in-vehicle events chronologically.
    :status: valid
    :version: 1
    :valid_from: v1.0.0
 
-   The SW-platform shall provide a synchronized vehicle time base based on an
-   external vehicle time source.
+   The SW-platform shall provide to applications a common vehicle time base synchronized to a time master within the vehicle.
 
-
-.. stkh_req:: Vehicle Time Base API
-   :id: stkh_req__time__vehicle_time_api
-   :reqtype: Functional
-   :security: NO
-   :safety: ASIL_B
-   :rationale: Safety-related applications require access to a common synchronized vehicle time reference for timestamping and correlation of data and events.
-   :status: valid
-   :version: 1
-   :valid_from: v1.0.0
-
-   The SW-platform shall provide safety-related applications with access to
-   the synchronized vehicle time base.
-
-   .. note::
-
-      Until the corresponding safety analysis is available,
-      :need:`stkh_req__time__vehicle_time_api` requires
-      :need:`aou_req__platform__veh_time_e2e_integrity` to ensure end-to-end
-      integrity of the provided vehicle time information.
-
-
-.. stkh_req:: Local Clock Synchronization with Vehicle Time
-   :id: stkh_req__time__local_clock_sync
+.. stkh_req:: Vehicle Time status
+   :id: stkh_req__time__vehicle_time_status
    :reqtype: Functional
    :security: NO
    :safety: QM
-   :rationale: Synchronization of the clock with vehicle time enables consistent timestamping and chronological correlation of communication events across ECUs.
+   :rationale: Applications have to know whether the vehicle time is synchronized, has timed out or has leaped, to decide whether they can use it (e.g. to time-stamp their data or to determine the age of received data) and to report a loss of synchronization (e.g. as a diagnostic trouble code).
+   :status: valid
+   :version: 1
+   :valid_from: v1.0.0
+
+   The SW-platform shall provide to applications the synchronization status of the vehicle time base.
+
+.. stkh_req:: Vehicle Time synchronization data
+   :id: stkh_req__time__vehicle_time_sync_data
+   :reqtype: Functional
+   :security: NO
+   :safety: QM
+   :rationale: Project-specific diagnostics (e.g. a diagnostic job) and an independent validation of the vehicle time (e.g. Safe Car Time) evaluate the data of each synchronization of the vehicle time base, which only the SW-platform can observe, also to explain a change of its synchronization status.
    :status: valid
    :version: 1
    :valid_from: v2.0.0
 
-   The SW-platform shall synchronize the local clock with the
-   synchronized vehicle time base.
+   The SW-platform shall provide to applications the synchronization data of the vehicle time base.
 
+.. stkh_req:: Safe Vehicle Time
+   :id: stkh_req__time__safe_vehicle_time
+   :reqtype: Functional
+   :security: NO
+   :safety: ASIL_B
+   :rationale: Safety-relevant functions time-stamp safety-relevant data with the vehicle time (e.g. for sensor data fusion), so the vehicle time has to meet the ASIL of these data.
+   :status: valid
+   :version: 2
+   :valid_from: v1.0.0
+
+   The SW-platform shall provide to applications the vehicle time with ASIL-B integrity.
+
+   Note: ASIL-B integrity means that a vehicle time that cannot be used for ASIL-B data is indicated as such to the applications; it does not mean that the vehicle time is always correct.
 
 Absolute Time
 """""""""""""
 Time related to an external absolute reference, e.g. UTC.
 
-.. stkh_req:: Absolute Time Synchronization
+.. stkh_req:: Absolute Time
    :id: stkh_req__time__absolute_time_sync
    :reqtype: Functional
    :security: YES
    :safety: QM
-   :rationale: An absolute time reference enables applications and platform services to timestamp data and evaluate time-dependent information such as certificates and tokens.
+   :rationale: Enables applications to correlate their data with an absolute vehicle-external time reference (e.g. to validate a certificate with temporal validity or to add a UTC timestamp). Applications and libraries that read the system time of the operating system need it as well, e.g. crypto libraries that check the validity period of certificates.
    :status: valid
    :version: 1
    :valid_from: v1.0.0
 
-   The SW-platform shall provide an absolute time base synchronized with an
-   external absolute time source.
+   The SW-platform shall provide to applications an absolute time base synchronized to an external-to-vehicle absolute time source (e.g. UTC).
 
-
-.. stkh_req:: Absolute Time Base API
-   :id: stkh_req__time__absolute_time_api
+.. stkh_req:: Absolute Time accuracy
+   :id: stkh_req__time__absolute_time_accuracy
    :reqtype: Functional
    :security: YES
    :safety: QM
-   :rationale: Enables applications to timestamp and correlate data and events using a common absolute time reference.
+   :rationale: Applications that add a UTC timestamp to their data or check a temporal validity have to know how accurate the absolute time is, to decide whether it is accurate enough for their purpose.
    :status: valid
    :version: 1
    :valid_from: v1.0.0
 
-   The SW-platform shall provide applications with access to the synchronized
-   absolute time base.
+   The SW-platform shall provide to applications the accuracy of the absolute time base.
+
+.. stkh_req:: Absolute Time trustworthiness
+   :id: stkh_req__time__absolute_time_trust
+   :reqtype: Functional
+   :security: YES
+   :safety: QM
+   :rationale: Applications that validate certificates or tokens with a temporal validity have to know whether the absolute time can be trusted, because a manipulated absolute time can make an expired certificate appear valid.
+   :status: valid
+   :version: 1
+   :valid_from: v1.0.0
+
+   The SW-platform shall provide to applications the trustworthiness of the absolute time base.
 
 Local Clocks
 """"""""""""
 Local clocks used for durations, scheduling and measurements.
 
-.. stkh_req:: Local High-Resolution Clock API
-   :id: stkh_req__time__high_res_clock_api
+.. stkh_req:: High-resolution Time
+   :id: stkh_req__time__high_res_time
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :rationale: Safety-related applications may require precise measurement of time intervals and execution of time-dependent operations using a high-resolution local clock.
+   :safety: QM
+   :rationale: Enables applications to perform time-sensitive operations and event scheduling with a high-resolution time reference.
    :status: valid
    :version: 1
    :valid_from: v1.0.0
 
-   The SW-platform shall provide safety-related applications with access to
-   a local high-resolution clock.
+   The SW-platform shall provide to applications a high-resolution time with nanosecond resolution.
 
-   .. note::
+   Note: to which clock the high-resolution time is mapped depends on the system design.
 
-      The mapping of the high-resolution clock to the underlying system clock
-      depends on the system design.
-
-   .. note::
-
-      Until the corresponding safety analysis is available,
-      :need:`stkh_req__time__high_res_clock_api` requires
-      :need:`aou_req__platform__os_safety_functions` to ensure freedom from
-      interference and clock data integrity at OS and hardware level.
-
-
-.. stkh_req:: Local Monotonic Clock API
-   :id: stkh_req__time__monotonic_clock_api
+.. stkh_req:: Monotonic Time
+   :id: stkh_req__time__monotonic_time
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :rationale: Safety-related applications require a monotonic time source for reliable measurement of elapsed time and time-dependent operations independent of adjustments to synchronized time bases.
+   :safety: QM
+   :rationale: Enables applications to measure elapsed time reliably, unaffected by any time adjustment in the system.
    :status: valid
-   :version: 1
+   :version: 2
    :valid_from: v1.0.0
 
-   The SW-platform shall provide safety-related applications with access to
-   a local monotonic clock.
+   The SW-platform shall provide to applications a monotonic time that is changed only by the passage of time.
 
-   .. note::
-
-      The mapping of the monotonic clock to the underlying system clock depends
-      on the system design.
-
-   .. note::
-
-      Until the corresponding safety analysis is available,
-      :need:`stkh_req__time__monotonic_clock_api` requires
-      :need:`aou_req__platform__os_safety_functions` to ensure freedom from
-      interference and clock data integrity at OS and hardware level.
+   Note: no interface, no time synchronization and no other time base sets this time or adjusts its rate. To which clock the monotonic time is mapped depends on the system design.
 
 
 Application and Execution Capabilities
