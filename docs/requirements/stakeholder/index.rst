@@ -83,7 +83,7 @@ Configuration Capability
    :security: NO
    :safety: ASIL_B
    :rationale: Configuration data may influence safety-related behavior; loss of its integrity could therefore lead to unintended safety-related behavior of the SW-platform.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -183,7 +183,7 @@ Storage Capabilities
    :security: NO
    :safety: ASIL_B
    :rationale: Safety-related persistent data may influence safety-related behavior and therefore needs to maintain its integrity and consistency across storage and retrieval operations.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :tags: safety_mechanism
    :valid_from: v1.0.0
@@ -233,7 +233,7 @@ Common synchronized time across the vehicle/distributed ECUs.
    :security: NO
    :safety: ASIL_B
    :rationale: Safety-related applications require access to a common synchronized vehicle time reference for timestamping and correlation of data and events.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -303,7 +303,7 @@ Local clocks used for durations, scheduling and measurements.
    :security: NO
    :safety: ASIL_B
    :rationale: Safety-related applications may require precise measurement of time intervals and execution of time-dependent operations using a high-resolution local clock.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -329,7 +329,7 @@ Local clocks used for durations, scheduling and measurements.
    :security: NO
    :safety: ASIL_B
    :rationale: Safety-related applications require a monotonic time source for reliable measurement of elapsed time and time-dependent operations independent of adjustments to synchronized time bases.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -456,7 +456,7 @@ Safety-related Execution
    :security: NO
    :safety: ASIL_B
    :rationale: Safety-related applications require an execution environment that supports the required safety integrity.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -598,7 +598,7 @@ Safety-related Communication
    :security: NO
    :safety: ASIL_B
    :rationale: Safety-related functions distributed across components require communication capabilities that maintain the integrity of exchanged information.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1059,7 +1059,7 @@ Safety Capability
    :security: NO
    :safety: ASIL_B
    :rationale: Safety-related applications require platform capabilities that support the implementation of safety functions up to ASIL-B.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1086,7 +1086,7 @@ Fault Detection and Monitoring
    :security: NO
    :safety: ASIL_B
    :rationale: Safety-related applications require supervision of execution behavior to detect violations of expected timing and control flow.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :tags: safety_mechanism
    :valid_from: v1.0.0
@@ -1100,7 +1100,7 @@ Fault Detection and Monitoring
    :security: NO
    :safety: ASIL_B
    :rationale: Safety-related execution may require supervision of the expected execution sequence to detect missing, repeated, or incorrectly ordered execution of application activities.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :tags: safety_mechanism
    :valid_from: v1.0.0
@@ -1128,7 +1128,7 @@ Fault Detection and Monitoring
    :security: NO
    :safety: ASIL_B
    :rationale: Safety-related communication may traverse QM-rated software and hardware elements that can introduce corruption, loss, repetition, or incorrect sequencing of communicated data.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :tags: safety_mechanism
    :valid_from: v1.0.0
@@ -1145,7 +1145,7 @@ Hardware Fault Detection and Mitigation
    :security: NO
    :safety: ASIL_B
    :rationale: Hardware faults in processing resources may affect computation, data integrity, and control flow of safety-related software.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :tags: safety_mechanism
    :valid_from: v1.0.0
@@ -1165,7 +1165,7 @@ Hardware Fault Detection and Mitigation
    :security: NO
    :safety: ASIL_B
    :rationale: Random hardware faults in memory may corrupt data used by safety-related software and therefore need to be detected and, where supported, corrected.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :tags: safety_mechanism
    :valid_from: v1.0.0
@@ -1190,7 +1190,7 @@ Freedom from Interference
    :security: NO
    :safety: ASIL_B
    :rationale: Safety-related software needs to be protected against unintended memory access by software components of lower criticality sharing the same memory resources.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :tags: safety_mechanism
    :valid_from: v1.0.0
@@ -1212,7 +1212,7 @@ Freedom from Interference
    :security: NO
    :safety: ASIL_B
    :rationale: DMA-capable hardware may access memory independently of the CPU and may interfere with memory used by safety-related software.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :tags: safety_mechanism
    :valid_from: v1.0.0
@@ -1266,7 +1266,7 @@ Fault Reaction
    :security: NO
    :safety: ASIL_B
    :rationale: Failures during startup and reset may prevent safety-related functionality from reaching or maintaining a defined operational state.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :tags: safety_mechanism
    :valid_from: v1.0.0
@@ -1280,7 +1280,7 @@ Fault Reaction
    :security: NO
    :safety: ASIL_B
    :rationale: Certain hardware or platform failures may prevent the SW-platform from detecting or reacting to failures using internal mechanisms.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :tags: safety_mechanism
    :valid_from: v1.0.0
@@ -1316,7 +1316,7 @@ Fault Reaction
    :security: NO
    :safety: ASIL_B
    :rationale: Unrecoverable platform errors require reliable notification to an external supervision mechanism that can initiate the system-specific safety reaction.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :tags: safety_mechanism
    :valid_from: v1.0.0
@@ -1336,7 +1336,7 @@ Fault Reaction
    :security: NO
    :safety: ASIL_B
    :rationale: Safety-related fault handling requires a bounded time between detection of an error and reporting of that error to the responsible application or supervision mechanism.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
