@@ -27,11 +27,11 @@ Overview
 --------
 
 The Time feature (:term:`score::time`) provides applications with a uniform way to read
-time from several distinct :term:`clock domains <clock domain>`. The domain is selected explicitly by the
+time from several distinct :term:`time bases <time base>`. The domain is selected explicitly by the
 application, which keeps the interface consistent across domains while preventing accidental
 mixing of incompatible :term:`TimePoint` types.
 
-The architecture distinguishes three time bases (:term:`clock domains <clock domain>`), each exposed through its
+The architecture distinguishes three time bases (:term:`time bases <time base>`), each exposed through its
 own clock interface:
 
 * **Vehicle Time** — the network-synchronized (:term:`gPTP`) vehicle-wide time base,
@@ -45,7 +45,7 @@ own clock interface:
    :term:`Absolute Time status` qualifier that reflects both accuracy and security. It is exposed
    through the :term:`Absolute Clock`.
 
-Because each :term:`clock domain` is independent and exposed through its own logical interface,
+Because each :term:`time base` is independent and exposed through its own logical interface,
 the architecture is open to future time bases (for example a further synchronized or secure
 domain): a new domain is added as an additional interface without changing the existing ones.
 
@@ -55,7 +55,7 @@ Description
 Uniform clock access
 ********************
 
-All clock domains are exposed through a common, domain-agnostic interface so that
+All :term:`clock domains <clock domain>` are exposed through a common, domain-agnostic interface so that
 applications use the same operations regardless of which time base they read. Reading the
 time returns a :term:`Snapshot` that bundles the :term:`TimePoint` with the domain's status
 concept (:term:`Vehicle Time status` for the vehicle clock, :term:`Absolute Time status` for the
@@ -65,7 +65,7 @@ quality in a single call.
 Rationale Behind Architecture Decomposition
 *******************************************
 
-The feature is decomposed along its **time bases**. Each :term:`clock domain` is an independent
+The feature is decomposed along its **time bases**. Each :term:`time base` is an independent
 time base with its own epoch, progression semantics, :term:`TimePoint` type and status concept.
 The domains are logically and functionally independent: an application selects one explicitly,
 and time values of different domains are distinct, incompatible types that cannot be mixed.
@@ -74,7 +74,7 @@ Independence does not imply isolation. A time base may build on or use another �
 synchronized domain interpolates between synchronization updates on top of a local monotonic base,
 and the :term:`System Clock` is kept aligned to :term:`Absolute Time` through the OS
 ``CLOCK_REALTIME`` — but such relationships are internal and do not couple the interfaces the
-domains expose.
+time bases expose.
 
 The synchronized time bases (Vehicle Clock and Absolute Clock) additionally rely on an external
 time reference and on validation of the received time. They *may* share a common supporting
@@ -135,7 +135,7 @@ Logical Interface
    :safety: ASIL_B
    :status: valid
    :version: 1
-   :fulfils: feat_req__time__vehicle_time_time_api[version==2], feat_req__time__vehicle_time_time_pt_qual[version==3], feat_req__time__vehicle_time_ctrl_flow[version==2], feat_req__time__veh_status_sync[version==1], feat_req__time__veh_status_timeout[version==2], feat_req__time__veh_status_leap_fut[version==3], feat_req__time__veh_status_leap_past[version==3], feat_req__time__veh_snapshot_cons[version==1], feat_req__time__veh_tpq_default[version==1]
+   :fulfils: feat_req__time__vehicle_time_time_api[version==2], feat_req__time__vehicle_time_time_pt_qual[version==3], feat_req__time__vehicle_time_ctrl_flow[version==2], feat_req__time__veh_status_sync[version==1], feat_req__time__veh_status_timeout[version==2], feat_req__time__veh_status_leap_fut[version==1], feat_req__time__veh_status_leap_past[version==3], feat_req__time__veh_snapshot_cons[version==1], feat_req__time__veh_tpq_default[version==1]
 
    .. needarch::
       :scale: 50
@@ -225,7 +225,7 @@ operating system clocks. All variants expose a single ``now`` operation returnin
 :term:`Snapshot`; they require no initialization and are always available. The concrete domains
 are:
 
-.. list-table:: Local Clock domains
+.. list-table:: Local Time bases
    :header-rows: 1
    :widths: 30,70
 
@@ -250,7 +250,7 @@ Logical Interface
    :safety: ASIL_B
    :status: valid
    :version: 1
-   :fulfils: feat_req__time__high_res_clock_api[version==1], feat_req__time__monotonic_clock_api[version==2], feat_req__time__sys_clock_step[version==1], feat_req__time__sys_clock_min_acc[version==1], feat_req__time__sys_clock_min_sec[version==1]
+   :fulfils: feat_req__time__high_res_clock_api[version==1], feat_req__time__monotonic_clock_api[version==2], feat_req__time__sys_clock_set[version==1], feat_req__time__sys_clock_min_acc[version==1], feat_req__time__sys_clock_min_sec[version==1]
 
    .. needarch::
       :scale: 50
@@ -266,14 +266,15 @@ Logical Interface
    :version: 1
    :included_by: logic_arc_int__time__local_clock
 
-   Returns the current :term:`Snapshot` (a :term:`TimePoint`) of the selected local clock domain.
+   Returns the current :term:`Snapshot` (a :term:`TimePoint`) of the selected local :term:`time base`.
 
 Absolute Time
 *************
 
-The Absolute Clock exposes an external absolute time source (e.g. UTC from GPS). Its
-:term:`Absolute Time status` carries both an :term:`accuracy qualifier` and a
-:term:`security qualifier`.
+The Absolute Clock exposes an external absolute time source (e.g. UTC from GPS). But score::time does not select between sources.
+It processes every sample it receives and exposes the source of the last processed sample.
+
+:term:`Absolute Time status` carries both an :term:`accuracy qualifier` and a :term:`security qualifier`.
 
 Logical Interface
 ^^^^^^^^^^^^^^^^^
@@ -285,7 +286,7 @@ Logical Interface
    :safety: ASIL_B
    :status: valid
    :version: 1
-   :fulfils: feat_req__time__abs_base_api[version==2], feat_req__time__abs_acc_qual[version==3], feat_req__time__abs_sec_qual[version==3], feat_req__time__abs_ctrl_flow[version==1], feat_req__time__abs_delay_comp[version==2], feat_req__time__abs_advance[version==2], feat_req__time__abs_acc_from_sample[version==1], feat_req__time__abs_sec_from_sample[version==1]
+   :fulfils: feat_req__time__abs_base_api[version==2], feat_req__time__abs_acc_qual[version==2], feat_req__time__abs_sec_qual[version==3], feat_req__time__abs_ctrl_flow[version==1], feat_req__time__abs_delay_comp[version==2], feat_req__time__abs_advance[version==2], feat_req__time__abs_acc_from_sample[version==1], feat_req__time__abs_sec_from_sample[version==1]
 
    .. needarch::
       :scale: 50
@@ -306,10 +307,9 @@ Logical Interface
 Sample Input Interface
 ^^^^^^^^^^^^^^^^^^^^^^
 
-The feature receives :term:`Absolute Time samples <Absolute Time sample>` independently of application
-``Now()`` calls. This logical input defines the external sample contract, not retrieval of previously
-published state. Component decomposition, transport and internal state retrieval are module-level design
-concerns; the input is not an additional operation on the Absolute Clock.
+The feature receives :term:`Absolute Time samples <Absolute Time sample>`.
+This logical input defines the external sample contract. The :term:`Snapshot` contains the received :term:`Absolute Time sample` information,
+including its source time, :term:`Delay Tag`, :term:`accuracy qualifier`, and :term:`security qualifier`.
 
 .. logic_arc_int:: Absolute Time Sample Input
    :id: logic_arc_int__time__absolute_sample_input

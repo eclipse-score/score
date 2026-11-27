@@ -33,7 +33,7 @@ Abstract
 The :term:`score::time` feature provides applications with a uniform, type-safe API for reading
 time from three independent time bases: :term:`Vehicle Time` (network-synchronized),
 local time (OS clocks) and :term:`Absolute Time` (external :term:`UTC` source). The feature owns
-the synchronization of the synchronized time bases and supports test-time substitution of all
+the synchronization of time bases sourced by an platform-external master clock and supports test-time substitution of all
 clock interfaces.
 
 Motivation
@@ -50,7 +50,7 @@ External Time Synchronization
 
 External time synchronization establishes a reference to a global time standard, such as UTC, through methods like GPS-based synchronization or backend servers accessed via cellular networks. These time sources are relevant for fleet-wide timestamping, telematics, and ensuring regulatory compliance (e.g., event logging, cybersecurity).
 
-The details of external synchronization are out of scope for this request but are included to clarify the overall context.
+The details of external synchronization are out of scope for this feature but are included to clarify the overall context.
 
 In-Vehicle Time Synchronization
 -------------------------------
@@ -61,7 +61,7 @@ In-Vehicle Time Synchronization
 
 Within the vehicle, synchronization ensures that all ECUs reference a consistent internal time. In modern architectures, this is achieved by designating a statically defined Time Grand Master, typically a zonal controller equipped with a fast-booting microcontroller and responsible for early vehicle functions such as key detection. This controller synchronizes with the external time source and propagates time over the in-vehicle network.
 
-The synchronization protocols relevant here are primarily Ethernet-based. The focus lies on gPTP (IEEE 802.1AS) and the corresponding specifications in AUTOSAR Adaptive to ensure compatibility with existing ECUs. :term:`Syntonization`, the alignment of clock frequency, is as essential as synchronization and must be supported to maintain long-term timing consistency.
+The synchronization protocols relevant here are primarily Ethernet-based. The focus lies on gPTP (IEEE 802.1AS) and the corresponding specifications in AUTOSAR Adaptive to ensure compatibility with existing ECUs. :term:`Syntonization`, the alignment of clock frequency, is as essential as :term:`Synchronization` and must be supported to maintain long-term timing consistency.
 
 Bridging between different network domains (e.g., Ethernet to CAN) is outside the scope of this feature. In the system context, the High-Performance Computer (HPC) is assumed to be a slave in the time distribution topology and connects via Ethernet to the grandmaster. Time synchronization within CAN segments, typically handled by zonal controllers, is not covered by this feature.
 
@@ -105,10 +105,6 @@ Logical time must be explicitly provided to the tasks within these cause-effect 
 
 Consistent logical time for cause-effect chains is out of scope for :term:`score::time`; it is a
 scheduling and middleware concern, not a clock domain provided by this feature.
-
-
-.. Rationale
-.. ==========
 
 
 Specification

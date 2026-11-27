@@ -933,7 +933,7 @@ Time
    :safety: QM
    :rationale: Enables applications to correlate their data with a common vehicle-internal time reference and to compare in-vehicle events chronologically.
    :status: valid
-   :version: 1
+   :version: 2
    :valid_from: v1.0.0
 
    The SW-platform shall provide to applications a common vehicle time base synchronized to a time master within the vehicle.
@@ -945,7 +945,7 @@ Time
    :safety: QM
    :rationale: Applications have to know whether the vehicle time is synchronized, has timed out or has leaped, to decide whether they can use it (e.g. to time-stamp their data or to determine the age of received data) and to report a loss of synchronization (e.g. as a diagnostic trouble code).
    :status: valid
-   :version: 1
+   :version: 2
    :valid_from: v1.0.0
 
    The SW-platform shall provide to applications the synchronization status of the vehicle time base.
@@ -955,16 +955,16 @@ Time
    :reqtype: Functional
    :security: NO
    :safety: QM
-   :rationale: Project-specific diagnostics (e.g. a diagnostic job) and an independent validation of the vehicle time (e.g. Safe Car Time) evaluate the data of each synchronization of the vehicle time base, which only the SW-platform can observe, also to explain a change of its synchronization status.
+   :rationale: Project-specific diagnostics (e.g. a diagnostic job) and an independent validation of the vehicle time (e.g. Safe Vehicle Time) evaluate the data of each synchronization of the vehicle time base, which only the SW-platform can observe, also to explain a change of its synchronization status.
    :status: valid
-   :version: 1
+   :version: 2
    :valid_from: v2.0.0
 
    The SW-platform shall provide to applications the synchronization data of the vehicle time base.
 
 .. stkh_req:: Safe Vehicle Time
    :id: stkh_req__time__safe_vehicle_time
-   :reqtype: Functional
+   :reqtype: Non-Functional
    :security: NO
    :safety: ASIL_B
    :rationale: Safety-relevant functions time-stamp safety-relevant data with the vehicle time (e.g. for sensor data fusion), so the vehicle time has to meet the ASIL of these data.
@@ -974,16 +974,16 @@ Time
 
    The SW-platform shall provide to applications the vehicle time with ASIL-B integrity.
 
-   Note: ASIL-B integrity means that a vehicle time that cannot be used for ASIL-B data is indicated as such to the applications; it does not mean that the vehicle time is always correct.
+   Note: ASIL-B integrity means that a vehicle time that  must not be used for ASIL-B data is indicated as such; it does not mean that the vehicle time is always correct.
 
 .. stkh_req:: Absolute Time
    :id: stkh_req__time__absolute_time_sync
    :reqtype: Functional
    :security: YES
    :safety: QM
-   :rationale: Enables applications to correlate their data with an absolute vehicle-external time reference (e.g. to validate a certificate with temporal validity or to add a UTC timestamp). Applications and libraries that read the system time of the operating system need it as well, e.g. crypto libraries that check the validity period of certificates.
+   :rationale: Enables applications to correlate their data with an absolute vehicle-external time reference (e.g. to validate a certificate with temporal validity or to add a UTC timestamp). Applications and libraries that read the system time of the operating system need this as well, e.g. crypto libraries that check the validity period of certificates.
    :status: valid
-   :version: 1
+   :version: 2
    :valid_from: v1.0.0
 
    The SW-platform shall provide to applications an absolute time base synchronized to an external-to-vehicle absolute time source (e.g. UTC).
@@ -995,10 +995,10 @@ Time
    :safety: QM
    :rationale: Applications that add a UTC timestamp to their data or check a temporal validity have to know how accurate the absolute time is, to decide whether it is accurate enough for their purpose.
    :status: valid
-   :version: 1
+   :version: 2
    :valid_from: v1.0.0
 
-   The SW-platform shall provide to applications the accuracy of the absolute time base.
+   The SW-platform shall provide to applications the current accuracy of the absolute time base.
 
 .. stkh_req:: Absolute Time trustworthiness
    :id: stkh_req__time__absolute_time_trust
@@ -1007,7 +1007,7 @@ Time
    :safety: QM
    :rationale: Applications that validate certificates or tokens with a temporal validity have to know whether the absolute time can be trusted, because a manipulated absolute time can make an expired certificate appear valid.
    :status: valid
-   :version: 1
+   :version: 2
    :valid_from: v1.0.0
 
    The SW-platform shall provide to applications the trustworthiness of the absolute time base.
@@ -1019,15 +1019,15 @@ Time
    :safety: QM
    :rationale: Enables applications to perform time-sensitive operations and event scheduling with a high-resolution time reference.
    :status: valid
-   :version: 1
+   :version: 2
    :valid_from: v1.0.0
 
    The SW-platform shall provide to applications a high-resolution time with nanosecond resolution.
 
    Note: to which clock the high-resolution time is mapped depends on the system design.
 
-.. stkh_req:: Monotonic Time
-   :id: stkh_req__time__monotonic_time
+.. stkh_req:: Steady Time
+   :id: stkh_req__time__steady_time
    :reqtype: Functional
    :security: NO
    :safety: QM
@@ -1036,9 +1036,9 @@ Time
    :version: 2
    :valid_from: v1.0.0
 
-   The SW-platform shall provide to applications a monotonic time that is changed only by the passage of time.
+   The SW-platform shall provide to applications a steady time that is changed only by the passage of time.
 
-   Note: no interface, no time synchronization and no other time base sets this time or adjusts its rate. To which clock the monotonic time is mapped depends on the system design.
+   Note: no interface, no time synchronization and no other time base sets this time or adjusts its rate. To which clock the steady time is mapped depends on the system design.
 
 
 AI SW-platform
