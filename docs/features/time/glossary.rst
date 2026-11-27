@@ -22,7 +22,7 @@ Time Feature
     score::time
       The Time feature. It provides applications with access to several time bases — local,
       vehicle and absolute — through a uniform :term:`Clock` interface, and owns the
-      synchronization of the synchronized time bases.
+      synchronization of the platform-external time bases.
 
 Core Time Model
 ---------------
@@ -39,14 +39,17 @@ Core Time Model
       each domain has its own :term:`TimePoint` type and status concept, so time values of
       different domains are incompatible and cannot be mixed unintentionally.
 
+    Time base
+      The synonym to :term:`clock domain`. It represents the kind of time a clock measures, such as local, vehicle, or absolute time.
+
     TimePoint
       A specific point in time issued by a :term:`Clock`. TimePoints of one
-      :term:`clock domain` are ordered (the relations *equal* and *less than* are defined),
+      :term:`time base` are ordered (the relations *equal* and *less than* are defined),
       so two TimePoints of the same domain can be subtracted to yield a :term:`TimeSpan`.
 
     TimeSpan
       A signed duration, i.e. the difference between two :term:`TimePoint` values of the same
-      :term:`clock domain`. Supported operations include ``TimePoint - TimePoint``,
+      :term:`time base`. Supported operations include ``TimePoint - TimePoint``,
       ``TimePoint + TimeSpan``, ``TimeSpan + TimeSpan``, scaling by a factor, equality and
       comparison. ``TimePoint - TimePoint`` is negative when the first operand is the earlier TimePoint.
 
@@ -206,9 +209,13 @@ Synchronization Infrastructure
       :term:`PTP` used for in-vehicle Ethernet time synchronization.
 
     Syntonization
-      Alignment of clock *frequency* (rate) between nodes, as opposed to synchronization
+      Alignment of clock *frequency* (rate) between nodes, as opposed to :term:`Synchronization`
       which aligns the absolute :term:`TimePoint`. Both are required for long-term timing
       consistency.
+
+    Synchronization
+      Alignment of clock *phase* (absolute time value) between nodes, as opposed to :term:`Syntonization`
+      which aligns the clock frequency. Both are required for long-term timing consistency.
 
     Grand Master
       The external, network-wide time source (the PTP Grand Master) that the system

@@ -1,6 +1,6 @@
 ..
    # *******************************************************************************
-   # Copyright (c) 2025 Contributors to the Eclipse Foundation
+   # Copyright (c) 2026 Contributors to the Eclipse Foundation
    #
    # See the NOTICE file(s) distributed with this work for additional
    # information regarding copyright ownership.
@@ -347,6 +347,19 @@ Absolute Time Integration
    Note: the period controls how long after the last sample with "Time very trustworthy" was processed the security
    qualifier degrades to "Time trustworthy".
 
+.. aou_req:: System Clock default value configuration
+   :id: aou_req__feature_time__sys_default_config
+   :reqtype: Non-Functional
+   :security: YES
+   :safety: QM
+   :status: valid
+   :version: 1
+
+   The system integrator shall configure the default :term:`Absolute Time` value for the System Clock during startup,
+   (see :need:`feat_req__time__sys_clock_set_startup`).
+
+   Note: this default value is used during system startup if no previous :term:`Absolute Time` is available.
+
 .. aou_req:: System Clock setting threshold configuration
    :id: aou_req__feature_time__sys_threshold_config
    :reqtype: Non-Functional
@@ -357,7 +370,7 @@ Absolute Time Integration
 
    The system integrator shall configure the difference between the System Clock and the Absolute Time above which
    the System Clock is set according to the project-specific requirements
-   (see :need:`feat_req__time__sys_clock_step`).
+   (see :need:`feat_req__time__sys_clock_set`).
 
    Note: the threshold controls the difference between the System Clock and the Absolute Time above which the
    System Clock is set, subject to the minimum accuracy and security level.
@@ -373,8 +386,8 @@ Absolute Time Integration
    The system integrator shall configure the minimum accuracy of the Absolute Time for setting the System Clock
    according to the project-specific requirements (see :need:`feat_req__time__sys_clock_min_acc`).
 
-   Note: the limit controls which accuracy qualifiers permit setting the System Clock: the indicated inaccuracy
-   must be less than the limit.
+   Note: the limit controls which accuracy qualifiers permit setting the System Clock:
+   the system clock shall be set in case the when the new value is at lease as accurate as the given limit.
 
 .. aou_req:: System Clock minimum security level configuration
    :id: aou_req__feature_time__sys_min_sec_config
