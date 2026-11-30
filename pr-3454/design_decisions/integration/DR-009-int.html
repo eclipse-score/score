@@ -26,15 +26,15 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/score.css?v=415257cb" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/score_needs.css?v=82a1844f" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/score_design.css?v=8048e6ee" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score.css?v=5737673c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score_needs.css?v=6a6a7ab0" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score_design.css?v=f381fa98" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
@@ -46,17 +46,17 @@
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=2e2696d1" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
     <script src="../../_static/documentation_options.js?v=7f41d439"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
     <script src="../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
@@ -64,7 +64,7 @@
     <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'design_decisions/integration/DR-009-int';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://eclipse-score.github.io/score/versions.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = '';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -126,7 +126,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -145,8 +145,14 @@
   
   
   
+    
+    
+      
+    
+    
+    <img src="../../_static/Eclipse-S-CORE-colour-horizontal.png" class="logo__image only-light" alt="Eclipse S-CORE documentation - Home"/>
+    <img src="../../_static/Eclipse-S-CORE-dark.png" class="logo__image only-dark pst-js-only" alt="Eclipse S-CORE documentation - Home"/>
   
-    <p class="title logo__title">Eclipse S-CORE</p>
   
 </a></div>
     
@@ -290,14 +296,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -352,7 +358,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -366,7 +372,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -493,14 +499,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -604,7 +610,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -635,7 +641,7 @@
 <ul class="simple">
 <li><p><strong>Date:</strong> 2026-11-11</p></li>
 </ul>
-<div class="need_container docutils container" id="SNCB-1d96727f">
+<div class="need_container docutils container" id="SNCB-8fbcf31d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__int__module_interface_visibility">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -701,51 +707,50 @@ Toolchains are an exception: they are registered by the root module. The C++ and
 modules are therefore dev dependencies, and the consumer provides the toolchains.</p></li>
 <li><p>If a target is <strong>private</strong>, it can use dev-only tooling freely, but consumers cannot reach it.</p></li>
 </ul>
-<p>So the set of public interfaces decides which supporting tool modules must be non-dev dependencies.
-There is a trade-off:</p>
+<p>So the set of public interfaces decides which modules must be non-dev dependencies.
+There is a trade-off between many and few public interfaces:</p>
 <ul class="simple">
-<li><p><strong>Many public interfaces</strong> add tooling to the dependency graph of every consumer.
-Examples are documentation, test, image and analysis tooling. This tooling is not meant for the
-embedded target, but it takes part in version resolution together with the target software.
-Tooling and target software may depend on the same module, and Minimal Version Selection then selects
-one version for both. If the required versions are incompatible, the root module must resolve the
-conflict with <code class="docutils literal notranslate"><span class="pre">single_version_override</span></code> or <code class="docutils literal notranslate"><span class="pre">multiple_version_override</span></code>.</p></li>
-<li><p><strong>Few public interfaces</strong> prevent consumers from using interfaces they need, for example mocks of a
-dependency in their own unit tests or examples in showcases.</p></li>
+<li><p><strong>Many public interfaces</strong> have these drawbacks:</p>
+<ul>
+<li><p>Tooling, for example documentation, test, image and analysis tooling, may leak into the dependency
+graph of every consumer. It is not meant for the embedded target, but it takes part in version
+resolution together with the target software. If tooling and target software require incompatible
+versions of the same module, the root module must resolve the conflict with a version override (see Bazel
+<a class="reference external" href="https://bazel.build/rules/lib/globals/module#single_version_override">single_version_override</a> and
+<a class="reference external" href="https://bazel.build/rules/lib/globals/module#multiple_version_override">multiple_version_override</a>).</p></li>
+<li><p>Every public interface will be used as such by consumers, whatever its intended purpose. Renaming,
+moving or changing a public target, its macro arguments or its dependencies can break consumers.
+This applies to tooling and test interfaces as much as to the target software API.</p></li>
 </ul>
-<p><code class="docutils literal notranslate"><span class="pre">multiple_version_override</span></code> allows several versions of a module to coexist, including different
-major versions, for example 2.2.0 for target software and 3.0.0 for tooling. Bazel selects the version
-per dependent module, not per build invocation. A build that reaches both dependency paths therefore
-uses both versions. The override is only effective in the root module, so every integrator must maintain it.
-Keeping tooling interfaces out of the public interfaces keeps the dependency paths of tooling and target
-software separate and avoids most of these overrides.</p>
-<p>Tool modules, for example documentation or integration test tooling, are released independently of the
-target software modules:</p>
-<ul class="simple">
-<li><p>As <strong>non-dev</strong> dependencies, a tool update in one module is enforced on all downstream modules by
-Minimal Version Selection. Incompatible tool versions must be resolved with overrides in every root module.</p></li>
-<li><p>As <strong>dev</strong> dependencies, the tool version is resolved in the module context. reference_integration pins
-the versions of the tools it declares when it builds a module in the module context
-(<a class="reference internal" href="DR-008-int.html#dec_rec__int__scope_reference_integration" title="dec_rec__int__scope_reference_integration"><em class="xref need">Integration scope in refere... (dec_rec__int__scope_reference_integration)</em></a>). Deviations are resolved there, if needed with
-<code class="docutils literal notranslate"><span class="pre">multiple_version_override</span></code>, and not in every consumer.</p></li>
+</li>
+<li><p><strong>Few public interfaces</strong> have this drawback:</p>
+<ul>
+<li><p>Consumers cannot use interfaces they need, for example mocks of a dependency in their own unit tests
+or examples in showcases.</p></li>
 </ul>
-<p>S-CORE covers tools and processes as well as target software. A dev dependency does not hide a tool:
-it is declared in the module’s <code class="docutils literal notranslate"><span class="pre">MODULE.bazel</span></code> and used whenever the module is built in its module context.
-reference_integration is the place where target software, tools and processes of all modules come together
-for a release, with one set of tool versions. Modules that use the same tools as reference_integration can
-reuse the tool qualification done for this tool set.</p>
+</li>
+</ul>
+<p>A non-dev dependency enforces a minimum version of the required module onto all downstream modules
+(Minimal Version Selection). For example, a module that requires version 2.0 of a tool module forces
+every downstream module to version 2.0 or higher. Incompatible requirements must be resolved in every
+root module (e.g. with <code class="docutils literal notranslate"><span class="pre">single_version_override</span></code> or <code class="docutils literal notranslate"><span class="pre">multiple_version_override</span></code>).
+Especially for tool modules, it should be decided if a minimum version needs to be enforced from
+module to module.</p>
+<p>reference_integration is the tooling to release a defined set of modules
+(<a class="reference internal" href="DR-008-int.html#dec_rec__int__scope_reference_integration" title="dec_rec__int__scope_reference_integration"><em class="xref need">Integration scope in refere... (dec_rec__int__scope_reference_integration)</em></a>). It pins the versions of the target software modules of
+a release. Pinning of tool modules depends on their dependency setting: it is optional for dev
+dependencies and required for non-dev dependencies.</p>
 <p>This decision record defines the general categories of module interfaces and the recommended Bazel
 visibility for each. A module can derive its <code class="docutils literal notranslate"><span class="pre">dev_dependency</span></code> setting from it.</p>
 <section id="goals-and-requirements">
 <h3>Goals and Requirements<a class="headerlink" href="#goals-and-requirements" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><strong>Minimal target dependency graph:</strong> A consumer of a target software module only receives dependencies
-that are needed to build, configure and integrate target software.</p></li>
+that are needed to build, configure and integrate target software (integrate may involve process tooling).</p></li>
 <li><p><strong>Usable interfaces:</strong> Interfaces that consumers need are usable across modules without patches.</p></li>
+<li><p><strong>Small breaking-change surface:</strong> Only interfaces that consumers need are Public.</p></li>
 <li><p><strong>Releasable combination:</strong> reference_integration can create all quality artefacts needed to release
 a combination of modules.</p></li>
-<li><p><strong>Consistent tool set:</strong> The tools used to create the release artefacts are defined in one place,
-with one set of versions for a release.</p></li>
 <li><p><strong>Derivable rule:</strong> A module owner can derive <code class="docutils literal notranslate"><span class="pre">dev_dependency</span></code> for each <code class="docutils literal notranslate"><span class="pre">bazel_dep</span></code> and
 <code class="docutils literal notranslate"><span class="pre">use_extension</span></code> from the visibility of its targets.</p></li>
 <li><p><strong>Compatible with DR-008-int:</strong> Module verification that reference_integration runs does not
@@ -794,7 +799,7 @@ of a releasable combination of modules.</p></td>
 </div>
 </section>
 <section id="interface-categories">
-<h2>Interface Categories<a class="headerlink" href="#interface-categories" title="Link to this heading">#</a></h2>
+<span id="dr-009-int-interface-categories"></span><h2>Interface Categories<a class="headerlink" href="#interface-categories" title="Link to this heading">#</a></h2>
 <p>The table lists all interface categories with the recommended visibility level.
 The comment rates the recommended level against the alternatives:
 <code class="docutils literal notranslate"><span class="pre">+</span></code> benefit, <code class="docutils literal notranslate"><span class="pre">-</span></code> drawback.</p>
@@ -932,7 +937,7 @@ coverage reports, static code analysis results (for example CodeQL), traceabilit
 <td><div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">+</span></code> Test, coverage and analysis tooling do not affect the consumer graph.</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">+</span></code> Promotes the use of reference_integration tooling which is intended for full qualification of module combinations.</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">-</span></code> Modules releases are limited to their own quality artefacts. Combination of dependency versions are not fully qualifable in the module context.</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">-</span></code> Module releases are limited to their own quality artefacts. Combinations of dependency versions are not fully qualifiable in the module context.</div>
 </div>
 </td>
 </tr>
@@ -964,11 +969,19 @@ compiler warning policies (toolchain settings), IDE support, language servers, l
 <p>This decision record does not decide whether modules use companion modules. The visibility level is the
 decision. A companion module is an optional implementation hint for Public interfaces that need
 non-target dependencies.</p>
-<p>A companion module is a second Bazel module in the same repository, in a subdirectory with its own
-<code class="docutils literal notranslate"><span class="pre">MODULE.bazel</span></code>, named for example <code class="docutils literal notranslate"><span class="pre">score_baselibs_examples</span></code>. It could be released from the same tag
-with the same version as the main module and depends on it with a regular <code class="docutils literal notranslate"><span class="pre">bazel_dep</span></code>. Consumers that only
-use it for testing declare it as a dev dependency. Its non-dev dependencies then stay out of the main
-module’s dependency graph.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>score_foo/
+├── MODULE.bazel              # module(name = "score_foo")
+├── BUILD
+└── companion/
+    ├── MODULE.bazel          # module(name = "score_foo_companion")
+    └── BUILD
+</pre></div>
+</div>
+<p>A companion module is a second Bazel module in a subdirectory of the same repository. It depends on the
+main module with a regular <code class="docutils literal notranslate"><span class="pre">bazel_dep</span></code>. Consumers can declare it as a dev dependency, so its non-dev
+dependencies stay out of the main module’s dependency graph.</p>
+<p>Each module can only access the Public elements of the other, and vice versa. Useful usage is therefore
+limited, primarily to black-box use cases such as usage examples.</p>
 <ul class="simple">
 <li><p><strong>Candidates:</strong> I-5 and I-6 are a good fit, see the interface categories table.</p></li>
 <li><p><strong>Feasibility:</strong> Bazel registries support several modules from one repository and release. The
@@ -984,7 +997,7 @@ least the version required by the companion module.</p></li>
 </section>
 <section id="options-considered">
 <h2>Options Considered<a class="headerlink" href="#options-considered" title="Link to this heading">#</a></h2>
-<p>All options keep I-1 to I-6, I-7 and I-9a <strong>Public</strong> and I-12 <strong>Private</strong>. They differ in which interfaces
+<p>All options keep I-1 to I-7 and I-9a <strong>Public</strong> and I-12 <strong>Private</strong>. They differ in which interfaces
 required for generating the release quality artefacts are made <strong>Private</strong> (<strong>Integration-accessible</strong>).</p>
 <section id="option-1-all-release-relevant-artefacts-public">
 <h3>Option 1: All release relevant artefacts public<a class="headerlink" href="#option-1-all-release-relevant-artefacts-public" title="Link to this heading">#</a></h3>
@@ -997,6 +1010,8 @@ There is no Integration-accessible level.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> Test, coverage, analysis, SBOM, documentation and Feature Integration Test tooling become non-dev
 dependencies of every target software module, including module-specific test add-ons</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> A tool update in one module is enforced on all downstream modules</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> Largest breaking-change surface: documentation, test harness, quality artefact and SBOM targets
+become Public and will be used by consumers, so changes to them can break downstream modules</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> Contradicts <a class="reference internal" href="DR-008-int.html#dec_rec__int__scope_reference_integration" title="dec_rec__int__scope_reference_integration"><em class="xref need">Integration scope in refere... (dec_rec__int__scope_reference_integration)</em></a></p></li>
 </ul>
 </section>
@@ -1011,6 +1026,8 @@ dependencies of every target software module, including module-specific test add
 <li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> Because tests can be executed from outside the module, every test add-on used by the Feature
 Integration Tests becomes a non-dev dependency. This is not limited to the standard S-CORE test tools.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> Test harness, image and documentation tooling updates are enforced on all downstream modules</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> Public test harness and documentation targets will be used by consumers and add to the
+breaking-change surface</p></li>
 </ul>
 </section>
 <section id="option-3-module-quality-artefacts-and-test-harness-i-9b-i-10-i-11-private">
@@ -1021,6 +1038,7 @@ Module documentation (I-8) stays Public.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> No test tooling and no module-specific test add-on enters the consumer graph</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> A module’s own documentation build can link to the needs of other target software modules</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> Documentation tooling updates are enforced on all downstream modules</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> Public documentation targets will be used by consumers and add to the breaking-change surface</p></li>
 </ul>
 </section>
 <section id="option-4-documentation-module-quality-artefacts-and-test-harness-i-8-i-9b-i-10-i-11-private">
@@ -1029,11 +1047,11 @@ Module documentation (I-8) stays Public.</p>
 categories table.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> The consumer graph contains target dependencies, generator runtimes and test libraries only</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> All tools used for release artefacts are aligned in reference_integration. Tool updates and
-deviations are handled there and not in every consumer (<code class="docutils literal notranslate"><span class="pre">multiple_version_override</span></code>).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> Modules can adopt tool updates independently. They become effective for the release when
-reference_integration adopts them.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> A module’s own documentation build is limited toresolve links to platform needs (I-7).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> Modules can adopt tool updates independently. reference_integration is able to enforce a minimum
+version if needed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> Smallest breaking-change surface: only interfaces needed to build, configure and integrate target
+software are Public and can be used by consumers</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> A module’s own documentation build is limited to resolving links to platform needs (I-7).</p></li>
 </ul>
 <p>Other alternatives were discarded:</p>
 <ul class="simple">
@@ -1086,11 +1104,11 @@ own visibility changes. This does not scale and hides the interface definition f
 <td><p>Every module (documentation)</p></td>
 <td><p>reference_integration</p></td>
 </tr>
-<tr class="row-even"><td><p>Conflicts with existing module setups</p></td>
-<td><p>High</p></td>
-<td><p>Medium</p></td>
-<td><p>Medium</p></td>
-<td><p>Low</p></td>
+<tr class="row-even"><td><p>Surface for breaking changes (Public interfaces used as such by consumers)</p></td>
+<td><p>Largest: I-8, I-9b, I-10, I-11 additionally Public</p></td>
+<td><p>Large: I-8, I-9b additionally Public</p></td>
+<td><p>Medium: I-8 additionally Public</p></td>
+<td><p>Smallest</p></td>
 </tr>
 <tr class="row-odd"><td><p>Cross-module documentation links in a module’s own documentation build</p></td>
 <td><p>Yes</p></td>
@@ -1116,7 +1134,7 @@ modules must be resolved in each module’s own documentation build.</p>
 <h3>Derived dev_dependency rule<a class="headerlink" href="#derived-dev-dependency-rule" title="Link to this heading">#</a></h3>
 <p>For each <code class="docutils literal notranslate"><span class="pre">bazel_dep</span></code> and <code class="docutils literal notranslate"><span class="pre">use_extension</span></code> in a <code class="docutils literal notranslate"><span class="pre">MODULE.bazel</span></code> file:</p>
 <ol class="arabic simple">
-<li><p>If a <strong>Public</strong> target needs the dependency through <code class="docutils literal notranslate"><span class="pre">deps</span></code>, <code class="docutils literal notranslate"><span class="pre">data</span></code> or <code class="docutils literal notranslate"><span class="pre">load()</span></code>,
+<li><p>If a <strong>Public</strong> target (<a class="reference internal" href="#dr-009-int-interface-categories"><span class="std std-ref">Interface Categories</span></a>) needs the dependency through <code class="docutils literal notranslate"><span class="pre">deps</span></code>, <code class="docutils literal notranslate"><span class="pre">data</span></code> or <code class="docutils literal notranslate"><span class="pre">load()</span></code>,
 the dependency is <strong>non-dev</strong>.</p></li>
 <li><p>Otherwise, it is <code class="docutils literal notranslate"><span class="pre">dev_dependency</span> <span class="pre">=</span> <span class="pre">True</span></code>. This covers all dependencies of <strong>Integration-accessible</strong>
 and <strong>Private</strong> targets.</p></li>
@@ -1136,13 +1154,17 @@ modules are dev dependencies, for example <code class="docutils literal notransl
 <ul class="simple">
 <li><p>Modules review their targets against the interface categories, set the default visibility to private
 and set <code class="docutils literal notranslate"><span class="pre">dev_dependency</span></code> according to the derived rule.</p></li>
+<li><p>Every Public interface will be used by consumers as such. Module owners treat changes to Public
+targets as potentially breaking and keep the list of Public targets stable, for example with a visibility
+guard (see the golden list of <code class="docutils literal notranslate"><span class="pre">score_communication</span></code>).</p></li>
 <li><p>reference_integration creates the release artefacts of all Integration-accessible interfaces
 (I-8, I-9b, I-10, I-11), partly through the tooling of <a class="reference internal" href="DR-008-int.html#dec_rec__int__scope_reference_integration" title="dec_rec__int__scope_reference_integration"><em class="xref need">Integration scope in refere... (dec_rec__int__scope_reference_integration)</em></a>.
 Development tools (I-12) are not rerun.</p></li>
 <li><p>reference_integration defines the tool versions used for release validation and propagates applicable
-version constraints into module-context builds. Deviations are resolved centrally, using version
-overrides, including <code class="docutils literal notranslate"><span class="pre">multiple_version_override</span></code> where needed. Module-local development versions
-may differ.</p></li>
+version constraints into module-context builds. The tooling can skip the propagation for individual
+tools, so modules keep their own version where it deviates, for example during the rollout of a
+breaking tool version. No <code class="docutils literal notranslate"><span class="pre">multiple_version_override</span></code> is needed for these dev dependencies.
+Module-local development versions may differ.</p></li>
 <li><p>The documentation path for cross-module linking is discarded. Module documentation links only to
 platform needs (I-7), not to the needs of other target software modules. The existing module-context
 build and publication of dependable-element documentation remain unchanged. The main documentation
@@ -1187,7 +1209,7 @@ making these targets Private requires adapting that consumption path.</p></li>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -1253,8 +1275,8 @@ making these targets Private requires adapting that consumption path.</p></li>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1277,7 +1299,7 @@ making these targets Private requires adapting that consumption path.</p></li>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>
