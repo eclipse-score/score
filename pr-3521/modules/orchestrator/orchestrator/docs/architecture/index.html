@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../../../../../_static/css/score.css?v=d7d4a875" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/css/score.css?v=5737673c" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/css/score_needs.css?v=6a6a7ab0" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=6a604523" />
@@ -652,7 +652,7 @@
                   
   <section id="component-architecture">
 <h1>Component Architecture<a class="headerlink" href="#component-architecture" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-ef8d642d">
+<div class="need_container docutils container" id="SNCB-38b2773c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__orchestrator_architecture">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -731,7 +731,7 @@
 <h2>Static Architecture<a class="headerlink" href="#static-architecture" title="Link to this heading">#</a></h2>
 <p>The components are designed to cover the expectations from the feature architecture
 (i.e. if already exists a definition it should be taken over and enriched).</p>
-<div class="need_container docutils container" id="SNCB-90786a60">
+<div class="need_container docutils container" id="SNCB-75d3f17d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp table" id="comp__orchestrator">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -757,7 +757,7 @@
 <div class="line">has: <span class="belongs_to"><span><a class="reference internal" href="#comp_arc_sta__orch__orchestrator" title="comp__orchestrator">comp_arc_sta__orch__orchestrator</a></span></span></div>
 <div class="line">satisfies: <span class="satisfied_by"><span><a class="reference internal" href="#comp_req__orchestrator__deploy" title="comp__orchestrator">comp_req__orchestrator__deploy</a>, <a class="reference internal" href="#comp_req__orchestrator__logging" title="comp__orchestrator">comp_req__orchestrator__logging</a></span></span></div>
 <div class="line">implements: <span class="implements"><span><a class="reference internal" href="../../../../../features/orchestration/architecture/index.html#logic_arc_int__orchestration__deployment" title="comp__orchestrator">logic_arc_int__orchestration__deployment</a>, <a class="reference internal" href="../../../../../features/orchestration/architecture/index.html#logic_arc_int__orchestration__design" title="comp__orchestrator">logic_arc_int__orchestration__design</a>, <a class="reference internal" href="../../../../../features/orchestration/architecture/index.html#logic_arc_int__orchestration__user" title="comp__orchestrator">logic_arc_int__orchestration__user</a></span></span></div>
-<div class="line">uses: <span class="uses"><span><a class="reference internal" href="../../../../../features/communication/architecture/index.html#logic_arc_int__communication__user" title="comp__orchestrator">logic_arc_int__communication__user</a>, <a class="reference internal" href="../../../../../features/log_and_trace/logging/architecture/index.html#logic_arc_int__log_cpp__logging" title="comp__orchestrator">logic_arc_int__log_cpp__logging</a>, <a class="reference internal" href="../../../../../features/log_and_trace/tracing/architecture/index.html#logic_arc_int__tracing__tracing" title="comp__orchestrator">logic_arc_int__tracing__tracing</a></span></span></div>
+<div class="line">uses: <span class="uses"><span><a class="reference internal" href="../../../../../features/communication/architecture/index.html#logic_arc_int__communication__user" title="comp__orchestrator">logic_arc_int__communication__user</a>, <a class="reference internal" href="../../../../../features/log_and_trace/architecture/index.html#logic_arc_int__log_cpp__logging" title="comp__orchestrator">logic_arc_int__log_cpp__logging</a>, <a class="reference internal" href="../../../../../features/log_and_trace/architecture/index.html#logic_arc_int__tracing__tracing" title="comp__orchestrator">logic_arc_int__tracing__tracing</a></span></span></div>
 <div class="line">included by: <span class="includes"><span><a class="reference internal" href="../../../docs/index.html#mod__orchestrator" title="comp__orchestrator">mod__orchestrator</a>, <a class="reference internal" href="../../../docs/index.html#mod_view_sta__orch__orchestrator" title="comp__orchestrator">mod_view_sta__orch__orchestrator</a></span></span></div>
 </span></div>
 </div>
@@ -782,7 +782,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-634c176f">
+<div class="need_container docutils container" id="SNCB-fd4fea09">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_sta table" id="comp_arc_sta__orch__orchestrator">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -805,7 +805,7 @@
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="#comp__orchestrator" title="comp_arc_sta__orch__orchestrator">comp__orchestrator</a></span></span></div>
 <div class="line">fulfils: <span class="fulfils"><span><a class="reference internal" href="#comp_req__orchestrator__deploy" title="comp_arc_sta__orch__orchestrator">comp_req__orchestrator__deploy</a></span></span></div>
-<div class="line">uses: <span class="uses"><span><a class="reference internal" href="../../../../../features/communication/architecture/index.html#logic_arc_int__communication__user" title="comp_arc_sta__orch__orchestrator">logic_arc_int__communication__user</a>, <a class="reference internal" href="../../../../../features/log_and_trace/logging/architecture/index.html#logic_arc_int__log_cpp__logging" title="comp_arc_sta__orch__orchestrator">logic_arc_int__log_cpp__logging</a>, <a class="reference internal" href="../../../../../features/log_and_trace/tracing/architecture/index.html#logic_arc_int__tracing__tracing" title="comp_arc_sta__orch__orchestrator">logic_arc_int__tracing__tracing</a></span></span></div>
+<div class="line">uses: <span class="uses"><span><a class="reference internal" href="../../../../../features/communication/architecture/index.html#logic_arc_int__communication__user" title="comp_arc_sta__orch__orchestrator">logic_arc_int__communication__user</a>, <a class="reference internal" href="../../../../../features/log_and_trace/architecture/index.html#logic_arc_int__log_cpp__logging" title="comp_arc_sta__orch__orchestrator">logic_arc_int__log_cpp__logging</a>, <a class="reference internal" href="../../../../../features/log_and_trace/architecture/index.html#logic_arc_int__tracing__tracing" title="comp_arc_sta__orch__orchestrator">logic_arc_int__tracing__tracing</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -835,7 +835,7 @@
 </section>
 <section id="interfaces">
 <h2>Interfaces<a class="headerlink" href="#interfaces" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-be5e8948">
+<div class="need_container docutils container" id="SNCB-e8203576">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__orch__add_design">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -878,7 +878,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-64f2ce34">
+<div class="need_container docutils container" id="SNCB-11888cd1">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__orch__desing_done">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -921,7 +921,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-42eb51fb">
+<div class="need_container docutils container" id="SNCB-6aa07c54">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__orch__get_deployment_mut">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -964,7 +964,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-43ebd9d9">
+<div class="need_container docutils container" id="SNCB-22f02664">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__orch__use_config">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1007,7 +1007,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f8917ec1">
+<div class="need_container docutils container" id="SNCB-7c8e5b66">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__orch__into_program_manager">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1050,7 +1050,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-73e5ae81">
+<div class="need_container docutils container" id="SNCB-dfca69b4">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__orch__get_programs">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1093,7 +1093,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-2a69b64e">
+<div class="need_container docutils container" id="SNCB-fd6cdfc6">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__orch__get_shutdown_notifier">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1136,7 +1136,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-de42f475">
+<div class="need_container docutils container" id="SNCB-35d547c0">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp table" id="comp__orch_design_impl">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1181,7 +1181,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f659edcc">
+<div class="need_container docutils container" id="SNCB-c5f51a9f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp table" id="comp__orch_deployment_impl">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1226,7 +1226,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-aa8afb50">
+<div class="need_container docutils container" id="SNCB-2d6c15cf">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__orch__register_invoke_fn">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1269,7 +1269,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-43f7ad0e">
+<div class="need_container docutils container" id="SNCB-0cd76609">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__orch__rim">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1312,7 +1312,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-b01e83c8">
+<div class="need_container docutils container" id="SNCB-8448de86">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__orch__register_event1">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1355,7 +1355,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-75300f3e">
+<div class="need_container docutils container" id="SNCB-8e06a18f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__orch__register_if_else_cond">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1398,7 +1398,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-7cff7473">
+<div class="need_container docutils container" id="SNCB-04f5eef4">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__orch__add_program1">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1441,7 +1441,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-5c452fba">
+<div class="need_container docutils container" id="SNCB-d63e3aae">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__orch__bind_events_as_global">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1484,7 +1484,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-6fe4cdb4">
+<div class="need_container docutils container" id="SNCB-fea82011">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__orch__bind_events_as_local">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1527,7 +1527,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-086804b5">
+<div class="need_container docutils container" id="SNCB-5cbc7e9c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__orch__bind_events_as_timer">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1570,7 +1570,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-76935bbb">
+<div class="need_container docutils container" id="SNCB-b2b238c8">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__orch__bind_invoke_to_worker">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1613,7 +1613,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-fd22356b">
+<div class="need_container docutils container" id="SNCB-9ca1f510">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__orch__bind_shutdown_event_g">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1656,7 +1656,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-7a3d0300">
+<div class="need_container docutils container" id="SNCB-1e6b8eb2">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__orch__bind_shutdown_event_l">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1703,7 +1703,7 @@
 </section>
 <section id="functional-requirements">
 <h1>Functional Requirements<a class="headerlink" href="#functional-requirements" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-8f824259">
+<div class="need_container docutils container" id="SNCB-5317c5a8">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__orchestrator__logging">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1748,7 +1748,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-e8fa01e9">
+<div class="need_container docutils container" id="SNCB-a49e9f32">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_req table" id="comp_req__orchestrator__deploy">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
