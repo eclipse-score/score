@@ -1,4 +1,5 @@
 ..
+   *******************************************************************************
    Copyright (c) 2026 Contributors to the Eclipse Foundation
 
    See the NOTICE file(s) distributed with this work for additional
@@ -9,6 +10,7 @@
    https://www.apache.org/licenses/LICENSE-2.0
 
    SPDX-License-Identifier: Apache-2.0
+   *******************************************************************************
 
 DR-009-Int: Public module interfaces and derived Bazel visibility
 =================================================================
@@ -45,40 +47,37 @@ Visibility and ``dev_dependency`` are two separate Bazel settings, but they depe
   modules are therefore dev dependencies, and the consumer provides the toolchains.
 * If a target is **private**, it can use dev-only tooling freely, but consumers cannot reach it.
 
-So the set of public interfaces decides which supporting tool modules must be non-dev dependencies.
-There is a trade-off:
+So the set of public interfaces decides which modules must be non-dev dependencies.
+There is a trade-off between many and few public interfaces:
 
-* **Many public interfaces** add tooling to the dependency graph of every consumer.
-  Examples are documentation, test, image and analysis tooling. This tooling is not meant for the
-  embedded target, but it takes part in version resolution together with the target software.
-  Tooling and target software may depend on the same module, and Minimal Version Selection then selects
-  one version for both. If the required versions are incompatible, the root module must resolve the
-  conflict with ``single_version_override`` or ``multiple_version_override``.
-* **Few public interfaces** prevent consumers from using interfaces they need, for example mocks of a
-  dependency in their own unit tests or examples in showcases.
+* **Many public interfaces** have these drawbacks:
 
-``multiple_version_override`` allows several versions of a module to coexist, including different
-major versions, for example 2.2.0 for target software and 3.0.0 for tooling. Bazel selects the version
-per dependent module, not per build invocation. A build that reaches both dependency paths therefore
-uses both versions. The override is only effective in the root module, so every integrator must maintain it.
-Keeping tooling interfaces out of the public interfaces keeps the dependency paths of tooling and target
-software separate and avoids most of these overrides.
+  * Tooling, for example documentation, test, image and analysis tooling, may leak into the dependency
+    graph of every consumer. It is not meant for the embedded target, but it takes part in version
+    resolution together with the target software. If tooling and target software require incompatible
+    versions of the same module, the root module must resolve the conflict with a version override (see Bazel
+    `single_version_override <https://bazel.build/rules/lib/globals/module#single_version_override>`_ and
+    `multiple_version_override <https://bazel.build/rules/lib/globals/module#multiple_version_override>`_).
+  * Every public interface will be used as such by consumers, whatever its intended purpose. Renaming,
+    moving or changing a public target, its macro arguments or its dependencies can break consumers.
+    This applies to tooling and test interfaces as much as to the target software API.
 
-Tool modules, for example documentation or integration test tooling, are released independently of the
-target software modules:
+* **Few public interfaces** have this drawback:
 
-* As **non-dev** dependencies, a tool update in one module is enforced on all downstream modules by
-  Minimal Version Selection. Incompatible tool versions must be resolved with overrides in every root module.
-* As **dev** dependencies, the tool version is resolved in the module context. reference_integration pins
-  the versions of the tools it declares when it builds a module in the module context
-  (:need:`dec_rec__int__scope_reference_integration`). Deviations are resolved there, if needed with
-  ``multiple_version_override``, and not in every consumer.
+  * Consumers cannot use interfaces they need, for example mocks of a dependency in their own unit tests
+    or examples in showcases.
 
-S-CORE covers tools and processes as well as target software. A dev dependency does not hide a tool:
-it is declared in the module's ``MODULE.bazel`` and used whenever the module is built in its module context.
-reference_integration is the place where target software, tools and processes of all modules come together
-for a release, with one set of tool versions. Modules that use the same tools as reference_integration can
-reuse the tool qualification done for this tool set.
+A non-dev dependency enforces a minimum version of the required module onto all downstream modules
+(Minimal Version Selection). For example, a module that requires version 2.0 of a tool module forces
+every downstream module to version 2.0 or higher. Incompatible requirements must be resolved in every
+root module (e.g. with ``single_version_override`` or ``multiple_version_override``).
+Especially for tool modules, it should be decided if a minimum version needs to be enforced from
+module to module.
+
+reference_integration is the tooling to release a defined set of modules
+(:need:`dec_rec__int__scope_reference_integration`). It pins the versions of the target software modules of
+a release. Pinning of tool modules depends on their dependency setting: it is optional for dev
+dependencies and required for non-dev dependencies.
 
 This decision record defines the general categories of module interfaces and the recommended Bazel
 visibility for each. A module can derive its ``dev_dependency`` setting from it.
@@ -87,12 +86,11 @@ Goals and Requirements
 ^^^^^^^^^^^^^^^^^^^^^^
 
 - **Minimal target dependency graph:** A consumer of a target software module only receives dependencies
-  that are needed to build, configure and integrate target software.
+  that are needed to build, configure and integrate target software (integrate may involve process tooling).
 - **Usable interfaces:** Interfaces that consumers need are usable across modules without patches.
+- **Small breaking-change surface:** Only interfaces that consumers need are Public.
 - **Releasable combination:** reference_integration can create all quality artefacts needed to release
   a combination of modules.
-- **Consistent tool set:** The tools used to create the release artefacts are defined in one place,
-  with one set of versions for a release.
 - **Derivable rule:** A module owner can derive ``dev_dependency`` for each ``bazel_dep`` and
   ``use_extension`` from the visibility of its targets.
 - **Compatible with DR-008-int:** Module verification that reference_integration runs does not
@@ -147,6 +145,8 @@ Visibility Levels
      - Private visibility. Only used during development of the module, no release artefacts.
      - The module itself
      - Dev
+
+.. _dr_009_int_interface_categories:
 
 Interface Categories
 --------------------
@@ -239,7 +239,7 @@ The comment rates the recommended level against the alternatives:
        coverage reports, static code analysis results (for example CodeQL), traceability checks
      - | ``+`` Test, coverage and analysis tooling do not affect the consumer graph.
        | ``+`` Promotes the use of reference_integration tooling which is intended for full qualification of module combinations.
-       | ``-`` Modules releases are limited to their own quality artefacts. Combination of dependency versions are not fully qualifable in the module context.
+       | ``-`` Module releases are limited to their own quality artefacts. Combinations of dependency versions are not fully qualifiable in the module context.
    * - I-11
      - SBOM, license scan, software composition analysis
      - Integration-accessible
@@ -260,11 +260,21 @@ This decision record does not decide whether modules use companion modules. The 
 decision. A companion module is an optional implementation hint for Public interfaces that need
 non-target dependencies.
 
-A companion module is a second Bazel module in the same repository, in a subdirectory with its own
-``MODULE.bazel``, named for example ``score_baselibs_examples``. It could be released from the same tag
-with the same version as the main module and depends on it with a regular ``bazel_dep``. Consumers that only
-use it for testing declare it as a dev dependency. Its non-dev dependencies then stay out of the main
-module's dependency graph.
+.. code-block:: text
+
+   score_foo/
+   ├── MODULE.bazel              # module(name = "score_foo")
+   ├── BUILD
+   └── companion/
+       ├── MODULE.bazel          # module(name = "score_foo_companion")
+       └── BUILD
+
+A companion module is a second Bazel module in a subdirectory of the same repository. It depends on the
+main module with a regular ``bazel_dep``. Consumers can declare it as a dev dependency, so its non-dev
+dependencies stay out of the main module's dependency graph.
+
+Each module can only access the Public elements of the other, and vice versa. Useful usage is therefore
+limited, primarily to black-box use cases such as usage examples.
 
 * **Candidates:** I-5 and I-6 are a good fit, see the interface categories table.
 * **Feasibility:** Bazel registries support several modules from one repository and release. The
@@ -279,7 +289,7 @@ module's dependency graph.
 Options Considered
 ------------------
 
-All options keep I-1 to I-6, I-7 and I-9a **Public** and I-12 **Private**. They differ in which interfaces
+All options keep I-1 to I-7 and I-9a **Public** and I-12 **Private**. They differ in which interfaces
 required for generating the release quality artefacts are made **Private** (**Integration-accessible**).
 
 Option 1: All release relevant artefacts public
@@ -294,6 +304,8 @@ There is no Integration-accessible level.
 * ``-`` Test, coverage, analysis, SBOM, documentation and Feature Integration Test tooling become non-dev
   dependencies of every target software module, including module-specific test add-ons
 * ``-`` A tool update in one module is enforced on all downstream modules
+* ``-`` Largest breaking-change surface: documentation, test harness, quality artefact and SBOM targets
+  become Public and will be used by consumers, so changes to them can break downstream modules
 * ``-`` Contradicts :need:`dec_rec__int__scope_reference_integration`
 
 Option 2: Module quality artefacts (I-10, I-11) private
@@ -308,6 +320,8 @@ Module quality artefacts and SBOM (I-10, I-11) are Integration-accessible. The F
 * ``-`` Because tests can be executed from outside the module, every test add-on used by the Feature
   Integration Tests becomes a non-dev dependency. This is not limited to the standard S-CORE test tools.
 * ``-`` Test harness, image and documentation tooling updates are enforced on all downstream modules
+* ``-`` Public test harness and documentation targets will be used by consumers and add to the
+  breaking-change surface
 
 Option 3: Module quality artefacts and test harness (I-9b, I-10, I-11) private
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -318,6 +332,7 @@ Module documentation (I-8) stays Public.
 * ``+`` No test tooling and no module-specific test add-on enters the consumer graph
 * ``+`` A module's own documentation build can link to the needs of other target software modules
 * ``-`` Documentation tooling updates are enforced on all downstream modules
+* ``-`` Public documentation targets will be used by consumers and add to the breaking-change surface
 
 Option 4: Documentation, module quality artefacts and test harness (I-8, I-9b, I-10, I-11) private
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -326,11 +341,11 @@ As Option 3, and module documentation (I-8) is Integration-accessible as well. T
 categories table.
 
 * ``+`` The consumer graph contains target dependencies, generator runtimes and test libraries only
-* ``+`` All tools used for release artefacts are aligned in reference_integration. Tool updates and
-  deviations are handled there and not in every consumer (``multiple_version_override``).
-* ``+`` Modules can adopt tool updates independently. They become effective for the release when
-  reference_integration adopts them.
-* ``-`` A module's own documentation build is limited toresolve links to platform needs (I-7).
+* ``+`` Modules can adopt tool updates independently. reference_integration is able to enforce a minimum
+  version if needed.
+* ``+`` Smallest breaking-change surface: only interfaces needed to build, configure and integrate target
+  software are Public and can be used by consumers
+* ``-`` A module's own documentation build is limited to resolving links to platform needs (I-7).
 
 Other alternatives were discarded:
 
@@ -369,11 +384,11 @@ Comparison
      - Every module (test harness, documentation)
      - Every module (documentation)
      - reference_integration
-   * - Conflicts with existing module setups
-     - High
-     - Medium
-     - Medium
-     - Low
+   * - Surface for breaking changes (Public interfaces used as such by consumers)
+     - Largest: I-8, I-9b, I-10, I-11 additionally Public
+     - Large: I-8, I-9b additionally Public
+     - Medium: I-8 additionally Public
+     - Smallest
    * - Cross-module documentation links in a module's own documentation build
      - Yes
      - Yes
@@ -388,17 +403,6 @@ Comparison
 Decision
 --------
 
-..
-   NOTE: REMOVE ME before this decision record is accepted.
-
-   In general, there is no preference between Option 3 and Option 4. However,
-   score_communication would benefit from Option 4 because it uses a different documentation
-   build approach: sphinx_module from score_tooling with rules_python Sphinx support,
-   rather than the docs()/docs_bundle interface consumed by reference_integration.
-   Option 4 allows this module-context approach to be retained without requiring a Public
-   documentation interface. This consideration tips the personal preference towards Option 4;
-   it does not remove the need to adapt documentation consumption in reference_integration.
-
 **Option 4** is recommended. **Option 3** is the alternative if links to the needs of other target software
 modules must be resolved in each module's own documentation build.
 
@@ -407,7 +411,7 @@ Derived dev_dependency rule
 
 For each ``bazel_dep`` and ``use_extension`` in a ``MODULE.bazel`` file:
 
-1. If a **Public** target needs the dependency through ``deps``, ``data`` or ``load()``,
+1. If a **Public** target (:ref:`dr_009_int_interface_categories`) needs the dependency through ``deps``, ``data`` or ``load()``,
    the dependency is **non-dev**.
 2. Otherwise, it is ``dev_dependency = True``. This covers all dependencies of **Integration-accessible**
    and **Private** targets.
@@ -426,13 +430,17 @@ Consequences
 
 * Modules review their targets against the interface categories, set the default visibility to private
   and set ``dev_dependency`` according to the derived rule.
+* Every Public interface will be used by consumers as such. Module owners treat changes to Public
+  targets as potentially breaking and keep the list of Public targets stable, for example with a visibility
+  guard (see the golden list of ``score_communication``).
 * reference_integration creates the release artefacts of all Integration-accessible interfaces
   (I-8, I-9b, I-10, I-11), partly through the tooling of :need:`dec_rec__int__scope_reference_integration`.
   Development tools (I-12) are not rerun.
 * reference_integration defines the tool versions used for release validation and propagates applicable
-  version constraints into module-context builds. Deviations are resolved centrally, using version
-  overrides, including ``multiple_version_override`` where needed. Module-local development versions
-  may differ.
+  version constraints into module-context builds. The tooling can skip the propagation for individual
+  tools, so modules keep their own version where it deviates, for example during the rollout of a
+  breaking tool version. No ``multiple_version_override`` is needed for these dev dependencies.
+  Module-local development versions may differ.
 * The documentation path for cross-module linking is discarded. Module documentation links only to
   platform needs (I-7), not to the needs of other target software modules. The existing module-context
   build and publication of dependable-element documentation remain unchanged. The main documentation
