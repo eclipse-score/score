@@ -631,7 +631,7 @@
                   
   <section id="platform-dfa-dependent-failure-analysis">
 <h1>Platform DFA (Dependent Failure Analysis)<a class="headerlink" href="#platform-dfa-dependent-failure-analysis" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-f7127c60">
+<div class="need_container docutils container" id="SNCB-5ad039ca">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__score_platform_dfa">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -650,7 +650,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_analysis/safety_analysis_workproducts.html#wp__platform_dfa">wp__platform_dfa</a></span></span></div>
 </span></div>
@@ -990,7 +991,7 @@ following tables. For all applicable failure initiators, the DFA has to be perfo
 <section id="dfa">
 <h1>DFA<a class="headerlink" href="#dfa" title="Link to this heading">#</a></h1>
 <p>For all identified applicable failure initiators, the DFA is performed in the following section.</p>
-<div class="need_container docutils container" id="SNCB-f072d324">
+<div class="need_container docutils container" id="SNCB-17b0d0b8">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_plat_saf_dfa table" id="plat_saf_dfa__safety__exception_memory">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1009,7 +1010,8 @@ following tables. For all applicable failure initiators, the DFA has to be perfo
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">allocating memory for exception handling may exceed memory limits and cause unspecified effects also to safety relevant functions</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">allocating memory for exception handling may exceed memory limits and cause unspecified effects also to safety relevant functions</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">UI_01_11</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
@@ -1038,7 +1040,7 @@ following tables. For all applicable failure initiators, the DFA has to be perfo
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-40ce557e">
+<div class="need_container docutils container" id="SNCB-86a9fe64">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_plat_saf_dfa table" id="plat_saf_dfa__safety__dyn_memory">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1057,7 +1059,8 @@ following tables. For all applicable failure initiators, the DFA has to be perfo
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">allocating dynamic memory may exceed memory limits and cause unspecified effects also to safety relevant functions</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">allocating dynamic memory may exceed memory limits and cause unspecified effects also to safety relevant functions</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">UI_01_11</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
@@ -1086,7 +1089,7 @@ following tables. For all applicable failure initiators, the DFA has to be perfo
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-eb3e55af">
+<div class="need_container docutils container" id="SNCB-a3db5c45">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_plat_saf_dfa table" id="plat_saf_dfa__safety__wrong_data">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1105,13 +1108,14 @@ following tables. For all applicable failure initiators, the DFA has to be perfo
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">using wrong or stale data returned may impact the using application's safety function</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">using wrong or stale data returned may impact the using application's safety function</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">CO_01_01</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__no_mixed_asil" title="plat_saf_dfa__safety__wrong_data">aou_req__platform__no_mixed_asil</a>, <a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__success_expected" title="plat_saf_dfa__safety__wrong_data">aou_req__platform__success_expected</a>, <a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__dependability__error_reaction" title="plat_saf_dfa__safety__wrong_data">stkh_req__dependability__error_reaction</a></span></span></div>
+<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__no_mixed_asil" title="plat_saf_dfa__safety__wrong_data">aou_req__platform__no_mixed_asil</a>, <a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__success_expected" title="plat_saf_dfa__safety__wrong_data">aou_req__platform__success_expected</a>, <a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__safety__error_reporting" title="plat_saf_dfa__safety__wrong_data">stkh_req__safety__error_reporting</a></span></span></div>
 <div class="line">violates: <span class="violates"><span><a class="reference internal" href="#feat_arc_sta__all__platform" title="plat_saf_dfa__safety__wrong_data">feat_arc_sta__all__platform</a></span></span></div>
 </span></div>
 </div>
@@ -1135,7 +1139,7 @@ A check of the ASIL level of the used libraries of any platform SW and applicati
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-d92c5f9b">
+<div class="need_container docutils container" id="SNCB-8faac531">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_plat_saf_dfa table" id="plat_saf_dfa__safety__execution_timing">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1154,13 +1158,14 @@ A check of the ASIL level of the used libraries of any platform SW and applicati
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">any QM component could use up CPU time or cause dead/livelocks and thus delay or block safety applications</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">any QM component could use up CPU time or cause dead/livelocks and thus delay or block safety applications</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">UI_01_10,SR_01_09,UI_01_04,UI_01_05,UI_01_06</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__external_health_management" title="plat_saf_dfa__safety__execution_timing">aou_req__platform__external_health_management</a>, <a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__flow_monitoring" title="plat_saf_dfa__safety__execution_timing">aou_req__platform__flow_monitoring</a>, <a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__dependability__flow_monitoring" title="plat_saf_dfa__safety__execution_timing">stkh_req__dependability__flow_monitoring</a>, <a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__dependability__health_management" title="plat_saf_dfa__safety__execution_timing">stkh_req__dependability__health_management</a>, <a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__dependability__safe_state" title="plat_saf_dfa__safety__execution_timing">stkh_req__dependability__safe_state</a></span></span></div>
+<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__external_health_management" title="plat_saf_dfa__safety__execution_timing">aou_req__platform__external_health_management</a>, <a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__flow_monitoring" title="plat_saf_dfa__safety__execution_timing">aou_req__platform__flow_monitoring</a>, <a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__safety__flow_monitoring" title="plat_saf_dfa__safety__execution_timing">stkh_req__safety__flow_monitoring</a>, <a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__safety__health_management" title="plat_saf_dfa__safety__execution_timing">stkh_req__safety__health_management</a>, <a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__safety__safe_state" title="plat_saf_dfa__safety__execution_timing">stkh_req__safety__safe_state</a></span></span></div>
 <div class="line">violates: <span class="violates"><span><a class="reference internal" href="#feat_arc_sta__all__platform" title="plat_saf_dfa__safety__execution_timing">feat_arc_sta__all__platform</a></span></span></div>
 </span></div>
 </div>
@@ -1184,7 +1189,7 @@ If even the alive monitoring is blocked from execution, an external monitor shou
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-87cadaa5">
+<div class="need_container docutils container" id="SNCB-bf2dbdfa">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_plat_saf_dfa table" id="plat_saf_dfa__safety__execution_flow">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1203,13 +1208,14 @@ If even the alive monitoring is blocked from execution, an external monitor shou
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">if safety applications have requirements on execution sequence or timing, these could be violated by misallocation of execution time (too little time budget, wrong sequence)</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">if safety applications have requirements on execution sequence or timing, these could be violated by misallocation of execution time (too little time budget, wrong sequence)</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">UI_01_07,UI_01_08</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__dependability__health_management" title="plat_saf_dfa__safety__execution_flow">stkh_req__dependability__health_management</a></span></span></div>
+<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__safety__health_management" title="plat_saf_dfa__safety__execution_flow">stkh_req__safety__health_management</a></span></span></div>
 <div class="line">violates: <span class="violates"><span><a class="reference internal" href="#feat_arc_sta__all__platform" title="plat_saf_dfa__safety__execution_flow">feat_arc_sta__all__platform</a></span></span></div>
 </span></div>
 </div>
@@ -1232,7 +1238,7 @@ If even the alive monitoring is blocked from execution, an external monitor shou
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-ed2921ef">
+<div class="need_container docutils container" id="SNCB-4982244a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_plat_saf_dfa table" id="plat_saf_dfa__safety__memory_overwrites">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1251,13 +1257,14 @@ If even the alive monitoring is blocked from execution, an external monitor shou
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">if the memory of a safety application is overwritten by another application this will cause unspecified effects also to safety relevant functions</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">if the memory of a safety application is overwritten by another application this will cause unspecified effects also to safety relevant functions</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">UI_01_01,UI_01_02,SR_01_10</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__hardware_safety" title="plat_saf_dfa__safety__memory_overwrites">aou_req__platform__hardware_safety</a>, <a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__no_mixed_asil" title="plat_saf_dfa__safety__memory_overwrites">aou_req__platform__no_mixed_asil</a>, <a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__os_safety_functions" title="plat_saf_dfa__safety__memory_overwrites">aou_req__platform__os_safety_functions</a>, <a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__process_isolation" title="plat_saf_dfa__safety__memory_overwrites">aou_req__platform__process_isolation</a>, <a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__dependability__no_mixed_asil" title="plat_saf_dfa__safety__memory_overwrites">stkh_req__dependability__no_mixed_asil</a></span></span></div>
+<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__hardware_safety" title="plat_saf_dfa__safety__memory_overwrites">aou_req__platform__hardware_safety</a>, <a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__no_mixed_asil" title="plat_saf_dfa__safety__memory_overwrites">aou_req__platform__no_mixed_asil</a>, <a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__os_safety_functions" title="plat_saf_dfa__safety__memory_overwrites">aou_req__platform__os_safety_functions</a>, <a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__process_isolation" title="plat_saf_dfa__safety__memory_overwrites">aou_req__platform__process_isolation</a>, <a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__safety__asil_consistency_process" title="plat_saf_dfa__safety__memory_overwrites">stkh_req__safety__asil_consistency_process</a></span></span></div>
 <div class="line">violates: <span class="violates"><span><a class="reference internal" href="#feat_arc_sta__all__platform" title="plat_saf_dfa__safety__memory_overwrites">feat_arc_sta__all__platform</a></span></span></div>
 </span></div>
 </div>
@@ -1281,7 +1288,7 @@ having the same quality (ASIL level) as the using applications.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-71147a99">
+<div class="need_container docutils container" id="SNCB-eeff36d1">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_plat_saf_dfa table" id="plat_saf_dfa__safety__os_failures">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1300,7 +1307,8 @@ having the same quality (ASIL level) as the using applications.</p></td>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">OS failures may lead to unspecified reactions of the safety functions</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">OS failures may lead to unspecified reactions of the safety functions</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">SR_01_05</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
@@ -1329,7 +1337,7 @@ having the same quality (ASIL level) as the using applications.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-111b7264">
+<div class="need_container docutils container" id="SNCB-36c51e56">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_plat_saf_dfa table" id="plat_saf_dfa__safety__shared_lib">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1348,13 +1356,14 @@ having the same quality (ASIL level) as the using applications.</p></td>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Libraries failures may lead to unspecified reactions of the safety functions</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Libraries failures may lead to unspecified reactions of the safety functions</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">SR_01_02</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__safety_integration" title="plat_saf_dfa__safety__shared_lib">aou_req__platform__safety_integration</a>, <a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__safety_matching" title="plat_saf_dfa__safety__shared_lib">aou_req__platform__safety_matching</a>, <a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__functional_req__base_libraries" title="plat_saf_dfa__safety__shared_lib">stkh_req__functional_req__base_libraries</a>, <a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__functional_req__safe_config" title="plat_saf_dfa__safety__shared_lib">stkh_req__functional_req__safe_config</a></span></span></div>
+<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__safety_integration" title="plat_saf_dfa__safety__shared_lib">aou_req__platform__safety_integration</a>, <a class="reference internal" href="../requirements/platform_assumptions/index.html#aou_req__platform__safety_matching" title="plat_saf_dfa__safety__shared_lib">aou_req__platform__safety_matching</a>, <a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__common__base_libraries" title="plat_saf_dfa__safety__shared_lib">stkh_req__common__base_libraries</a>, <a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__configuration__safe" title="plat_saf_dfa__safety__shared_lib">stkh_req__configuration__safe</a></span></span></div>
 <div class="line">violates: <span class="violates"><span><a class="reference internal" href="#feat_arc_sta__all__platform" title="plat_saf_dfa__safety__shared_lib">feat_arc_sta__all__platform</a></span></span></div>
 </span></div>
 </div>
@@ -1363,7 +1372,7 @@ having the same quality (ASIL level) as the using applications.</p></td>
 </tr>
 <tr class="content row-odd"><td class="content" colspan="6"><p>Main libraries used by all S-CORE features for safety functions, apart from the OS provided ones, are Baselibs and Configuration.
 User has to make sure he integrates only libraries of sufficient ASIL and follows their AoU.</p>
-<p>Note: <a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__functional_req__base_libraries" title="stkh_req__functional_req__base_libraries"><em class="xref need">Base Libraries (stkh_req__functional_req__base_libraries)</em></a> is QM because only a selection of Baselibs Components are ASIL_B, user has to check.</p>
+<p>Note: <a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__common__base_libraries" title="stkh_req__common__base_libraries"><em class="xref need">Base Libraries (stkh_req__common__base_libraries)</em></a> is QM because only a selection of Baselibs Components are ASIL_B, user has to check.</p>
 </td>
 </tr>
 <tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
@@ -1380,7 +1389,7 @@ User has to make sure he integrates only libraries of sufficient ASIL and follow
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-14ce5a70">
+<div class="need_container docutils container" id="SNCB-dfe5b82f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_plat_saf_dfa table" id="plat_saf_dfa__safety__stack_failure">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1399,13 +1408,14 @@ User has to make sure he integrates only libraries of sufficient ASIL and follow
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Stack failures may lead to unspecified reactions of the safety functions</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Stack failures may lead to unspecified reactions of the safety functions</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">SR_01_02</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__dependability__e2eprotection" title="plat_saf_dfa__safety__stack_failure">stkh_req__dependability__e2eprotection</a>, <a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__functional_req__support_of_store" title="plat_saf_dfa__safety__stack_failure">stkh_req__functional_req__support_of_store</a></span></span></div>
+<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__safety__e2e_protection" title="plat_saf_dfa__safety__stack_failure">stkh_req__safety__e2e_protection</a>, <a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__storage__key_value_store" title="plat_saf_dfa__safety__stack_failure">stkh_req__storage__key_value_store</a></span></span></div>
 <div class="line">violates: <span class="violates"><span><a class="reference internal" href="#feat_arc_sta__all__platform" title="plat_saf_dfa__safety__stack_failure">feat_arc_sta__all__platform</a></span></span></div>
 </span></div>
 </div>
@@ -1429,7 +1439,7 @@ Ethernet communication (potentially ASIL), diagnostics (QM), crypto (QM), time (
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-d784d373">
+<div class="need_container docutils container" id="SNCB-224532fc">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_plat_saf_dfa table" id="plat_saf_dfa__safety__over_underflow">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1448,7 +1458,8 @@ Ethernet communication (potentially ASIL), diagnostics (QM), crypto (QM), time (
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Stack overflow or underflow may lead to unspecified reactions of the safety functions</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Stack overflow or underflow may lead to unspecified reactions of the safety functions</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">SR_01_03</span></span></div>
 <div class="line"><span class="needs_mitigation_issue"><span class="needs_label">mitigation_issue: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/score/issues/2655">score#2655</a></span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
@@ -1477,7 +1488,7 @@ Ethernet communication (potentially ASIL), diagnostics (QM), crypto (QM), time (
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-9e85d7bd">
+<div class="need_container docutils container" id="SNCB-4da01331">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_plat_saf_dfa table" id="plat_saf_dfa__safety__hw_errors">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1496,7 +1507,8 @@ Ethernet communication (potentially ASIL), diagnostics (QM), crypto (QM), time (
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">HW errors may corrupt entire SW platform including the safety functions</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">HW errors may corrupt entire SW platform including the safety functions</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">UI_01_12</span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">yes</span></span></div>
@@ -1525,7 +1537,7 @@ Ethernet communication (potentially ASIL), diagnostics (QM), crypto (QM), time (
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-98c514e8">
+<div class="need_container docutils container" id="SNCB-3f97a44a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_plat_saf_dfa table" id="plat_saf_dfa__safety__communication_errors">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1544,14 +1556,15 @@ Ethernet communication (potentially ASIL), diagnostics (QM), crypto (QM), time (
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Communication errors may invalidate any action by safety functions</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_failure_effect"><span class="needs_label">failure_effect: </span><span class="needs_data">Communication errors may invalidate any action by safety functions</span></span></div>
 <div class="line"><span class="needs_failure_id"><span class="needs_label">failure_id: </span><span class="needs_data">CO_01_02,CO_01_03,CO_01_04</span></span></div>
 <div class="line"><span class="needs_mitigation_issue"><span class="needs_label">mitigation_issue: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/score/issues/2655">score#2655</a></span></span></div>
 <div class="line"><span class="needs_safety_relevant"><span class="needs_label">safety_relevant: </span><span class="needs_data">yes</span></span></div>
 <div class="line"><span class="needs_sufficient"><span class="needs_label">sufficient: </span><span class="needs_data">no</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__dependability__e2eprotection" title="plat_saf_dfa__safety__communication_errors">stkh_req__dependability__e2eprotection</a></span></span></div>
+<div class="line"><span><div class="line">mitigated_by: <span class="mitigated_by"><span><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__safety__e2e_protection" title="plat_saf_dfa__safety__communication_errors">stkh_req__safety__e2e_protection</a></span></span></div>
 <div class="line">violates: <span class="violates"><span><a class="reference internal" href="#feat_arc_sta__all__platform" title="plat_saf_dfa__safety__communication_errors">feat_arc_sta__all__platform</a></span></span></div>
 </span></div>
 </div>
@@ -1574,7 +1587,7 @@ Ethernet communication (potentially ASIL), diagnostics (QM), crypto (QM), time (
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-884f7329">
+<div class="need_container docutils container" id="SNCB-a4720a8f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_arc_sta table" id="feat_arc_sta__all__platform">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1593,7 +1606,8 @@ Ethernet communication (potentially ASIL), diagnostics (QM), crypto (QM), time (
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="../features/baselibs/architecture/index.html#feat__baselibs" title="feat_arc_sta__all__platform">feat__baselibs</a></span></span></div>
 <div class="line">includes: <span class="includes"><span><a class="reference internal" href="../features/baselibs/architecture/index.html#logic_arc_int__baselibs__json" title="feat_arc_sta__all__platform">logic_arc_int__baselibs__json</a></span></span></div>
