@@ -30,7 +30,7 @@ For the platform security management a pool of security managers is elected due 
 
 `Markus Schu <https://github.com/masc2023>`_
 
-`Volker Häussler <https://github.com/PandaDo>`_
+`Volker Häussler <https://github.com/pandaedo>`_
 
 
 For the election of Module Security Managers, the pool of platform security managers is considered.
