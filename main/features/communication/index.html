@@ -652,7 +652,7 @@
                   
   <section id="communication">
 <span id="com-feature"></span><h1>Communication<a class="headerlink" href="#communication" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-f6fa9afd">
+<div class="need_container docutils container" id="SNCB-0a1108e0">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__com">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -812,7 +812,7 @@ unneeded user involvement (<a class="reference internal" href="requirements/inde
 <li><p><a class="reference internal" href="requirements/index.html#feat_req__com__lang_idioms" title="feat_req__com__lang_idioms"><em class="xref need">Language Idioms (feat_req__com__lang_idioms)</em></a></p></li>
 <li><p><a class="reference internal" href="requirements/index.html#feat_req__com__lang_infra" title="feat_req__com__lang_infra"><em class="xref need">Language infrastructure (feat_req__com__lang_infra)</em></a></p></li>
 </ol>
-<p>Since S-CORE supports multiple <a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__dev_experience__prog_languages" title="stkh_req__dev_experience__prog_languages"><em class="xref need">programming languages (stkh_req__dev_experience__prog_languages)</em></a>, this leads to multiple APIs that might diverge significantly from each other, but provide the same feature set to the user.
+<p>Since S-CORE supports multiple <a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__dev__programming_languages" title="stkh_req__dev__programming_languages"><em class="xref need">programming languages (stkh_req__dev__programming_languages)</em></a>, this leads to multiple APIs that might diverge significantly from each other, but provide the same feature set to the user.
 To support something like this, without reimplementing the full communication stack in both languages, an abstraction
 layer within the communication framework is unavoidable.</p>
 <p><a class="reference internal" href="requirements/index.html#feat_req__com__multi_lang" title="feat_req__com__multi_lang"><em class="xref need">Support for multiple progra... (feat_req__com__multi_lang)</em></a></p>
@@ -845,8 +845,8 @@ Bindings are specified in the deployment configuration.</p>
 <p>Some possible bindings are:</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__communication__inter_process" title="stkh_req__communication__inter_process"><em class="xref need">IPC (stkh_req__communication__inter_process)</em></a></p></li>
-<li><p><a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__communication__supported_net" title="stkh_req__communication__supported_net"><em class="xref need">SOME/IP (stkh_req__communication__supported_net)</em></a></p></li>
-<li><p><a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__communication__supported_net" title="stkh_req__communication__supported_net"><em class="xref need">DDS (stkh_req__communication__supported_net)</em></a></p></li>
+<li><p><a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__communication__someip" title="stkh_req__communication__someip"><em class="xref need">SOME/IP (stkh_req__communication__someip)</em></a></p></li>
+<li><p><a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__communication__dds" title="stkh_req__communication__dds"><em class="xref need">DDS (stkh_req__communication__dds)</em></a></p></li>
 <li><p><a class="reference internal" href="#mock-binding"><span class="std std-ref">fake binding</span></a> (for testing)</p></li>
 </ul>
 <p>In the beginning, S-CORE will only provide inter-process communication.
@@ -873,7 +873,7 @@ This information is enriched through a runtime <cite>Service discovery</cite>.</
 </section>
 <section id="tracing">
 <span id="com-tracing"></span><h3>Tracing<a class="headerlink" href="#tracing" title="Link to this heading">#</a></h3>
-<p>The communication framework must support <a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__dev_experience__tracing_of_comm" title="stkh_req__dev_experience__tracing_of_comm"><em class="xref need">tracing of communication events (stkh_req__dev_experience__tracing_of_comm)</em></a>. In a framework with multiple bindings, this requires a zero-copy binding-agnostic tracing solution in the abstraction layer.</p>
+<p>The communication framework must support <a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__observability__com_tracing" title="stkh_req__observability__com_tracing"><em class="xref need">tracing of communication events (stkh_req__observability__com_tracing)</em></a>. In a framework with multiple bindings, this requires a zero-copy binding-agnostic tracing solution in the abstraction layer.</p>
 <p><a class="reference internal" href="requirements/index.html#feat_req__com__tracing" title="feat_req__com__tracing"><em class="xref need">Support for Tracing (feat_req__com__tracing)</em></a></p>
 </section>
 <section id="architecture">
