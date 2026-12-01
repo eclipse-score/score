@@ -97,7 +97,7 @@ Configuration Capability
    :rationale: Security-related configuration data may influence the security behavior of the system and therefore needs to be protected against unauthorized modification.
    :status: valid
    :version: 1
-   :valid_from: v1.0.0
+   :valid_from: v2.0.0
 
    The SW-platform shall provide mechanisms to protect security-related
    configuration data against unauthorized modification.
@@ -185,6 +185,7 @@ Storage Capabilities
    :rationale: Safety-related persistent data may influence safety-related behavior and therefore needs to maintain its integrity and consistency across storage and retrieval operations.
    :status: valid
    :version: 1
+   :tags: safety_mechanism
    :valid_from: v1.0.0
 
    The SW-platform shall provide persistent storage for safety-related
@@ -1065,7 +1066,8 @@ Safety Capability
    The SW-platform shall support the development and execution of
    safety-related applications up to ASIL-B.
 
-Safety-related SW-platform capabilities include, but are not limited to:
+The platform-level safety capability is further specified by the
+safety-related stakeholder requirements in subsections like:
 
 - :need:`stkh_req__communication__safe`
 - :need:`stkh_req__configuration__safe`
