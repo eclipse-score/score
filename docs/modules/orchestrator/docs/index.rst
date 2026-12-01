@@ -27,16 +27,23 @@ Module Documents Orchestrator
 
 .. mod:: Orchestrator
    :id: mod__orchestrator
-   :includes: comp__orchestrator, comp__orch_executor
+   :includes: comp__orchestrator
    :status: valid
+   :maturity: preview
    :version: 1
    :safety: ASIL_B
    :security: YES
 
+The executor of the orchestration feature is not part of this module. It is implemented by
+Kyron and documented there as the module ``mod__kyron``, see the
+`Kyron documentation <https://eclipse-score.github.io/kyron/main/>`_. Its safety
+classification is recorded in the Kyron module safety plan. Its requirements derive from the
+executor feature requirements of :need:`feat__orchestration`.
+
 .. mod_view_sta:: Orchestrator
    :id: mod_view_sta__orch__orchestrator
    :version: 1
-   :includes: comp__orchestrator, comp__orch_executor
+   :includes: comp__orchestrator
 
    .. needarch::
       :scale: 50

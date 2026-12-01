@@ -12,42 +12,22 @@
 # *******************************************************************************
 
 load("@score_docs_as_code//:docs.bzl", "docs")
-load("@score_tooling//:defs.bzl", "cli_helper", "copyright_checker", "setup_starpls")
+load("@score_tools//cr_checker:cr_checker.bzl", "copyright_checker")
 
 test_suite(
     name = "format.check",
-    tags = [
-        "cli_help=Check formatting:\n" +
-        "bazel test //:format.check",
-    ],
     tests = ["//tools/format:format.check"],
 )
 
 alias(
     name = "format.fix",
     actual = "//tools/format:format.fix",
-    tags = [
-        "cli_help=Fix formatting:\n" +
-        "bazel run //:format.fix",
-    ],
 )
 
+# The shared PR workflow runs //:copyright.check. The macro discovers its
+# inputs through Git at the workspace root and exposes //:copyright.fix too.
 copyright_checker(
     name = "copyright",
-    srcs = [
-        ".github",
-        "docs",
-        "tools",
-        "//:BUILD",
-        "//:MODULE.bazel",
-    ],
-    config = "@score_tooling//cr_checker/resources:config",
-    template = "@score_tooling//cr_checker/resources:templates",
-    visibility = ["//visibility:public"],
-)
-
-cli_helper(
-    name = "cli-help",
     visibility = ["//visibility:public"],
 )
 
@@ -56,11 +36,6 @@ exports_files([
     "BUILD",
 ])
 
-setup_starpls(
-    name = "starpls_server",
-    visibility = ["//visibility:public"],
-)
-
 docs(
     external_needs = [
         "@score_docs_as_code//:needs_json_file",
@@ -68,9 +43,17 @@ docs(
     ],
 )
 
-# Exposed (without a nested BUILD file, to avoid excluding it from //:docs'
-# root-level glob) for cross-repo consumption by score_logging for trlc import.
+# Expose the requirements for cross-repository use without a nested BUILD file,
+# which would exclude them from //:docs' root-level glob.
 exports_files(
-    ["docs/features/log_and_trace/logging/requirements/index.rst"],
+    ["docs/features/log_and_trace/requirements/index.rst"],
+    visibility = ["//visibility:public"],
+)
+
+# Preserve the previously published file label after flattening Log and Trace.
+# Needs traceability is maintained separately through stable requirement IDs.
+alias(
+    name = "docs/features/log_and_trace/logging/requirements/index.rst",
+    actual = ":docs/features/log_and_trace/requirements/index.rst",
     visibility = ["//visibility:public"],
 )

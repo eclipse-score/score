@@ -13,8 +13,8 @@
    # *******************************************************************************
 .. _project_basics:
 
-Overview
-========
+Technical Overview
+==================
 
 This section gives you the conceptual foundation for working with S-CORE.
 Before diving into code or contribution workflows, read through these pages
@@ -32,6 +32,7 @@ to understand how the platform is structured and what drives its design:
 .. toctree::
    :maxdepth: 1
    :glob:
+   :hidden:
 
    technology_overview.rst
    software_architecture_overview.rst

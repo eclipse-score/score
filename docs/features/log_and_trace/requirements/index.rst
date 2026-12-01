@@ -14,11 +14,11 @@
 
 
 
-Logging Requirements
-####################
+Log and Trace Requirements
+##########################
 
-.. document:: Logging Requirements
-   :id: doc__logging_requirements
+.. document:: Log and Trace Requirements
+   :id: doc__log_and_trace_requirements
    :status: valid
    :version: 1
    :safety: ASIL_B
@@ -31,7 +31,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -44,7 +44,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -57,7 +57,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v2.0.0
@@ -70,7 +70,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -83,7 +83,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v2.0.0
@@ -96,7 +96,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v2.0.0
@@ -109,7 +109,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -122,7 +122,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -135,7 +135,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -148,7 +148,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -161,7 +161,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -176,7 +176,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -189,7 +189,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -202,7 +202,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -215,7 +215,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -228,7 +228,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -243,7 +243,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v2.0.0
@@ -256,7 +256,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -269,7 +269,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -282,7 +282,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__boot_logging[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -296,7 +296,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -309,7 +309,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v2.0.0
@@ -322,7 +322,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v2.0.0
@@ -335,7 +335,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v2.0.0
@@ -348,7 +348,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -361,7 +361,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v2.0.0
@@ -374,7 +374,7 @@ Logging Requirements
    :security: YES
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v2.0.0
@@ -387,7 +387,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -400,7 +400,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -413,7 +413,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -426,7 +426,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -439,7 +439,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -452,7 +452,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -465,7 +465,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v2.0.0
@@ -478,7 +478,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -491,7 +491,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -504,7 +504,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1], stkh_req__dev_experience__prog_languages[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -517,7 +517,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -530,7 +530,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -543,7 +543,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -556,7 +556,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -569,12 +569,12 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v2.0.0
 
-   The logging :term:`framework` shall provide:term:` QoS` for handling overflows or dropping log messages.
+   The logging :term:`framework` shall provide :term:`QoS` for handling overflows or dropping log messages.
 .. ist "rovide QoS for handling overflows or dropping log messages." doppelt zu den loos detection req.?
 
 .. feat_req:: Compatibility - DLT Protocol
@@ -583,7 +583,7 @@ Logging Requirements
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1], stkh_req__overall_goals__enable_cooperation[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
@@ -598,40 +598,40 @@ Logging Requirements
    :security: YES
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1], stkh_req__dependability__security_features[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v2.0.0
 
    The logging :term:`framework` shall ensure that only authorized users can access log files.
 
-.. feat_req:: Safety - ASIL Level Support
+.. feat_req:: Safety - Freedom from Interference
    :id: feat_req__logging__asil_support
    :reqtype: Non-Functional
    :security: NO
    :safety: ASIL_B
    :derived_from: stkh_req__functional_req__safe_comput[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
 
-   The logging :term:`framework` shall support the ASIL level of the user function to ensure compliance with the safety requirements of the application.
+   The logging :term:`framework` shall maintain freedom from interference with calling ASIL B applications.
 
-   Additional Information: Freedom from interfernce must be guaranteed with regard to the calling components.
+   Additional Information: The ASIL B scope concerns freedom from interference, not the safety integrity of logging output.
 
-.. feat_req:: Safety - System Classification
+.. feat_req:: Safety - Log Output Classification
    :id: feat_req__logging__system_class
    :reqtype: Non-Functional
    :security: NO
    :safety: QM
    :derived_from: stkh_req__dev_experience__logging_support[version==1]
-   :satisfied_by: feat__logging[version==1]
+   :satisfied_by: feat__log_and_trace[version==1]
    :status: valid
    :version: 1
    :valid_from: v2.0.0
 
-   The logging :term:`framework` shall be classified according to the overall system's safety concept if logging information is part of the verification strategy.
+   Logging output shall be classified as QM. No safety decision shall be based on logging output.
 
 .. needextend:: "c.this_doc()"
    :+tags: logging
