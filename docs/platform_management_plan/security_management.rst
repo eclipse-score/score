@@ -108,6 +108,13 @@ But also some activities based on requirements defining what has to be done to c
 * Because S-CORE is not planning to do a cybersecurity assessment: the requirements of ISO/SAE 21434 clause 6.4.8 (RQ-06-24 to RQ-06-32),
   ``std_req__isosae21434__prj_management_6481`` to ``std_req__isosae21434__prj_management_6489``
 
+Also the following S-CORE security activities and work products are tailored out:
+
+* Because S-CORE is not planning formal security reviews and a security audit (see ``gd_guidl__security_tailored``
+  in the process description): :need:`wf__p_formal_security_rv` with :need:`wp__fdr_reports_security`, and
+  :need:`wf__p_fs_audit_security` with :need:`wp__audit_report_security`.
+  ISO/SAE 21434 does not require formal document reviews; the security work products are approved as defined in their workflows.
+
 The clauses 7, 9, 11, 12 and 14 of ISO/SAE 21434 are not relevant for the platform, as defined in the process description
 (clause 7 because the project is organized as open source project, the others because they are in responsibility of the system integrator).
 
@@ -245,7 +252,7 @@ The security lifecycle of the S-CORE project is initiated at the project set-up 
 Note that the Eclipse Foundation also defines `project phases <https://www.eclipse.org/projects/handbook/#starting-project-phases>`_.
 Eclipse definition is more about the process maturity for the whole project, if we are in Mature Phase, we latest will have the project lifecycle as defined in our process description.
 Nevertheless, Security Development and even Security Package release is independent from Mature and Incubation Phase as the completeness and appropriateness of the platform process and artifacts
-is determined by Security Audit and not be Eclipse project reviews.
+is determined by the security activities defined in this plan (a security audit is currently not planned, see the tailoring above) and not by Eclipse project reviews.
 
 Security Requirements
 ^^^^^^^^^^^^^^^^^^^^^
@@ -308,22 +315,22 @@ Security Specific SW Platform Work Products
       - not produced
 
     * - :need:`wp__fdr_reports_security` (platform Security Plan)
-      - :ndf:`copy('status', need_id='wf__p_formal_security_rv')`
-      - not performed yet: the review of this plan takes place on release
-      - not produced
+      - tailored out
+      - n/a
+      - currently tailored out
 
     * - :need:`wp__fdr_reports_security` (platform Security Package)
-      - :ndf:`copy('status', need_id='wf__p_formal_security_rv')`
-      - not performed yet: the review of the package takes place with the package
-      - not produced
+      - tailored out
+      - n/a
+      - currently tailored out
 
     * - :need:`wp__fdr_reports_security` (feature's Security Analyses)
-      - not started (no feature analysis)
-      - not performed yet: no feature security analysis exists in this repository
-      - not produced
+      - tailored out
+      - n/a
+      - currently tailored out
 
     * - :need:`wp__audit_report_security`
-      - performed by external experts
+      - tailored out
       - n/a
       - currently tailored out
 
