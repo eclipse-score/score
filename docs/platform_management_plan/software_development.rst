@@ -123,7 +123,30 @@ Coding guidelines
 SW configuration guideline
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The configuration of the software is done by the code. Which means that there are no external configuration files.
+S-CORE distinguishes three kinds of configuration:
+
+* **Pre-compile time configuration** (e.g. feature selection, compile-time constants)
+  is done in code and via the Bazel build configuration. It is covered by the coding
+  guidelines and the compiler settings.
+* **Post-compile time static configuration** of platform and application components
+  (e.g. instance specifiers, multiple instantiation, provided/required capabilities)
+  shall follow the common S-CORE configuration guideline and configuration model,
+  see :need:`doc__configuration_model`.
+* **Post platform startup configuration** (e.g. vehicle coding and calibration
+  parameters) is provided to user applications at runtime via the S-CORE
+  communication feature, see :need:`doc__config_mgmt`.
+
+The configuration guideline will define binding rules for naming conventions, usage of
+unique identifiers, storage location and format of configuration files, and the
+structure of configuration parameters (mandatory/optional fields, default values).
+
+Until the guideline is released, the following practice applies: post-compile time
+static configuration is provided as JSON files, which are validated against a JSON schema
+provided by the module where available. The FlatBuffers binary configuration offered by
+baselibs is not used for safety-relevant components until the generation of the binary
+from JSON is qualified. Each module documents the location and
+format of its configuration files. The integrator provides the configuration
+files for the target deployment (see the reference integration).
 
 Compiler settings and static code analysis configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
