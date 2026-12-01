@@ -645,7 +645,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <div class="need_container docutils container" id="SNCB-3e0a7803">
+  <div class="need_container docutils container" id="SNCB-9e111c21">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__score_platform_security_plan">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -665,6 +665,7 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">platform_management</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_workproducts.html#wp__platform_security_plan">wp__platform_security_plan</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/process_management/process_management_workproducts.html#wp__tailoring_work_products">wp__tailoring_work_products</a></span></span></div>
@@ -767,6 +768,13 @@ identification, the attack path analysis and the attack feasibility rating (see 
 <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/standards/isosae21434/isosae21434.html#std_req__isosae21434__assessment_15822">std_req__isosae21434__assessment_15822</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/standards/isosae21434/isosae21434.html#std_req__isosae21434__assessment_15921">std_req__isosae21434__assessment_15921</a></p></li>
 <li><p>Because S-CORE is not planning to do a cybersecurity assessment: the requirements of ISO/SAE 21434 clause 6.4.8 (RQ-06-24 to RQ-06-32),
 <code class="docutils literal notranslate"><span class="pre">std_req__isosae21434__prj_management_6481</span></code> to <code class="docutils literal notranslate"><span class="pre">std_req__isosae21434__prj_management_6489</span></code></p></li>
+</ul>
+<p>Also the following S-CORE security activities and work products are tailored out:</p>
+<ul class="simple">
+<li><p>Because S-CORE is not planning formal security reviews and a security audit (see <code class="docutils literal notranslate"><span class="pre">gd_guidl__security_tailored</span></code>
+in the process description): <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_workflow.html#wf__p_formal_security_rv">wf__p_formal_security_rv</a> with <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_workproducts.html#wp__fdr_reports_security">wp__fdr_reports_security</a>, and
+<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_workflow.html#wf__p_fs_audit_security">wf__p_fs_audit_security</a> with <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_workproducts.html#wp__audit_report_security">wp__audit_report_security</a>.
+ISO/SAE 21434 does not require formal document reviews; the security work products are approved as defined in their workflows.</p></li>
 </ul>
 <p>The clauses 7, 9, 11, 12 and 14 of ISO/SAE 21434 are not relevant for the platform, as defined in the process description
 (clause 7 because the project is organized as open source project, the others because they are in responsibility of the system integrator).</p>
@@ -878,7 +886,7 @@ The status report is based on security plans work product lists (see below) and 
 Note that the Eclipse Foundation also defines <a class="reference external" href="https://www.eclipse.org/projects/handbook/#starting-project-phases">project phases</a>.
 Eclipse definition is more about the process maturity for the whole project, if we are in Mature Phase, we latest will have the project lifecycle as defined in our process description.
 Nevertheless, Security Development and even Security Package release is independent from Mature and Incubation Phase as the completeness and appropriateness of the platform process and artifacts
-is determined by Security Audit and not be Eclipse project reviews.</p>
+is determined by the security activities defined in this plan (a security audit is currently not planned, see the tailoring above) and not by Eclipse project reviews.</p>
 </section>
 <section id="security-requirements">
 <h3>Security Requirements<a class="headerlink" href="#security-requirements" title="Link to this heading">#</a></h3>
@@ -940,22 +948,22 @@ Generic project wide work products are defined below.</p>
 <td><p>not produced</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_workproducts.html#wp__fdr_reports_security">wp__fdr_reports_security</a> (platform Security Plan)</p></td>
-<td><p>valid</p></td>
-<td><p>not performed yet: the review of this plan takes place on release</p></td>
-<td><p>not produced</p></td>
+<td><p>tailored out</p></td>
+<td><p>n/a</p></td>
+<td><p>currently tailored out</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_workproducts.html#wp__fdr_reports_security">wp__fdr_reports_security</a> (platform Security Package)</p></td>
-<td><p>valid</p></td>
-<td><p>not performed yet: the review of the package takes place with the package</p></td>
-<td><p>not produced</p></td>
+<td><p>tailored out</p></td>
+<td><p>n/a</p></td>
+<td><p>currently tailored out</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_workproducts.html#wp__fdr_reports_security">wp__fdr_reports_security</a> (feature’s Security Analyses)</p></td>
-<td><p>not started (no feature analysis)</p></td>
-<td><p>not performed yet: no feature security analysis exists in this repository</p></td>
-<td><p>not produced</p></td>
+<td><p>tailored out</p></td>
+<td><p>n/a</p></td>
+<td><p>currently tailored out</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_workproducts.html#wp__audit_report_security">wp__audit_report_security</a></p></td>
-<td><p>performed by external experts</p></td>
+<td><p>tailored out</p></td>
 <td><p>n/a</p></td>
 <td><p>currently tailored out</p></td>
 </tr>
@@ -1009,7 +1017,7 @@ Generic project wide work products are defined below.</p>
 </tr>
 <tr class="need row-odd"><td class="needs_title"><p>Configuration Management Plan</p></td>
 <td class="needs_id"><p><a class="reference internal" href="config_management.html#doc__config_mgt_plan">doc__config_mgt_plan</a></p></td>
-<td class="needs_status"><p>draft</p></td>
+<td class="needs_status"><p>valid</p></td>
 <td class="needs_realized_by"><p></p></td>
 </tr>
 <tr class="need row-even"><td class="needs_title"><p>Documentation Management Plan</p></td>

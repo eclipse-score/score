@@ -654,7 +654,7 @@
                   
   <section id="ai-platform-architecture">
 <h1>AI Platform Architecture<a class="headerlink" href="#ai-platform-architecture" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-8fe79d9f">
+<div class="need_container docutils container" id="SNCB-633c3d93">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__ai_platform_architecture">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -673,7 +673,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/architecture_design/architecture_workproducts.html#wp__feature_arch">wp__feature_arch</a></span></span></div>
 </span></div>
@@ -699,7 +700,7 @@
 </div>
 <section id="ai-platform-feature">
 <h2>AI Platform Feature<a class="headerlink" href="#ai-platform-feature" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-7c71921c">
+<div class="need_container docutils container" id="SNCB-2d81c87b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat table" id="feat__ai_platform">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -718,7 +719,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">satisfies: <span class="satisfied_by"><span><a class="reference internal" href="../requirements/index.html#feat_req__ai_platform__agent_execution" title="feat__ai_platform">feat_req__ai_platform__agent_execution</a>, <a class="reference internal" href="../requirements/index.html#feat_req__ai_platform__embedded_efficiency" title="feat__ai_platform">feat_req__ai_platform__embedded_efficiency</a>, <a class="reference internal" href="../requirements/index.html#feat_req__ai_platform__model_lifecycle" title="feat__ai_platform">feat_req__ai_platform__model_lifecycle</a>, <a class="reference internal" href="../requirements/index.html#feat_req__ai_platform__model_verification" title="feat__ai_platform">feat_req__ai_platform__model_verification</a>, <a class="reference internal" href="../requirements/index.html#feat_req__ai_platform__observability" title="feat__ai_platform">feat_req__ai_platform__observability</a>, <a class="reference internal" href="../requirements/index.html#feat_req__ai_platform__qnx_linux_support" title="feat__ai_platform">feat_req__ai_platform__qnx_linux_support</a>, <a class="reference internal" href="../requirements/index.html#feat_req__ai_platform__safety_backends" title="feat__ai_platform">feat_req__ai_platform__safety_backends</a>, <a class="reference internal" href="../requirements/index.html#feat_req__ai_platform__static_backend" title="feat__ai_platform">feat_req__ai_platform__static_backend</a>, <a class="reference internal" href="../requirements/index.html#feat_req__ai_platform__workloads_execution" title="feat__ai_platform">feat_req__ai_platform__workloads_execution</a></span></span></div>
 <div class="line">includes: <span class="included_by"><span><a class="reference internal" href="#logic_arc_int__ai_platform__inference_if" title="feat__ai_platform">logic_arc_int__ai_platform__inference_if</a></span></span></div>
@@ -750,7 +752,7 @@
 <p>The inference interface is the application-facing entry point of the AI Platform.
 It is intentionally narrow: it exposes the common denominator of the supported backends and omits vendor-specific
 options, accelerator selection and memory placement, which remain platform-internal.</p>
-<div class="need_container docutils container" id="SNCB-dacbf75e">
+<div class="need_container docutils container" id="SNCB-f22c76bf">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int table" id="logic_arc_int__ai_platform__inference_if">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -769,7 +771,8 @@ options, accelerator selection and memory placement, which remain platform-inter
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">fulfils: <span class="fulfils"><span><a class="reference internal" href="../requirements/index.html#feat_req__ai_platform__safety_backends" title="logic_arc_int__ai_platform__inference_if">feat_req__ai_platform__safety_backends</a>, <a class="reference internal" href="../requirements/index.html#feat_req__ai_platform__static_backend" title="logic_arc_int__ai_platform__inference_if">feat_req__ai_platform__static_backend</a>, <a class="reference internal" href="../requirements/index.html#feat_req__ai_platform__workloads_execution" title="logic_arc_int__ai_platform__inference_if">feat_req__ai_platform__workloads_execution</a></span></span></div>
 <div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#feat__ai_platform" title="logic_arc_int__ai_platform__inference_if">feat__ai_platform</a></span></span></div>
@@ -797,7 +800,7 @@ options, accelerator selection and memory placement, which remain platform-inter
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-360e452a">
+<div class="need_container docutils container" id="SNCB-b06b522f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__ai_platform__load">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -816,7 +819,8 @@ options, accelerator selection and memory placement, which remain platform-inter
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#logic_arc_int__ai_platform__inference_if" title="logic_arc_int_op__ai_platform__load">logic_arc_int__ai_platform__inference_if</a></span></span></div>
 </span></div>
@@ -841,7 +845,7 @@ Input and output descriptors are fixed once the model is loaded.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-0a93d94f">
+<div class="need_container docutils container" id="SNCB-c1dad4d2">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__ai_platform__describe">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -860,7 +864,8 @@ Input and output descriptors are fixed once the model is loaded.</p></td>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#logic_arc_int__ai_platform__inference_if" title="logic_arc_int_op__ai_platform__describe">logic_arc_int__ai_platform__inference_if</a></span></span></div>
 </span></div>
@@ -884,7 +889,7 @@ Input and output descriptors are fixed once the model is loaded.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-dffe5e80">
+<div class="need_container docutils container" id="SNCB-992f57de">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__ai_platform__invoke">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -903,7 +908,8 @@ Input and output descriptors are fixed once the model is loaded.</p></td>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#logic_arc_int__ai_platform__inference_if" title="logic_arc_int_op__ai_platform__invoke">logic_arc_int__ai_platform__inference_if</a></span></span></div>
 </span></div>
@@ -928,7 +934,7 @@ Exceeding the deadline is reported as an error instead of blocking the caller in
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-5f4258b8">
+<div class="need_container docutils container" id="SNCB-1558d83f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__ai_platform__invoke_async">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -947,7 +953,8 @@ Exceeding the deadline is reported as an error instead of blocking the caller in
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#logic_arc_int__ai_platform__inference_if" title="logic_arc_int_op__ai_platform__invoke_async">logic_arc_int__ai_platform__inference_if</a></span></span></div>
 </span></div>
@@ -971,7 +978,7 @@ Exceeding the deadline is reported as an error instead of blocking the caller in
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-994ab48f">
+<div class="need_container docutils container" id="SNCB-11e76ac8">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__ai_platform__cancel">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -990,7 +997,8 @@ Exceeding the deadline is reported as an error instead of blocking the caller in
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#logic_arc_int__ai_platform__inference_if" title="logic_arc_int_op__ai_platform__cancel">logic_arc_int__ai_platform__inference_if</a></span></span></div>
 </span></div>
@@ -1014,7 +1022,7 @@ Exceeding the deadline is reported as an error instead of blocking the caller in
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-39b97c41">
+<div class="need_container docutils container" id="SNCB-ec3aff92">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__ai_platform__unload">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1033,7 +1041,8 @@ Exceeding the deadline is reported as an error instead of blocking the caller in
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#logic_arc_int__ai_platform__inference_if" title="logic_arc_int_op__ai_platform__unload">logic_arc_int__ai_platform__inference_if</a></span></span></div>
 </span></div>
