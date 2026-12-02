@@ -25,8 +25,8 @@
 
    <div style="visibility: hidden;height:0px;">
 
-S-CORE Platform Documentation
-=============================
+S-CORE Platform
+===============
 
 .. raw:: html
 

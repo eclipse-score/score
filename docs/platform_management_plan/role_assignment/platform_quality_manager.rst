@@ -30,7 +30,7 @@ For the platform quality management a pool of quality managers is elected due to
 
 `Markus Schu <https://github.com/masc2023>`_
 
-`Volker Häussler <https://github.com/PandaDo>`_
+`Volker Häussler <https://github.com/pandaedo>`_
 
 `Philipp Ahmann <https://github.com/pahmann>`_
 
@@ -130,7 +130,7 @@ For the election the following Committers already elected as quality managers ar
 Elected quality managers:
 
 - `Markus Schu <https://github.com/masc2023>`_
-- `Volker Häussler <https://github.com/PandaDo>`_
+- `Volker Häussler <https://github.com/pandaedo>`_
 
 For the election further Committers with similar skills are asked for approval:
 
