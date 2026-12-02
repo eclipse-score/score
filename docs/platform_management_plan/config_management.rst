@@ -121,29 +121,37 @@ Branches are used as a means of parallel development. In the S-CORE project the 
 * main branch - a "remote" branch (named "main") which contains all the latest file versions checked by CI, reviewed, accepted and merged.
 * :term:`Release Branch` - a "remote" branch derived from main branch which is used to prepare a release,
   no functional code changes are allowed, only bug fixes and verification based improvements.
-  Release branches of the platform are named ``releases/v_<major>_<minor>`` (e.g. ``releases/v_0_9``).
-  All patch releases of a minor version are prepared on the same release branch, the full
-  semantic version ``v<major>.<minor>.<patch>`` (e.g. ``v0.9.0``, ``v0.9.1``) is given by the baseline tag (see below).
-  A merge into a release branch is approved as follows:
+  Release branches are named ``release/<major>.<minor>`` (e.g. ``release/0.9``), following the
+  convention of the :need:`Infrastructure and Tooling Community <rl__infrastructure_tooling_community>`.
+  The existing release branches ``releases/v_<major>_<minor>`` in ``reference_integration`` deviate
+  from this convention and are to be aligned.
+  All patch releases of a minor version are prepared on the same release branch, the full semantic
+  version is given by the baseline tag (see below).
+  Merges into a release branch are reviewed and approved as for the main branch.
 
-  * module release branch: by a :need:`Committer <rl__committer>` of the module, as for the main branch.
-  * platform release branch in ``reference_integration``: by at least one maintainer of each integrated
-    module, and no maintainer may have requested changes. The maintainers are taken from the module's
-    ``metadata.json`` in the `S-CORE Bazel registry <https://github.com/eclipse-score/bazel_registry>`_,
-    only committers of the module shall be listed there. The integrated modules and the approvals are
-    checked automatically by the
-    `check_release_approvals <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/check_release_approvals.yml>`_
-    workflow.
+  In ``reference_integration``, the pull request which brings the release candidate of the platform
+  release into the release branch is in addition approved by at least one
 
-  This approval does not replace the release approval by the :need:`Project Lead <rl__project_lead>`
+  * :need:`Committer <rl__committer>` of each integrated module (including the tooling modules
+    checked by the workflow below), listed as maintainer in the module's ``metadata.json`` in the
+    `S-CORE Bazel registry <https://github.com/eclipse-score/bazel_registry>`_,
+  * member of the :need:`Testing Community <rl__testing_community>`,
+  * member of the :need:`Infrastructure and Tooling Community <rl__infrastructure_tooling_community>`,
+  * :need:`PL <rl__project_lead>`,
+
+  and none of them may have requested changes. This is checked automatically by the
+  `check_release_approvals <https://github.com/eclipse-score/reference_integration/blob/main/.github/workflows/check_release_approvals.yml>`_
+  workflow. Fixes merged into the release branch after the release candidate follow the normal review.
+  This approval does not replace the release approval by the :need:`PL <rl__project_lead>`
   and the :need:`Quality Manager <rl__quality_manager>` described in :need:`doc__platform_release_management_plan`.
 
 The "remote" branch is not "local" to the developer but resides on the "remote" GitHub server.
 
 In S-CORE all configuration items are kept in GitHub, this means that there only needs to be one baseline (per repository) for these
 (and not multiple ones for each of the work products types which are maintained in separate tools).
-Baseline tags are created by using the GitHub "tag" function. The tag name shall correspond to
-the release branch name the tag is created, adding patch version and pre-release tag.
+Baseline tags are created by using the GitHub "tag" function. The tag name is the semantic version
+of the baseline, ``v<major>.<minor>.<patch>`` with optional pre-release tag (e.g. ``v0.9.1`` or
+``v1.0.0-rc1``), created on the release branch of its minor version (e.g. ``release/0.9``).
 See also :need:`doc__platform_release_management_plan`.
 
 As described in "Identification and Properties" above, there are several repositories.

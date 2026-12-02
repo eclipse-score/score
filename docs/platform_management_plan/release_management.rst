@@ -80,7 +80,7 @@ And this issue is closed by merging a pull request which creates/updates a relea
 
 Before every release there will be a phase in which, for the features to be released, no functional
 updates will be allowed but only bug fixes, addition of tests and quality improvements.
-This period will be planned by the technical leads in the milestone planning. There is no general
+This period will be planned by the :need:`PL <rl__project_lead>` in the milestone planning. There is no general
 time-span defined for this, but for the first releases a period of four weeks is recommended as good practice.
 With increasing maturity of the modules it is expected that this period can be reduced.
 
@@ -91,7 +91,7 @@ major version.
 For the release execution follow the steps described in :ref:`module_release_manual`.
 The platform release is prepared on a release branch of the
 `reference integration <https://github.com/eclipse-score/reference_integration>`_,
-see "Branches and Baselines" in :need:`doc__config_mgt_plan` for the approval of merges into it.
+see "Branches and Baselines" in :need:`doc__config_mgt_plan` for the approval of the release candidate.
 
 Release Verification and Approval
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
