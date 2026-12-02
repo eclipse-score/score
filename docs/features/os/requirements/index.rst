@@ -70,7 +70,7 @@ defined in the SW-platform assumptions (and partly even in the Stakeholder requi
    :reqtype: Functional
    :security: YES
    :safety: ASIL_B
-   :derived_from: stkh_req__dev_experience__prog_languages[version==1]
+   :derived_from: stkh_req__dev__programming_languages[version==1]
    :satisfied_by: feat__os[version==1]
    :status: valid
    :version: 1
