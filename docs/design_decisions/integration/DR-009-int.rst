@@ -15,17 +15,17 @@
 DR-009-Int: Public module interfaces and derived Bazel visibility
 =================================================================
 
-- **Date:** 2026-11-11
+- **Date:** 2026-12-02
 
 .. dec_rec:: Public module interfaces and derived Bazel visibility
    :id: dec_rec__int__module_interface_visibility
    :status: proposed
    :version: 1
    :context: Integration
-   :decision: Option 3 - Interfaces needed to build, configure and integrate target software, including module documentation, are Public; module quality artefacts and the Feature Integration Test harness are Integration-accessible interfaces created in the module context of DR-008-int; development tools are Private
+   :decision: Option 3 - Interfaces needed to build, configure and integrate target software, including module documentation, are Public; module quality artefacts and the Feature Integration Tests are Integration-accessible interfaces created in the module context of DR-008-int; development tools are Private
 
-Context / Problem
------------------
+Context
+-------
 
 S-CORE modules are consumed in two ways:
 
@@ -50,8 +50,12 @@ Visibility and ``dev_dependency`` are two separate Bazel settings, but they depe
 So the set of public interfaces decides which modules must be non-dev dependencies.
 There is a trade-off between many and few public interfaces:
 
-* **Many public interfaces** have these drawbacks:
+* **Many public interfaces** have these properties:
 
+  * Consumers can run more checks against other modules in module → module integration, so issues
+    are found early. The cost is a larger surface for issues. Too many early checks can also have a negative
+    effect: the same issue is discovered in parallel by multiple modules, and each of them has to analyse
+    and resolve it.
   * Tooling, for example documentation, test, image and analysis tooling, may leak into the dependency
     graph of every consumer. It is not meant for the embedded target, but it takes part in version
     resolution together with the target software. If tooling and target software require incompatible
@@ -62,10 +66,15 @@ There is a trade-off between many and few public interfaces:
     moving or changing a public target, its macro arguments or its dependencies can break consumers.
     This applies to tooling and test interfaces as much as to the target software API.
 
-* **Few public interfaces** have this drawback:
+* **Few public interfaces** have these properties:
 
   * Consumers cannot use interfaces they need, for example mocks of a dependency in their own unit tests
     or examples in showcases.
+  * Less version alignment of tool modules is required between modules, so multiple tool versions may be
+    in flight. Whether this needs to be prevented, or whether monitoring of minimum versions is sufficient,
+    is open for discussion.
+  * Fewer checks run in module → module integration, so more issues are found first in
+    reference_integration.
 
 A non-dev dependency enforces a minimum version of the required module onto all downstream modules
 (Minimal Version Selection). For example, a module that requires version 2.0 of a tool module forces
@@ -79,22 +88,28 @@ reference_integration is the tooling to release a defined set of modules
 a release. Pinning of tool modules depends on their dependency setting: it is optional for dev
 dependencies and required for non-dev dependencies.
 
-This decision record defines the general categories of module interfaces and the recommended Bazel
-visibility for each. A module can derive its ``dev_dependency`` setting from it.
+This decision record defines the general categories of module interfaces and the Bazel visibility
+for each. A module can derive its ``dev_dependency`` setting from it.
 
 Goals
 ^^^^^
 
-Goals are weighed against each other when comparing the options. Each goal corresponds to a criterion of
-the `Comparison`_ table.
+Goals are weighed against each other when comparing the options. Each goal corresponds to at least one
+criterion of the `Comparison`_ table.
 
-- **G-1 Minimal consumer dependency graph:** A consumer of a target software module only receives
-  dependencies that are needed to build, configure and integrate target software (integrate may involve
-  process tooling).
+- **G-1 Minimal consumer dependency graph:** A module that integrates another target software module
+  (module → module) or is integrated by reference_integration only receives the dependencies needed
+  for this integration.
 - **G-2 Low version conflict risk and controlled tool versions:** The need to align tool versions is reduced
-  to the required minimum and conflicts between tooling and target software are avoided.
+  to the required minimum. Tooling does not influence the resolved versions of target software dependencies,
+  so tooling updates do not block target software updates and vice versa.
 - **G-3 Small breaking-change surface:** Public interfaces are reduced to the required minimum.
 - **G-4 Usable interfaces:** No patches are necessary to access required interfaces.
+- **G-5 Balanced early issue detection:** Integration issues between modules, for example version conflicts,
+  incompatible interfaces, or different resolved versions that make tests fail, are detected and fixed as
+  early as possible, ideally in module → module integration before they reach reference_integration. Early
+  checks are balanced against the effort of several modules discovering and resolving the same issue in
+  parallel.
 
 Visibility Levels
 -----------------
@@ -250,8 +265,8 @@ The comment column rates the interface visibility: ``+`` benefit, ``-`` drawback
      - | ``+`` Clean consumer graph.
        | ``+`` Not rerun by reference_integration, results are not release relevant.
 
-Options Considered
-------------------
+Alternatives Considered
+-----------------------
 
 All options keep I-1 to I-7 and I-9a **Public** and I-12 **Private**. They differ in which interfaces
 required for generating the release quality artefacts are made **Private** (**Integration-accessible**).
@@ -286,6 +301,8 @@ Module quality artefacts and SBOM (I-10, I-11) are Integration-accessible. The F
 * ``-`` Test harness, image and documentation tooling updates are enforced on all downstream modules
 * ``-`` Public test harness and documentation targets will be used by consumers and add to the
   breaking-change surface
+* ``-`` Module quality artefacts and SBOM can only be recreated with the module-context tooling of
+  :need:`dec_rec__int__scope_reference_integration`
 
 Option 3: Module quality artefacts and test harness (I-9b, I-10, I-11) private
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -300,6 +317,11 @@ Module documentation (I-8) stays Public.
   modules and may need temporary overrides
 * ``-`` Public documentation targets and linkable need IDs will be used by consumers and add to the
   breaking-change surface
+* ``-`` Feature Integration Tests, module quality artefacts and SBOM can only be recreated with the
+  module-context tooling of :need:`dec_rec__int__scope_reference_integration`, also by integrators of a
+  subset of modules
+* ``-`` Test tooling issues are found first in reference_integration, which takes over more of the
+  integration burden
 
 Option 4: Documentation, module quality artefacts and test harness (I-8, I-9b, I-10, I-11) private
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -313,11 +335,17 @@ As Option 3, and module documentation (I-8) is Integration-accessible as well.
   software are Public and can be used by consumers
 * ``-`` The existing generation of bidirectional traceability in reference_integration needs to be changed
 * ``-`` A module's own documentation build is limited to resolving links to platform needs (I-7).
+* ``-`` As Option 3, release artefacts can only be recreated with the module-context tooling, and most
+  issues are found first in reference_integration
 
 Other alternatives were discarded:
 
 * **Consumer-side patches** (``single_version_override`` with patches): Every consumer maintains its
   own visibility changes. This does not scale and hides the interface definition from the module owner.
+* **Test companion module** (all test, documentation and quality artefact targets Public in a second
+  module, see `Companion modules`_): Build-only consumers keep a clean dependency graph, but every
+  integrator of the test companion module resolves its tooling versions in its own graph. For integrators,
+  the effect is the same as Option 1, so it is a variant of Option 1 and not a separate option.
 
 Comparison
 ----------
@@ -334,15 +362,10 @@ The criteria are labelled with the goal they relate to.
      - Option 3
      - Option 4
    * - Tooling in the consumer dependency graph (G-1)
-     - Documentation, test harness, test, analysis and SBOM tooling
-     - Documentation, test harness and image tooling
+     - Test harness, test, analysis, SBOM and documentation tooling, including module-specific add-ons
+     - Test harness and documentation tooling, including module-specific add-ons
      - Documentation tooling
-     - Generator runtimes and partly test libraries (I-5, I-9a) only
-   * - Module-specific test add-ons in the consumer dependency graph (G-1)
-     - Yes
-     - Likely
-     - No
-     - No
+     - None beyond generator runtimes and test libraries (I-5, I-9a)
    * - Risk of version conflicts between tooling and target software (G-2)
      - High
      - Medium
@@ -363,21 +386,24 @@ The criteria are labelled with the goal they relate to.
      - Yes
      - Yes
      - No, only from module to platform needs (I-7)
+   * - Tests of other modules can be executed in module → module integration (G-5)
+     - Yes, including other quality artefacts
+     - Yes
+     - | No
+       | (Only process metamodel checks)
+     - No
+   * - Risk of the same issue being discovered in parallel by multiple modules (G-5)
+     - High
+     - High
+     - Medium
+     - Low
 
 Decision
 --------
 
-**Option 3** is selected. The reasons are:
-
-* **Test tooling is the main leak path.** The test harness, test, coverage, analysis and
-  SBOM tooling (I-9b, I-10, I-11) are likely to include module-specific add-ons beyond the standard S-CORE
-  tools. Making these Integration-accessible keeps them out of every consumer graph.
-* **Module documentation is part of the process and a desired Public interface.** Requirements, architecture
-  and Assumptions of Use (I-8) are work products of the S-CORE process, and their documentation tooling
-  also embeds the process checks. Keeping them Public lets modules link to each other's documentation
-  and eases the bidirectional traceability generated in reference_integration. This requires the
-  documentation tooling as a non-dev dependency in the consumer graph, which is accepted for this
-  interface.
+**Option 3** is selected. Interfaces needed to build, configure and integrate target software, including
+module documentation (I-8), are Public. The Feature Integration Tests, module quality artefacts (I-9b, I-10, I-11)
+are Integration-accessible. Development tools (I-12) are Private.
 
 Derived dev_dependency rule
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -400,6 +426,24 @@ dependencies, for example ``score_itf``, ``score_coverage`` and ``aspect_rules_l
 tooling and the documentation modules it references (for example ``score_docs_as_code``,
 ``score_platform``) are non-dev dependencies because I-8 is Public.
 
+Justification for the Decision
+------------------------------
+
+* **Test tooling is the main leak path.** The test harness, test, coverage, analysis and
+  SBOM tooling (I-9b, I-10, I-11) are likely to include module-specific add-ons beyond the standard S-CORE
+  tools. Making these Integration-accessible keeps them out of every consumer graph.
+* **Module documentation is part of the process and a desired Public interface.** Requirements, architecture
+  and Assumptions of Use (I-8) are work products of the S-CORE process, and their documentation tooling
+  also embeds the process checks. Keeping them Public lets modules link to each other's documentation
+  and eases the bidirectional traceability generated in reference_integration. This requires the
+  documentation tooling as a non-dev dependency in the consumer graph, which is accepted for this
+  interface.
+* **Early issue detection is balanced.** Documentation issues, such as a metamodel rollout, are
+  detected early in module → module integration. Because they are discovered in parallel by multiple
+  modules, this is accepted only for documentation, where cross-module linking is needed. Test tooling
+  issues are found once in reference_integration instead of in parallel by every consumer. This shifts
+  part of the integration burden to reference_integration, which is accepted in favour of G-1 to G-3.
+
 Consequences
 ------------
 
@@ -410,7 +454,8 @@ Consequences
   guard (see the golden list of ``score_communication``).
 * reference_integration creates the release artefacts of all Integration-accessible interfaces
   (I-9b, I-10, I-11), partly through the tooling of :need:`dec_rec__int__scope_reference_integration`.
-  Development tools (I-12) are not rerun.
+  Development tools (I-12) are not rerun. Issues in these interfaces are found first in
+  reference_integration.
 * reference_integration defines the tool versions used for release validation and propagates applicable
   version constraints into module-context builds. The tooling can skip the propagation for individual
   tools, so modules keep their own version where it deviates, for example during the rollout of a
