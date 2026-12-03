@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/score.css?v=d7d4a875" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score.css?v=5737673c" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/score_needs.css?v=6a6a7ab0" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
@@ -626,7 +626,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <div class="need_container docutils container" id="SNCB-e6e7059d">
+  <div class="need_container docutils container" id="SNCB-c0685655">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__stakeholder_req_inspection_qm">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -645,7 +645,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/requirements_workproducts.html#wp__requirements_inspect">wp__requirements_inspect</a></span></span></div>
 </span></div>
@@ -713,7 +714,7 @@ See also <a class="external_link reference external" href="https://eclipse-score
 <td><p>Is the requirement formulation template used?</p></td>
 <td><p>see <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_templates.html#gd_temp__req_formulation">gd_temp__req_formulation</a>, this includes the use of “shall”.</p></td>
 <td><p>YES</p></td>
-<td><p>several “security” related requirements were missing a description, these were set to “invalid” during the inspection, as they are not linked to feature and covered by <a class="reference internal" href="index.html#stkh_req__dependability__security_features" title="stkh_req__dependability__security_features"><em class="xref need">Security features (stkh_req__dependability__security_features)</em></a></p></td>
+<td><p>Formulation Template is consistently used.</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>REQ_02_01</p></td>
@@ -733,8 +734,8 @@ See also <a class="external_link reference external" href="https://eclipse-score
 <tr class="row-odd"><td><p>REQ_02_03</p></td>
 <td><p>Is the requirement description <em>atomic</em> ?</p></td>
 <td><p>A good way to think about this is to consider if the requirement may be tested by one (positive) test case or needs more of these. The requirement formulation template should also avoid being non-atomic already. Note that there are cases where also non-atomic requirements are the better ones, for example if those are better understandable.</p></td>
-<td><p>NO</p></td>
-<td><p><a class="reference internal" href="index.html#stkh_req__dependability__security_features" title="stkh_req__dependability__security_features"><em class="xref need">Security features (stkh_req__dependability__security_features)</em></a> is not atomic, not possible to judge completeness of linkage</p></td>
+<td></td>
+<td></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>REQ_02_04</p></td>
@@ -832,33 +833,61 @@ See also <a class="external_link reference external" href="https://eclipse-score
 </tr>
 </thead>
 <tbody>
-<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__communication__abi_compatible">stkh_req__communication__abi_compatible</a></p></td>
-<td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
-<td class="needs_valid_from"><p>v1.0.0</p></td>
-<td class="needs_safety"><p>QM</p></td>
-<td class="needs_security"><p>NO</p></td>
-</tr>
-<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__time__absolute_time_api">stkh_req__time__absolute_time_api</a></p></td>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__time__absolute_time_api">stkh_req__time__absolute_time_api</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
-<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__dependability__availability">stkh_req__dependability__availability</a></p></td>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__time__absolute_time_sync">stkh_req__time__absolute_time_sync</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>YES</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__execution__scheduling">stkh_req__execution__scheduling</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
-<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__functional_req__base_libraries">stkh_req__functional_req__base_libraries</a></p></td>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__dependability__availability">stkh_req__dependability__availability</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__common__base_libraries">stkh_req__common__base_libraries</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__certificate_management">stkh_req__security__certificate_management</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__communication__technologies">stkh_req__communication__technologies</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__observability__com_tracing">stkh_req__observability__com_tracing</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__diagnostics__uds_ecus">stkh_req__diagnostics__uds_ecus</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
@@ -870,42 +899,84 @@ See also <a class="external_link reference external" href="https://eclipse-score
 <tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__diagnostics__uds_tester_compat">stkh_req__diagnostics__uds_tester_compat</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
-<td class="needs_valid_from"><p>v2.0.0</p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
-<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__functional_req__data_persistency">stkh_req__functional_req__data_persistency</a></p></td>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__communication__x_lang_comp">stkh_req__communication__x_lang_comp</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
-<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__dev_experience__debugging">stkh_req__dev_experience__debugging</a></p></td>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__execution__cross_process_sync">stkh_req__execution__cross_process_sync</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
-<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__diagnostics__via_sovd">stkh_req__diagnostics__via_sovd</a></p></td>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__key_management">stkh_req__security__key_management</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
-<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__overall_goals__enable_cooperation">stkh_req__overall_goals__enable_cooperation</a></p></td>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__cryptographic_services">stkh_req__security__cryptographic_services</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>YES</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__cal_2_support">stkh_req__security__cal_2_support</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>YES</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__storage__data_persistency">stkh_req__storage__data_persistency</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__execution__data_driven">stkh_req__execution__data_driven</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__diagnostics__via_sovd">stkh_req__diagnostics__via_sovd</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>YES</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__diagnostics__distributed_support">stkh_req__diagnostics__distributed_support</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>YES</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__safety__e2e_protection">stkh_req__safety__e2e_protection</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p>safety_mechanism</p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>ASIL_B</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__diagnostics__custom_services">stkh_req__diagnostics__custom_services</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
-<td class="needs_valid_from"><p>v2.0.0</p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
@@ -919,16 +990,30 @@ See also <a class="external_link reference external" href="https://eclipse-score
 <tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__diagnostics__fault_reporting">stkh_req__diagnostics__fault_reporting</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
-<td class="needs_valid_from"><p>v2.0.0</p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
-<td class="needs_security"><p>YES</p></td>
+<td class="needs_security"><p>NO</p></td>
 </tr>
-<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__functional_req__file_based">stkh_req__functional_req__file_based</a></p></td>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__configuration__file_based">stkh_req__configuration__file_based</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__hardware_backed_storage">stkh_req__security__hardware_backed_storage</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>YES</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__iam">stkh_req__security__iam</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__communication__inter_process">stkh_req__communication__inter_process</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
@@ -944,42 +1029,84 @@ See also <a class="external_link reference external" href="https://eclipse-score
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
-<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__dev_experience__logging_support">stkh_req__dev_experience__logging_support</a></p></td>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__storage__key_value_store">stkh_req__storage__key_value_store</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
-<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__dev_experience__mockup_public_apis">stkh_req__dev_experience__mockup_public_apis</a></p></td>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__compatibility__linux">stkh_req__compatibility__linux</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
-<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__functional_req__operating_system">stkh_req__functional_req__operating_system</a></p></td>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__logging__support">stkh_req__logging__support</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
-<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__dev_experience__boot_logging">stkh_req__dev_experience__boot_logging</a></p></td>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__compatibility__managed_app_apis">stkh_req__compatibility__managed_app_apis</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
-<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__execution_model__processes">stkh_req__execution_model__processes</a></p></td>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__mandatory_access_control">stkh_req__security__mandatory_access_control</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>YES</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__test__mockable_interfaces">stkh_req__test__mockable_interfaces</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
-<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__dev_experience__prog_languages">stkh_req__dev_experience__prog_languages</a></p></td>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__logging__persistent">stkh_req__logging__persistent</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__platform_hardening">stkh_req__security__platform_hardening</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>YES</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__portability__posix">stkh_req__portability__posix</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__execution__process_lifecycle">stkh_req__execution__process_lifecycle</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__dev__programming_languages">stkh_req__dev__programming_languages</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__compatibility__qnx">stkh_req__compatibility__qnx</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
@@ -993,7 +1120,7 @@ See also <a class="external_link reference external" href="https://eclipse-score
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
-<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__overall_goals__reuse_of_app_soft">stkh_req__overall_goals__reuse_of_app_soft</a></p></td>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__execution__request_driven">stkh_req__execution__request_driven</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
@@ -1003,67 +1130,95 @@ See also <a class="external_link reference external" href="https://eclipse-score
 <tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__diagnostics__secure_access">stkh_req__diagnostics__secure_access</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
-<td class="needs_valid_from"><p>v2.0.0</p></td>
-<td class="needs_safety"><p>QM</p></td>
-<td class="needs_security"><p>YES</p></td>
-</tr>
-<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__dependability__security_features">stkh_req__dependability__security_features</a></p></td>
-<td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
-<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__execution_model__short_app_cycles">stkh_req__execution_model__short_app_cycles</a></p></td>
-<td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
-<td class="needs_valid_from"><p>v1.0.0</p></td>
-<td class="needs_safety"><p>QM</p></td>
-<td class="needs_security"><p>NO</p></td>
-</tr>
-<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__app_architectures__support_data">stkh_req__app_architectures__support_data</a></p></td>
-<td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
-<td class="needs_valid_from"><p>v1.0.0</p></td>
-<td class="needs_safety"><p>QM</p></td>
-<td class="needs_security"><p>NO</p></td>
-</tr>
-<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__diagnostics__distributed_support">stkh_req__diagnostics__distributed_support</a></p></td>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__secure_boot">stkh_req__security__secure_boot</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
-<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__app_architectures__support_request">stkh_req__app_architectures__support_request</a></p></td>
-<td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
-<td class="needs_valid_from"><p>v1.0.0</p></td>
-<td class="needs_safety"><p>QM</p></td>
-<td class="needs_security"><p>NO</p></td>
-</tr>
-<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__communication__supported_net">stkh_req__communication__supported_net</a></p></td>
-<td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
-<td class="needs_valid_from"><p>v1.0.0</p></td>
-<td class="needs_safety"><p>QM</p></td>
-<td class="needs_security"><p>NO</p></td>
-</tr>
-<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__time__absolute_time_sync">stkh_req__time__absolute_time_sync</a></p></td>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__secure_feature_activation">stkh_req__security__secure_feature_activation</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
-<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__overall_goals__variant_management">stkh_req__overall_goals__variant_management</a></p></td>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__secure_random">stkh_req__security__secure_random</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>YES</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__secure_software_update">stkh_req__security__secure_software_update</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>YES</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__storage__secure">stkh_req__storage__secure</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>YES</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__performance__short_cycles">stkh_req__performance__short_cycles</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
-<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__time__vehicle_time_sync">stkh_req__time__vehicle_time_sync</a></p></td>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__communication__someip">stkh_req__communication__someip</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__compatibility__standard_interface">stkh_req__compatibility__standard_interface</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__dev__debugging">stkh_req__dev__debugging</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__execution__time_based">stkh_req__execution__time_based</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__configuration__variant_management">stkh_req__configuration__variant_management</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__time__vehicle_time_sync">stkh_req__time__vehicle_time_sync</a></p></td>
+<td class="needs_status"><p>valid_inspected</p></td>
+<td class="needs_tags"><p></p></td>
+<td class="needs_valid_from"><p>v1.0.0</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>NO</p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__communication__zero_copy">stkh_req__communication__zero_copy</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
 <td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>

@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/score.css?v=d7d4a875" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/score.css?v=5737673c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/score_needs.css?v=6a6a7ab0" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
@@ -652,7 +652,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <div class="need_container docutils container" id="SNCB-b73610a7">
+  <div class="need_container docutils container" id="SNCB-d67f3920">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__feature_persistency_requirements_chklst">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -672,6 +672,7 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">persistency</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/requirements_workproducts.html#wp__requirements_inspect">wp__requirements_inspect</a></span></span></div>
@@ -829,8 +830,8 @@ type removed, backend selection per KVS instance via compile time parameter)</p>
 <td><p>Linkage to correct levels and ASIL attributes is checked automatically, but it needs checking if the child requirement implements (at least) a part of the parent requirement.</p></td>
 <td><p>Proposal: YES</p></td>
 <td><ul class="simple">
-<li><p><a class="reference internal" href="index.html#feat_req__persistency__cfg_priority" title="feat_req__persistency__cfg_priority"><em class="xref need">Configuration (feat_req__persistency__cfg_priority)</em></a> -&gt; <a class="reference internal" href="../../../requirements/stakeholder/index.html#stkh_req__functional_req__file_based" title="stkh_req__functional_req__file_based"><em class="xref need">File Based Configuration (stkh_req__functional_req__file_based)</em></a> is correct.</p></li>
-<li><p>Removed requirements: parent of <code class="docutils literal notranslate"><span class="pre">dev_mode</span></code> / <code class="docutils literal notranslate"><span class="pre">prod_mode</span></code> does not exist anymore; <a class="reference internal" href="../../../requirements/stakeholder/index.html#stkh_req__dependability__availability" title="stkh_req__dependability__availability"><em class="xref need">Availability (stkh_req__dependability__availability)</em></a> is still covered by <a class="reference internal" href="index.html#feat_req__persistency__async_api" title="feat_req__persistency__async_api"><em class="xref need">Asynchronous operation (feat_req__persistency__async_api)</em></a> after removal of <code class="docutils literal notranslate"><span class="pre">direct_access</span></code>.</p></li>
+<li><p><a class="reference internal" href="index.html#feat_req__persistency__cfg_priority" title="feat_req__persistency__cfg_priority"><em class="xref need">Configuration (feat_req__persistency__cfg_priority)</em></a> -&gt; <a class="reference internal" href="../../../requirements/stakeholder/index.html#stkh_req__configuration__file_based" title="stkh_req__configuration__file_based"><em class="xref need">File-Based Configuration (stkh_req__configuration__file_based)</em></a> is correct.</p></li>
+<li><p>Removed requirements: parent of <code class="docutils literal notranslate"><span class="pre">dev_mode</span></code> / <code class="docutils literal notranslate"><span class="pre">prod_mode</span></code> does not exist anymore; <a class="reference internal" href="../../../requirements/stakeholder/index.html#stkh_req__dependability__availability" title="stkh_req__dependability__availability"><em class="xref need">Availability and Recovery S... (stkh_req__dependability__availability)</em></a> is still covered by <a class="reference internal" href="index.html#feat_req__persistency__async_api" title="feat_req__persistency__async_api"><em class="xref need">Asynchronous operation (feat_req__persistency__async_api)</em></a> after removal of <code class="docutils literal notranslate"><span class="pre">direct_access</span></code>.</p></li>
 <li><p>ASIL_B children of QM parents (e.g. <a class="reference internal" href="index.html#feat_req__persistency__cfg" title="feat_req__persistency__cfg"><em class="xref need">Configuration (feat_req__persistency__cfg)</em></a>, <a class="reference internal" href="index.html#feat_req__persistency__update_mechanism" title="feat_req__persistency__update_mechanism"><em class="xref need">Update Mechanism (feat_req__persistency__update_mechanism)</em></a>) are allowed by <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_linkage_safety">gd_req__req_linkage_safety</a>; the safety relevance comes from the safety analysis.</p></li>
 </ul>
 </td>
@@ -933,8 +934,8 @@ type removed, backend selection per KVS instance via compile time parameter)</p>
 <td><p>For every requirement in the inspection, follow to its parent (stakeholder) requirement(s) and then check if this/these are fulfilled completely by its/their linked children (feature requirements, including those which are not in scope of the inspection).</p></td>
 <td><p>Proposal: YES</p></td>
 <td><ul class="simple">
-<li><p><a class="reference internal" href="../../../requirements/stakeholder/index.html#stkh_req__functional_req__support_of_store" title="stkh_req__functional_req__support_of_store"><em class="xref need">Support of safe Key/Value s... (stkh_req__functional_req__support_of_store)</em></a> (“safe key/value store”) remains covered after removal of the redundancy part of <a class="reference internal" href="index.html#feat_req__persistency__storage_backends" title="feat_req__persistency__storage_backends"><em class="xref need">Multiple storage backends (feat_req__persistency__storage_backends)</em></a> (reset resistance, recovery, integrity check).</p></li>
-<li><p><a class="reference internal" href="../../../requirements/stakeholder/index.html#stkh_req__dependability__security_features" title="stkh_req__dependability__security_features"><em class="xref need">Security features (stkh_req__dependability__security_features)</em></a> is covered by <a class="reference internal" href="index.html#feat_req__persistency__access_control" title="feat_req__persistency__access_control"><em class="xref need">Separate data stores (feat_req__persistency__access_control)</em></a> only - to be confirmed with the security analysis.</p></li>
+<li><p><a class="reference internal" href="../../../requirements/stakeholder/index.html#stkh_req__storage__key_value_store" title="stkh_req__storage__key_value_store"><em class="xref need">Key/Value Storage (stkh_req__storage__key_value_store)</em></a>, <a class="reference internal" href="../../../requirements/stakeholder/index.html#stkh_req__storage__safe" title="stkh_req__storage__safe"><em class="xref need">Safe Storage (stkh_req__storage__safe)</em></a> (“safe key/value store”) remains covered after removal of the redundancy part of <a class="reference internal" href="index.html#feat_req__persistency__storage_backends" title="feat_req__persistency__storage_backends"><em class="xref need">Multiple storage backends (feat_req__persistency__storage_backends)</em></a> (reset resistance, recovery, integrity check).</p></li>
+<li><p><a class="reference internal" href="../../../requirements/stakeholder/index.html#stkh_req__security__mandatory_access_control" title="stkh_req__security__mandatory_access_control"><em class="xref need">Mandatory Access Control (stkh_req__security__mandatory_access_control)</em></a> is covered by <a class="reference internal" href="index.html#feat_req__persistency__access_control" title="feat_req__persistency__access_control"><em class="xref need">Separate data stores (feat_req__persistency__access_control)</em></a> only - to be confirmed with the security analysis.</p></li>
 <li><p>Not covered by this checkpoint: completeness of the component requirements against the feature requirements, see REQ_10_01 of <code class="docutils literal notranslate"><span class="pre">doc__kvs_req_inspection</span></code> in the persistency module.</p></li>
 </ul>
 </td>

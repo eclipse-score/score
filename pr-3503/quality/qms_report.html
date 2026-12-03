@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../_static/css/score.css?v=d7d4a875" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/score.css?v=5737673c" />
     <link rel="stylesheet" type="text/css" href="../_static/css/score_needs.css?v=6a6a7ab0" />
     <link rel="stylesheet" type="text/css" href="../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
@@ -73,7 +73,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Releases and Roadmap" href="../score_releases/index.html" />
+    <link rel="next" title="Releases" href="../score_releases/index.html" />
     <link rel="prev" title="Enterprise Forking Guide for S-CORE Repositories" href="../contribute/fork/index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -620,7 +620,7 @@
                   
   <section id="platform-quality-report">
 <h1>Platform Quality Report<a class="headerlink" href="#platform-quality-report" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-3646840f">
+<div class="need_container docutils container" id="SNCB-ca9af934">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__score_qms_report">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -639,7 +639,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workproducts.html#wp__qms_report">wp__qms_report</a></span></span></div>
 </span></div>
@@ -780,42 +781,42 @@ More important for the moment is to identify gaps and to close them.</p>
 <tbody>
 <tr class="row-even"><td><p>1</p></td>
 <td><p>One Platform process audit per release</p></td>
-<td><p><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__dependability__automotive_safety" title="stkh_req__dependability__automotive_safety"><em class="xref need">Automotive Safety Integrity... (stkh_req__dependability__automotive_safety)</em></a>, <a class="reference internal" href="../requirements/stakeholder/index.html"><span class="doc">Stakeholder Requirements</span></a></p></td>
+<td><p><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__safety__asil_b_support" title="stkh_req__safety__asil_b_support"><em class="xref need">ASIL-B SW-platform Support (stkh_req__safety__asil_b_support)</em></a>, <a class="reference internal" href="../requirements/stakeholder/index.html"><span class="doc">Stakeholder Requirements</span></a></p></td>
 <td><p>100% of the Platform process audit has be done for every release</p></td>
 <td><p>Delta audit allowed to achieve 100%</p></td>
 <td><p>Ensured by the process quality management, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workflow.html#wf__exe_pltprocess_audit">wf__exe_pltprocess_audit</a> - Platform process audit is available</p></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>One process conformance check for every feature release</p></td>
-<td><p><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__dependability__automotive_safety" title="stkh_req__dependability__automotive_safety"><em class="xref need">Automotive Safety Integrity... (stkh_req__dependability__automotive_safety)</em></a>, <a class="reference internal" href="../requirements/stakeholder/index.html"><span class="doc">Stakeholder Requirements</span></a></p></td>
+<td><p><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__safety__asil_b_support" title="stkh_req__safety__asil_b_support"><em class="xref need">ASIL-B SW-platform Support (stkh_req__safety__asil_b_support)</em></a>, <a class="reference internal" href="../requirements/stakeholder/index.html"><span class="doc">Stakeholder Requirements</span></a></p></td>
 <td><p>One process conformance check has been done for every stable feature release</p></td>
 <td><p>Feature is released as experimental</p></td>
 <td><p>Ensured by the process quality management, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workproducts.html#wp__qms_report">wp__qms_report</a> - Process conformance is available</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p>Only quality-assured project/platform work products are delivered to the community</p></td>
-<td><p><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__dependability__automotive_safety" title="stkh_req__dependability__automotive_safety"><em class="xref need">Automotive Safety Integrity... (stkh_req__dependability__automotive_safety)</em></a>, <a class="reference internal" href="../requirements/stakeholder/index.html"><span class="doc">Stakeholder Requirements</span></a></p></td>
+<td><p><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__safety__asil_b_support" title="stkh_req__safety__asil_b_support"><em class="xref need">ASIL-B SW-platform Support (stkh_req__safety__asil_b_support)</em></a>, <a class="reference internal" href="../requirements/stakeholder/index.html"><span class="doc">Stakeholder Requirements</span></a></p></td>
 <td><p>100% of project/platform work products are quality-assured</p></td>
 <td><p>Feature is released as experimental</p></td>
 <td><p>Ensured by the process verification, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/verification/verification_workproducts.html#wp__verification_platform_ver_report">wp__verification_platform_ver_report</a> - Verification report contains the verification results of the work products</p></td>
 </tr>
 <tr class="row-odd"><td><p>4</p></td>
 <td><p>Only quality-assured project/platform releases are delivered to the community</p></td>
-<td><p><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__dependability__automotive_safety" title="stkh_req__dependability__automotive_safety"><em class="xref need">Automotive Safety Integrity... (stkh_req__dependability__automotive_safety)</em></a>, <a class="reference internal" href="../requirements/stakeholder/index.html"><span class="doc">Stakeholder Requirements</span></a></p></td>
+<td><p><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__safety__asil_b_support" title="stkh_req__safety__asil_b_support"><em class="xref need">ASIL-B SW-platform Support (stkh_req__safety__asil_b_support)</em></a>, <a class="reference internal" href="../requirements/stakeholder/index.html"><span class="doc">Stakeholder Requirements</span></a></p></td>
 <td><p>100% of project/platform releases delivered to the community are quality-assured</p></td>
 <td><p>Feature is released as experimental</p></td>
 <td><p>Ensured by the process release management, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/release_management/release_workproducts.html#wp__platform_sw_release_note">wp__platform_sw_release_note</a> contain the verification and approval of the quality-assurance</p></td>
 </tr>
 <tr class="row-even"><td><p>5</p></td>
 <td><p>Only quality-trained personnel are part of the <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/roles/index.html#rl__committer">rl__committer</a></p></td>
-<td><p><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__dependability__automotive_safety" title="stkh_req__dependability__automotive_safety"><em class="xref need">Automotive Safety Integrity... (stkh_req__dependability__automotive_safety)</em></a>, <a class="reference internal" href="../requirements/stakeholder/index.html"><span class="doc">Stakeholder Requirements</span></a></p></td>
+<td><p><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__safety__asil_b_support" title="stkh_req__safety__asil_b_support"><em class="xref need">ASIL-B SW-platform Support (stkh_req__safety__asil_b_support)</em></a>, <a class="reference internal" href="../requirements/stakeholder/index.html"><span class="doc">Stakeholder Requirements</span></a></p></td>
 <td><p>100% of personnel are trained as per committer role description in <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/roles/index.html#rl__committer">rl__committer</a></p></td>
 <td><p>None</p></td>
 <td><p>Ensured by the process platform management, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workproducts.html#wp__training_path">wp__training_path</a> contain the training material and evidences for conducted trainings</p></td>
 </tr>
 <tr class="row-odd"><td><p>6</p></td>
 <td><p>No overdue quality assurance closure activities</p></td>
-<td><p><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__dependability__automotive_safety" title="stkh_req__dependability__automotive_safety"><em class="xref need">Automotive Safety Integrity... (stkh_req__dependability__automotive_safety)</em></a>, <a class="reference internal" href="../requirements/stakeholder/index.html"><span class="doc">Stakeholder Requirements</span></a></p></td>
+<td><p><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__safety__asil_b_support" title="stkh_req__safety__asil_b_support"><em class="xref need">ASIL-B SW-platform Support (stkh_req__safety__asil_b_support)</em></a>, <a class="reference internal" href="../requirements/stakeholder/index.html"><span class="doc">Stakeholder Requirements</span></a></p></td>
 <td><p>100% of the quality improvement, non-conformance issues are closed</p></td>
 <td><p>None</p></td>
 <td><p>Ensured by the process quality management, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/change_management/change_management_workproducts.html#wp__issue_track_system">wp__issue_track_system</a> contain improvements and non-conformance</p></td>
@@ -876,7 +877,7 @@ project.</p>
 </tr>
 <tr class="row-odd"><td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/configuration_management/configuration_workproducts.html#wp__config_mgt_plan">wp__config_mgt_plan</a></p></td>
 <td><p><a class="reference internal" href="../platform_management_plan/config_management.html#doc__config_mgt_plan" title="doc__config_mgt_plan"><em class="xref need">Configuration Management Plan (doc__config_mgt_plan)</em></a></p></td>
-<td><p>draft</p></td>
+<td><p>valid</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/documentation_management/documentation_workproducts.html#wp__document_mgt_plan">wp__document_mgt_plan</a></p></td>
 <td><p><a class="reference internal" href="../platform_management_plan/documentation_management.html#project-documents-list"><span class="std std-ref">Platform documentation</span></a></p></td>
@@ -1221,7 +1222,7 @@ project.</p>
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Releases and Roadmap</p>
+        <p class="prev-next-title">Releases</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
