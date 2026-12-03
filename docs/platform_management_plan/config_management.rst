@@ -121,13 +121,14 @@ Branches are used as a means of parallel development. In the S-CORE project the 
 * main branch - a "remote" branch (named "main") which contains all the latest file versions checked by CI, reviewed, accepted and merged.
 * :term:`Release Branch` - a "remote" branch derived from main branch which is used to prepare a release,
   no functional code changes are allowed, only bug fixes and verification based improvements.
-  Release branches are named ``release/<major>.<minor>`` (e.g. ``release/0.9``), following the
-  convention of the :need:`Infrastructure and Tooling Community <rl__infrastructure_tooling_community>`.
-  The existing release branches ``releases/v_<major>_<minor>`` in ``reference_integration`` deviate
-  from this convention and are to be aligned.
-  All patch releases of a minor version are prepared on the same release branch, the full semantic
-  version is given by the baseline tag (see below).
-  Merges into a release branch are reviewed and approved as for the main branch.
+  Starting with S-CORE v1.0, release branches are named ``release/<major>.<minor>``
+  (e.g. ``release/1.0``), following the convention of the
+  :need:`Infrastructure and Tooling Community <rl__infrastructure_tooling_community>`.
+  Earlier release branches in ``reference_integration`` (``releases/v_<major>_<minor>``) keep their names.
+  The baseline tag of a release is created on its release branch (see below), so the branch is kept
+  after the release. If patch releases of a minor version are made, they are prepared on the same
+  release branch.
+  Merges into a release branch are made via pull requests, reviewed and approved as for the main branch.
 
   In ``reference_integration``, the release (from main or from a release branch) is in addition approved by at least one
 
@@ -149,8 +150,8 @@ The "remote" branch is not "local" to the developer but resides on the "remote" 
 In S-CORE all configuration items are kept in GitHub, this means that there only needs to be one baseline (per repository) for these
 (and not multiple ones for each of the work products types which are maintained in separate tools).
 Baseline tags are created by using the GitHub "tag" function. The tag name is the semantic version
-of the baseline, ``v<major>.<minor>.<patch>`` with optional pre-release tag (e.g. ``v0.9.1`` or
-``v1.0.0-rc1``), created on the release branch of its minor version (e.g. ``release/0.9``).
+of the baseline, ``v<major>.<minor>.<patch>`` with optional pre-release tag (e.g. ``v1.0.1`` or
+``v1.0.0-rc1``), created on the release branch of its minor version (e.g. ``release/1.0``).
 See also :need:`doc__platform_release_management_plan`.
 
 As described in "Identification and Properties" above, there are several repositories.
