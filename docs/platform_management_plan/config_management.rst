@@ -129,8 +129,7 @@ Branches are used as a means of parallel development. In the S-CORE project the 
   version is given by the baseline tag (see below).
   Merges into a release branch are reviewed and approved as for the main branch.
 
-  In ``reference_integration``, the pull request which brings the release candidate of the platform
-  release into the release branch is in addition approved by at least one
+  In ``reference_integration``, the release (from main or from a release branch) is in addition approved by at least one
 
   * :need:`Committer <rl__committer>` of each integrated module (including the tooling modules
     checked by the workflow below), listed as maintainer in the module's ``metadata.json`` in the
