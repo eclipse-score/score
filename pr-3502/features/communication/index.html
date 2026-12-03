@@ -31,7 +31,7 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/score.css?v=d7d4a875" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score.css?v=5737673c" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/score_needs.css?v=6a6a7ab0" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
@@ -652,7 +652,7 @@
                   
   <section id="communication">
 <span id="com-feature"></span><h1>Communication<a class="headerlink" href="#communication" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-d8023671">
+<div class="need_container docutils container" id="SNCB-f1dbee6d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__com">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -672,6 +672,7 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">feature_request</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/change_management/change_management_workproducts.html#wp__feat_request">wp__feat_request</a></span></span></div>
@@ -811,7 +812,7 @@ unneeded user involvement (<a class="reference internal" href="requirements/inde
 <li><p><a class="reference internal" href="requirements/index.html#feat_req__com__lang_idioms" title="feat_req__com__lang_idioms"><em class="xref need">Language Idioms (feat_req__com__lang_idioms)</em></a></p></li>
 <li><p><a class="reference internal" href="requirements/index.html#feat_req__com__lang_infra" title="feat_req__com__lang_infra"><em class="xref need">Language infrastructure (feat_req__com__lang_infra)</em></a></p></li>
 </ol>
-<p>Since S-CORE supports multiple <a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__dev_experience__prog_languages" title="stkh_req__dev_experience__prog_languages"><em class="xref need">programming languages (stkh_req__dev_experience__prog_languages)</em></a>, this leads to multiple APIs that might diverge significantly from each other, but provide the same feature set to the user.
+<p>Since S-CORE supports multiple <a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__dev__programming_languages" title="stkh_req__dev__programming_languages"><em class="xref need">programming languages (stkh_req__dev__programming_languages)</em></a>, this leads to multiple APIs that might diverge significantly from each other, but provide the same feature set to the user.
 To support something like this, without reimplementing the full communication stack in both languages, an abstraction
 layer within the communication framework is unavoidable.</p>
 <p><a class="reference internal" href="requirements/index.html#feat_req__com__multi_lang" title="feat_req__com__multi_lang"><em class="xref need">Support for multiple progra... (feat_req__com__multi_lang)</em></a></p>
@@ -844,8 +845,8 @@ Bindings are specified in the deployment configuration.</p>
 <p>Some possible bindings are:</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__communication__inter_process" title="stkh_req__communication__inter_process"><em class="xref need">IPC (stkh_req__communication__inter_process)</em></a></p></li>
-<li><p><a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__communication__supported_net" title="stkh_req__communication__supported_net"><em class="xref need">SOME/IP (stkh_req__communication__supported_net)</em></a></p></li>
-<li><p><a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__communication__supported_net" title="stkh_req__communication__supported_net"><em class="xref need">DDS (stkh_req__communication__supported_net)</em></a></p></li>
+<li><p><a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__communication__someip" title="stkh_req__communication__someip"><em class="xref need">SOME/IP (stkh_req__communication__someip)</em></a></p></li>
+<li><p><a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__communication__dds" title="stkh_req__communication__dds"><em class="xref need">DDS (stkh_req__communication__dds)</em></a></p></li>
 <li><p><a class="reference internal" href="#mock-binding"><span class="std std-ref">fake binding</span></a> (for testing)</p></li>
 </ul>
 <p>In the beginning, S-CORE will only provide inter-process communication.
@@ -872,7 +873,7 @@ This information is enriched through a runtime <cite>Service discovery</cite>.</
 </section>
 <section id="tracing">
 <span id="com-tracing"></span><h3>Tracing<a class="headerlink" href="#tracing" title="Link to this heading">#</a></h3>
-<p>The communication framework must support <a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__dev_experience__tracing_of_comm" title="stkh_req__dev_experience__tracing_of_comm"><em class="xref need">tracing of communication events (stkh_req__dev_experience__tracing_of_comm)</em></a>. In a framework with multiple bindings, this requires a zero-copy binding-agnostic tracing solution in the abstraction layer.</p>
+<p>The communication framework must support <a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__observability__com_tracing" title="stkh_req__observability__com_tracing"><em class="xref need">tracing of communication events (stkh_req__observability__com_tracing)</em></a>. In a framework with multiple bindings, this requires a zero-copy binding-agnostic tracing solution in the abstraction layer.</p>
 <p><a class="reference internal" href="requirements/index.html#feat_req__com__tracing" title="feat_req__com__tracing"><em class="xref need">Support for Tracing (feat_req__com__tracing)</em></a></p>
 </section>
 <section id="architecture">
