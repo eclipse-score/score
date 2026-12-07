@@ -639,9 +639,9 @@
   <section id="dr-009-int-public-module-interfaces-and-derived-bazel-visibility">
 <h1>DR-009-Int: Public module interfaces and derived Bazel visibility<a class="headerlink" href="#dr-009-int-public-module-interfaces-and-derived-bazel-visibility" title="Link to this heading">#</a></h1>
 <ul class="simple">
-<li><p><strong>Date:</strong> 2026-11-11</p></li>
+<li><p><strong>Date:</strong> 2026-12-07</p></li>
 </ul>
-<div class="need_container docutils container" id="SNCB-ea8750de">
+<div class="need_container docutils container" id="SNCB-92d5475c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__int__module_interface_visibility">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -649,7 +649,7 @@
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">proposed</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">accepted</span></span></span></div>
 <div class="line"><span></span></div>
 <div class="line"><span></span></div>
 </div>
@@ -662,7 +662,7 @@
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">Integration</span></span></div>
-<div class="line"><span class="needs_decision"><span class="needs_label">decision: </span><span class="needs_data">Option 3 - Interfaces needed to build, configure and integrate target software, including module documentation, are Public; module quality artefacts and the Feature Integration Test harness are Integration-accessible interfaces created in the module context of DR-008-int; development tools are Private</span></span></div>
+<div class="line"><span class="needs_decision"><span class="needs_label">decision: </span><span class="needs_data">Option 3 - Interfaces needed to build, configure and integrate target software, including module documentation, are Public; module quality artefacts and the Feature Integration Test harness (I-9b) are Integration-accessible interfaces created in the module context of DR-008-int; development tools are Private</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span></span></div>
@@ -686,8 +686,8 @@
 </table>
 </div>
 </div>
-<section id="context-problem">
-<h2>Context / Problem<a class="headerlink" href="#context-problem" title="Link to this heading">#</a></h2>
+<section id="context">
+<h2>Context<a class="headerlink" href="#context" title="Link to this heading">#</a></h2>
 <p>S-CORE modules are consumed in two ways:</p>
 <ol class="arabic simple">
 <li><p><strong>Module → module</strong>: A module depends on another module with a regular <code class="docutils literal notranslate"><span class="pre">bazel_dep</span></code>.
@@ -700,7 +700,12 @@ module, as in (1). In addition, <a class="reference internal" href="DR-008-int.h
 module verification in the module’s own context. For that verification, reference_integration
 does not need public visibility or non-dev dependencies.</p></li>
 </ol>
-<p>Visibility and <code class="docutils literal notranslate"><span class="pre">dev_dependency</span></code> are two separate Bazel settings, but they depend on each other:</p>
+<p>Visibility and <code class="docutils literal notranslate"><span class="pre">dev_dependency</span></code> are two separate Bazel settings, but they depend on each other.
+Visibility only restricts which targets may depend on a target. It does not prevent a consumer from
+invoking a private test target directly, for example with <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">test</span> <span class="pre">&#64;module//:test</span></code>. Such an
+invocation still requires every dependency of the target and every <code class="docutils literal notranslate"><span class="pre">load()</span></code> in its package to resolve in
+the consumer’s dependency graph. A test that needs a dev dependency (<code class="docutils literal notranslate"><span class="pre">dev_dependency</span> <span class="pre">=</span> <span class="pre">True</span></code>), such as
+test harness tooling, therefore cannot be run from another module, whatever its visibility:</p>
 <ul class="simple">
 <li><p>If a target is <strong>public</strong>, consumers can build it. All its <code class="docutils literal notranslate"><span class="pre">deps</span></code>, <code class="docutils literal notranslate"><span class="pre">data</span></code> and <code class="docutils literal notranslate"><span class="pre">load()</span></code>
 statements must therefore come from <strong>non-dev</strong> dependencies.
@@ -711,8 +716,12 @@ modules are therefore dev dependencies, and the consumer provides the toolchains
 <p>So the set of public interfaces decides which modules must be non-dev dependencies.
 There is a trade-off between many and few public interfaces:</p>
 <ul class="simple">
-<li><p><strong>Many public interfaces</strong> have these drawbacks:</p>
+<li><p><strong>Many public interfaces</strong> have these properties:</p>
 <ul>
+<li><p>Consumers can run more checks against other modules in module → module integration, so issues
+are found early. The cost is a larger surface for issues. Too many early checks can also have a negative
+effect: the same issue is discovered in parallel by multiple modules, and each of them has to analyse
+and resolve it.</p></li>
 <li><p>Tooling, for example documentation, test, image and analysis tooling, may leak into the dependency
 graph of every consumer. It is not meant for the embedded target, but it takes part in version
 resolution together with the target software. If tooling and target software require incompatible
@@ -724,10 +733,15 @@ moving or changing a public target, its macro arguments or its dependencies can 
 This applies to tooling and test interfaces as much as to the target software API.</p></li>
 </ul>
 </li>
-<li><p><strong>Few public interfaces</strong> have this drawback:</p>
+<li><p><strong>Few public interfaces</strong> have these properties:</p>
 <ul>
 <li><p>Consumers cannot use interfaces they need, for example mocks of a dependency in their own unit tests
 or examples in showcases.</p></li>
+<li><p>Less version alignment of tool modules is required between modules, so multiple tool versions may be
+in flight. Whether this needs to be prevented, or whether monitoring of minimum versions is sufficient,
+is open for discussion.</p></li>
+<li><p>Fewer checks run in module → module integration, so more issues are found first in
+reference_integration.</p></li>
 </ul>
 </li>
 </ul>
@@ -741,20 +755,26 @@ module to module.</p>
 (<a class="reference internal" href="DR-008-int.html#dec_rec__int__scope_reference_integration" title="dec_rec__int__scope_reference_integration"><em class="xref need">Integration scope in refere... (dec_rec__int__scope_reference_integration)</em></a>). It pins the versions of the target software modules of
 a release. Pinning of tool modules depends on their dependency setting: it is optional for dev
 dependencies and required for non-dev dependencies.</p>
-<p>This decision record defines the general categories of module interfaces and the recommended Bazel
-visibility for each. A module can derive its <code class="docutils literal notranslate"><span class="pre">dev_dependency</span></code> setting from it.</p>
+<p>This decision record defines the general categories of module interfaces and the Bazel visibility
+for each. A module can derive its <code class="docutils literal notranslate"><span class="pre">dev_dependency</span></code> setting from it.</p>
 <section id="goals">
 <h3>Goals<a class="headerlink" href="#goals" title="Link to this heading">#</a></h3>
-<p>Goals are weighed against each other when comparing the options. Each goal corresponds to a criterion of
-the <a class="reference internal" href="#comparison">Comparison</a> table.</p>
+<p>Goals are weighed against each other when comparing the options. Each goal corresponds to at least one
+criterion of the <a class="reference internal" href="#comparison">Comparison</a> table.</p>
 <ul class="simple">
-<li><p><strong>G-1 Minimal consumer dependency graph:</strong> A consumer of a target software module only receives
-dependencies that are needed to build, configure and integrate target software (integrate may involve
-process tooling).</p></li>
+<li><p><strong>G-1 Minimal consumer dependency graph:</strong> A module that integrates another target software module
+(module → module) or is integrated by reference_integration only receives the dependencies needed
+for this integration.</p></li>
 <li><p><strong>G-2 Low version conflict risk and controlled tool versions:</strong> The need to align tool versions is reduced
-to the required minimum and conflicts between tooling and target software are avoided.</p></li>
+to the required minimum. Tooling does not influence the resolved versions of target software dependencies,
+so tooling updates do not block target software updates and vice versa.</p></li>
 <li><p><strong>G-3 Small breaking-change surface:</strong> Public interfaces are reduced to the required minimum.</p></li>
 <li><p><strong>G-4 Usable interfaces:</strong> No patches are necessary to access required interfaces.</p></li>
+<li><p><strong>G-5 Balanced early issue detection:</strong> Integration issues between modules, for example version conflicts,
+incompatible interfaces, or different resolved versions that make tests fail, are detected and fixed as
+early as possible, ideally in module → module integration before they reach reference_integration. Early
+checks are balanced against the effort of several modules analysing and resolving the same issue, or
+adapting to the same forced tool update.</p></li>
 </ul>
 </section>
 </section>
@@ -785,7 +805,8 @@ to the required minimum and conflicts between tooling and target software are av
 <td><p>Private visibility. Built and executed in the module context, where the module is built in its own
 repository with its dev dependencies: by the module’s own CI, and by reference_integration through
 the tooling of <a class="reference internal" href="DR-008-int.html#dec_rec__int__scope_reference_integration" title="dec_rec__int__scope_reference_integration"><em class="xref need">Integration scope in refere... (dec_rec__int__scope_reference_integration)</em></a> to create the quality artefacts
-of a releasable combination of modules.</p></td>
+of a releasable combination of modules. Consumers cannot run these targets in their own context:
+direct invocation ignores visibility, but the dev dependencies do not resolve.</p></td>
 <td><p>The module itself, reference_integration in the module context</p></td>
 <td><p>Dev</p></td>
 </tr>
@@ -912,15 +933,26 @@ software modules if I-8 is Public.</div>
 </tr>
 <tr class="row-even"><td><p>I-9a</p></td>
 <td><p>Test applications, including their runtime configuration (Feature Integration Tests)</p></td>
-<td><p>Public</p></td>
+<td><div class="line-block">
+<div class="line">Option 1: Public (mandatory)</div>
+<div class="line">Option 2: Public (mandatory)</div>
+<div class="line">Option 3: Public or Int.-accessible</div>
+<div class="line">Option 4: Public or Int.-accessible</div>
+</div>
+</td>
 <td><div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">testonly</span></code> <code class="docutils literal notranslate"><span class="pre">cc_binary</span></code>, <code class="docutils literal notranslate"><span class="pre">rust_binary</span></code> test applications. <code class="docutils literal notranslate"><span class="pre">cc_test</span></code>, <code class="docutils literal notranslate"><span class="pre">rust_test</span></code> test applications with pass criteria.</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">exports_files</span></code> configuration files which are coupled to the implementation of the test applications.</div>
 </div>
 </td>
 <td><div class="line-block">
+<div class="line">In Options 3 and 4 the module owner decides per test application. Test applications may be reused, for example in
+Platform Integration tests, and are then Public. All others stay Int.-accessible.</div>
+<div class="line">Consequences if Public:</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">+</span></code> Integrators may reuse test applications with their own test harness.</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">-</span></code> Test application may pull in further non-dev dependencies.</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">-</span></code> Test application may pull in further non-dev dependencies. Only Public test applications
+count for the derived dev_dependency rule.</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">-</span></code> Every Public test application is part of the breaking-change surface.</div>
 </div>
 </td>
 </tr>
@@ -997,9 +1029,9 @@ compiler warning policies (toolchain settings), IDE support, language servers, l
 </table>
 </div>
 </section>
-<section id="options-considered">
-<h2>Options Considered<a class="headerlink" href="#options-considered" title="Link to this heading">#</a></h2>
-<p>All options keep I-1 to I-7 and I-9a <strong>Public</strong> and I-12 <strong>Private</strong>. They differ in which interfaces
+<section id="alternatives-considered">
+<h2>Alternatives Considered<a class="headerlink" href="#alternatives-considered" title="Link to this heading">#</a></h2>
+<p>All options keep I-1 to I-7 <strong>Public</strong> and I-12 <strong>Private</strong>. They differ in which interfaces
 required for generating the release quality artefacts are made <strong>Private</strong> (<strong>Integration-accessible</strong>).</p>
 <section id="option-1-all-release-relevant-artefacts-public">
 <h3>Option 1: All release relevant artefacts public<a class="headerlink" href="#option-1-all-release-relevant-artefacts-public" title="Link to this heading">#</a></h3>
@@ -1020,7 +1052,7 @@ become Public and will be used by consumers, so changes to them can break downst
 <section id="option-2-module-quality-artefacts-i-10-i-11-private">
 <h3>Option 2: Module quality artefacts (I-10, I-11) private<a class="headerlink" href="#option-2-module-quality-artefacts-i-10-i-11-private" title="Link to this heading">#</a></h3>
 <p>Module quality artefacts and SBOM (I-10, I-11) are Integration-accessible. The Feature Integration Test harness
-(I-9b) and module documentation (I-8) stay Public.</p>
+(I-9b), the Feature Integration Test applications (I-9a) and module documentation (I-8) stay Public.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> Coverage, static analysis and SBOM tooling stay dev</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> Every consumer can run the Feature Integration Tests of a module</p></li>
@@ -1030,25 +1062,36 @@ Integration Tests becomes a non-dev dependency. This is not limited to the stand
 <li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> Test harness, image and documentation tooling updates are enforced on all downstream modules</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> Public test harness and documentation targets will be used by consumers and add to the
 breaking-change surface</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> Module quality artefacts and SBOM can only be recreated with the module-context tooling of
+<a class="reference internal" href="DR-008-int.html#dec_rec__int__scope_reference_integration" title="dec_rec__int__scope_reference_integration"><em class="xref need">Integration scope in refere... (dec_rec__int__scope_reference_integration)</em></a></p></li>
 </ul>
 </section>
 <section id="option-3-module-quality-artefacts-and-test-harness-i-9b-i-10-i-11-private">
 <h3>Option 3: Module quality artefacts and test harness (I-9b, I-10, I-11) private<a class="headerlink" href="#option-3-module-quality-artefacts-and-test-harness-i-9b-i-10-i-11-private" title="Link to this heading">#</a></h3>
 <p>As Option 2, and the Feature Integration Test harness (I-9b) is Integration-accessible as well.
-Module documentation (I-8) stays Public.</p>
+The module owner decides per Feature Integration Test application (I-9a) whether it is Public, for example
+because it is reused in Platform Integration tests, or Integration-accessible. Module documentation (I-8)
+stays Public.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> No test tooling and no module-specific test add-on enters the consumer graph</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> Test applications only become a supported interface where reuse is intended</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> A module’s own documentation build can link to the needs of other target software modules</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> The existing generation of bidirectional traceability in reference_integration is unchanged</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> Documentation tooling updates, including metamodel check rollouts, are enforced on all downstream
 modules and may need temporary overrides</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> Public documentation targets and linkable need IDs will be used by consumers and add to the
 breaking-change surface</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> Feature Integration Tests, module quality artefacts and SBOM can only be recreated with the
+module-context tooling of <a class="reference internal" href="DR-008-int.html#dec_rec__int__scope_reference_integration" title="dec_rec__int__scope_reference_integration"><em class="xref need">Integration scope in refere... (dec_rec__int__scope_reference_integration)</em></a>, also by integrators of a
+subset of modules</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> Test tooling issues are found first in reference_integration, which takes over more of the
+integration burden</p></li>
 </ul>
 </section>
 <section id="option-4-documentation-module-quality-artefacts-and-test-harness-i-8-i-9b-i-10-i-11-private">
 <h3>Option 4: Documentation, module quality artefacts and test harness (I-8, I-9b, I-10, I-11) private<a class="headerlink" href="#option-4-documentation-module-quality-artefacts-and-test-harness-i-8-i-9b-i-10-i-11-private" title="Link to this heading">#</a></h3>
-<p>As Option 3, and module documentation (I-8) is Integration-accessible as well.</p>
+<p>As Option 3, and module documentation (I-8) is Integration-accessible as well. I-9a stays a per-application
+decision of the module owner.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> The consumer graph contains target dependencies, generator runtimes and test libraries only</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> Modules can adopt tool updates independently. reference_integration is able to enforce a minimum
@@ -1057,11 +1100,17 @@ version if needed.</p></li>
 software are Public and can be used by consumers</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> The existing generation of bidirectional traceability in reference_integration needs to be changed</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> A module’s own documentation build is limited to resolving links to platform needs (I-7).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-</span></code> As Option 3, release artefacts can only be recreated with the module-context tooling, and most
+issues are found first in reference_integration</p></li>
 </ul>
 <p>Other alternatives were discarded:</p>
 <ul class="simple">
 <li><p><strong>Consumer-side patches</strong> (<code class="docutils literal notranslate"><span class="pre">single_version_override</span></code> with patches): Every consumer maintains its
 own visibility changes. This does not scale and hides the interface definition from the module owner.</p></li>
+<li><p><strong>Test companion module</strong> (all test, documentation and quality artefact targets Public in a second
+module, see <a class="reference internal" href="#companion-modules">Companion modules</a>): Build-only consumers keep a clean dependency graph, but every
+integrator of the test companion module resolves its tooling versions in its own graph. For integrators,
+the effect is the same as Option 1, so it is a variant of Option 1 and not a separate option.</p></li>
 </ul>
 </section>
 </section>
@@ -1087,40 +1136,53 @@ own visibility changes. This does not scale and hides the interface definition f
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Tooling in the consumer dependency graph (G-1)</p></td>
-<td><p>Documentation, test harness, test, analysis and SBOM tooling</p></td>
-<td><p>Documentation, test harness and image tooling</p></td>
+<td><p>Test harness, test, analysis, SBOM and documentation tooling, including module-specific add-ons</p></td>
+<td><p>Test harness and documentation tooling, including module-specific add-ons</p></td>
 <td><p>Documentation tooling</p></td>
-<td><p>Generator runtimes and partly test libraries (I-5, I-9a) only</p></td>
+<td><p>None beyond generator runtimes and test libraries (I-5, and I-9a if Public)</p></td>
 </tr>
-<tr class="row-odd"><td><p>Module-specific test add-ons in the consumer dependency graph (G-1)</p></td>
-<td><p>Yes</p></td>
-<td><p>Likely</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td><p>Risk of version conflicts between tooling and target software (G-2)</p></td>
+<tr class="row-odd"><td><p>Risk of version conflicts between tooling and target software (G-2)</p></td>
 <td><p>High</p></td>
 <td><p>Medium</p></td>
 <td><p>Medium</p></td>
 <td><p>Low</p></td>
 </tr>
-<tr class="row-odd"><td><p>Where tool version updates and deviations are resolved (G-2)</p></td>
+<tr class="row-even"><td><p>Where tool version updates and deviations are resolved (G-2)</p></td>
 <td><p>Every module</p></td>
 <td><p>Every module (test harness, documentation)</p></td>
 <td><p>Every module (documentation)</p></td>
 <td><p>reference_integration</p></td>
 </tr>
-<tr class="row-even"><td><p>Surface for breaking changes (Public interfaces used as such by consumers) (G-3)</p></td>
+<tr class="row-odd"><td><p>Surface for breaking changes (Public interfaces used as such by consumers) (G-3)</p></td>
 <td><p>Largest: I-8, I-9b, I-10, I-11 additionally Public</p></td>
 <td><p>Large: I-8, I-9b additionally Public</p></td>
-<td><p>Medium: I-8 additionally Public</p></td>
-<td><p>Smallest</p></td>
+<td><p>Medium: I-8 additionally Public, I-9a where chosen</p></td>
+<td><p>Smallest, I-9a only where chosen</p></td>
 </tr>
-<tr class="row-odd"><td><p>Cross-module documentation links in a module’s own documentation build (G-4)</p></td>
+<tr class="row-even"><td><p>Cross-module documentation links in a module’s own documentation build (G-4)</p></td>
 <td><p>Yes</p></td>
 <td><p>Yes</p></td>
 <td><p>Yes</p></td>
 <td><p>No, only from module to platform needs (I-7)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tests of other modules can be run in module → module integration, which requires all their dependencies
+to be non-dev (G-5)</p></td>
+<td><p>Yes, including other quality artefacts</p></td>
+<td><p>Yes, Feature Integration Tests only</p></td>
+<td><div class="line-block">
+<div class="line">No, test harness is a dev dependency</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">No, test harness is a dev dependency</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Effort of multiple modules to handle the same issue or forced tool update (G-5)</p></td>
+<td><p>High</p></td>
+<td><p>High</p></td>
+<td><p>Medium (documentation tooling updates)</p></td>
+<td><p>Low</p></td>
 </tr>
 </tbody>
 </table>
@@ -1128,18 +1190,10 @@ own visibility changes. This does not scale and hides the interface definition f
 </section>
 <section id="decision">
 <h2>Decision<a class="headerlink" href="#decision" title="Link to this heading">#</a></h2>
-<p><strong>Option 3</strong> is selected. The reasons are:</p>
-<ul class="simple">
-<li><p><strong>Test tooling is the main leak path.</strong> The test harness, test, coverage, analysis and
-SBOM tooling (I-9b, I-10, I-11) are likely to include module-specific add-ons beyond the standard S-CORE
-tools. Making these Integration-accessible keeps them out of every consumer graph.</p></li>
-<li><p><strong>Module documentation is part of the process and a desired Public interface.</strong> Requirements, architecture
-and Assumptions of Use (I-8) are work products of the S-CORE process, and their documentation tooling
-also embeds the process checks. Keeping them Public lets modules link to each other’s documentation
-and eases the bidirectional traceability generated in reference_integration. This requires the
-documentation tooling as a non-dev dependency in the consumer graph, which is accepted for this
-interface.</p></li>
-</ul>
+<p><strong>Option 3</strong> is selected. Interfaces needed to build, configure and integrate target software, including
+module documentation (I-8), are Public. The Feature Integration Test harness (I-9b) and module quality artefacts
+(I-10, I-11) are Integration-accessible. Feature Integration Test applications (I-9a) are Public or
+Integration-accessible, decided per application by the module owner. Development tools (I-12) are Private.</p>
 <section id="derived-dev-dependency-rule">
 <h3>Derived dev_dependency rule<a class="headerlink" href="#derived-dev-dependency-rule" title="Link to this heading">#</a></h3>
 <p>For each <code class="docutils literal notranslate"><span class="pre">bazel_dep</span></code> and <code class="docutils literal notranslate"><span class="pre">use_extension</span></code> in a <code class="docutils literal notranslate"><span class="pre">MODULE.bazel</span></code> file:</p>
@@ -1150,7 +1204,7 @@ the dependency is <strong>non-dev</strong>.</p></li>
 and <strong>Private</strong> targets.</p></li>
 <li><p>Toolchain modules (for example C++ and Rust toolchains) are always <code class="docutils literal notranslate"><span class="pre">dev_dependency</span> <span class="pre">=</span> <span class="pre">True</span></code>.</p></li>
 <li><p>Non-dev dependencies are limited to target dependencies, <code class="docutils literal notranslate"><span class="pre">rules_cc</span></code>, <code class="docutils literal notranslate"><span class="pre">rules_rust</span></code>, <code class="docutils literal notranslate"><span class="pre">platforms</span></code>,
-<code class="docutils literal notranslate"><span class="pre">bazel_skylib</span></code>, generator runtimes (I-3), test libraries for I-5 and I-9a, and the documentation
+<code class="docutils literal notranslate"><span class="pre">bazel_skylib</span></code>, generator runtimes (I-3), test libraries for I-5 and Public I-9a, and the documentation
 tooling and documentation modules (I-7) required by the Public documentation targets (I-8).
 Any other non-dev dependency must be justified in the module documentation.</p></li>
 <li><p>If a companion module is used, rules 1 to 4 apply to each module separately.</p></li>
@@ -1161,6 +1215,27 @@ tooling and the documentation modules it references (for example <code class="do
 <code class="docutils literal notranslate"><span class="pre">score_platform</span></code>) are non-dev dependencies because I-8 is Public.</p>
 </section>
 </section>
+<section id="justification-for-the-decision">
+<h2>Justification for the Decision<a class="headerlink" href="#justification-for-the-decision" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Test tooling is the main leak path.</strong> The test harness, test, coverage, analysis and
+SBOM tooling (I-9b, I-10, I-11) are likely to include module-specific add-ons beyond the standard S-CORE
+tools. Making these Integration-accessible keeps them out of every consumer graph.</p></li>
+<li><p><strong>Module documentation is part of the process and a desired Public interface.</strong> Requirements, architecture
+and Assumptions of Use (I-8) are work products of the S-CORE process, and their documentation tooling
+also embeds the process checks. Keeping them Public lets modules link to each other’s documentation
+and eases the bidirectional traceability generated in reference_integration. This requires the
+documentation tooling as a non-dev dependency in the consumer graph, which is accepted for this
+interface.</p></li>
+<li><p><strong>Early issue detection is balanced.</strong> Because the documentation tooling is a non-dev dependency, its
+version propagates to downstream modules. Issues of a tooling update, such as a metamodel rollout, and
+broken links to needs of other modules are detected early in the documentation build of each downstream
+module. The same tooling update is forced onto every downstream module through dependency updates and
+each of them has to adapt its own documentation.
+Test tooling issues are found once in reference_integration instead of in parallel by every consumer.
+This shifts part of the integration burden to reference_integration, which is accepted in favour of G-1 to G-3.</p></li>
+</ul>
+</section>
 <section id="consequences">
 <h2>Consequences<a class="headerlink" href="#consequences" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -1170,14 +1245,19 @@ and set <code class="docutils literal notranslate"><span class="pre">dev_depende
 targets as potentially breaking and keep the list of Public targets stable, for example with a visibility
 guard (see the golden list of <code class="docutils literal notranslate"><span class="pre">score_communication</span></code>).</p></li>
 <li><p>reference_integration creates the release artefacts of all Integration-accessible interfaces
-(I-9b, I-10, I-11), partly through the tooling of <a class="reference internal" href="DR-008-int.html#dec_rec__int__scope_reference_integration" title="dec_rec__int__scope_reference_integration"><em class="xref need">Integration scope in refere... (dec_rec__int__scope_reference_integration)</em></a>.
-Development tools (I-12) are not rerun.</p></li>
+(I-9b, I-10, I-11, and I-9a where kept Integration-accessible), partly through the tooling of
+<a class="reference internal" href="DR-008-int.html#dec_rec__int__scope_reference_integration" title="dec_rec__int__scope_reference_integration"><em class="xref need">Integration scope in refere... (dec_rec__int__scope_reference_integration)</em></a>.
+Development tools (I-12) are not rerun. Issues in these interfaces are found first in
+reference_integration.</p></li>
 <li><p>reference_integration defines the tool versions used for release validation and propagates applicable
 version constraints into module-context builds. The tooling can skip the propagation for individual
 tools, so modules keep their own version where it deviates, for example during the rollout of a
 breaking tool version. No <code class="docutils literal notranslate"><span class="pre">multiple_version_override</span></code> is needed for these dev dependencies.
 Module-local development versions may differ. The documentation tooling is a non-dev dependency,
 so reference_integration pins it and version deviations must be resolved in every root module.</p></li>
+<li><p>Module owners decide for each Feature Integration Test application (I-9a) whether it is Public or
+Integration-accessible. Public test applications follow the derived dev_dependency rule and are kept
+stable like any other Public target.</p></li>
 <li><p>Module documentation targets (I-8) stay Public. Module documentation can link to the needs of other
 target software modules, and the main documentation build in reference_integration continues to
 consume module <code class="docutils literal notranslate"><span class="pre">docs_bundle</span></code> targets as Bazel dependencies. Module owners treat changes to these
@@ -1273,13 +1353,13 @@ least the version required by the companion module.</p></li>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#context-problem">Context / Problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#context">Context</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#goals">Goals</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visibility-levels">Visibility Levels</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interface-categories">Interface Categories</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#options-considered">Options Considered</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alternatives-considered">Alternatives Considered</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#option-1-all-release-relevant-artefacts-public">Option 1: All release relevant artefacts public</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#option-2-module-quality-artefacts-i-10-i-11-private">Option 2: Module quality artefacts (I-10, I-11) private</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#option-3-module-quality-artefacts-and-test-harness-i-9b-i-10-i-11-private">Option 3: Module quality artefacts and test harness (I-9b, I-10, I-11) private</a></li>
@@ -1291,6 +1371,7 @@ least the version required by the companion module.</p></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#derived-dev-dependency-rule">Derived dev_dependency rule</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#justification-for-the-decision">Justification for the Decision</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#consequences">Consequences</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#appendix">Appendix</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#companion-modules">Companion modules</a></li>
