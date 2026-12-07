@@ -15,14 +15,14 @@
 DR-009-Int: Public module interfaces and derived Bazel visibility
 =================================================================
 
-- **Date:** 2026-12-02
+- **Date:** 2026-12-07
 
 .. dec_rec:: Public module interfaces and derived Bazel visibility
    :id: dec_rec__int__module_interface_visibility
-   :status: proposed
+   :status: accepted
    :version: 1
    :context: Integration
-   :decision: Option 3 - Interfaces needed to build, configure and integrate target software, including module documentation, are Public; module quality artefacts and the Feature Integration Tests are Integration-accessible interfaces created in the module context of DR-008-int; development tools are Private
+   :decision: Option 3 - Interfaces needed to build, configure and integrate target software, including module documentation, are Public; module quality artefacts and the Feature Integration Test harness (I-9b) are Integration-accessible interfaces created in the module context of DR-008-int; development tools are Private
 
 Context
 -------
@@ -39,7 +39,12 @@ S-CORE modules are consumed in two ways:
    module verification in the module's own context. For that verification, reference_integration
    does not need public visibility or non-dev dependencies.
 
-Visibility and ``dev_dependency`` are two separate Bazel settings, but they depend on each other:
+Visibility and ``dev_dependency`` are two separate Bazel settings, but they depend on each other.
+Visibility only restricts which targets may depend on a target. It does not prevent a consumer from
+invoking a private test target directly, for example with ``bazel test @module//:test``. Such an
+invocation still requires every dependency of the target and every ``load()`` in its package to resolve in
+the consumer's dependency graph. A test that needs a dev dependency (``dev_dependency = True``), such as
+test harness tooling, therefore cannot be run from another module, whatever its visibility:
 
 * If a target is **public**, consumers can build it. All its ``deps``, ``data`` and ``load()``
   statements must therefore come from **non-dev** dependencies.
@@ -108,8 +113,8 @@ criterion of the `Comparison`_ table.
 - **G-5 Balanced early issue detection:** Integration issues between modules, for example version conflicts,
   incompatible interfaces, or different resolved versions that make tests fail, are detected and fixed as
   early as possible, ideally in module → module integration before they reach reference_integration. Early
-  checks are balanced against the effort of several modules discovering and resolving the same issue in
-  parallel.
+  checks are balanced against the effort of several modules analysing and resolving the same issue, or
+  adapting to the same forced tool update.
 
 Visibility Levels
 -----------------
@@ -130,7 +135,8 @@ Visibility Levels
      - Private visibility. Built and executed in the module context, where the module is built in its own
        repository with its dev dependencies: by the module's own CI, and by reference_integration through
        the tooling of :need:`dec_rec__int__scope_reference_integration` to create the quality artefacts
-       of a releasable combination of modules.
+       of a releasable combination of modules. Consumers cannot run these targets in their own context:
+       direct invocation ignores visibility, but the dev dependencies do not resolve.
      - The module itself, reference_integration in the module context
      - Dev
    * - **Private**
@@ -215,11 +221,19 @@ The comment column rates the interface visibility: ``+`` benefit, ``-`` drawback
        | ``-`` The process version, including metamodel checks, is coupled with target software updates.
    * - I-9a
      - Test applications, including their runtime configuration (Feature Integration Tests)
-     - Public
+     - | Option 1: Public (mandatory)
+       | Option 2: Public (mandatory)
+       | Option 3: Public or Int.-accessible
+       | Option 4: Public or Int.-accessible
      - | ``testonly`` ``cc_binary``, ``rust_binary`` test applications. ``cc_test``, ``rust_test`` test applications with pass criteria.
        | ``exports_files`` configuration files which are coupled to the implementation of the test applications.
-     - | ``+`` Integrators may reuse test applications with their own test harness.
-       | ``-`` Test application may pull in further non-dev dependencies.
+     - | In Options 3 and 4 the module owner decides per test application. Test applications may be reused, for example in
+         Platform Integration tests, and are then Public. All others stay Int.-accessible.
+       | Consequences if Public:
+       | ``+`` Integrators may reuse test applications with their own test harness.
+       | ``-`` Test application may pull in further non-dev dependencies. Only Public test applications
+         count for the derived dev_dependency rule.
+       | ``-`` Every Public test application is part of the breaking-change surface.
    * - I-9b
      - Feature Integration Test harness
      - | Option 1: Public
@@ -268,7 +282,7 @@ The comment column rates the interface visibility: ``+`` benefit, ``-`` drawback
 Alternatives Considered
 -----------------------
 
-All options keep I-1 to I-7 and I-9a **Public** and I-12 **Private**. They differ in which interfaces
+All options keep I-1 to I-7 **Public** and I-12 **Private**. They differ in which interfaces
 required for generating the release quality artefacts are made **Private** (**Integration-accessible**).
 
 Option 1: All release relevant artefacts public
@@ -291,7 +305,7 @@ Option 2: Module quality artefacts (I-10, I-11) private
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Module quality artefacts and SBOM (I-10, I-11) are Integration-accessible. The Feature Integration Test harness
-(I-9b) and module documentation (I-8) stay Public.
+(I-9b), the Feature Integration Test applications (I-9a) and module documentation (I-8) stay Public.
 
 * ``+`` Coverage, static analysis and SBOM tooling stay dev
 * ``+`` Every consumer can run the Feature Integration Tests of a module
@@ -308,9 +322,12 @@ Option 3: Module quality artefacts and test harness (I-9b, I-10, I-11) private
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 As Option 2, and the Feature Integration Test harness (I-9b) is Integration-accessible as well.
-Module documentation (I-8) stays Public.
+The module owner decides per Feature Integration Test application (I-9a) whether it is Public, for example
+because it is reused in Platform Integration tests, or Integration-accessible. Module documentation (I-8)
+stays Public.
 
 * ``+`` No test tooling and no module-specific test add-on enters the consumer graph
+* ``+`` Test applications only become a supported interface where reuse is intended
 * ``+`` A module's own documentation build can link to the needs of other target software modules
 * ``+`` The existing generation of bidirectional traceability in reference_integration is unchanged
 * ``-`` Documentation tooling updates, including metamodel check rollouts, are enforced on all downstream
@@ -326,7 +343,8 @@ Module documentation (I-8) stays Public.
 Option 4: Documentation, module quality artefacts and test harness (I-8, I-9b, I-10, I-11) private
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-As Option 3, and module documentation (I-8) is Integration-accessible as well.
+As Option 3, and module documentation (I-8) is Integration-accessible as well. I-9a stays a per-application
+decision of the module owner.
 
 * ``+`` The consumer graph contains target dependencies, generator runtimes and test libraries only
 * ``+`` Modules can adopt tool updates independently. reference_integration is able to enforce a minimum
@@ -365,7 +383,7 @@ The criteria are labelled with the goal they relate to.
      - Test harness, test, analysis, SBOM and documentation tooling, including module-specific add-ons
      - Test harness and documentation tooling, including module-specific add-ons
      - Documentation tooling
-     - None beyond generator runtimes and test libraries (I-5, I-9a)
+     - None beyond generator runtimes and test libraries (I-5, and I-9a if Public)
    * - Risk of version conflicts between tooling and target software (G-2)
      - High
      - Medium
@@ -379,31 +397,32 @@ The criteria are labelled with the goal they relate to.
    * - Surface for breaking changes (Public interfaces used as such by consumers) (G-3)
      - Largest: I-8, I-9b, I-10, I-11 additionally Public
      - Large: I-8, I-9b additionally Public
-     - Medium: I-8 additionally Public
-     - Smallest
+     - Medium: I-8 additionally Public, I-9a where chosen
+     - Smallest, I-9a only where chosen
    * - Cross-module documentation links in a module's own documentation build (G-4)
      - Yes
      - Yes
      - Yes
      - No, only from module to platform needs (I-7)
-   * - Tests of other modules can be executed in module → module integration (G-5)
+   * - Tests of other modules can be run in module → module integration, which requires all their dependencies
+       to be non-dev (G-5)
      - Yes, including other quality artefacts
-     - Yes
-     - | No
-       | (Only process metamodel checks)
-     - No
-   * - Risk of the same issue being discovered in parallel by multiple modules (G-5)
+     - Yes, Feature Integration Tests only
+     - | No, test harness is a dev dependency
+     - | No, test harness is a dev dependency
+   * - Effort of multiple modules to handle the same issue or forced tool update (G-5)
      - High
      - High
-     - Medium
+     - Medium (documentation tooling updates)
      - Low
 
 Decision
 --------
 
 **Option 3** is selected. Interfaces needed to build, configure and integrate target software, including
-module documentation (I-8), are Public. The Feature Integration Tests, module quality artefacts (I-9b, I-10, I-11)
-are Integration-accessible. Development tools (I-12) are Private.
+module documentation (I-8), are Public. The Feature Integration Test harness (I-9b) and module quality artefacts
+(I-10, I-11) are Integration-accessible. Feature Integration Test applications (I-9a) are Public or
+Integration-accessible, decided per application by the module owner. Development tools (I-12) are Private.
 
 Derived dev_dependency rule
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -416,7 +435,7 @@ For each ``bazel_dep`` and ``use_extension`` in a ``MODULE.bazel`` file:
    and **Private** targets.
 3. Toolchain modules (for example C++ and Rust toolchains) are always ``dev_dependency = True``.
 4. Non-dev dependencies are limited to target dependencies, ``rules_cc``, ``rules_rust``, ``platforms``,
-   ``bazel_skylib``, generator runtimes (I-3), test libraries for I-5 and I-9a, and the documentation
+   ``bazel_skylib``, generator runtimes (I-3), test libraries for I-5 and Public I-9a, and the documentation
    tooling and documentation modules (I-7) required by the Public documentation targets (I-8).
    Any other non-dev dependency must be justified in the module documentation.
 5. If a companion module is used, rules 1 to 4 apply to each module separately.
@@ -438,11 +457,13 @@ Justification for the Decision
   and eases the bidirectional traceability generated in reference_integration. This requires the
   documentation tooling as a non-dev dependency in the consumer graph, which is accepted for this
   interface.
-* **Early issue detection is balanced.** Documentation issues, such as a metamodel rollout, are
-  detected early in module → module integration. Because they are discovered in parallel by multiple
-  modules, this is accepted only for documentation, where cross-module linking is needed. Test tooling
-  issues are found once in reference_integration instead of in parallel by every consumer. This shifts
-  part of the integration burden to reference_integration, which is accepted in favour of G-1 to G-3.
+* **Early issue detection is balanced.** Because the documentation tooling is a non-dev dependency, its
+  version propagates to downstream modules. Issues of a tooling update, such as a metamodel rollout, and
+  broken links to needs of other modules are detected early in the documentation build of each downstream
+  module. The same tooling update is forced onto every downstream module through dependency updates and
+  each of them has to adapt its own documentation.
+  Test tooling issues are found once in reference_integration instead of in parallel by every consumer.
+  This shifts part of the integration burden to reference_integration, which is accepted in favour of G-1 to G-3.
 
 Consequences
 ------------
@@ -453,7 +474,8 @@ Consequences
   targets as potentially breaking and keep the list of Public targets stable, for example with a visibility
   guard (see the golden list of ``score_communication``).
 * reference_integration creates the release artefacts of all Integration-accessible interfaces
-  (I-9b, I-10, I-11), partly through the tooling of :need:`dec_rec__int__scope_reference_integration`.
+  (I-9b, I-10, I-11, and I-9a where kept Integration-accessible), partly through the tooling of
+  :need:`dec_rec__int__scope_reference_integration`.
   Development tools (I-12) are not rerun. Issues in these interfaces are found first in
   reference_integration.
 * reference_integration defines the tool versions used for release validation and propagates applicable
@@ -462,6 +484,9 @@ Consequences
   breaking tool version. No ``multiple_version_override`` is needed for these dev dependencies.
   Module-local development versions may differ. The documentation tooling is a non-dev dependency,
   so reference_integration pins it and version deviations must be resolved in every root module.
+* Module owners decide for each Feature Integration Test application (I-9a) whether it is Public or
+  Integration-accessible. Public test applications follow the derived dev_dependency rule and are kept
+  stable like any other Public target.
 * Module documentation targets (I-8) stay Public. Module documentation can link to the needs of other
   target software modules, and the main documentation build in reference_integration continues to
   consume module ``docs_bundle`` targets as Bazel dependencies. Module owners treat changes to these
