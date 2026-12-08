@@ -58,9 +58,9 @@ bazel_dep(name = "score_tools", version = "0.0.5")
 
 single_version_override(
     module_name = "score_process_description",
-    version = "2.3.0",
-    patches = ["//:process_description_docs_data.patch"],
     patch_strip = 1,
+    patches = ["//:process_description_docs_data.patch"],
+    version = "2.3.0",
 )
 
 # Provide the tools from the devcontainer to Bazel
