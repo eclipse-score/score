@@ -26,7 +26,7 @@ DR-004-Arch: Integrate the ETAS KVS implementation
    :decision: Propose bottom-up integration alongside the existing KVS, followed by a gated switch to the ETAS C++ implementation and a Rust binding.
    :tracking: https://github.com/eclipse-score/score/issues/3513
    :version: 1
-   :affects: https://eclipse-score.github.io/persistency/main/features/persistency/architecture/index.html#doc__persistency_kvs_architecture
+   :affects: feat__persistency
    :consequences: Existing C++ implementation will be gradually replaced by the ETAS KVS implementation through a staged integration process. Existing Rust implementation will be removed and replaced by the ETAS Rust binding.
 
 * Author: `@tizava <https://github.com/tizava>`_.
