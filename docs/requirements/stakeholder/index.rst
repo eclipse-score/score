@@ -945,7 +945,7 @@ Time
    :safety: QM
    :rationale: Applications have to know whether the vehicle time is synchronized, has timed out or has leaped, to decide whether they can use it (e.g. to time-stamp their data or to determine the age of received data) and to report a loss of synchronization (e.g. as a diagnostic trouble code).
    :status: valid
-   :version: 2
+   :version: 1
    :valid_from: v1.0.0
 
    The SW-platform shall provide to applications the synchronization status of the vehicle time base.
@@ -957,7 +957,7 @@ Time
    :safety: QM
    :rationale: Project-specific diagnostics (e.g. a diagnostic job) and an independent validation of the vehicle time (e.g. Safe Vehicle Time) evaluate the data of each synchronization of the vehicle time base, which only the SW-platform can observe, also to explain a change of its synchronization status.
    :status: valid
-   :version: 2
+   :version: 1
    :valid_from: v2.0.0
 
    The SW-platform shall provide to applications the synchronization data of the vehicle time base.
@@ -969,7 +969,7 @@ Time
    :safety: ASIL_B
    :rationale: Safety-relevant functions time-stamp safety-relevant data with the vehicle time (e.g. for sensor data fusion), so the vehicle time has to meet the ASIL of these data.
    :status: valid
-   :version: 2
+   :version: 1
    :valid_from: v1.0.0
 
    The SW-platform shall provide to applications the vehicle time with ASIL-B integrity.
@@ -995,7 +995,7 @@ Time
    :safety: QM
    :rationale: Applications that add a UTC timestamp to their data or check a temporal validity have to know how accurate the absolute time is, to decide whether it is accurate enough for their purpose.
    :status: valid
-   :version: 2
+   :version: 1
    :valid_from: v1.0.0
 
    The SW-platform shall provide to applications the current accuracy of the absolute time base.
@@ -1007,7 +1007,7 @@ Time
    :safety: QM
    :rationale: Applications that validate certificates or tokens with a temporal validity have to know whether the absolute time can be trusted, because a manipulated absolute time can make an expired certificate appear valid.
    :status: valid
-   :version: 2
+   :version: 1
    :valid_from: v1.0.0
 
    The SW-platform shall provide to applications the trustworthiness of the absolute time base.
@@ -1019,12 +1019,13 @@ Time
    :safety: QM
    :rationale: Enables applications to perform time-sensitive operations and event scheduling with a high-resolution time reference.
    :status: valid
-   :version: 2
+   :version: 1
    :valid_from: v1.0.0
 
-   The SW-platform shall provide to applications a high-resolution time with nanosecond resolution.
+   The SW-platform shall provide to applications a steady time with nanosecond resolution.
 
-   Note: to which clock the high-resolution time is mapped depends on the system design.
+   Note: the underlying clock mapping depends on the system design but shall preserve the required resolution and
+   steadiness.
 
 .. stkh_req:: Steady Time
    :id: stkh_req__time__steady_time
@@ -1033,7 +1034,7 @@ Time
    :safety: QM
    :rationale: Enables applications to measure elapsed time reliably, unaffected by any time adjustment in the system.
    :status: valid
-   :version: 2
+   :version: 1
    :valid_from: v1.0.0
 
    The SW-platform shall provide to applications a steady time that is changed only by the passage of time.

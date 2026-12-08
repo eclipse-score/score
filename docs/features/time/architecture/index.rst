@@ -38,7 +38,7 @@ own clock interface:
    carrying a :term:`Vehicle Time status` qualifier. It is exposed through the
    :term:`Vehicle Clock`, which — because the time base depends on external synchronization — also
    offers initialization, availability checks and event subscription in addition to reading the time.
-* **Local Time** — the local, non-synchronized time bases (steady, system and high-resolution).
+* **Local Time** — the local time bases (steady, system and high-resolution).
    They are exposed through the :term:`Local Clock`, need no initialization and are always
    available.
 * **Absolute Time** — an external absolute time base (e.g. :term:`UTC` from GPS), carrying an
@@ -72,7 +72,7 @@ and time values of different domains are distinct, incompatible types that canno
 
 Independence does not imply isolation. A time base may build on or use another — for example a
 synchronized domain interpolates between synchronization updates on top of a local monotonic base,
-and the :term:`System Clock` is kept aligned to :term:`Absolute Time` through the OS
+and :term:`score::time` may set the :term:`System Clock` from :term:`Absolute Time` through the OS
 ``CLOCK_REALTIME`` — but such relationships are internal and do not couple the interfaces the
 time bases expose.
 
@@ -82,7 +82,7 @@ component for obtaining and validating that time, but such reuse is an implement
 an architectural constraint: each synchronized domain could equally be served on its own.
 
 Accordingly the feature exposes one application-facing clock interface per group of time bases:
-the Vehicle Clock, the Absolute Clock, and the Local Clock. The local, non-synchronized clocks
+the Vehicle Clock, the Absolute Clock, and the Local Clock. The local clocks
 (steady, system and high-resolution) are grouped behind a single interface because they share the
 same minimal operation surface (a single time read); they remain distinct domains, differing only
 in their semantics, which is captured in a domain table rather than in separate architectural
@@ -135,7 +135,7 @@ Logical Interface
    :safety: ASIL_B
    :status: valid
    :version: 1
-   :fulfils: feat_req__time__vehicle_time_time_api[version==2], feat_req__time__vehicle_time_time_pt_qual[version==3], feat_req__time__vehicle_time_ctrl_flow[version==2], feat_req__time__veh_status_sync[version==1], feat_req__time__veh_status_timeout[version==2], feat_req__time__veh_status_leap_fut[version==1], feat_req__time__veh_status_leap_past[version==3], feat_req__time__veh_snapshot_cons[version==1], feat_req__time__veh_tpq_default[version==1]
+   :fulfils: feat_req__time__vehicle_time_time_api[version==2], feat_req__time__vehicle_time_time_pt_qual[version==2], feat_req__time__vehicle_time_ctrl_flow[version==2], feat_req__time__veh_status_sync[version==1], feat_req__time__veh_status_timeout[version==1], feat_req__time__veh_status_leap_fut[version==1], feat_req__time__veh_status_leap_past[version==1], feat_req__time__veh_snapshot_cons[version==1], feat_req__time__veh_tpq_default[version==1]
 
    .. needarch::
       :scale: 50
@@ -188,7 +188,7 @@ the synchronization and peer delay requirements.
    :safety: QM
    :status: valid
    :version: 1
-   :fulfils: feat_req__time__vehicle_time_sync[version==2], feat_req__time__veh_gptp_slave[version==2], feat_req__time__veh_pdelay_requester[version==1], feat_req__time__veh_pdelay_responder[version==1]
+   :fulfils: feat_req__time__vehicle_time_sync[version==2], feat_req__time__veh_gptp_slave[version==1], feat_req__time__veh_pdelay_requester[version==1], feat_req__time__veh_pdelay_responder[version==1]
 
    .. needarch::
       :scale: 50
@@ -220,7 +220,7 @@ the synchronization and peer delay requirements.
 Local Time
 **********
 
-The Local Clock groups the local, non-synchronized time bases, provided directly by the
+The Local Clock groups the local time bases, provided directly by the
 operating system clocks. All variants expose a single ``now`` operation returning a
 :term:`Snapshot`; they require no initialization and are always available. The concrete domains
 are:
@@ -237,8 +237,8 @@ are:
      - Monotonic, never adjusted. Preferred for elapsed-time and timeouts. Fulfils the monotonic clock API.
    * - :term:`System Clock`
      - Wall-clock (UTC-based) OS ``CLOCK_REALTIME``, may jump or be adjusted. Used for calendar
-       timestamps. Kept aligned to :term:`Absolute Time` by :term:`score::time`, so POSIX/C++
-       system-clock consumers obtain the absolute time as QM data.
+       timestamps. :term:`score::time` may set it from :term:`Absolute Time` when enabled; reads do not
+       include Absolute Time quality qualifiers and alignment is not guaranteed.
 
 Logical Interface
 ^^^^^^^^^^^^^^^^^
@@ -250,7 +250,7 @@ Logical Interface
    :safety: ASIL_B
    :status: valid
    :version: 1
-   :fulfils: feat_req__time__high_res_clock_api[version==1], feat_req__time__monotonic_clock_api[version==2], feat_req__time__sys_clock_set[version==1], feat_req__time__sys_clock_min_acc[version==1], feat_req__time__sys_clock_min_sec[version==1]
+   :fulfils: feat_req__time__high_res_clock_api[version==2], feat_req__time__monotonic_clock_api[version==2], feat_req__time__sys_clock_disable[version==1], feat_req__time__sys_clock_set[version==1], feat_req__time__sys_clock_min_acc[version==1], feat_req__time__sys_clock_min_sec[version==1]
 
    .. needarch::
       :scale: 50
@@ -271,8 +271,9 @@ Logical Interface
 Absolute Time
 *************
 
-The Absolute Clock exposes an external absolute time source (e.g. UTC from GPS). But score::time does not select between sources.
-It processes every sample it receives and exposes the source of the last processed sample.
+The Absolute Clock provides :term:`Absolute Time` based on received samples. :term:`score::time` does not select
+between sources; if multiple sources are available, source selection takes place outside the feature.
+The feature synchronizes to every received sample (see :need:`feat_req__time__abs_sync`).
 
 :term:`Absolute Time status` carries both an :term:`accuracy qualifier` and a :term:`security qualifier`.
 
@@ -286,7 +287,7 @@ Logical Interface
    :safety: ASIL_B
    :status: valid
    :version: 1
-   :fulfils: feat_req__time__abs_base_api[version==2], feat_req__time__abs_acc_qual[version==2], feat_req__time__abs_sec_qual[version==3], feat_req__time__abs_ctrl_flow[version==1], feat_req__time__abs_delay_comp[version==2], feat_req__time__abs_advance[version==2], feat_req__time__abs_acc_from_sample[version==1], feat_req__time__abs_sec_from_sample[version==1]
+   :fulfils: feat_req__time__abs_base_api[version==2], feat_req__time__abs_acc_qual[version==2], feat_req__time__abs_sec_qual[version==2], feat_req__time__abs_ctrl_flow[version==1], feat_req__time__abs_delay_comp[version==1], feat_req__time__abs_advance[version==1], feat_req__time__abs_acc_from_sample[version==1], feat_req__time__abs_sec_from_sample[version==1]
 
    .. needarch::
       :scale: 50
@@ -308,8 +309,11 @@ Sample Input Interface
 ^^^^^^^^^^^^^^^^^^^^^^
 
 The feature receives :term:`Absolute Time samples <Absolute Time sample>`.
-This logical input defines the external sample contract. The :term:`Snapshot` contains the received :term:`Absolute Time sample` information,
-including its source time, :term:`Delay Tag`, :term:`accuracy qualifier`, and :term:`security qualifier`.
+This logical input defines the external sample contract. Each sample contains a source time expressed as
+:term:`Unix time`, a :term:`Delay Tag`, an :term:`accuracy qualifier`, and a :term:`security qualifier`.
+Integration converts source values in another time scale before delivery
+(see :need:`aou_req__feature_time__abs_sample_scale`). The Delay Tag is used for internal compensation and is not
+part of the application-facing :term:`Snapshot`.
 
 .. logic_arc_int:: Absolute Time Sample Input
    :id: logic_arc_int__time__absolute_sample_input
@@ -334,6 +338,7 @@ including its source time, :term:`Delay Tag`, :term:`accuracy qualifier`, and :t
    :version: 1
    :included_by: logic_arc_int__time__absolute_sample_input
 
-   Receives one :term:`Absolute Time sample`, including its source time, :term:`Delay Tag`,
-   :term:`accuracy qualifier` and :term:`security qualifier`, for synchronization of the :term:`Absolute Time`.
-   The Delay Tag is input to internal compensation, not part of the application-facing :term:`Snapshot`.
+   Represents the arrival of one :term:`Absolute Time sample` at the feature boundary, including its source time,
+   :term:`Delay Tag`, :term:`accuracy qualifier` and :term:`security qualifier`. This is a logical input event, not
+   an application-callable operation. The Delay Tag is input to internal compensation, not part of the
+   application-facing :term:`Snapshot`.

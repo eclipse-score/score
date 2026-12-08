@@ -78,8 +78,8 @@ Core Time Model
       :term:`System Clock` is not monotonic (it may jump backward).
 
     Steady
-      Property of a :term:`Clock` whose TimePoints advance in fixed increments of exactly
-      ``1 / frequency``, without jumps or rate adjustments.
+      Property of a :term:`Clock` whose TimePoints are monotonic and are not set or rate-adjusted by synchronization
+      or another time base. The clock's actual rate may still vary due to physical oscillator tolerance.
 
     Delay Tag
       A timestamp of an event — a datagram, frame, message, or any produced value — expressed in
@@ -110,12 +110,12 @@ all provided by the single :term:`Local Clock` interface.
       availability checks and subscription to synchronization events, on top of reading the time.
 
     Local Clock
-      The :term:`Clock` interface that provides the local, non-synchronized time bases —
+      The :term:`Clock` interface that provides the local time bases —
       :term:`Steady Clock`, :term:`System Clock` and :term:`High-Resolution Steady Clock`. They need no
       initialization and are always available.
 
     Steady Clock
-      A :term:`monotonic` local time base that is changed only by the passage of time: no interface, no time
+      A :term:`steady` local time base that is changed only by the passage of time: no interface, no time
       synchronization and no other time base sets it or adjusts its rate. This makes it the standard choice for
       measuring elapsed time and computing timeouts.
 
@@ -123,12 +123,12 @@ all provided by the single :term:`Local Clock` interface.
       A wall-clock (:term:`UTC`-based) local time base — the OS ``CLOCK_REALTIME``, also reachable through
       standard POSIX (``clock_gettime``) and C++ (``std::chrono::system_clock``) APIs. It may jump
       or be adjusted, so it is used for calendar timestamps, not for measuring elapsed time. Its
-      value is kept aligned to :term:`Absolute Time` by :term:`score::time`; consumers reading it
-      thus obtain the absolute time, but as QM data without the :term:`accuracy qualifier` and
-      :term:`security qualifier`.
+      value may be set from :term:`Absolute Time` by :term:`score::time` when enabled by the project.
+      The System Clock does not carry the :term:`accuracy qualifier` or :term:`security qualifier`;
+      its alignment with Absolute Time is not guaranteed.
 
     High-Resolution Steady Clock
-      A monotonic, nanosecond-resolution local time base optimized for low-overhead timing.
+      A :term:`Steady Clock` with nanosecond resolution, optimized for low-overhead timing.
       Used for tight timing loops and deadline checks.
 
     Local Reference Time

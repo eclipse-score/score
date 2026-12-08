@@ -50,7 +50,7 @@ Synchronization
    :derived_from: stkh_req__time__vehicle_time_sync[version==2]
    :satisfied_by: feat__time[version==1]
    :status: valid
-   :version: 2
+   :version: 1
    :valid_from: v1.0.0
 
    The :term:`score::time` feature shall synchronize the :term:`Vehicle Time` as a :term:`gPTP` time-aware end
@@ -171,7 +171,7 @@ Synchronization
    :derived_from: stkh_req__time__vehicle_time_sync[version==2]
    :satisfied_by: feat__time[version==1]
    :status: valid
-   :version: 3
+   :version: 1
    :valid_from: v1.0.0
 
    The :term:`score::time` feature shall synchronize each configured local hardware clock to the
@@ -276,7 +276,7 @@ Peer Delay Measurement
    :derived_from: stkh_req__time__vehicle_time_sync[version==2]
    :satisfied_by: feat__time[version==1]
    :status: valid
-   :version: 2
+   :version: 1
    :valid_from: v1.0.0
 
    The :term:`score::time` feature shall keep ``asCapable`` (IEEE 802.1AS) of its :term:`gPTP` slave port ``TRUE``
@@ -359,7 +359,7 @@ Synchronization Performance
    :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__execution_model__startup_perf[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
-   :version: 2
+   :version: 1
    :valid_from: v2.0.0
 
    The :term:`score::time` feature shall provide the :term:`Vehicle Time` synchronized to the :term:`Grand Master`,
@@ -375,7 +375,7 @@ Vehicle Time Status
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_status[version==2], stkh_req__time__safe_vehicle_time[version==2]
+   :derived_from: stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -389,7 +389,7 @@ Vehicle Time Status
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==2], stkh_req__time__safe_vehicle_time[version==2]
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -407,10 +407,10 @@ Vehicle Time Status
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==2], stkh_req__time__safe_vehicle_time[version==2]
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
-   :version: 2
+   :version: 1
    :valid_from: v1.0.0
 
    The :term:`score::time` feature shall indicate a timeout in the :term:`Vehicle Time status` when no time
@@ -422,7 +422,7 @@ Vehicle Time Status
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_status[version==2], stkh_req__time__safe_vehicle_time[version==2]
+   :derived_from: stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -440,7 +440,7 @@ Vehicle Time Status
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==2], stkh_req__time__safe_vehicle_time[version==2]
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -454,7 +454,7 @@ Vehicle Time Status
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==2], stkh_req__time__safe_vehicle_time[version==2]
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -471,10 +471,10 @@ Vehicle Time Status
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==2], stkh_req__time__safe_vehicle_time[version==2]
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
-   :version: 3
+   :version: 1
    :valid_from: v1.0.0
 
    The :term:`score::time` feature shall indicate a time leap to the past in the :term:`Vehicle Time status` when
@@ -488,7 +488,7 @@ Vehicle Time Status
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==2], stkh_req__time__safe_vehicle_time[version==2]
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -504,7 +504,7 @@ Vehicle Time Status
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==2], stkh_req__time__safe_vehicle_time[version==2]
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -520,10 +520,10 @@ Vehicle Time Status
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==2], stkh_req__time__safe_vehicle_time[version==2]
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
-   :version: 2
+   :version: 1
    :valid_from: v1.0.0
 
    The :term:`score::time` feature shall clear the time leap to the future indication in the
@@ -539,7 +539,7 @@ Vehicle Time Status
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==2], stkh_req__time__safe_vehicle_time[version==2]
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -558,7 +558,7 @@ Vehicle Time Status
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_status[version==2], stkh_req__time__safe_vehicle_time[version==2]
+   :derived_from: stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -572,7 +572,7 @@ Vehicle Time Status
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_status[version==2], stkh_req__time__safe_vehicle_time[version==2]
+   :derived_from: stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -586,7 +586,7 @@ Vehicle Time Status
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_status[version==2], stkh_req__dependability__automotive_safety[version==1]
+   :derived_from: stkh_req__time__vehicle_time_status[version==1], stkh_req__dependability__automotive_safety[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -641,7 +641,7 @@ Vehicle Time Access
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__safe_vehicle_time[version==2]
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__safe_vehicle_time[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -678,10 +678,10 @@ Safe Vehicle Time
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==2], stkh_req__time__safe_vehicle_time[version==2]
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
-   :version: 3
+   :version: 2
    :valid_from: v1.0.0
 
    The :term:`score::time` feature shall indicate in the :term:`Vehicle Time status`, with the :term:`time point qualifier`,
@@ -699,7 +699,7 @@ Safe Vehicle Time
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__safe_vehicle_time[version==2]
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__safe_vehicle_time[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -713,7 +713,7 @@ Safe Vehicle Time
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__safe_vehicle_time[version==2]
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__safe_vehicle_time[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -738,10 +738,10 @@ validation stage or running on top of the :term:`score::time` API) need.
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__safe_vehicle_time[version==2], stkh_req__time__vehicle_time_sync_data[version==2], stkh_req__time__vehicle_time_status[version==2]
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__safe_vehicle_time[version==1], stkh_req__time__vehicle_time_sync_data[version==1], stkh_req__time__vehicle_time_status[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
-   :version: 2
+   :version: 1
    :valid_from: v2.0.0
 
    The :term:`score::time` feature shall provide the following data for each received time synchronization update,
@@ -766,10 +766,10 @@ validation stage or running on top of the :term:`score::time` API) need.
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__safe_vehicle_time[version==2], stkh_req__time__vehicle_time_sync_data[version==2]
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__safe_vehicle_time[version==1], stkh_req__time__vehicle_time_sync_data[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
-   :version: 2
+   :version: 1
    :valid_from: v2.0.0
 
    The :term:`score::time` feature shall provide the following data for each completed peer delay measurement, with
@@ -791,10 +791,10 @@ validation stage or running on top of the :term:`score::time` API) need.
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__dependability__automotive_safety[version==1], stkh_req__time__vehicle_time_sync_data[version==2]
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__dependability__automotive_safety[version==1], stkh_req__time__vehicle_time_sync_data[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
-   :version: 2
+   :version: 1
    :valid_from: v2.0.0
 
    The :term:`score::time` feature shall notify subscribed users of every time synchronization update.
@@ -806,7 +806,7 @@ validation stage or running on top of the :term:`score::time` API) need.
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__dependability__automotive_safety[version==1], stkh_req__time__vehicle_time_sync_data[version==2]
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__dependability__automotive_safety[version==1], stkh_req__time__vehicle_time_sync_data[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -847,7 +847,7 @@ Synchronization to External Time Sources
    :derived_from: stkh_req__time__absolute_time_sync[version==2]
    :satisfied_by: feat__time[version==1]
    :status: valid
-   :version: 2
+   :version: 1
    :valid_from: v1.0.0
 
    The :term:`score::time` feature shall provide as :term:`TimePoint` of an Absolute Time :term:`Snapshot` the
@@ -868,7 +868,7 @@ Synchronization to External Time Sources
    :derived_from: stkh_req__time__absolute_time_sync[version==2]
    :satisfied_by: feat__time[version==1]
    :status: valid
-   :version: 2
+   :version: 1
    :valid_from: v1.0.0
 
    The :term:`score::time` feature shall provide as :term:`TimePoint` of an Absolute Time :term:`Snapshot` the
@@ -887,10 +887,10 @@ Synchronization to External Time Sources
    :reqtype: Functional
    :security: YES
    :safety: QM
-   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_accuracy[version==2]
+   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_accuracy[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
-   :version: 2
+   :version: 1
    :valid_from: v1.0.0
 
    The :term:`score::time` feature shall indicate the :term:`accuracy qualifier` "Inaccuracy not available" in an
@@ -908,8 +908,13 @@ Synchronization to External Time Sources
    :version: 1
    :valid_from: v2.0.0
 
-   The :term:`score::time` feature shall provide the :term:`Unix time` 0 as :term:`Absolute Time` from its start
-   until it has processed the first :term:`Absolute Time sample`.
+   At startup, the :term:`score::time` feature shall initialize the :term:`Absolute Time` to:
+
+   * the last known Absolute Time of the previous lifecycle, if it is available, or
+   * the project-specific initial time, otherwise.
+
+   Note: the first processed :term:`Absolute Time sample` replaces this initial value
+   (see :need:`feat_req__time__abs_initial_qual`).
 
 Absolute Time Status
 --------------------
@@ -919,7 +924,7 @@ Absolute Time Status
    :reqtype: Functional
    :security: YES
    :safety: QM
-   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_accuracy[version==2]
+   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_accuracy[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 2
@@ -948,10 +953,10 @@ Absolute Time Status
    :reqtype: Functional
    :security: YES
    :safety: QM
-   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_trust[version==2]
+   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_trust[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
-   :version: 3
+   :version: 2
    :valid_from: v1.0.0
 
    The :term:`score::time` feature shall indicate the :term:`security qualifier` of each :term:`Absolute Time`
@@ -970,22 +975,23 @@ Absolute Time Status
    :reqtype: Functional
    :security: YES
    :safety: QM
-   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_accuracy[version==2]
+   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_accuracy[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
-   :version: 2
+   :version: 1
    :valid_from: v1.0.0
 
-   The :term:`score::time` feature shall indicate the following states from its start until it has processed the first :term:`Absolute Time sample`
-   - the :term:`accuracy qualifier` "Inaccuracy higher than 24 h", if the :term:`Absolute Time sample` is available from the previous lifecycle, see :need:`feat_req__time__sys_clock_set_startup` or
-   - the :term:`accuracy qualifier` "Inaccuracy not available" if no :term:`Absolute Time sample` is available from the previous lifecycle.
+   Until it has processed the first :term:`Absolute Time sample`, the :term:`score::time` feature shall indicate
+   the :term:`accuracy qualifier` "Inaccuracy not available".
+
+   Note: see :need:`feat_req__time__abs_initial_value`.
 
 .. feat_req:: Accuracy qualifier of the time source
    :id: feat_req__time__abs_acc_from_sample
    :reqtype: Functional
    :security: YES
    :safety: QM
-   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_accuracy[version==2]
+   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_accuracy[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -1000,7 +1006,7 @@ Absolute Time Status
    :reqtype: Functional
    :security: YES
    :safety: QM
-   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_accuracy[version==2]
+   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_accuracy[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -1018,22 +1024,23 @@ Absolute Time Status
    :reqtype: Functional
    :security: YES
    :safety: QM
-   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_trust[version==2]
+   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_trust[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
    :valid_from: v1.0.0
 
-   The :term:`score::time` feature shall indicate the :term:`security qualifier` "No time available" from its start
-   until it has processed the first :term:`Absolute Time sample` or there was no previously available Absolute Time,
-   see :need:`feat_req__time__sys_clock_set_startup`.
+   Until it has processed the first :term:`Absolute Time sample`, the :term:`score::time` feature shall indicate
+   the :term:`security qualifier` "No time available".
+
+   Note: see :need:`feat_req__time__abs_initial_value`.
 
 .. feat_req:: Security qualifier of the Absolute Time sample
    :id: feat_req__time__abs_sec_from_sample
    :reqtype: Functional
    :security: YES
    :safety: QM
-   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_trust[version==2]
+   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_trust[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -1047,7 +1054,7 @@ Absolute Time Status
    :reqtype: Functional
    :security: YES
    :safety: QM
-   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_trust[version==2]
+   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_trust[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -1115,6 +1122,19 @@ Absolute Time Access
 System Clock Synchronization
 ----------------------------
 
+.. feat_req:: Disabled System Clock synchronization
+   :id: feat_req__time__sys_clock_disable
+   :reqtype: Functional
+   :security: YES
+   :safety: QM
+   :derived_from: stkh_req__time__absolute_time_sync[version==2]
+   :satisfied_by: feat__time[version==1]
+   :status: valid
+   :version: 1
+
+   The :term:`score::time` feature shall not set the :term:`System Clock` when System Clock synchronization is
+   disabled by configuration.
+
 .. feat_req:: Setting the System Clock
    :id: feat_req__time__sys_clock_set
    :reqtype: Functional
@@ -1126,13 +1146,14 @@ System Clock Synchronization
    :version: 1
    :valid_from: v2.0.0
 
-   The :term:`score::time` feature shall set the :term:`System Clock` to the :term:`Absolute Time` after processing
-   an :term:`Absolute Time sample` when their difference exceeds a configured threshold, unless the accuracy or the
-   security qualifier of the Absolute Time is below its configured minimum
+   System Clock synchronization shall be enabled by default. Unless disabled by project-specific configuration,
+   the :term:`score::time` feature shall set the :term:`System Clock` to the :term:`Absolute Time` after processing
+   an :term:`Absolute Time sample` when their difference exceeds a configured threshold, unless the accuracy or
+   security qualifier of the Absolute Time does not meet its configured minimum
    (see :need:`feat_req__time__sys_clock_min_acc` and :need:`feat_req__time__sys_clock_min_sec`).
 
-   Note: a difference up to the threshold is left as it is. Until the first Absolute Time sample is processed, the
-   System Clock keeps the time set by the operating system.
+   Note: a difference up to the threshold is left as it is. The System Clock may also be set during startup
+   (see :need:`feat_req__time__sys_clock_set_startup`).
 
 .. feat_req:: Setting the System Clock on startup
    :id: feat_req__time__sys_clock_set_startup
@@ -1145,34 +1166,34 @@ System Clock Synchronization
    :version: 1
    :valid_from: v2.0.0
 
-   The :term:`score::time` feature shall set the :term:`System Clock` during the system startup either
-   - to the last known :term:`Absolute Time` from previous lifecycle, if it is available, or
-   - to the the project specific initial time, if no previous :term:`Absolute Time` is available.
+   Unless System Clock synchronization is disabled by project-specific configuration, the :term:`score::time`
+   feature shall set the :term:`System Clock` during system startup to the initial :term:`Absolute Time`
+   (see :need:`feat_req__time__abs_initial_value`).
 
 .. feat_req:: Minimum accuracy for the System Clock
    :id: feat_req__time__sys_clock_min_acc
    :reqtype: Functional
    :security: YES
    :safety: QM
-   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_accuracy[version==2]
+   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_accuracy[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
    :valid_from: v2.0.0
 
-   The :term:`score::time` feature shall leave the :term:`System Clock` unchanged after processing an
-   :term:`Absolute Time sample` when the :term:`accuracy qualifier` of the Absolute Time does not indicate an
-   inaccuracy more than a configured limit.
+   The :term:`score::time` feature shall set the :term:`System Clock` after processing an
+   :term:`Absolute Time sample` only if the :term:`accuracy qualifier` indicates that the inaccuracy of
+   :term:`Absolute Time` is less than or equal to the configured maximum.
 
-   Note: e.g. when the Absolute Time is provided without delay compensation ("Inaccuracy not available",
-   see :need:`feat_req__time__abs_no_delay_comp`).
+   Note: "Inaccuracy not available" and "Inaccuracy higher than 24 h" do not indicate a finite upper bound
+   (see :need:`feat_req__time__abs_acc_qual`).
 
 .. feat_req:: Minimum security level for the System Clock
    :id: feat_req__time__sys_clock_min_sec
    :reqtype: Functional
    :security: YES
    :safety: QM
-   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_trust[version==2]
+   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_trust[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -1190,15 +1211,17 @@ Local Time
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__high_res_time[version==2], stkh_req__dependability__automotive_safety[version==1]
+   :derived_from: stkh_req__time__high_res_time[version==1], stkh_req__time__steady_time[version==1],
+      stkh_req__dependability__automotive_safety[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
-   :version: 1
+   :version: 2
    :valid_from: v1.0.0
 
    The :term:`score::time` feature shall provide an API to read the :term:`High-Resolution Steady Clock` in nanoseconds resolution.
 
-   Note: to which clock the high resolution clock is mapped, depends on the system design.
+   Note: the underlying clock mapping depends on the system design but shall preserve the required resolution and
+   steadiness.
 
    *Use case:* such clocks might be used for time-critical applications, such as audio/video streaming, event logging, and diagnostics.
 
@@ -1207,7 +1230,7 @@ Local Time
    :reqtype: Functional
    :security: NO
    :safety: ASIL_B
-   :derived_from: stkh_req__time__steady_time[version==2], stkh_req__dependability__automotive_safety[version==1]
+   :derived_from: stkh_req__time__steady_time[version==1], stkh_req__dependability__automotive_safety[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 2

@@ -59,7 +59,7 @@ Vehicle Time Integration
    :security: NO
    :safety: ASIL_B
    :status: valid
-   :version: 3
+   :version: 1
 
    Where the integrity check for the vehicle time is realized as a :term:`score::time` extension, the
    system integrator shall ensure its result is reflected in the :term:`time point qualifier`
@@ -165,7 +165,7 @@ Vehicle Time Integration
    :security: NO
    :safety: ASIL_B
    :status: valid
-   :version: 2
+   :version: 1
 
    The system integrator shall configure the synchronization timeout period according to the project-specific
    requirements (see :need:`feat_req__time__veh_status_timeout`).
@@ -193,7 +193,7 @@ Vehicle Time Integration
    :security: NO
    :safety: ASIL_B
    :status: valid
-   :version: 2
+   :version: 1
 
    The system integrator shall configure the time leap to the future threshold according to the project-specific
    requirements (see :need:`feat_req__time__veh_status_leap_fut`).
@@ -207,7 +207,7 @@ Vehicle Time Integration
    :security: NO
    :safety: ASIL_B
    :status: valid
-   :version: 2
+   :version: 1
 
    The system integrator shall configure the time leap to the past threshold according to the project-specific
    requirements (see :need:`feat_req__time__veh_status_leap_past`).
@@ -304,6 +304,18 @@ combines both.
 Absolute Time Integration
 -------------------------
 
+.. aou_req:: Absolute Time sample scale
+   :id: aou_req__feature_time__abs_sample_scale
+   :reqtype: Non-Functional
+   :security: YES
+   :safety: QM
+   :status: valid
+   :version: 1
+
+   The system integrator shall ensure that each :term:`Absolute Time sample` provided to :term:`score::time` is
+   expressed as :term:`Unix time`. If a source uses another time scale, the integration shall convert it to Unix
+   time before delivery according to a defined conversion policy, including its leap-second handling.
+
 .. aou_req:: Absolute Time qualifier evaluation
    :id: aou_req__feature_time__abs_qual_eval
    :reqtype: Non-Functional
@@ -347,7 +359,19 @@ Absolute Time Integration
    Note: the period controls how long after the last sample with "Time very trustworthy" was processed the security
    qualifier degrades to "Time trustworthy".
 
-.. aou_req:: System Clock default value configuration
+.. aou_req:: Single System Clock writer
+   :id: aou_req__feature_time__sys_single_writer
+   :reqtype: Non-Functional
+   :security: YES
+   :safety: QM
+   :status: valid
+   :version: 1
+
+   After :term:`score::time` has started System Clock synchronization (enabled by default unless disabled by
+   project-specific configuration), the system integrator shall ensure that no other software sets or adjusts the
+   :term:`System Clock`.
+
+.. aou_req:: Initial time configuration
    :id: aou_req__feature_time__sys_default_config
    :reqtype: Non-Functional
    :security: YES
@@ -355,10 +379,10 @@ Absolute Time Integration
    :status: valid
    :version: 1
 
-   The system integrator shall configure the default :term:`Absolute Time` value for the System Clock during startup,
-   (see :need:`feat_req__time__sys_clock_set_startup`).
-
-   Note: this default value is used during system startup if no previous :term:`Absolute Time` is available.
+   The system integrator shall configure the project-specific initial time used by the :term:`score::time` feature
+   to initialize :term:`Absolute Time` and, when System Clock synchronization is enabled and no previous-lifecycle
+   Absolute Time is available, the :term:`System Clock` during startup
+   (see :need:`feat_req__time__abs_initial_value`, :need:`feat_req__time__sys_clock_set_startup`).
 
 .. aou_req:: System Clock setting threshold configuration
    :id: aou_req__feature_time__sys_threshold_config
@@ -368,14 +392,12 @@ Absolute Time Integration
    :status: valid
    :version: 1
 
-   The system integrator shall configure the difference between the System Clock and the Absolute Time above which
-   the System Clock is set according to the project-specific requirements
+   When System Clock synchronization is enabled, the system integrator shall configure, according to the
+   project-specific requirements, the maximum absolute difference between the :term:`System Clock` and the
+   :term:`Absolute Time` that is left unchanged
    (see :need:`feat_req__time__sys_clock_set`).
 
-   Note: the threshold controls the difference between the System Clock and the Absolute Time above which the
-   System Clock is set, subject to the minimum accuracy and security level.
-
-.. aou_req:: System Clock minimum accuracy configuration
+.. aou_req:: System Clock maximum inaccuracy configuration
    :id: aou_req__feature_time__sys_min_acc_config
    :reqtype: Non-Functional
    :security: YES
@@ -383,11 +405,9 @@ Absolute Time Integration
    :status: valid
    :version: 1
 
-   The system integrator shall configure the minimum accuracy of the Absolute Time for setting the System Clock
-   according to the project-specific requirements (see :need:`feat_req__time__sys_clock_min_acc`).
-
-   Note: the limit controls which accuracy qualifiers permit setting the System Clock:
-   the system clock shall be set in case the when the new value is at lease as accurate as the given limit.
+   When System Clock synchronization is enabled, the system integrator shall configure the maximum inaccuracy of
+   the Absolute Time for setting the System Clock according to the project-specific requirements
+   (see :need:`feat_req__time__sys_clock_min_acc`).
 
 .. aou_req:: System Clock minimum security level configuration
    :id: aou_req__feature_time__sys_min_sec_config
@@ -397,8 +417,6 @@ Absolute Time Integration
    :status: valid
    :version: 1
 
-   The system integrator shall configure the minimum security level of the Absolute Time for setting the System
-   Clock according to the project-specific requirements (see :need:`feat_req__time__sys_clock_min_sec`).
-
-   Note: the minimum level controls which security qualifiers permit setting the System Clock; a lower level
-   prevents setting it.
+   When System Clock synchronization is enabled, the system integrator shall configure the minimum security level
+   of the Absolute Time for setting the System Clock according to the project-specific requirements
+   (see :need:`feat_req__time__sys_clock_min_sec`).
