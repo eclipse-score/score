@@ -651,38 +651,98 @@
 <p class="admonition-title">Warning</p>
 <p>Draft template for <a class="reference internal" href="../DR-004-arch.html"><span class="doc">DR-004-Arch: Integrate the ETAS KVS implementation</span></a>, not an approved assessment. Follows the recommended <a class="reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/change_management/guidance/change_management_impact_analysis_template.html">Impact Analysis Template</a>. Completion status belongs in the FEP tracker.</p>
 </div>
-<section id="type-and-dependencies">
-<h2>Type and dependencies<a class="headerlink" href="#type-and-dependencies" title="Link to this heading">#</a></h2>
-<p>Change type: see the FEP. TODO DR004-08: identify dependent change requests or explicitly record none.</p>
+<section id="type-of-change-request">
+<h2>Type of Change Request<a class="headerlink" href="#type-of-change-request" title="Link to this heading">#</a></h2>
+<p>Change type: Feature Modification</p>
+<p>The change improves performance, efficiency, and user experience of the key-value storage. The modifications are API compatible.</p>
+</section>
+<section id="dependencies-on-other-change-requests">
+<h2>Dependencies on other Change Requests<a class="headerlink" href="#dependencies-on-other-change-requests" title="Link to this heading">#</a></h2>
+<p>None</p>
+</section>
+<section id="estimates-for-realization">
+<h2>Estimates for Realization<a class="headerlink" href="#estimates-for-realization" title="Link to this heading">#</a></h2>
+<section id="baselines-repositories">
+<h3>Baselines &amp; Repositories<a class="headerlink" href="#baselines-repositories" title="Link to this heading">#</a></h3>
+<p>The target repository is the existing <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency</span></code> repository.</p>
+<p>Baselines:</p>
+<ul class="simple">
+<li><p>For the initial integration (side-by-side delivery), the baseline is v1.0.0.</p></li>
+<li><p>For the full cutover, the baseline is v1.1.0.</p></li>
+</ul>
 </section>
 <section id="affected-elements-and-work-products">
-<h2>Affected elements and work products<a class="headerlink" href="#affected-elements-and-work-products" title="Link to this heading">#</a></h2>
-<p>TODO DR004-08: identify affected work products and required updates, referencing baseline revisions and component integration PRs.</p>
-<p>Known consumers: <a class="reference external" href="https://github.com/eclipse-score/config_management">config_management</a> and <a class="reference external" href="https://github.com/eclipse-score/reference_integration">reference_integration</a>; assess impact during module/integration builds.</p>
+<h3>Affected elements and work products<a class="headerlink" href="#affected-elements-and-work-products" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Source code (<code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency/score/kvs/</span></code>) and Bazel build files will be replaced.</p></li>
+<li><p>Feature requirements: Not affected, as the ETAS C++ KVS is implemented against the existing feature requirements.</p></li>
+<li><p>Component requirements: A new set of component requirements is part of the published solution.</p></li>
+<li><p>Architecture and detailed design: Part of the published solution.</p></li>
+<li><p>Component tests, feature integration tests: Tests using GoogleTest/FIT are included as part of the pitch and will be executed to validate the integration.</p></li>
+</ul>
 </section>
-<section id="compatibility-and-platform-impact">
-<h2>Compatibility and platform impact<a class="headerlink" href="#compatibility-and-platform-impact" title="Link to this heading">#</a></h2>
-<p>The goal is to preserve C++/Rust APIs; any later breaking change follows S-CORE’s applicable process. Stored data/snapshots, configuration and runtime behavior will change, with documentation and tests reviewed during integration. Transition may use conversion where feasible and needed, or recreation/reset where acceptable to affected consumers, explicitly accounting for data loss.</p>
-<p>TODO DR004-07: clarify affected consumers and transition requirements, and assess whether the non-API changes are breaking. DR004-16 is currently not applicable but must be reconsidered if a break is identified.</p>
+<section id="api-storage-format-deltas">
+<h3>API &amp; Storage Format Deltas<a class="headerlink" href="#api-storage-format-deltas" title="Link to this heading">#</a></h3>
+<p>The C++ public headers from the ETAS C++ KVS implementation are 100% compatible with the current implementation. Although the ETAS implementation uses native types from the standard type library, the serialization for <code class="docutils literal notranslate"><span class="pre">KvsValue</span></code> is implemented. This is a precondition for seamless migration.</p>
+<p>The on-disk format of the persisted data differs from the current implementation. The JSON serialization used by the existing S-CORE implementation is human-readable, while the ETAS implementation uses a binary serialization format that is more efficient but not human-readable. If the persisted data is read bypassing the Persistency layer, it will not be interpretable without the ETAS serialization logic.
+This shall be considered, e.g., when an application reads the data directly from the on-disk storage.</p>
+</section>
+<section id="dependencies">
+<h3>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading">#</a></h3>
+<p>The following upstream and internal dependencies are introduced with the feature modification:</p>
+<ul class="simple">
+<li><p>rules_cc</p></li>
+<li><p>score_baselibs</p></li>
+<li><p>lz4</p></li>
+<li><p>MurMur3 HASH</p></li>
+<li><p>nlohmann_json</p></li>
+<li><p><a class="reference external" href="https://github.com/pboettch/json-schema-validator/archive/refs/tags/2.4.1.tar.gz">json_schema_validator</a></p></li>
+</ul>
 </section>
 <section id="verification-and-realization">
-<h2>Verification and realization<a class="headerlink" href="#verification-and-realization" title="Link to this heading">#</a></h2>
-<p>Each component integration PR includes unit tests using (GoogleTest) and CIT using ITF. Reuse/adapt existing FIT and, where feasible, run CIT/FIT against both implementations for comparison/regression testing; the <a class="reference external" href="https://github.com/eclipse-score/persistency/issues/441">KVS tool</a> may support this. Rust-binding verification is planned in <a class="reference external" href="https://github.com/eclipse-score/persistency/issues/772">eclipse-score/persistency#772</a>.</p>
+<h3>Verification and realization<a class="headerlink" href="#verification-and-realization" title="Link to this heading">#</a></h3>
+<p>Each component integration PR includes unit tests using GoogleTest and component integration tests (CIT) using ITF. Reuse or adapt the existing feature integration tests (FIT) and, where feasible, run CIT/FIT against both implementations for comparison and regression testing; the <a class="reference external" href="https://github.com/eclipse-score/persistency/issues/441">KVS tool</a> may support this. Rust-binding verification is planned in <a class="reference external" href="https://github.com/eclipse-score/persistency/issues/772">eclipse-score/persistency#772</a>.</p>
 <p>Component integration issues define test targets and acceptance criteria; their PRs provide verification evidence.</p>
-<p>The DR records the rough release schedule. The Persistency Feature Team owns detailed implementation and verification planning under <a class="reference external" href="https://github.com/eclipse-score/persistency/issues/735">eclipse-score/persistency#735</a>; component integration issues capture effort, resources, risks, responsible GitHub usernames, cross-organization responsibilities, ongoing maintenance, milestones and dependencies.</p>
+<p>The DR records the rough release schedule. The Persistency Feature Team owns detailed implementation and verification planning under <a class="reference external" href="https://github.com/eclipse-score/persistency/issues/735">eclipse-score/persistency#735</a>; component integration issues capture effort, resources, risks, responsible GitHub usernames, cross-organization responsibilities, ongoing maintenance, milestones, and dependencies.</p>
 </section>
-<section id="security-impact">
-<h2>Security impact<a class="headerlink" href="#security-impact" title="Link to this heading">#</a></h2>
-<p>TODO DR004-11, security owner: identify changed security requirements, threat scenarios/attack paths, trust boundaries, permissions, input/configuration validation, dependency exposure and safety interaction. Link updated analyses and required mitigations; this template is not a completed security review.</p>
 </section>
-<section id="safety-impact">
-<h2>Safety impact<a class="headerlink" href="#safety-impact" title="Link to this heading">#</a></h2>
-<p>The Persistency module declares ASIL_B; incoming implementation suitability is unproven. TODO DR004-12, safety owner: identify affected safety requirements, integrity/recovery and resource failure modes, common-cause/cascading failures, Rust/C++ boundary effects, mitigations and required updates to DFA/FMEA, assumptions and assurance evidence.</p>
+<section id="potential-impact-on-the-platform">
+<h2>Potential Impact on the platform<a class="headerlink" href="#potential-impact-on-the-platform" title="Link to this heading">#</a></h2>
+<p>The goal is to preserve the C++/Rust APIs; any later breaking change follows the applicable S-CORE process. Stored data and snapshots, configuration, and runtime behavior will change, with documentation and tests reviewed during integration.
+The transition may use conversion where feasible and needed, or recreation/reset where acceptable to affected consumers, explicitly accounting for data loss.</p>
+<p>The integration is non-breaking in S-CORE v1.0.0, achieved by side-by-side coexistence under <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency/score/kvs/</span></code>, while v1.0.0 continues to use the existing C++ KVS.
+Replacement is targeted for v1.1.0, when the legacy C++ implementation will be removed.</p>
+<section id="affected-consumers">
+<h3>Affected Consumers<a class="headerlink" href="#affected-consumers" title="Link to this heading">#</a></h3>
+<p>Known consumers: <a class="reference external" href="https://github.com/eclipse-score/config_management">config_management</a> and <a class="reference external" href="https://github.com/eclipse-score/reference_integration">reference_integration</a>; the impact is to be assessed during module and integration builds.
+Neither of these consumers reads the persisted data directly from the disk storage. Therefore, no immediate changes are required for these components to accommodate the new ETAS C++ KVS implementation.</p>
+</section>
+<section id="toolchain-impact">
+<h3>Toolchain Impact<a class="headerlink" href="#toolchain-impact" title="Link to this heading">#</a></h3>
+<p>No impact, as the ETAS C++ KVS does not introduce new OS, compiler, or build-flag requirements across supported S-CORE targets (Linux and QNX x86_64/aarch64).</p>
+</section>
+</section>
+<section id="potential-impact-on-security">
+<h2>Potential Impact on Security<a class="headerlink" href="#potential-impact-on-security" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Security-related features are not yet implemented, neither in S-CORE nor in the ETAS C++ KVS.</p></li>
+<li><p>No additional external attack surfaces, network interfaces, IPC channels, or cryptographic mechanisms are introduced by the initial ETAS KVS integration. It operates strictly as a local storage library with trust boundaries equivalent to the existing KVS.</p></li>
+<li><p>Data integrity and access control: All files and folders created by the ETAS C++ KVS inherit the permissions of the hosting process. Currently, there is no additional mechanism for tamper detection; only non-cryptographic checks are performed.</p></li>
+</ul>
+</section>
+<section id="potential-impact-on-safety">
+<h2>Potential Impact on Safety<a class="headerlink" href="#potential-impact-on-safety" title="Link to this heading">#</a></h2>
+<p>The Persistency module declares ASIL_B; incoming implementation suitability is unproven.</p>
+<ul class="simple">
+<li><p>The target ASIL level of the Persistency KVS component is ASIL_B; the current level is QM.</p></li>
+<li><p>Fault detection and data integrity mechanisms: The ETAS C++ KVS protects against data corruption, incomplete writes, and invalid reads (using checksums/CRC, atomic file updates, snapshot fallback, and error reporting via <code class="docutils literal notranslate"><span class="pre">score::result</span></code>). Compared to the current KVS safety concept, it provides enhanced protection mechanisms.</p></li>
+<li><p>Safety work products and qualification evidence: Not available.</p></li>
+</ul>
 </section>
 <section id="license-impact">
 <h2>License impact<a class="headerlink" href="#license-impact" title="Link to this heading">#</a></h2>
-<p>ETAS will contribute the implementation under Apache-2.0. Integration PRs undergo the standard S-CORE contribution and license checks.</p>
-<p>TODO DR004-13: ETAS/project committers confirm contribution authorization and whether third-party content requires additional review.</p>
+<p>ETAS will contribute the implementation under Apache-2.0. Integration PRs undergo the standard S-CORE contribution and license checks.
+ETAS committers confirm the contribution authorization and whether third-party content requires additional review.</p>
 </section>
 </section>
 
@@ -733,12 +793,23 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#type-and-dependencies">Type and dependencies</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#affected-elements-and-work-products">Affected elements and work products</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compatibility-and-platform-impact">Compatibility and platform impact</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verification-and-realization">Verification and realization</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#security-impact">Security impact</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#safety-impact">Safety impact</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#type-of-change-request">Type of Change Request</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dependencies-on-other-change-requests">Dependencies on other Change Requests</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#estimates-for-realization">Estimates for Realization</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#baselines-repositories">Baselines &amp; Repositories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#affected-elements-and-work-products">Affected elements and work products</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api-storage-format-deltas">API &amp; Storage Format Deltas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dependencies">Dependencies</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verification-and-realization">Verification and realization</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#potential-impact-on-the-platform">Potential Impact on the platform</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#affected-consumers">Affected Consumers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#toolchain-impact">Toolchain Impact</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#potential-impact-on-security">Potential Impact on Security</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#potential-impact-on-safety">Potential Impact on Safety</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#license-impact">License impact</a></li>
 </ul>
   </nav></div>
