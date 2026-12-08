@@ -1,0 +1,11 @@
+--- a/BUILD
++++ b/BUILD
+@@ -28,5 +28,8 @@
+ docs(
+     source_dir = "process",
++    data = [
++        "process/release_notes/_assets/ECLIPSE-1902-152_2025-R087-Safety-Audit-Summary-SCORE-V4R0.pdf",
++    ],
+     bundles = [{
+         "bundle": ":ai_process_extension",
+         "mount_at": "process_extensions",
