@@ -42,6 +42,9 @@ Synchronization
 
    The :term:`score::time` feature shall synchronize the :term:`Vehicle Time` to the :term:`Grand Master` using :term:`gPTP` (IEEE 802.1AS-2011).
 
+gPTP Protocol
+^^^^^^^^^^^^^
+
 .. feat_req:: gPTP slave operation
    :id: feat_req__time__veh_gptp_slave
    :reqtype: Functional
@@ -54,25 +57,10 @@ Synchronization
    :valid_from: v1.0.0
 
    The :term:`score::time` feature shall synchronize the :term:`Vehicle Time` as a :term:`gPTP` time-aware end
-   station according to IEEE 802.1AS and the Avnu automotive profile, unless specified otherwise by the requirements
-   of this feature, with a statically configured slave port on the configured gPTP domain.
+   station according to IEEE 802.1AS-2011, except for the deviations specified in the following section.
 
-   Note: static port roles and no passive ports follow from the automotive profile. The gPTP domain of the
-   :term:`Vehicle Time` is typically domain 0.
-
-.. feat_req:: gPTP message addressing
-   :id: feat_req__time__veh_gptp_frame_addr
-   :reqtype: Functional
-   :security: NO
-   :safety: QM
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2]
-   :satisfied_by: feat__time[version==1]
-   :status: valid
-   :version: 1
-   :valid_from: v2.0.0
-
-   The :term:`score::time` feature shall send its :term:`gPTP` messages untagged to the MAC group address
-   01:80:C2:00:00:0E with the Ethertype 0x88F7.
+Deviations
+~~~~~~~~~~
 
 .. feat_req:: Follow_Up receipt timeout
    :id: feat_req__time__veh_fup_timeout
@@ -88,6 +76,9 @@ Synchronization
    The :term:`score::time` feature shall discard a received Sync message when its Follow_Up message is not received
    within a configured Follow_Up receipt timeout after the reception of the Sync message.
 
+   Note: deviation from IEEE 802.1AS-2011: the Follow_Up receipt timeout is configured separately rather than being
+   derived from the standard synchronization interval behavior.
+
 .. feat_req:: Time synchronization information out of range
    :id: feat_req__time__veh_drop_out_of_range
    :reqtype: Functional
@@ -100,8 +91,82 @@ Synchronization
    :valid_from: v2.0.0
 
    The :term:`score::time` feature shall discard received time synchronization information whose
-   ``preciseOriginTimestamp`` has a seconds field greater than 2^32 - 1 or a nanoseconds field greater than
-   999 999 999.
+   ``preciseOriginTimestamp`` is outside the :term:`Vehicle Time` range (see :need:`feat_req__time__veh_tp_format`).
+
+   Note: deviation from IEEE 802.1AS-2011, which defines a 48-bit seconds field for timestamps.
+
+.. feat_req:: Signaling messages
+   :id: feat_req__time__veh_signaling_ignore
+   :reqtype: Functional
+   :security: NO
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2]
+   :satisfied_by: feat__time[version==1]
+   :status: valid
+   :version: 1
+   :valid_from: v2.0.0
+
+   The :term:`score::time` feature shall ignore :term:`gPTP` Signaling messages received on its slave port.
+
+   Note: deviation from IEEE 802.1AS-2011, which defines Signaling messages and message interval request TLVs.
+
+.. feat_req:: Configurable gPTP domain
+   :id: feat_req__time__veh_domain_config
+   :reqtype: Functional
+   :security: NO
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2]
+   :satisfied_by: feat__time[version==1]
+   :status: valid
+   :version: 1
+   :valid_from: v2.0.0
+
+   The :term:`score::time` feature shall allow configuration of the gPTP domain used for
+   :term:`Vehicle Time` synchronization.
+
+   Note: deviation from IEEE 802.1AS-2011, which specifies domain number 0 (Clause 8.1).
+
+.. feat_req:: Peer delay after restart
+   :id: feat_req__time__veh_pdelay_persist
+   :reqtype: Functional
+   :security: NO
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2]
+   :satisfied_by: feat__time[version==1]
+   :status: valid
+   :version: 1
+   :valid_from: v2.0.0
+
+   After a restart, the :term:`score::time` feature shall use the most recent valid peer delay of the previous
+   lifecycle as the valid peer delay, including for the ``asCapable`` evaluation, until a new valid peer delay
+   measurement is available.
+
+   Note: deviation from IEEE 802.1AS-2011, where ``asCapable`` becomes ``TRUE`` only after a completed peer delay
+   exchange (Figure 11-9).
+
+.. feat_req:: Configurable asCapable evaluation
+   :id: feat_req__time__veh_sync_no_pdelay
+   :reqtype: Functional
+   :security: NO
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2]
+   :satisfied_by: feat__time[version==1]
+   :status: valid
+   :version: 1
+   :valid_from: v1.0.0
+
+   By default, the :term:`score::time` feature shall evaluate ``asCapable`` of its :term:`gPTP` slave port according
+   to IEEE 802.1AS-2011. The feature shall allow the ``asCapable`` evaluation to be disabled by configuration. While
+   the ``asCapable`` evaluation is disabled, the feature shall process received time synchronization information
+   independent of ``asCapable`` and shall not indicate the :term:`Vehicle Time` as synchronized while no valid peer
+   delay is available.
+
+   Note: deviation from IEEE 802.1AS-2011, which does not use received time synchronization information while
+   ``asCapable`` is ``FALSE`` (Clause 10.2.4.1). After a restart, a valid peer delay may be restored from the previous
+   lifecycle (see :need:`feat_req__time__veh_pdelay_persist`).
+
+Synchronization Behavior
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. feat_req:: Sequence identifier jumps
    :id: feat_req__time__veh_no_seq_jump_check
@@ -117,8 +182,8 @@ Synchronization
    The :term:`score::time` feature shall process received time synchronization messages independent of the
    difference between their ``sequenceId`` and the ``sequenceId`` of the previously received message.
 
-.. feat_req:: Signaling messages
-   :id: feat_req__time__veh_signaling_ignore
+.. feat_req:: Peer delay request interval
+   :id: feat_req__time__veh_pdelay_interval
    :reqtype: Functional
    :security: NO
    :safety: QM
@@ -128,7 +193,22 @@ Synchronization
    :version: 1
    :valid_from: v2.0.0
 
-   The :term:`score::time` feature shall ignore :term:`gPTP` Signaling messages received on its slave port.
+   The :term:`score::time` feature shall transmit Pdelay_Req messages at a configured interval. Each time between two
+   consecutive Pdelay_Req messages shall be within ±25 % of the configured interval, measured with its local clock.
+
+.. feat_req:: Peer delay discard threshold
+   :id: feat_req__time__veh_pdelay_discard
+   :reqtype: Functional
+   :security: NO
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2]
+   :satisfied_by: feat__time[version==1]
+   :status: valid
+   :version: 1
+   :valid_from: v2.0.0
+
+   The :term:`score::time` feature shall not use a peer delay measurement whose calculated value exceeds a configured
+   discard threshold.
 
 .. feat_req:: Rate deviation compensation
    :id: feat_req__time__veh_rate_comp
@@ -141,9 +221,27 @@ Synchronization
    :version: 1
    :valid_from: v1.0.0
 
-   The :term:`score::time` feature shall compensate the measured rate deviation between the
+   The :term:`score::time` feature shall, by default, compensate the measured rate deviation between the
    :term:`Local Reference Time` and the :term:`Grand Master` when deriving the :term:`Vehicle Time` between two time
-   synchronization updates.
+   synchronization updates. The feature shall allow rate deviation compensation to be disabled by configuration.
+
+.. feat_req:: Synchronization correction target
+   :id: feat_req__time__veh_corr_target
+   :reqtype: Functional
+   :security: NO
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2]
+   :satisfied_by: feat__time[version==1]
+   :status: valid
+   :version: 1
+   :valid_from: v1.0.0
+
+   With each valid time synchronization update, the :term:`score::time` feature shall correct the :term:`Vehicle Time`
+   to represent the :term:`Grand Master` time at the instant of correction, accounting for the applicable peer delay.
+
+   Note: the correction target is derived according to IEEE 802.1AS from the received synchronization information,
+   the applicable peer delay and the time elapsed since the Sync message was received. The elapsed time is measured
+   with the local clock and scaled by the rate ratio.
 
 .. feat_req:: Application of synchronization updates
    :id: feat_req__time__veh_apply_update
@@ -156,10 +254,12 @@ Synchronization
    :version: 1
    :valid_from: v1.0.0
 
-   The :term:`score::time` feature shall apply every valid time synchronization update to the :term:`Vehicle Time`,
-   independent of the time leap thresholds.
+   With each valid time synchronization update, the :term:`score::time` feature shall set the :term:`Vehicle Time` to
+   the correction target (see :need:`feat_req__time__veh_corr_target`) in one step, without gradually slewing the
+   correction. The feature shall apply this step independent of the time leap thresholds.
 
-   Note: a correction can decrease the Vehicle Time; the Vehicle Time is not :term:`monotonic`.
+   Note: a correction can decrease the Vehicle Time, including by a small amount at each update; the Vehicle Time is
+   not :term:`monotonic`.
    Measure elapsed time within one ECU with the :term:`Steady Clock`
    (see :need:`aou_req__feature_time__elapsed_time_clock`).
 
@@ -174,132 +274,16 @@ Synchronization
    :version: 1
    :valid_from: v1.0.0
 
-   The :term:`score::time` feature shall synchronize each configured local hardware clock to the
-   :term:`Vehicle Time`.
+   The :term:`score::time` feature shall apply each :term:`Vehicle Time` correction and the rate deviation
+   compensation also to each configured local hardware clock.
 
    Note: a local hardware clock is e.g. the PTP hardware clock (PHC) of a network interface. The synchronized clock
    may also supply the timestamps of time synchronization and peer delay messages.
    The configuration of the synchronized hardware clocks is an integration point
    (see :need:`aou_req__feature_time__veh_hw_clock_config`).
 
-Peer Delay Measurement
-----------------------
-
-.. feat_req:: Peer delay requester
-   :id: feat_req__time__veh_pdelay_requester
-   :reqtype: Functional
-   :security: NO
-   :safety: QM
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2]
-   :satisfied_by: feat__time[version==1]
-   :status: valid
-   :version: 1
-   :valid_from: v2.0.0
-
-   The :term:`score::time` feature shall act as peer delay requester on its :term:`gPTP` slave port.
-
-.. feat_req:: Peer delay request interval
-   :id: feat_req__time__veh_pdelay_interval
-   :reqtype: Functional
-   :security: NO
-   :safety: QM
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2]
-   :satisfied_by: feat__time[version==1]
-   :status: valid
-   :version: 1
-   :valid_from: v2.0.0
-
-   The :term:`score::time` feature shall transmit Pdelay_Req messages with a configured interval, with each time
-   between two consecutive Pdelay_Req messages within ±25 % of the configured interval, measured with its local clock.
-
-.. feat_req:: Link delay compensation
-   :id: feat_req__time__veh_pdelay_comp
-   :reqtype: Functional
-   :security: NO
-   :safety: QM
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2]
-   :satisfied_by: feat__time[version==1]
-   :status: valid
-   :version: 1
-   :valid_from: v1.0.0
-
-   The :term:`score::time` feature shall use the link propagation delay, measured with the :term:`gPTP` peer
-   delay mechanism, to adjust the synchronization of the :term:`Vehicle Time` with it.
-
-.. feat_req:: Peer delay discard threshold
-   :id: feat_req__time__veh_pdelay_discard
-   :reqtype: Functional
-   :security: NO
-   :safety: QM
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2]
-   :satisfied_by: feat__time[version==1]
-   :status: valid
-   :version: 1
-   :valid_from: v2.0.0
-
-   The :term:`score::time` feature shall discard a peer delay measurement whose calculated peer delay exceeds a
-   configured discard threshold.
-
-.. feat_req:: Peer delay after restart
-   :id: feat_req__time__veh_pdelay_persist
-   :reqtype: Functional
-   :security: NO
-   :safety: QM
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2]
-   :satisfied_by: feat__time[version==1]
-   :status: valid
-   :version: 1
-   :valid_from: v2.0.0
-
-   The :term:`score::time` feature shall store the last calculated peer delay persistently and use it after a
-   restart until a new peer delay measurement is available.
-
-.. feat_req:: Peer delay responder
-   :id: feat_req__time__veh_pdelay_responder
-   :reqtype: Functional
-   :security: NO
-   :safety: QM
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2]
-   :satisfied_by: feat__time[version==1]
-   :status: valid
-   :version: 1
-   :valid_from: v2.0.0
-
-   The :term:`score::time` feature shall answer Pdelay_Req messages received on its :term:`gPTP` slave port with
-   Pdelay_Resp and Pdelay_Resp_Follow_Up messages.
-
-.. feat_req:: Synchronization without peer delay response
-   :id: feat_req__time__veh_sync_no_pdelay
-   :reqtype: Functional
-   :security: NO
-   :safety: QM
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2]
-   :satisfied_by: feat__time[version==1]
-   :status: valid
-   :version: 1
-   :valid_from: v1.0.0
-
-   The :term:`score::time` feature shall keep ``asCapable`` (IEEE 802.1AS) of its :term:`gPTP` slave port ``TRUE``
-   and synchronize the :term:`Vehicle Time` when no Pdelay_Resp message is received for its Pdelay_Req messages or
-   no valid peer delay measurement is available.
-
-.. feat_req:: Synchronization independent of peer delay thresholds
-   :id: feat_req__time__veh_ascapable_thresh
-   :reqtype: Functional
-   :security: NO
-   :safety: QM
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2]
-   :satisfied_by: feat__time[version==1]
-   :status: valid
-   :version: 1
-   :valid_from: v2.0.0
-
-   The :term:`score::time` feature shall keep ``asCapable`` (IEEE 802.1AS) of its :term:`gPTP` slave port ``TRUE``
-   and synchronize the :term:`Vehicle Time` when the measured ``neighborPropDelay`` exceeds
-   ``neighborPropDelayThresh`` (Avnu) or the peer delay limit of a :term:`Vehicle Time` integrity check.
-
 Synchronization Performance
----------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. feat_req:: Vehicle Time synchronization precision
    :id: feat_req__time__vehicle_time_sync_prec
@@ -314,7 +298,7 @@ Synchronization Performance
 
    The :term:`score::time` feature shall keep the deviation of the :term:`Vehicle Time` from the :term:`Grand Master`
    time within a project-specific precision bound while the :term:`Vehicle Time status` indicates neither a timeout
-   nor a time leap.
+   nor a time leap and rate deviation compensation is enabled.
 
    Note: informative reference values for the deviation from the :term:`Grand Master`:
 
@@ -1122,7 +1106,7 @@ Absolute Time Access
 System Clock Synchronization
 ----------------------------
 
-.. feat_req:: Disabled System Clock synchronization
+.. feat_req:: System Clock synchronization configuration
    :id: feat_req__time__sys_clock_disable
    :reqtype: Functional
    :security: YES
@@ -1131,9 +1115,10 @@ System Clock Synchronization
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
+   :valid_from: v2.0.0
 
-   The :term:`score::time` feature shall not set the :term:`System Clock` when System Clock synchronization is
-   disabled by configuration.
+   The :term:`score::time` feature shall synchronize the :term:`System Clock` by default and shall allow System Clock
+   synchronization to be disabled by configuration.
 
 .. feat_req:: Setting the System Clock
    :id: feat_req__time__sys_clock_set
@@ -1146,11 +1131,10 @@ System Clock Synchronization
    :version: 1
    :valid_from: v2.0.0
 
-   System Clock synchronization shall be enabled by default. Unless disabled by project-specific configuration,
-   the :term:`score::time` feature shall set the :term:`System Clock` to the :term:`Absolute Time` after processing
-   an :term:`Absolute Time sample` when their difference exceeds a configured threshold, unless the accuracy or
-   security qualifier of the Absolute Time does not meet its configured minimum
-   (see :need:`feat_req__time__sys_clock_min_acc` and :need:`feat_req__time__sys_clock_min_sec`).
+   While System Clock synchronization is enabled (see :need:`feat_req__time__sys_clock_disable`), the
+   :term:`score::time` feature shall set the :term:`System Clock` to the :term:`Absolute Time` after processing
+   an :term:`Absolute Time sample` when their difference exceeds a configured threshold and the conditions of
+   :need:`feat_req__time__sys_clock_min_acc` and :need:`feat_req__time__sys_clock_min_sec` are met.
 
    Note: a difference up to the threshold is left as it is. The System Clock may also be set during startup
    (see :need:`feat_req__time__sys_clock_set_startup`).
@@ -1166,11 +1150,11 @@ System Clock Synchronization
    :version: 1
    :valid_from: v2.0.0
 
-   Unless System Clock synchronization is disabled by project-specific configuration, the :term:`score::time`
-   feature shall set the :term:`System Clock` during system startup to the initial :term:`Absolute Time`
+   While System Clock synchronization is enabled (see :need:`feat_req__time__sys_clock_disable`), the
+   :term:`score::time` feature shall set the :term:`System Clock` during system startup to the initial :term:`Absolute Time`
    (see :need:`feat_req__time__abs_initial_value`).
 
-.. feat_req:: Minimum accuracy for the System Clock
+.. feat_req:: Maximum inaccuracy for the System Clock
    :id: feat_req__time__sys_clock_min_acc
    :reqtype: Functional
    :security: YES
@@ -1199,9 +1183,9 @@ System Clock Synchronization
    :version: 1
    :valid_from: v2.0.0
 
-   The :term:`score::time` feature shall leave the :term:`System Clock` unchanged after processing an
-   :term:`Absolute Time sample` when the :term:`security qualifier` of the Absolute Time indicates a lower security
-   level than a configured step.
+   The :term:`score::time` feature shall set the :term:`System Clock` after processing an
+   :term:`Absolute Time sample` only if the :term:`security qualifier` of the Absolute Time indicates at least the
+   configured minimum security level.
 
 Local Time
 ==========

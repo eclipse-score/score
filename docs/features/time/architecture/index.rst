@@ -188,7 +188,7 @@ the synchronization and peer delay requirements.
    :safety: QM
    :status: valid
    :version: 1
-   :fulfils: feat_req__time__vehicle_time_sync[version==2], feat_req__time__veh_gptp_slave[version==1], feat_req__time__veh_pdelay_requester[version==1], feat_req__time__veh_pdelay_responder[version==1]
+   :fulfils: feat_req__time__vehicle_time_sync[version==2], feat_req__time__veh_gptp_slave[version==1]
 
    .. needarch::
       :scale: 50

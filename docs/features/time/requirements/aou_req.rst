@@ -89,7 +89,7 @@ Vehicle Time Integration
    :version: 1
 
    The system integrator shall configure the gPTP domain of the :term:`Vehicle Time` according to the
-   project-specific requirements (see :need:`feat_req__time__veh_gptp_slave`).
+   project-specific requirements (see :need:`feat_req__time__veh_domain_config`).
 
    Note: the domain selects the gPTP synchronization domain used for the :term:`Vehicle Time`.
 
@@ -158,6 +158,34 @@ Vehicle Time Integration
    requirements (see :need:`feat_req__time__veh_pdelay_discard`).
 
    Note: the threshold controls the calculated peer delay above which a peer delay measurement is discarded.
+
+.. aou_req:: Vehicle Time asCapable evaluation configuration
+   :id: aou_req__feature_time__veh_ascapable_config
+   :reqtype: Non-Functional
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+
+   The system integrator shall configure whether the ``asCapable`` evaluation of the gPTP slave port is enabled
+   according to the project-specific requirements (see :need:`feat_req__time__veh_sync_no_pdelay`).
+
+   Note: the ``asCapable`` evaluation is enabled by default.
+
+.. aou_req:: Rate deviation compensation configuration
+   :id: aou_req__feature_time__veh_rate_comp_config
+   :reqtype: Non-Functional
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+
+   The system integrator shall configure rate deviation compensation according to the project-specific requirements
+   (see :need:`feat_req__time__veh_rate_comp`).
+
+   Note: rate deviation compensation is enabled by default. The system integrator shall disable it only when the
+   project-specific synchronization precision is met without rate deviation compensation
+   (see :need:`feat_req__time__vehicle_time_sync_prec`).
 
 .. aou_req:: Vehicle Time synchronization timeout configuration
    :id: aou_req__feature_time__veh_timeout_config
