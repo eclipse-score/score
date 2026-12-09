@@ -61,7 +61,8 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
       - see :need:`gd_temp__req_formulation`, this includes the use of "shall".
       - NO
       - - :need:`stkh_req__safety__flow_monitoring` - subject is "Safety-relevant SW-platform components", not the SW-platform; it obliges the components (or their safety concept) instead of stating a platform capability.
-        - All other requirements follow the template. The "Support means ..." notes and the AoU notes of the time APIs explain, they add no obligation.
+        - All other requirements follow the template. The "Support means ..." notes explain, they add no obligation.
+        - :need:`stkh_req__time__vehicle_time_api`, :need:`stkh_req__time__high_res_clock_api`, :need:`stkh_req__time__monotonic_clock_api` - the note "... requires :need:`aou_req__platform__veh_time_e2e_integrity`" resp. ":need:`aou_req__platform__os_safety_functions`" adds an obligation, but notes are not verified according to :need:`gd_temp__req_formulation`. Proposal: link the AoU outside the note or move the dependency into the requirement text.
       - new issue to be created after inspection
     * - REQ_02_01
       - Is the requirement description *comprehensible* ?
@@ -75,23 +76,28 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
       - Especially search for "weak words" like "about", "etc.", "relevant" and others (see the internet documentation on this). This check shall be supported by tooling.
       - NO
       - - Automated weak word check is enabled.
+        - The automated check (:need:`gd_req__req_desc_weak`) covers only "just, about, really, some, thing, absolutely"; the following were checked manually.
         - "suitable for safety-related computation" in :need:`stkh_req__execution__safe` has no criterion (see REQ_02_01).
+        - "handling" in :need:`stkh_req__safety__safe_startup_reset` does not state the expected reaction (e.g. notification according to :need:`stkh_req__safety__safe_state`, retry, defined state).
+        - "including" in :need:`stkh_req__safety__health_management` makes the list of supervision types open; state whether the list is complete.
+        - :need:`stkh_req__safety__e2e_protection` - "detecting faults" names no fault model; the rationale lists corruption, loss, repetition and incorrect sequencing, the requirement text does not.
+        - "may affect" in :need:`stkh_req__safety__hw_self_test`, :need:`stkh_req__safety__mem_error_correction` and :need:`stkh_req__safety__safe_startup_reset`, and "safety-relevant" in :need:`stkh_req__safety__flow_monitoring` and :need:`stkh_req__safety__error_report_timing` are accepted, as the bound is the safety concept of the integrating system.
         - Accepted, because the bound is set outside the SW-platform: "applicable safety concept or Assumption of Use" in :need:`stkh_req__safety__error_report_timing`, "where correction is supported by the underlying hardware" in :need:`stkh_req__safety__mem_error_correction`.
       - same issue as REQ_02_01
     * - REQ_02_03
       - Is the requirement description *atomic* ?
       - A good way to think about this is to consider if the requirement may be tested by one (positive) test case or needs more of these. The requirement formulation template should also avoid being non-atomic already. Note that there are cases where also non-atomic requirements are the better ones, for example if those are better understandable.
-      - YES
-      - - Non-atomic, but acceptable for understandability: :need:`stkh_req__safety__mem_error_correction` (detection and correction), :need:`stkh_req__storage__safe` (integrity and consistency), :need:`stkh_req__safety__health_management` (alive, deadline and logical supervision).
-        - :need:`stkh_req__safety__flow_monitoring` combines "use" and "or justify"; resolved with the rework from REQ_01_01.
-      -
+      - NO
+      - - Non-atomic, but acceptable for understandability: :need:`stkh_req__safety__mem_error_correction` (detection and correction), :need:`stkh_req__storage__safe` (integrity and consistency), :need:`stkh_req__safety__health_management` (alive, deadline and logical supervision), :need:`stkh_req__safety__safe_startup_reset` (detecting and handling).
+        - :need:`stkh_req__safety__flow_monitoring` combines "use" and "or justify"; to be resolved with the rework from REQ_01_01.
+      - same issue as REQ_01_01
     * - REQ_02_04
       - Is the requirement description *feasible* ?
       - If at the time of the inspection the requirement has already some implementation, the answer is yes. This can be checked via traces, but also :need:`gd_req__req_attr_impl` shows this. In case the requirement has no implementation at the time of inspection (i.e. not implemented at least as "proof-of-concept"), a development expert should be invited to the Pull-Request review to explicitly check this item.
       - NO
-      - - several (11/23) requirements are not linked to feature requirements, those are mostly not implemented (i.e. feasible for the platform architecture), could be post-poned or transformed into AoU.
-        - In the scope of this inspection 9 of 19 requirements have no derived feature requirement.
-        - Feasible, as the system provides the mechanism by :need:`aou_req__platform__hardware_safety`: :need:`stkh_req__safety__hw_self_test`, :need:`stkh_req__safety__mem_error_correction`, :need:`stkh_req__safety__memory_protection`, :need:`stkh_req__safety__dma_protection`, :need:`stkh_req__safety__external_supervision`.
+      - - In the scope of this inspection 9 of 19 requirements have no derived feature requirement; those are not implemented and could be postponed or transformed into AoU.
+        - For the 10 requirements with derived feature requirements only the derivation was checked, not the implementation status.
+        - :need:`stkh_req__safety__hw_self_test`, :need:`stkh_req__safety__mem_error_correction`, :need:`stkh_req__safety__memory_protection`, :need:`stkh_req__safety__dma_protection`, :need:`stkh_req__safety__external_supervision` - :need:`aou_req__platform__hardware_safety` makes the system provide the hardware mechanism; that the SW-platform can configure and use it ("support") is not shown, as no feature requirement derives from them. Development expert to confirm feasibility.
         - :need:`stkh_req__safety__e2e_protection` - :need:`feat_req__some_ip_gateway__e2e_plugin_ifc` addresses E2E protection but derives only from :need:`stkh_req__communication__safe`.
         - :need:`stkh_req__safety__flow_monitoring` - realised by logical supervision (:need:`feat_req__lifecycle__hm_logical`), which derives only from :need:`stkh_req__safety__health_management`.
         - :need:`stkh_req__safety__safe_state` - no feature requirement notifies an external supervision mechanism; development expert to confirm feasibility.
@@ -118,6 +124,9 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
       - - :need:`stkh_req__safety__safe_state` - the title "Safe SW-platform state" suggests that the SW-platform enters a safe state; the text only requires notifying an external supervision mechanism.
         - :need:`stkh_req__safety__error_report_timing` is valid from v1.0.0, :need:`stkh_req__safety__error_reporting` only from v2.0.0. Either both apply to v1.0.0, or the timing requirement states that it covers the reporting itself.
         - :need:`aou_req__platform__hardware_safety` lists the invalid :need:`stkh_req__safety__shared_resource_protection` (to be corrected in the AoU inspection).
+        - :need:`stkh_req__safety__flow_monitoring` overlaps with the logical supervision in :need:`stkh_req__safety__health_management`; both require the same mechanism.
+        - :need:`stkh_req__safety__error_report_timing` reports to the "responsible application or supervision mechanism", :need:`stkh_req__safety__error_reporting` to the "affected application"; use one term.
+        - The tag ``safety_mechanism`` is set for :need:`stkh_req__storage__safe`, but not for :need:`stkh_req__configuration__safe`, :need:`stkh_req__communication__safe` and :need:`stkh_req__safety__error_report_timing`.
       - new issue to be created after inspection
     * - REQ_05_01
       - Do the software requirements consider *timing constraints*?
@@ -154,12 +163,13 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
       - Do those requirements cover assumed safety mechanisms needed by the hardware and system?
       - Note that stakeholder requirements covering safety mechanisms come from rationales.
       - YES
-      - - Hardware: :need:`stkh_req__safety__hw_self_test`, :need:`stkh_req__safety__mem_error_correction`, :need:`stkh_req__safety__memory_protection`, :need:`stkh_req__safety__dma_protection`, :need:`stkh_req__safety__external_supervision`, as listed in :need:`aou_req__platform__hardware_safety`.
+      - - Hardware: :need:`stkh_req__safety__hw_self_test`, :need:`stkh_req__safety__safe_startup_reset`, :need:`stkh_req__safety__mem_error_correction`, :need:`stkh_req__safety__memory_protection`, :need:`stkh_req__safety__dma_protection`, :need:`stkh_req__safety__external_supervision`, as listed in :need:`aou_req__platform__hardware_safety`.
         - System: :need:`stkh_req__safety__safe_state`, :need:`stkh_req__safety__error_report_timing`, :need:`stkh_req__safety__e2e_protection`.
         - Interference on shared hardware resources is left to the platform DFA (reason for the invalid :need:`stkh_req__safety__shared_resource_protection`).
+        - The AoUs this assessment relies on (:need:`aou_req__platform__hardware_safety`, :need:`aou_req__platform__veh_time_e2e_integrity`, :need:`aou_req__platform__os_safety_functions`) are not in the scope of this inspection; they have to be covered by the AoU inspection.
       -
 
-Note: If a Review ID is not applicable for your requirement, then state ""n/a" in status and comment accordingly in remarks.
+Note: If a Review ID is not applicable for your requirement, then state "n/a" in the "Passed" column and comment accordingly in remarks.
 
 The following requirements in "valid_inspected" state are in the scope of this inspection:
 
