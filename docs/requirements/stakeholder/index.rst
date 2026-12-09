@@ -955,12 +955,26 @@ Time
    :reqtype: Functional
    :security: NO
    :safety: QM
-   :rationale: Project-specific diagnostics (e.g. a diagnostic job) evaluate the data of each synchronization of the vehicle time base, which only the SW-platform can observe, also to explain a change of its synchronization status.
+   :rationale: Project-specific diagnostics (e.g. a diagnostic job) and an independent validation of the vehicle time (e.g. Safe Vehicle Time) evaluate the data of each synchronization of the vehicle time base, which only the SW-platform can observe, also to explain a change of its synchronization status.
    :status: valid
    :version: 1
    :valid_from: v2.0.0
 
    The SW-platform shall provide to applications the synchronization data of the vehicle time base.
+
+.. stkh_req:: Safe Vehicle Time
+   :id: stkh_req__time__safe_vehicle_time
+   :reqtype: Non-Functional
+   :security: NO
+   :safety: ASIL_B
+   :rationale: Safety-relevant functions time-stamp safety-relevant data with the vehicle time (e.g. for sensor data fusion), so the vehicle time has to meet the ASIL of these data.
+   :status: valid
+   :version: 1
+   :valid_from: v1.0.0
+
+   The SW-platform shall provide to applications the vehicle time with ASIL-B integrity.
+
+   Note: ASIL-B integrity means that a vehicle time that  must not be used for ASIL-B data is indicated as such; it does not mean that the vehicle time is always correct.
 
 .. stkh_req:: Absolute Time
    :id: stkh_req__time__absolute_time_sync
@@ -1002,7 +1016,7 @@ Time
    :id: stkh_req__time__high_res_time
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
+   :safety: QM
    :rationale: Enables applications to perform time-sensitive operations and event scheduling with a high-resolution time reference.
    :status: valid
    :version: 1
@@ -1017,7 +1031,7 @@ Time
    :id: stkh_req__time__steady_time
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
+   :safety: QM
    :rationale: Enables applications to measure elapsed time reliably, unaffected by any time adjustment in the system.
    :status: valid
    :version: 1
