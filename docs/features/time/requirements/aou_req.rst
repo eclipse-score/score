@@ -26,60 +26,6 @@ Time Feature Assumption of Use Requirements
 Assumptions of Use
 ==================
 
-Vehicle Time Integration
-------------------------
-
-.. aou_req:: Vehicle time value integrity
-   :id: aou_req__feature_time__veh_time_integrity
-   :reqtype: Non-Functional
-   :security: NO
-   :safety: ASIL_B
-   :status: valid
-   :version: 1
-
-   The integrity of the vehicle time *value* is not guaranteed by :term:`score::time` alone. If the
-   system using :term:`score::time` has the safety goal to treat the vehicle time as ASIL-B data, the
-   system integrator shall establish end-to-end integrity by suitable measures, e.g.:
-
-   * integrity protection along the time-distribution chain (grand master, intermediate masters,
-     time-aware bridges/switches), and/or
-   * a receiver-side qualification/monitoring mechanism that evaluates the qualifiers provided by
-     :term:`score::time` (see :need:`feat_req__time__vehicle_time_time_pt_qual`) and reacts per the project safety concept.
-
-   Note 1: :term:`score::time` provides the qualifier/detection hooks; the concrete integrity
-   mechanism, its redundancy, the safety reaction and the end-to-end safety argument are
-   project-specific and outside the scope of the :term:`score::time` SEooC.
-
-   Note 2: If this assumption is not fulfilled, the vehicle time value integrity falls back to QM
-   and must be marked accordingly in the project documentation.
-
-.. aou_req:: Vehicle time integrity result reflected in qualifier
-   :id: aou_req__feature_time__veh_time_qual_reflect
-   :reqtype: Non-Functional
-   :security: NO
-   :safety: ASIL_B
-   :status: valid
-   :version: 1
-
-   Where the integrity check for the vehicle time is realized as a :term:`score::time` extension, the
-   system integrator shall ensure its result is reflected in the :term:`time point qualifier`
-   (see :need:`feat_req__time__vehicle_time_time_pt_qual`).
-
-.. aou_req:: Scheduling configuration of score::time
-   :id: aou_req__feature_time__veh_sched_config
-   :reqtype: Non-Functional
-   :security: NO
-   :safety: ASIL_B
-   :status: valid
-   :version: 1
-
-   The system integrator shall configure the scheduling of :term:`score::time` and provide CPU time so that the
-   time synchronization data and the :term:`Vehicle Time status` reach their consumers within the time budget
-   derived from the fault tolerant time interval of the consuming functions.
-
-   Note: the scheduling configuration covers e.g. the priorities, the core assignment and the CPU time budget of the
-   processes of score::time.
-
 .. aou_req:: Vehicle Time gPTP domain configuration
    :id: aou_req__feature_time__veh_domain_config
    :reqtype: Non-Functional
@@ -191,7 +137,7 @@ Vehicle Time Integration
    :id: aou_req__feature_time__veh_timeout_config
    :reqtype: Non-Functional
    :security: NO
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
 
@@ -205,7 +151,7 @@ Vehicle Time Integration
    :id: aou_req__feature_time__veh_start_tmo_config
    :reqtype: Non-Functional
    :security: NO
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
 
@@ -219,7 +165,7 @@ Vehicle Time Integration
    :id: aou_req__feature_time__veh_leap_fut_config
    :reqtype: Non-Functional
    :security: NO
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
 
@@ -233,7 +179,7 @@ Vehicle Time Integration
    :id: aou_req__feature_time__veh_leap_past_config
    :reqtype: Non-Functional
    :security: NO
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
 
@@ -247,7 +193,7 @@ Vehicle Time Integration
    :id: aou_req__feature_time__veh_debounce_config
    :reqtype: Non-Functional
    :security: NO
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
 
@@ -261,7 +207,7 @@ Vehicle Time Integration
    :id: aou_req__feature_time__veh_heal_count_config
    :reqtype: Non-Functional
    :security: NO
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
 
@@ -276,7 +222,7 @@ Vehicle Time Integration
    :id: aou_req__feature_time__veh_leap_tmo_config
    :reqtype: Non-Functional
    :security: NO
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
 
@@ -290,16 +236,14 @@ Vehicle Time Integration
 Vehicle Time Usage
 ------------------
 
-A Vehicle Time :term:`Snapshot` carries two independent pieces of information about its :term:`TimePoint`:
-the :term:`Vehicle Time status` tells whether the TimePoint is meaningful, and the :term:`time point qualifier`
-tells whether the TimePoint may be treated as ASIL-B data. The following assumptions describe how the user
-combines both.
+A Vehicle Time :term:`Snapshot` carries the :term:`Vehicle Time status`, which tells whether its :term:`TimePoint`
+is meaningful. The following assumptions describe how the user evaluates it.
 
 .. aou_req:: Elapsed time measurement
    :id: aou_req__feature_time__elapsed_time_clock
    :reqtype: Non-Functional
    :security: NO
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
 
@@ -311,23 +255,12 @@ combines both.
    :id: aou_req__feature_time__veh_status_eval
    :reqtype: Non-Functional
    :security: NO
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
 
    The user shall use a :term:`TimePoint` only if the :term:`Vehicle Time status` of the same :term:`Snapshot`
    fulfils the requirements of the user's use case.
-
-.. aou_req:: Vehicle Time time point qualifier evaluation
-   :id: aou_req__feature_time__veh_tpq_eval
-   :reqtype: Non-Functional
-   :security: NO
-   :safety: ASIL_B
-   :status: valid
-   :version: 1
-
-   The user shall treat a :term:`TimePoint` as ASIL-B data only if the :term:`time point qualifier` of the same
-   :term:`Snapshot` indicates ASIL-B data.
 
 Absolute Time Integration
 -------------------------

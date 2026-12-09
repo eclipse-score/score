@@ -168,9 +168,7 @@ Time Quality and Status
       The status concept attached to a :term:`Vehicle Time` :term:`Snapshot`. It indicates
       the reliability of the time value — for example whether it is synchronized, whether a
       timeout occurred, and whether the time leaped to the future or the past — together with
-      a rate-deviation measurement. It also carries the :term:`Time point qualifier`. Together they
-      let a caller decide both whether the time value is reliable and whether it may be treated as
-      ASIL-B data.
+      a rate-deviation measurement. It lets a caller decide whether the time value is reliable.
 
     Accuracy qualifier
       An indication of how accurate a :term:`TimePoint` is, i.e. how close it is to the
@@ -180,17 +178,6 @@ Time Quality and Status
     Security qualifier
       An indication of the security level of a :term:`TimePoint`, i.e. whether it may be
       treated as trustworthy data or not.
-
-    Time point qualifier
-      An indication of the integrity level of a :term:`TimePoint`, i.e. whether it may be
-      treated as ASIL-B data or only as QM data.
-
-    Safe Vehicle Time
-      Property of the :term:`Vehicle Time` provided with ASIL-B integrity: a Vehicle Time that has not
-      been synchronized, has timed out or has leaped is indicated as such in the :term:`Vehicle Time status`
-      within a bounded time, and a :term:`TimePoint` is indicated as ASIL-B data by the
-      :term:`time point qualifier` only after an integrity check has confirmed it. Safe does not mean that
-      the Vehicle Time is always correct.
 
     Absolute Time status
       The status concept attached to an :term:`Absolute Time` :term:`Snapshot`. It indicates the :term:`accuracy qualifier` and

@@ -135,7 +135,7 @@ Logical Interface
    :safety: ASIL_B
    :status: valid
    :version: 1
-   :fulfils: feat_req__time__vehicle_time_time_api[version==2], feat_req__time__vehicle_time_time_pt_qual[version==2], feat_req__time__vehicle_time_ctrl_flow[version==2], feat_req__time__veh_status_sync[version==1], feat_req__time__veh_status_timeout[version==1], feat_req__time__veh_status_leap_fut[version==1], feat_req__time__veh_status_leap_past[version==1], feat_req__time__veh_snapshot_cons[version==1], feat_req__time__veh_tpq_default[version==1]
+   :fulfils: feat_req__time__vehicle_time_time_api[version==2], feat_req__time__vehicle_time_ctrl_flow[version==2], feat_req__time__veh_status_sync[version==1], feat_req__time__veh_status_timeout[version==1], feat_req__time__veh_status_leap_fut[version==1], feat_req__time__veh_status_leap_past[version==1], feat_req__time__veh_snapshot_cons[version==1]
 
    .. needarch::
       :scale: 50
@@ -284,7 +284,7 @@ Logical Interface
    :id: logic_arc_int__time__absolute_clock
    :included_by: feat__time
    :security: YES
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
    :fulfils: feat_req__time__abs_base_api[version==2], feat_req__time__abs_acc_qual[version==2], feat_req__time__abs_sec_qual[version==2], feat_req__time__abs_ctrl_flow[version==1], feat_req__time__abs_delay_comp[version==1], feat_req__time__abs_advance[version==1], feat_req__time__abs_acc_from_sample[version==1], feat_req__time__abs_sec_from_sample[version==1]
@@ -298,7 +298,7 @@ Logical Interface
 .. logic_arc_int_op:: now
    :id: logic_arc_int_op__time__absolute_now
    :security: YES
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
    :included_by: logic_arc_int__time__absolute_clock
@@ -319,7 +319,7 @@ part of the application-facing :term:`Snapshot`.
    :id: logic_arc_int__time__absolute_sample_input
    :included_by: feat__time
    :security: YES
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
    :fulfils: feat_req__time__abs_sync[version==2]
@@ -333,7 +333,7 @@ part of the application-facing :term:`Snapshot`.
 .. logic_arc_int_op:: Receive Absolute Time sample
    :id: logic_arc_int_op__time__abs_sample_receive
    :security: YES
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
    :included_by: logic_arc_int__time__absolute_sample_input

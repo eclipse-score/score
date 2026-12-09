@@ -143,24 +143,6 @@ the :term:`TimePoint` in security-sensitive operations.
 Safety Impact
 =============
 
-The Time feature separates the ASIL of the *clock interface* (a safety element that must not
-interfere with the ASIL_B components calling it) from the *integrity of the time value* it
-delivers:
-
-* **Clock interfaces — ASIL_B.** The :term:`Vehicle Clock`, :term:`Local Clock` and
-  :term:`Absolute Clock` are developed as ASIL_B elements: access is free from interference for
-  the consuming components. For the Local Clock and Absolute Clock this relies on the platform/OS
-  assumptions of use (see :need:`aou_req__platform__os_safety_functions`).
-* **Time-value integrity — per domain.**
-
-  * :term:`Vehicle Time` — **ASIL_B**. Its :term:`Snapshot` carries a :term:`Time point qualifier`
-    distinguishing ASIL-B data from QM data; the ASIL-B value integrity is achieved only if
-    :need:`aou_req__feature_time__veh_time_integrity` is fulfilled.
-  * :term:`Local Clock` bases (steady, monotonic, high-resolution) — **ASIL_B**. They expose no
-    runtime qualifier; the ASIL-B value integrity is achieved only if
-    :need:`aou_req__platform__os_safety_functions` is fulfilled.
-  * :term:`Absolute Time` — **QM** value. It is externally sourced and cannot be raised above QM;
-    its :term:`accuracy qualifier` and :term:`security qualifier` are QM runtime signals.
 
 Terms and Definitions
 =====================

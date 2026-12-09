@@ -388,8 +388,8 @@ Vehicle Time Status
    :id: feat_req__time__veh_status_init
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_status[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -402,8 +402,8 @@ Vehicle Time Status
    :id: feat_req__time__veh_status_sync
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -420,8 +420,8 @@ Vehicle Time Status
    :id: feat_req__time__veh_status_timeout
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -435,8 +435,8 @@ Vehicle Time Status
    :id: feat_req__time__veh_startup_timeout
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_status[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -453,8 +453,8 @@ Vehicle Time Status
    :id: feat_req__time__veh_timeout_heal
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -467,8 +467,8 @@ Vehicle Time Status
    :id: feat_req__time__veh_status_leap_fut
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -484,8 +484,8 @@ Vehicle Time Status
    :id: feat_req__time__veh_status_leap_past
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -501,8 +501,8 @@ Vehicle Time Status
    :id: feat_req__time__veh_leap_debounce
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -517,8 +517,8 @@ Vehicle Time Status
    :id: feat_req__time__veh_leap_after_timeout
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -533,8 +533,8 @@ Vehicle Time Status
    :id: feat_req__time__veh_leap_heal
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -552,8 +552,8 @@ Vehicle Time Status
    :id: feat_req__time__veh_leap_past_heal
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -571,8 +571,8 @@ Vehicle Time Status
    :id: feat_req__time__veh_rate_dev
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_status[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -585,8 +585,8 @@ Vehicle Time Status
    :id: feat_req__time__veh_rate_dev_init
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_status[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -599,8 +599,8 @@ Vehicle Time Status
    :id: feat_req__time__veh_status_notify
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_status[version==1], stkh_req__dependability__automotive_safety[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_status[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -628,16 +628,12 @@ Vehicle Time Access
 
    The :term:`score::time` feature shall provide an API to access the :term:`Vehicle Time`.
 
-   Note: ASIL_B applies to the API, so that ASIL-B applications can use it; whether the delivered
-   :term:`TimePoint` is ASIL-B or QM data is indicated by the :term:`time point qualifier`
-   (see :need:`feat_req__time__vehicle_time_time_pt_qual`).
-
 .. feat_req:: Vehicle Time value range
    :id: feat_req__time__veh_tp_format
    :reqtype: Interface
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__dependability__automotive_safety[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -654,8 +650,8 @@ Vehicle Time Access
    :id: feat_req__time__veh_snapshot_cons
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__safe_vehicle_time[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -684,75 +680,18 @@ Vehicle Time Access
 
    *Use case:* frequent access to the current synchronized time and its metadata by multiple clients within one ECU.
 
-Safe Vehicle Time
------------------
-
-.. feat_req:: Vehicle Time base time point qualifier
-   :id: feat_req__time__vehicle_time_time_pt_qual
-   :reqtype: Functional
-   :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_status[version==1], stkh_req__time__safe_vehicle_time[version==1]
-   :satisfied_by: feat__time[version==1]
-   :status: valid
-   :version: 2
-   :valid_from: v1.0.0
-
-   The :term:`score::time` feature shall indicate in the :term:`Vehicle Time status`, with the :term:`time point qualifier`,
-   whether the :term:`TimePoint` of the same :term:`Snapshot` may be treated as ASIL-B data or only as QM data.
-
-   Note: the qualifier indicates QM data unless an integrity check has confirmed the TimePoint
-   (see :need:`feat_req__time__veh_tpq_default`).
-   This verdict comes from the integrity check established for the vehicle time
-   (see :need:`aou_req__feature_time__veh_time_integrity`).
-   If that integrity check is integrated into :term:`score::time`, its verdict is delivered through this qualifier
-   (see :need:`feat_req__time__veh_integrity_verdict` and :need:`aou_req__feature_time__veh_time_qual_reflect`).
-
-.. feat_req:: Vehicle Time time point qualifier default
-   :id: feat_req__time__veh_tpq_default
-   :reqtype: Functional
-   :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__safe_vehicle_time[version==1]
-   :satisfied_by: feat__time[version==1]
-   :status: valid
-   :version: 1
-   :valid_from: v1.0.0
-
-   The :term:`score::time` feature shall report the :term:`time point qualifier` as QM unless an integrity check has
-   confirmed the :term:`TimePoint` as ASIL-B data.
-
-.. feat_req:: Integration of a Vehicle Time integrity check
-   :id: feat_req__time__veh_integrity_verdict
-   :reqtype: Functional
-   :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__safe_vehicle_time[version==1]
-   :satisfied_by: feat__time[version==1]
-   :status: valid
-   :version: 1
-   :valid_from: v1.0.0
-
-   The :term:`score::time` feature shall reflect the verdict of an integrated :term:`Vehicle Time` integrity check
-   in the :term:`time point qualifier` of every :term:`Snapshot` delivered after the verdict.
-
-   Note: the integrity check can be integrated e.g. as an additional validation stage of the feature. If the check
-   runs outside :term:`score::time`, the time point qualifier stays QM (see :need:`feat_req__time__veh_tpq_default`)
-   and the check informs its users itself.
-
 Time Synchronization Data
 -------------------------
 
 The following requirements provide the information that project-specific diagnostics (e.g. diagnostic jobs and
-trouble codes) and an independent validation of the :term:`Vehicle Time` (e.g. Safe Car Time, integrated as a
-validation stage or running on top of the :term:`score::time` API) need.
+trouble codes) need.
 
 .. feat_req:: Time synchronization data
    :id: feat_req__time__veh_sync_data
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__safe_vehicle_time[version==1], stkh_req__time__vehicle_time_sync_data[version==1], stkh_req__time__vehicle_time_status[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_sync_data[version==1], stkh_req__time__vehicle_time_status[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -779,8 +718,8 @@ validation stage or running on top of the :term:`score::time` API) need.
    :id: feat_req__time__veh_pdelay_data
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__safe_vehicle_time[version==1], stkh_req__time__vehicle_time_sync_data[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_sync_data[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -804,8 +743,8 @@ validation stage or running on top of the :term:`score::time` API) need.
    :id: feat_req__time__veh_data_notify
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__dependability__automotive_safety[version==1], stkh_req__time__vehicle_time_sync_data[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_sync_data[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -819,8 +758,8 @@ validation stage or running on top of the :term:`score::time` API) need.
    :id: feat_req__time__veh_pdelay_notify
    :reqtype: Functional
    :security: NO
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__dependability__automotive_safety[version==1], stkh_req__time__vehicle_time_sync_data[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2], stkh_req__time__vehicle_time_sync_data[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
@@ -1085,8 +1024,8 @@ Absolute Time Access
    :id: feat_req__time__abs_base_api
    :reqtype: Functional
    :security: YES
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__dependability__automotive_safety[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__absolute_time_sync[version==2]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 2
@@ -1101,8 +1040,8 @@ Absolute Time Access
    :id: feat_req__time__abs_ctrl_flow
    :reqtype: Non-Functional
    :security: YES
-   :safety: ASIL_B
-   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__dependability__automotive_safety[version==1]
+   :safety: QM
+   :derived_from: stkh_req__time__absolute_time_sync[version==2]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
