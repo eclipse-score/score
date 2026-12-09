@@ -473,11 +473,16 @@ Consequences
 * Every Public interface will be used by consumers as such. Module owners treat changes to Public
   targets as potentially breaking and keep the list of Public targets stable, for example with a visibility
   guard (see the golden list of ``score_communication``).
-* reference_integration creates the release artefacts of all Integration-accessible interfaces
-  (I-9b, I-10, I-11, and I-9a where kept Integration-accessible), partly through the tooling of
-  :need:`dec_rec__int__scope_reference_integration`.
-  Development tools (I-12) are not rerun. Issues in these interfaces are found first in
-  reference_integration.
+* Quality artefacts, in particular tests, cannot be invoked by a downstream consumer through regular
+  module → module consumption (``bazel_dep``). Their targets are not Public, and their dev dependencies
+  do not resolve in the consumer's context. This also applies to integrators of a subset of modules.
+  The only way to run them is the module-context tooling of
+  :need:`dec_rec__int__scope_reference_integration` (DR-008-int), which builds the module in its own
+  context with its dev dependencies. Consumers that need to gate on module tests must use this tooling.
+  reference_integration is the intended pattern to qualify a set of modules: it creates the release
+  artefacts of all Integration-accessible interfaces (I-9b, I-10, I-11, and I-9a where kept
+  Integration-accessible), partly through this tooling. Development tools (I-12) are not rerun. Issues in
+  these interfaces are found first in reference_integration.
 * reference_integration defines the tool versions used for release validation and propagates applicable
   version constraints into module-context builds. The tooling can skip the propagation for individual
   tools, so modules keep their own version where it deviates, for example during the rollout of a
