@@ -28,10 +28,8 @@ Platform DFA (Dependent Failure Analysis)
 .. note:: The platform DFA is only performed once at platform level to analyse the dependencies between the features of the platform.
           The results shall be used as an input for the safety analysis so that general safety mechanisms are only defined once and not in every single safety analysis.
 
-.. note:: Use the content of the document to describe e.g. why a fault model is not applicable for the diagram.
 
-
-The DFA for the platform is performed based on :need:`doc__platform_architecture`.
+The DFA for the platform is performed based on `Platform Architecture (of v1.0) <https://eclipse-score.github.io/score/v0.7.9/architecture/index.html>`_.
 To show evidence that all failure initiators are considered, the applicability has to be filled out in the
 following tables. For all applicable failure initiators, the DFA has to be performed.
 
@@ -55,7 +53,7 @@ Shared resources
   * - SR_01_01
     - Reused software modules
     - no
-    - There is no feature in S-CORE platform which is the safety mechanism for another feature. So eventual reuse would not be a problem.
+    - :need:`plat_saf_dfa__safety__reuse`
   * - SR_01_02
     - Libraries
     - yes
@@ -75,7 +73,7 @@ Shared resources
   * - SR_01_07
     - Configuration data
     - no
-    - S-CORE featues do not share configuration data
+    - S-CORE features do not share configuration data apart from what is already covered in SR_01_02
   * - SR_01_09
     - Execution time
     - yes
@@ -118,11 +116,11 @@ Receiving function is affected by information that is false, lost, sent multiple
   * - CO_01_05
     - Asymmetric information sent from a sender to multiple receivers, so that not all defined receivers have the same information
     - no
-    - This should be covered on feature and component level.
+    - There is no sending of information from a sender to multiple receivers between S-CORE features. Baselibs are used by multiple features but do not establish commuication. Communication feature need to cover this in own DFA.
   * - CO_01_06
     - Information from a sender received by only a subset of the receivers
     - no
-    - This should be covered on feature and component level.
+    - There is no sending of information from a sender to multiple receivers between S-CORE features. Baselibs are used by multiple features but do not establish commuication. Communication feature need to cover this in own DFA.
   * - CO_01_07
     - Blocking access to a communication channel
     - no
@@ -144,7 +142,7 @@ Same information input used by multiple functions.
   * - SI_01_02
     - Configuration data
     - no
-    - S-CORE featues do not share configuration data
+    - S-CORE features do not share configuration data apart from what is already covered in SR_01_02
   * - SI_01_03
     - Constants, or variables, being global to the two software functions
     - no
@@ -174,7 +172,7 @@ Unintended impacts to function due to various failures.
   * - UI_01_01
     - Memory miss-allocation and leaks
     - yes
-    - :need:`plat_saf_dfa__safety__memory_overwrites`
+    - :need:`plat_saf_dfa__safety__memory_overwrites`, memory leaks should be avoided by static code analysis (also on QM code)
   * - UI_01_02
     - Read/Write access to memory allocated to another software element
     - yes
@@ -206,7 +204,7 @@ Unintended impacts to function due to various failures.
   * - UI_01_09
     - Incorrect synchronization between software elements
     - no
-    - This is not a platform level analysis item, should be covered on feature/component level. Do not see synchronization need between features.
+    - No synchronization need between features observed.
   * - UI_01_10
     - CPU time depletion
     - yes
@@ -262,33 +260,35 @@ For all identified applicable failure initiators, the DFA is performed in the fo
 
 
 .. plat_saf_dfa:: Memory overflow by exceptions
-   :violates: feat_arc_sta__all__platform
+   :violates: feat__baselibs[version==1],feat__time[version==1],feat__config_mgmt[version==1],feat__persistency[version==1],feat__lifecycle[version==1],feat__com_communication[version==1],feat__log_and_trace[version==1]
    :id: plat_saf_dfa__safety__exception_memory
    :failure_id: UI_01_11
    :failure_effect: allocating memory for exception handling may exceed memory limits and cause unspecified effects also to safety relevant functions
    :safety_relevant: yes
    :mitigated_by: aou_req__platform__no_exceptions[version==1]
-   :sufficient: yes
-   :status: valid
+   :mitigation_issue: https://github.com/eclipse-score/score/issues/3568
+   :sufficient: no
+   :status: draft
    :version: 1
 
-   As exceptions are not allowed, the error should not happen.
+   Exception handling is discouraged for the appications. Maybe AoU needs sharpening (no exceptions shall be USED). Platform components exceptions shall lead directly to an abort which does not require extra memory.
 
 .. plat_saf_dfa:: Dynamic Memory overflow
-   :violates: feat_arc_sta__all__platform
+   :violates: feat__baselibs[version==1],feat__time[version==1],feat__config_mgmt[version==1],feat__persistency[version==1],feat__lifecycle[version==1],feat__com_communication[version==1],feat__log_and_trace[version==1]
    :id: plat_saf_dfa__safety__dyn_memory
    :failure_id: UI_01_11
    :failure_effect: allocating dynamic memory may exceed memory limits and cause unspecified effects also to safety relevant functions
    :safety_relevant: yes
    :mitigated_by: aou_req__platform__no_heap_alloc_after_init[version==1]
-   :sufficient: yes
-   :status: valid
+   :mitigation_issue: https://github.com/eclipse-score/score/issues/3568
+   :sufficient: no
+   :status: draft
    :version: 1
 
    As dynamic memory allocation is not allowed after initialization (which is expected to happen before safety functions are started), the error should not happen.
 
 .. plat_saf_dfa:: Wrong data in function call
-   :violates: feat_arc_sta__all__platform
+   :violates: feat__baselibs[version==1],feat__time[version==1],feat__config_mgmt[version==1],feat__persistency[version==1],feat__lifecycle[version==1],feat__com_communication[version==1],feat__log_and_trace[version==1]
    :id: plat_saf_dfa__safety__wrong_data
    :failure_id: CO_01_01
    :failure_effect: using wrong or stale data returned may impact the using application's safety function
@@ -298,14 +298,14 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    :status: valid
    :version: 1
 
-   As the S-CORE platform SW always returns a success/failed status (if successful/failed), applications can avoid using stale or wrong data.
+   As the S-CORE platform SW always returns a failed status (if failed), applications can avoid using stale or wrong data.
    A check of the ASIL level of the used libraries of any platform SW and application SW should avoid using "QM" data.
 
 .. plat_saf_dfa:: execution timing
-   :violates: feat_arc_sta__all__platform
+   :violates: feat__baselibs[version==1],feat__time[version==1],feat__config_mgmt[version==1],feat__persistency[version==1],feat__lifecycle[version==1],feat__com_communication[version==1],feat__log_and_trace[version==1]
    :id: plat_saf_dfa__safety__execution_timing
    :failure_id: UI_01_10,SR_01_09,UI_01_04,UI_01_05,UI_01_06
-   :failure_effect: any QM component could use up CPU time or cause dead/livelocks and thus delay or block safety applications
+   :failure_effect: any component (as an own process or as a library) could use up CPU time or cause dead/livelocks and thus delay or block safety applications
    :safety_relevant: yes
    :mitigated_by: aou_req__platform__flow_monitoring[version==1], stkh_req__safety__flow_monitoring[version==1], aou_req__platform__external_health_management[version==1], stkh_req__safety__health_management[version==1], stkh_req__safety__safe_state[version==1]
    :sufficient: yes
@@ -316,7 +316,7 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    If even the alive monitoring is blocked from execution, an external monitor should detect this.
 
 .. plat_saf_dfa:: execution flow
-   :violates: feat_arc_sta__all__platform
+   :violates: feat__baselibs[version==1],feat__time[version==1],feat__config_mgmt[version==1],feat__persistency[version==1],feat__lifecycle[version==1],feat__com_communication[version==1],feat__log_and_trace[version==1]
    :id: plat_saf_dfa__safety__execution_flow
    :failure_id: UI_01_07,UI_01_08
    :failure_effect: if safety applications have requirements on execution sequence or timing, these could be violated by misallocation of execution time (too little time budget, wrong sequence)
@@ -329,7 +329,7 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    Deadline and logical monitoring detect the execution flow errors.
 
 .. plat_saf_dfa:: memory overwrites
-   :violates: feat_arc_sta__all__platform
+   :violates: feat__baselibs[version==1],feat__time[version==1],feat__config_mgmt[version==1],feat__persistency[version==1],feat__lifecycle[version==1],feat__com_communication[version==1],feat__log_and_trace[version==1]
    :id: plat_saf_dfa__safety__memory_overwrites
    :failure_id: UI_01_01,UI_01_02,SR_01_10
    :failure_effect: if the memory of a safety application is overwritten by another application this will cause unspecified effects also to safety relevant functions
@@ -343,7 +343,7 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    having the same quality (ASIL level) as the using applications.
 
 .. plat_saf_dfa:: OS failures
-   :violates: feat_arc_sta__all__platform
+   :violates: feat__baselibs[version==1],feat__time[version==1],feat__config_mgmt[version==1],feat__persistency[version==1],feat__lifecycle[version==1],feat__com_communication[version==1],feat__log_and_trace[version==1]
    :id: plat_saf_dfa__safety__os_failures
    :failure_id: SR_01_05
    :failure_effect: OS failures may lead to unspecified reactions of the safety functions
@@ -356,28 +356,30 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    Operating system functions may be a common cause for decomposed safety functions. The current safety concept does not expect diverse OS but the relevant OS functions are required in ASIL quality and OS AoU to be followed.
 
 .. plat_saf_dfa:: shared libraries
-   :violates: feat_arc_sta__all__platform
+   :violates: feat__baselibs[version==1],feat__time[version==1],feat__config_mgmt[version==1],feat__persistency[version==1],feat__lifecycle[version==1],feat__com_communication[version==1],feat__log_and_trace[version==1]
    :id: plat_saf_dfa__safety__shared_lib
    :failure_id: SR_01_02
    :failure_effect: Libraries failures may lead to unspecified reactions of the safety functions
    :safety_relevant: yes
-   :mitigated_by: aou_req__platform__safety_integration[version==1],aou_req__platform__safety_matching[version==1],stkh_req__configuration__safe[version==1],stkh_req__common__base_libraries[version==1]
-   :sufficient: yes
-   :status: valid
+   :mitigated_by: aou_req__platform__safety_integration[version==1],aou_req__platform__safety_matching[version==1],stkh_req__configuration__safe[version==1],stkh_req__common__base_libraries[version==1],aou_req__platform__no_mixed_asil[version==1],stkh_req__safety__asil_consistency_process[version==1]
+   :sufficient: no
+   :status: draft
    :version: 1
 
    Main libraries used by all S-CORE features for safety functions, apart from the OS provided ones, are Baselibs and Configuration.
-   User has to make sure he integrates only libraries of sufficient ASIL and follows their AoU.
+   User has to make sure he integrates only libraries of sufficient ASIL, matches theeir functionality to his expectations and follows their AoU.
 
-   Note: :need:`stkh_req__common__base_libraries` is QM because only a selection of Baselibs Components are ASIL_B, user has to check.
+   Note: :need:`stkh_req__common__base_libraries` is QM because only a selection of Baselibs Components are ASIL_B, user has to check this as described in `Baselibs Safety Manual <https://eclipse-score.github.io/baselibs/main/module/manuals/safety_manual.html>`_.
+
+   Note2: Sufficient is "no" because the linked :need:`stkh_req__safety__asil_consistency_process` is only valid from v2.0
 
 .. plat_saf_dfa:: service stack failures
-   :violates: feat_arc_sta__all__platform
+   :violates: feat__baselibs[version==1],feat__time[version==1],feat__config_mgmt[version==1],feat__persistency[version==1],feat__lifecycle[version==1],feat__com_communication[version==1],feat__log_and_trace[version==1]
    :id: plat_saf_dfa__safety__stack_failure
-   :failure_id: SR_01_02
+   :failure_id: SR_01_06
    :failure_effect: Stack failures may lead to unspecified reactions of the safety functions
    :safety_relevant: yes
-   :mitigated_by: stkh_req__safety__e2e_protection[version==1],stkh_req__storage__key_value_store[version==1]
+   :mitigated_by: stkh_req__safety__e2e_protection[version==1],stkh_req__storage__safe[version==1],stkh_req__time__high_res_clock_api[version==1],stkh_req__time__monotonic_clock_api[version==1]
    :sufficient: yes
    :status: valid
    :version: 1
@@ -386,20 +388,21 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    Ethernet communication (potentially ASIL), diagnostics (QM), crypto (QM), time (potentially ASIL), persistency (potentially ASIL)
 
 .. plat_saf_dfa:: stack over underflow
-   :violates: feat_arc_sta__all__platform
+   :violates: feat__baselibs[version==1],feat__time[version==1],feat__config_mgmt[version==1],feat__persistency[version==1],feat__lifecycle[version==1],feat__com_communication[version==1],feat__log_and_trace[version==1]
    :id: plat_saf_dfa__safety__over_underflow
-   :failure_id: SR_01_03
+   :failure_id: UI_01_03
    :failure_effect: Stack overflow or underflow may lead to unspecified reactions of the safety functions
    :safety_relevant: yes
+   :mitigated_by: aou_req__platform__hardware_safety[version==1], stkh_req__safety__memory_protection[version==1],aou_req__platform__os_safety_functions[version==1]
    :mitigation_issue: https://github.com/eclipse-score/score/issues/2655
    :sufficient: no
-   :status: invalid
+   :status: draft
    :version: 1
 
-   Stack over/underflow should be avoided or detected by a safety mechanism. ToDo: require this safety mechanism.
+   Stack over/underflow should be avoided or detected by a safety mechanism. ToDo: require this stack specific safety mechanism, which could be based on memory protection.
 
 .. plat_saf_dfa:: HW errors
-   :violates: feat_arc_sta__all__platform
+   :violates: feat__baselibs[version==1],feat__time[version==1],feat__config_mgmt[version==1],feat__persistency[version==1],feat__lifecycle[version==1],feat__com_communication[version==1],feat__log_and_trace[version==1]
    :id: plat_saf_dfa__safety__hw_errors
    :failure_id: UI_01_12
    :failure_effect: HW errors may corrupt entire SW platform including the safety functions
@@ -412,7 +415,7 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    S-CORE requires a HW safety concept for the HW it is used on.
 
 .. plat_saf_dfa:: Communication errors
-   :violates: feat_arc_sta__all__platform
+   :violates: feat__baselibs[version==1],feat__time[version==1],feat__config_mgmt[version==1],feat__persistency[version==1],feat__lifecycle[version==1],feat__com_communication[version==1],feat__log_and_trace[version==1]
    :id: plat_saf_dfa__safety__communication_errors
    :failure_id: CO_01_02,CO_01_03,CO_01_04
    :failure_effect: Communication errors may invalidate any action by safety functions
@@ -420,16 +423,21 @@ For all identified applicable failure initiators, the DFA is performed in the fo
    :mitigated_by: stkh_req__safety__e2e_protection[version==1]
    :mitigation_issue: https://github.com/eclipse-score/score/issues/2655
    :sufficient: no
-   :status: valid
+   :status: draft
    :version: 1
 
    For the IPC communication the feature's safety analysis covers the error modes, for Some/IP this is covered by an End-to-End protection mechanism. ToDo: Need to make sure all error modes are covered.
 
-.. feat_arc_sta:: Platform Static View
-   :id: feat_arc_sta__all__platform
-   :security: YES
-   :safety: ASIL_B
-   :status: invalid
+.. plat_saf_dfa:: Reuse of Components
+   :violates: feat__baselibs[version==1],feat__time[version==1],feat__config_mgmt[version==1],feat__persistency[version==1],feat__lifecycle[version==1],feat__com_communication[version==1],feat__log_and_trace[version==1]
+   :id: plat_saf_dfa__safety__reuse
+   :failure_id: SR_01_01
+   :failure_effect: Same components used may fail a feature and its monitoring feature at the same time
+   :safety_relevant: yes
+   :mitigated_by: stkh_req__safety__asil_b_support[version==1]
+   :sufficient: yes
+   :status: valid
    :version: 1
-   :includes: logic_arc_int__baselibs__json[version==1]
-   :belongs_to: feat__baselibs[version==1]
+
+   There is no feature in S-CORE platform which is the safety mechanism for another feature. This includes the health monitoring provided by lifecycle feature. Eventual reuse/sharing is not a problem. Needs to be re-checked for every addition of a new feature.
+   Linked this to :need:`stkh_req__safety__asil_b_support` to also address the foreseen mitigation.
