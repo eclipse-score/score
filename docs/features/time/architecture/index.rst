@@ -250,7 +250,7 @@ Logical Interface
    :safety: ASIL_B
    :status: valid
    :version: 1
-   :fulfils: feat_req__time__high_res_clock_api[version==2], feat_req__time__monotonic_clock_api[version==2], feat_req__time__sys_clock_disable[version==1], feat_req__time__sys_clock_set[version==1], feat_req__time__sys_clock_min_acc[version==1], feat_req__time__sys_clock_min_sec[version==1]
+   :fulfils: feat_req__time__high_res_clock_api[version==2], feat_req__time__monotonic_clock_api[version==2], feat_req__time__sys_clock_set[version==1], feat_req__time__sys_clock_set_startup[version==1]
 
    .. needarch::
       :scale: 50

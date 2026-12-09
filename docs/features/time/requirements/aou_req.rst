@@ -168,11 +168,11 @@ Vehicle Time Integration
    :version: 1
 
    The system integrator shall configure whether the ``asCapable`` evaluation of the gPTP slave port is enabled
-   according to the project-specific requirements (see :need:`feat_req__time__veh_sync_no_pdelay`).
+   according to the project-specific requirements (see :need:`feat_req__time__veh_ascapable_config`).
 
    Note: the ``asCapable`` evaluation is enabled by default.
 
-.. aou_req:: Rate deviation compensation configuration
+.. aou_req:: Rate correction configuration
    :id: aou_req__feature_time__veh_rate_comp_config
    :reqtype: Non-Functional
    :security: NO
@@ -180,11 +180,11 @@ Vehicle Time Integration
    :status: valid
    :version: 1
 
-   The system integrator shall configure rate deviation compensation according to the project-specific requirements
+   The system integrator shall configure rate correction according to the project-specific requirements
    (see :need:`feat_req__time__veh_rate_comp`).
 
-   Note: rate deviation compensation is enabled by default. The system integrator shall disable it only when the
-   project-specific synchronization precision is met without rate deviation compensation
+   Note: rate correction is enabled by default. The system integrator shall disable it only when the
+   project-specific synchronization precision is met without rate correction
    (see :need:`feat_req__time__vehicle_time_sync_prec`).
 
 .. aou_req:: Vehicle Time synchronization timeout configuration
@@ -435,7 +435,7 @@ Absolute Time Integration
 
    When System Clock synchronization is enabled, the system integrator shall configure the maximum inaccuracy of
    the Absolute Time for setting the System Clock according to the project-specific requirements
-   (see :need:`feat_req__time__sys_clock_min_acc`).
+   (see :need:`feat_req__time__sys_clock_set`).
 
 .. aou_req:: System Clock minimum security level configuration
    :id: aou_req__feature_time__sys_min_sec_config
@@ -447,4 +447,4 @@ Absolute Time Integration
 
    When System Clock synchronization is enabled, the system integrator shall configure the minimum security level
    of the Absolute Time for setting the System Clock according to the project-specific requirements
-   (see :need:`feat_req__time__sys_clock_min_sec`).
+   (see :need:`feat_req__time__sys_clock_set`).

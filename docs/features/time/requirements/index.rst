@@ -145,7 +145,7 @@ Deviations
    exchange (Figure 11-9).
 
 .. feat_req:: Configurable asCapable evaluation
-   :id: feat_req__time__veh_sync_no_pdelay
+   :id: feat_req__time__veh_ascapable_config
    :reqtype: Functional
    :security: NO
    :safety: QM
@@ -153,17 +153,30 @@ Deviations
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
-   :valid_from: v1.0.0
+   :valid_from: v2.0.0
 
-   By default, the :term:`score::time` feature shall evaluate ``asCapable`` of its :term:`gPTP` slave port according
-   to IEEE 802.1AS-2011. The feature shall allow the ``asCapable`` evaluation to be disabled by configuration. While
-   the ``asCapable`` evaluation is disabled, the feature shall process received time synchronization information
-   independent of ``asCapable`` and shall not indicate the :term:`Vehicle Time` as synchronized while no valid peer
-   delay is available.
+   The :term:`score::time` feature shall allow the ``asCapable`` evaluation of its :term:`gPTP` slave port to be
+   disabled by configuration.
+
+   Note: deviation from IEEE 802.1AS-2011, which always evaluates ``asCapable``. By default, the evaluation is
+   enabled and follows IEEE 802.1AS-2011.
+
+.. feat_req:: Time synchronization without asCapable evaluation
+   :id: feat_req__time__veh_ascapable_disabled
+   :reqtype: Functional
+   :security: NO
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2]
+   :satisfied_by: feat__time[version==1]
+   :status: valid
+   :version: 1
+   :valid_from: v2.0.0
+
+   While the ``asCapable`` evaluation is disabled, the :term:`score::time` feature shall use received time
+   synchronization information independent of ``asCapable``.
 
    Note: deviation from IEEE 802.1AS-2011, which does not use received time synchronization information while
-   ``asCapable`` is ``FALSE`` (Clause 10.2.4.1). After a restart, a valid peer delay may be restored from the previous
-   lifecycle (see :need:`feat_req__time__veh_pdelay_persist`).
+   ``asCapable`` is ``FALSE`` (Clause 10.2.4.1).
 
 Synchronization Behavior
 ^^^^^^^^^^^^^^^^^^^^^^^^
@@ -210,7 +223,21 @@ Synchronization Behavior
    The :term:`score::time` feature shall not use a peer delay measurement whose calculated value exceeds a configured
    discard threshold.
 
-.. feat_req:: Rate deviation compensation
+.. feat_req:: No synchronization without peer delay
+   :id: feat_req__time__veh_sync_no_pdelay
+   :reqtype: Functional
+   :security: NO
+   :safety: QM
+   :derived_from: stkh_req__time__vehicle_time_sync[version==2]
+   :satisfied_by: feat__time[version==1]
+   :status: valid
+   :version: 1
+   :valid_from: v1.0.0
+
+   The :term:`score::time` feature shall not indicate the :term:`Vehicle Time` as synchronized while no valid peer
+   delay is available.
+
+.. feat_req:: Rate correction
    :id: feat_req__time__veh_rate_comp
    :reqtype: Functional
    :security: NO
@@ -221,9 +248,12 @@ Synchronization Behavior
    :version: 1
    :valid_from: v1.0.0
 
-   The :term:`score::time` feature shall, by default, compensate the measured rate deviation between the
-   :term:`Local Reference Time` and the :term:`Grand Master` when deriving the :term:`Vehicle Time` between two time
-   synchronization updates. The feature shall allow rate deviation compensation to be disabled by configuration.
+   Between two time synchronization updates, the :term:`score::time` feature shall advance the :term:`Vehicle Time`
+   at the rate of the :term:`Grand Master` by correcting the :term:`Local Reference Time` with the measured rate
+   ratio. The feature shall allow rate correction to be disabled by configuration.
+
+   Note: rate correction is enabled by default. While it is disabled, the Vehicle Time advances at the rate of the
+   Local Reference Time between two time synchronization updates.
 
 .. feat_req:: Synchronization correction target
    :id: feat_req__time__veh_corr_target
@@ -274,8 +304,8 @@ Synchronization Behavior
    :version: 1
    :valid_from: v1.0.0
 
-   The :term:`score::time` feature shall apply each :term:`Vehicle Time` correction and the rate deviation
-   compensation also to each configured local hardware clock.
+   The :term:`score::time` feature shall keep each configured local hardware clock synchronized to the
+   :term:`Vehicle Time`.
 
    Note: a local hardware clock is e.g. the PTP hardware clock (PHC) of a network interface. The synchronized clock
    may also supply the timestamps of time synchronization and peer delay messages.
@@ -298,7 +328,7 @@ Synchronization Performance
 
    The :term:`score::time` feature shall keep the deviation of the :term:`Vehicle Time` from the :term:`Grand Master`
    time within a project-specific precision bound while the :term:`Vehicle Time status` indicates neither a timeout
-   nor a time leap and rate deviation compensation is enabled.
+   nor a time leap and rate correction is enabled.
 
    Note: informative reference values for the deviation from the :term:`Grand Master`:
 
@@ -1106,38 +1136,28 @@ Absolute Time Access
 System Clock Synchronization
 ----------------------------
 
-.. feat_req:: System Clock synchronization configuration
-   :id: feat_req__time__sys_clock_disable
-   :reqtype: Functional
-   :security: YES
-   :safety: QM
-   :derived_from: stkh_req__time__absolute_time_sync[version==2]
-   :satisfied_by: feat__time[version==1]
-   :status: valid
-   :version: 1
-   :valid_from: v2.0.0
-
-   The :term:`score::time` feature shall synchronize the :term:`System Clock` by default and shall allow System Clock
-   synchronization to be disabled by configuration.
-
 .. feat_req:: Setting the System Clock
    :id: feat_req__time__sys_clock_set
    :reqtype: Functional
    :security: YES
    :safety: QM
-   :derived_from: stkh_req__time__absolute_time_sync[version==2]
+   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_accuracy[version==1],
+                  stkh_req__time__absolute_time_trust[version==1]
    :satisfied_by: feat__time[version==1]
    :status: valid
    :version: 1
    :valid_from: v2.0.0
 
-   While System Clock synchronization is enabled (see :need:`feat_req__time__sys_clock_disable`), the
-   :term:`score::time` feature shall set the :term:`System Clock` to the :term:`Absolute Time` after processing
-   an :term:`Absolute Time sample` when their difference exceeds a configured threshold and the conditions of
-   :need:`feat_req__time__sys_clock_min_acc` and :need:`feat_req__time__sys_clock_min_sec` are met.
+   After processing an :term:`Absolute Time sample`, the :term:`score::time` feature shall set the
+   :term:`System Clock` to the :term:`Absolute Time` if all of the following conditions are met:
 
-   Note: a difference up to the threshold is left as it is. The System Clock may also be set during startup
-   (see :need:`feat_req__time__sys_clock_set_startup`).
+   * System Clock synchronization is not disabled by configuration.
+   * The difference between the System Clock and the Absolute Time exceeds a configured threshold.
+   * The :term:`accuracy qualifier` indicates an inaccuracy less than or equal to a configured maximum.
+   * The :term:`security qualifier` indicates at least a configured minimum security level.
+
+   Note: System Clock synchronization is enabled by default. "Inaccuracy not available" and "Inaccuracy higher than
+   24 h" do not indicate a finite upper bound (see :need:`feat_req__time__abs_acc_qual`).
 
 .. feat_req:: Setting the System Clock on startup
    :id: feat_req__time__sys_clock_set_startup
@@ -1150,42 +1170,8 @@ System Clock Synchronization
    :version: 1
    :valid_from: v2.0.0
 
-   While System Clock synchronization is enabled (see :need:`feat_req__time__sys_clock_disable`), the
-   :term:`score::time` feature shall set the :term:`System Clock` during system startup to the initial :term:`Absolute Time`
-   (see :need:`feat_req__time__abs_initial_value`).
-
-.. feat_req:: Maximum inaccuracy for the System Clock
-   :id: feat_req__time__sys_clock_min_acc
-   :reqtype: Functional
-   :security: YES
-   :safety: QM
-   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_accuracy[version==1]
-   :satisfied_by: feat__time[version==1]
-   :status: valid
-   :version: 1
-   :valid_from: v2.0.0
-
-   The :term:`score::time` feature shall set the :term:`System Clock` after processing an
-   :term:`Absolute Time sample` only if the :term:`accuracy qualifier` indicates that the inaccuracy of
-   :term:`Absolute Time` is less than or equal to the configured maximum.
-
-   Note: "Inaccuracy not available" and "Inaccuracy higher than 24 h" do not indicate a finite upper bound
-   (see :need:`feat_req__time__abs_acc_qual`).
-
-.. feat_req:: Minimum security level for the System Clock
-   :id: feat_req__time__sys_clock_min_sec
-   :reqtype: Functional
-   :security: YES
-   :safety: QM
-   :derived_from: stkh_req__time__absolute_time_sync[version==2], stkh_req__time__absolute_time_trust[version==1]
-   :satisfied_by: feat__time[version==1]
-   :status: valid
-   :version: 1
-   :valid_from: v2.0.0
-
-   The :term:`score::time` feature shall set the :term:`System Clock` after processing an
-   :term:`Absolute Time sample` only if the :term:`security qualifier` of the Absolute Time indicates at least the
-   configured minimum security level.
+   The :term:`score::time` feature shall set the :term:`System Clock` during system startup to the initial
+   :term:`Absolute Time` (see :need:`feat_req__time__abs_initial_value`).
 
 Local Time
 ==========
