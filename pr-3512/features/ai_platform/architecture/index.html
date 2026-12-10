@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=2e2696d1" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'features/ai_platform/architecture/index';</script>
     <script>
@@ -654,7 +651,7 @@
                   
   <section id="ai-platform-architecture">
 <h1>AI Platform Architecture<a class="headerlink" href="#ai-platform-architecture" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-633c3d93">
+<div class="need_container docutils container" id="SNCB-b00134b5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__ai_platform_architecture">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -700,7 +697,7 @@
 </div>
 <section id="ai-platform-feature">
 <h2>AI Platform Feature<a class="headerlink" href="#ai-platform-feature" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-2d81c87b">
+<div class="need_container docutils container" id="SNCB-9e104ba0">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat table" id="feat__ai_platform">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -752,7 +749,7 @@
 <p>The inference interface is the application-facing entry point of the AI Platform.
 It is intentionally narrow: it exposes the common denominator of the supported backends and omits vendor-specific
 options, accelerator selection and memory placement, which remain platform-internal.</p>
-<div class="need_container docutils container" id="SNCB-f22c76bf">
+<div class="need_container docutils container" id="SNCB-38324cd5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int table" id="logic_arc_int__ai_platform__inference_if">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -800,7 +797,7 @@ options, accelerator selection and memory placement, which remain platform-inter
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-b06b522f">
+<div class="need_container docutils container" id="SNCB-cf776313">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__ai_platform__load">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -845,7 +842,7 @@ Input and output descriptors are fixed once the model is loaded.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-c1dad4d2">
+<div class="need_container docutils container" id="SNCB-1df74e6d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__ai_platform__describe">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -889,7 +886,7 @@ Input and output descriptors are fixed once the model is loaded.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-992f57de">
+<div class="need_container docutils container" id="SNCB-83903c71">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__ai_platform__invoke">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -934,7 +931,7 @@ Exceeding the deadline is reported as an error instead of blocking the caller in
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-1558d83f">
+<div class="need_container docutils container" id="SNCB-1ea97603">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__ai_platform__invoke_async">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -978,7 +975,7 @@ Exceeding the deadline is reported as an error instead of blocking the caller in
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-11e76ac8">
+<div class="need_container docutils container" id="SNCB-385db478">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__ai_platform__cancel">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1022,7 +1019,7 @@ Exceeding the deadline is reported as an error instead of blocking the caller in
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-ec3aff92">
+<div class="need_container docutils container" id="SNCB-574882c6">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__ai_platform__unload">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
