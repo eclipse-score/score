@@ -87,9 +87,7 @@ The following ISO SAE 21434 defined security work products are not relevant for 
 
 * Because Eclipse OSS project handbook applies and all content is public: :need:`std_wp__isosae21434__org_management_551`
 
-* Because these are in responsibility of the system integrator: :need:`std_wp__isosae21434__org_management_555`
-
-* Because the platform is developed out of context and has no item, damage scenarios and impact ratings depend on the item.
+* Damage scenarios and impact ratings depend on the item. However, the platform is developed out of context and has no item.
   Without them no risk values and no risk treatment decisions can be determined. These are determined by the system integrator:
   :need:`std_wp__isosae21434__assessment_15331`, :need:`std_wp__isosae21434__assessment_15531`,
   :need:`std_wp__isosae21434__assessment_15831`, :need:`std_wp__isosae21434__assessment_15931`
