@@ -624,7 +624,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <div class="need_container docutils container" id="SNCB-2ff46067">
+  <div class="need_container docutils container" id="SNCB-ab34326c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__stakeholder_req_inspection_aou">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -711,29 +711,44 @@ See also <a class="external_link reference external" href="https://eclipse-score
 <tr class="row-even"><td><p>REQ_01_01</p></td>
 <td><p>Is the requirement formulation template used?</p></td>
 <td><p>see <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_templates.html#gd_temp__req_formulation">gd_temp__req_formulation</a>, this includes the use of “shall”.</p></td>
-<td></td>
-<td></td>
+<td><p>No</p></td>
+<td><p>Several findings:</p>
+<ul class="simple">
+<li><p>For <a class="reference internal" href="index.html#aou_req__platform__no_heap_alloc_after_init" title="aou_req__platform__no_heap_alloc_after_init"><em class="xref need">Avoidance of heap allocatio... (aou_req__platform__no_heap_alloc_after_init)</em></a>, the assumption uses “<strong>should</strong>” rather than the requirement template’s “<strong>shall</strong>”. Is avoiding allocations after initialization mandatory, or intentionally a recommendation with justified exceptions? Please clarify the intended obligation before marking this AoU inspected.</p></li>
+<li><p>For <a class="reference internal" href="index.html#aou_req__platform__veh_time_e2e_integrity" title="aou_req__platform__veh_time_e2e_integrity"><em class="xref need">Vehicle time end-to-end int... (aou_req__platform__veh_time_e2e_integrity)</em></a>, this assumption uses “<strong>must</strong>” rather than “<strong>shall</strong>” as specified by the requirement formulation template. Could we align the wording with the template and confirm the intended mandatory obligation before marking it inspected?</p></li>
+</ul>
+</td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>REQ_02_01</p></td>
 <td><p>Is the requirement description <em>comprehensible</em> ?</p></td>
 <td><p>If you think the requirement is hard to understand, comment here.</p></td>
-<td></td>
-<td></td>
+<td><p>No</p></td>
+<td><p>For <a class="reference internal" href="index.html#aou_req__platform__levels" title="aou_req__platform__levels"><em class="xref need">Integration levels (aou_req__platform__levels)</em></a>, could you clarify what fulfilling all levels’ AoUs “<strong>in a safe way</strong>” means in practice? In particular, how should the stated raising of their safety attribute be applied to the individual AoUs? This is not clear enough to assess consistently. (also relates to REQ_07_01 but only documented once)</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>REQ_02_02</p></td>
 <td><p>Is the requirement description <em>unambiguous</em> ?</p></td>
 <td><p>Especially search for “weak words” like “about”, “etc.”, “relevant” and others (see the internet documentation on this). This check shall be supported by tooling.</p></td>
-<td></td>
-<td><p>Automated weak word check is enabled.</p></td>
+<td><p>No</p></td>
+<td><p>Automated weak word check (see <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_desc_weak">gd_req__req_desc_weak</a>) is enabled but not complete. Findings:</p>
+<ul class="simple">
+<li><p>Could you point to the configured automated weak-word check and its results for these AoUs? My targeted text scan identified wording that needs clarification, but I have not verified the configured check or its output.</p></li>
+<li><p>For <a class="reference internal" href="index.html#aou_req__platform__bug_fixing" title="aou_req__platform__bug_fixing"><em class="xref need">Bug fixing (aou_req__platform__bug_fixing)</em></a>, what criteria determine whether bugs are fixed in a “<strong>predictable manner</strong>”? The note suggests looking at past treatment or a service-level process, but does not define an acceptance boundary. Could this be clarified?</p></li>
+</ul>
+</td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>REQ_02_03</p></td>
 <td><p>Is the requirement description <em>atomic</em> ?</p></td>
 <td><p>A good way to think about this is to consider if the requirement may be tested by one (positive) test case or needs more of these. The requirement formulation template should also avoid being non-atomic already. Note that there are cases where also non-atomic requirements are the better ones, for example if those are better understandable.</p></td>
-<td></td>
-<td></td>
+<td><p>No</p></td>
+<td><p>Several findings:</p>
+<ul class="simple">
+<li><p>For <a class="reference internal" href="index.html#aou_req__platform__ut_execution_consistency" title="aou_req__platform__ut_execution_consistency"><em class="xref need">Unit test execution across ... (aou_req__platform__ut_execution_consistency)</em></a>, how are the “<strong>relevant</strong>” build configurations, targets and unit tests determined? This AoU also combines several execution and compiler-option obligations; please confirm that grouping is intentional and how each is assessed. Could a development expert confirm feasibility across the selected targets and provide supporting evidence? (also relevant for REQ_02_02, REQ_02_04)</p></li>
+<li><p><a class="reference internal" href="index.html#aou_req__platform__os_safety_functions" title="aou_req__platform__os_safety_functions"><em class="xref need">OS safety functions (aou_req__platform__os_safety_functions)</em></a> groups many distinct OS functions in one assumption. Is this grouping intentional for readability, and how will each function be assessed independently? Please consider whether separate assumptions or an explicit assessment rationale would make the obligations clearer.</p></li>
+</ul>
+</td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>REQ_02_04</p></td>
@@ -760,15 +775,15 @@ See also <a class="external_link reference external" href="https://eclipse-score
 <tr class="row-odd"><td><p>REQ_04_01</p></td>
 <td><p>Is the requirement <em>internally and externally consistent</em>?</p></td>
 <td><p>Does the requirement contradict other requirements within the same or higher levels? Is the description of the requirement consistent with all its attributes (if not already part of another check, e.g. does the title fit?).</p></td>
-<td></td>
-<td></td>
+<td><p>No</p></td>
+<td><p><a class="reference internal" href="index.html#aou_req__platform__hardware_safety" title="aou_req__platform__hardware_safety"><em class="xref need">Safe HW platform (aou_req__platform__hardware_safety)</em></a> includes <a class="reference internal" href="../stakeholder/index.html#stkh_req__safety__shared_resource_protection" title="stkh_req__safety__shared_resource_protection"><em class="xref need">Shared Resource Interferenc... (stkh_req__safety__shared_resource_protection)</em></a>, but that stakeholder requirement is currently marked <strong>invalid</strong>. Is the corresponding mechanism still required here? Please reconcile the reference and confirm that the listed mechanisms cover the applicable system and hardware safety analysis. (also relevant for REQ_09_01)</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>REQ_05_01</p></td>
 <td><p>Do the software requirements consider <em>timing constraints</em>?</p></td>
 <td><p>This checkpoint encourages to think about timing constraints even if those are not explicitly mentioned in the parent requirement. If the reviewer of a requirement already knows or suspects that the code execution will be consuming a lot of time, one should think of the expectation of a “user”.</p></td>
-<td></td>
-<td></td>
+<td><p>No</p></td>
+<td><p>For <a class="reference internal" href="index.html#aou_req__platform__error_reaction" title="aou_req__platform__error_reaction"><em class="xref need">Error Reaction (aou_req__platform__error_reaction)</em></a>, where is an “<strong>appropriate reaction</strong>” defined for the errors reported by the platform? Please also clarify where the system-specific timing limits for the application’s reaction are specified; stkh_req__safety__error_report_timing addresses reporting time, not necessarily the subsequent application reaction. (also relevant for REQ_02_02)</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>REQ_06_01</p></td>
@@ -781,15 +796,16 @@ See also <a class="external_link reference external" href="https://eclipse-score
 <tr class="row-even"><td><p>REQ_07_01</p></td>
 <td><p>Is the <em>safety</em> attribute set correctly?</p></td>
 <td><p>For the top level requirements (and also all AoU) this needs to be checked manually for correctness.</p></td>
-<td></td>
-<td></td>
+<td><p>No</p></td>
+<td><p><a class="reference internal" href="index.html#aou_req__platform__posix_operating_system" title="aou_req__platform__posix_operating_system"><em class="xref need">POSIX Operating System (aou_req__platform__posix_operating_system)</em></a> is classified as QM, while <a class="reference internal" href="index.html#aou_req__platform__os_safety_functions" title="aou_req__platform__os_safety_functions"><em class="xref need">OS safety functions (aou_req__platform__os_safety_functions)</em></a> establishes ASIL B OS obligations when the system has safety goals. Could you clarify which OS requirements apply at each integration level, and how this QM assumption relates to the certifiable-level escalation in aou_req__platform__levels? In particular, is POSIX compliance itself relied on for an ASIL B safety claim, or is it a general compatibility prerequisite distinct from the safety-related OS obligations?
+May we should consider to have three separate use cases, Incubation, Functional , Certifiable level and formulate for them a comprehensive set of AoU, or we have an additional overview table, which summarizes, which AoU belong to which level</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>REQ_07_02</p></td>
 <td><p>Is the <em>security</em> attribute set correctly?</p></td>
 <td><p>For the top level requirements (and also all AoU) this needs to be checked manually for correctness.</p></td>
-<td></td>
-<td></td>
+<td><p>No</p></td>
+<td><p>would argue as above for safety attribute</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>REQ_08_01</p></td>
