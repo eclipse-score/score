@@ -13,7 +13,7 @@
    # *******************************************************************************
 
 
-.. document:: Stakeholder Requirements Inspection Checklist - ASIL
+.. document:: Stakeholder Requirements Inspection - ASIL
    :id: doc__stakeholder_req_inspection_asil
    :status: valid
    :version: 1
