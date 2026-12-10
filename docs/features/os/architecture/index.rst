@@ -1,6 +1,6 @@
 ..
    # *******************************************************************************
-   # Copyright (c) 2025 Contributors to the Eclipse Foundation
+   # Copyright (c) 2026 Contributors to the Eclipse Foundation
    #
    # See the NOTICE file(s) distributed with this work for additional
    # information regarding copyright ownership.
@@ -11,24 +11,34 @@
    #
    # SPDX-License-Identifier: Apache-2.0
    # *******************************************************************************
+.. _os_architecture:
 
-libc Component Architecture
-***************************
+OS Architecture
+###############
 
-.. comp:: libc
-   :id: comp__os_libc
+.. document:: OS Architecture
+   :id: doc__os_architecture
+   :status: draft
+   :version: 1
+   :safety: ASIL_B
+   :security: YES
+   :realizes: wp__feature_arch[version==1]
+
+OS Feature
+-----------
+
+.. feat:: OS
+   :id: feat__os
    :security: YES
    :safety: ASIL_B
-   :status: invalid
+   :status: valid
    :version: 1
-   :implements: logic_arc_int__os__fcntl[version==1], logic_arc_int__os__stat[version==1], logic_arc_int__os__mman[version==1], logic_arc_int__os__unistd[version==1]
-   :belongs_to: feat__os[version==1]
 
-   .. needarch::
-      :scale: 50
-      :align: center
+Logical Interfaces
+------------------
 
-      {{ draw_component(need(), needs) }}
+libc
+^^^^
 
 .. logic_arc_int:: fcntl
    :id: logic_arc_int__os__fcntl
@@ -185,3 +195,61 @@ libc Component Architecture
    :status: valid
    :version: 1
    :included_by: logic_arc_int__os__unistd
+
+
+libcpp
+^^^^^^
+
+.. logic_arc_int:: Library headers
+   :id: logic_arc_int__os__libcpp
+   :included_by: feat__os
+   :security: YES
+   :safety: ASIL_B
+   :status: invalid
+   :version: 1
+
+   .. needarch::
+      :scale: 50
+      :align: center
+
+      {{ draw_interface(need(), needs) }}
+
+message_passing
+^^^^^^^^^^^^^^^
+
+.. logic_arc_int:: OS::Message Passing
+   :id: logic_arc_int__os__message_passing
+   :security: YES
+   :safety: ASIL_B
+   :status: invalid
+   :version: 1
+
+   .. needarch::
+      :scale: 50
+      :align: center
+
+      {{ draw_interface(need(), needs) }}
+
+.. logic_arc_int_op:: Reply
+   :id: logic_arc_int_op__os__reply
+   :security: YES
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: logic_arc_int__os__message_passing
+
+.. logic_arc_int_op:: Notify
+   :id: logic_arc_int_op__os__notify
+   :security: YES
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: logic_arc_int__os__message_passing
+
+.. logic_arc_int_op:: RequestDisconnect
+   :id: logic_arc_int_op__os__requestdisconnect
+   :security: YES
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: logic_arc_int__os__message_passing
