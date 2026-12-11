@@ -46,7 +46,7 @@ and maintainability across the platform.
    :security: NO
    :safety: QM
    :rationale: Common base libraries reduce duplication and promote consistent, reliable, and maintainable implementations across SW-platform components.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -69,7 +69,7 @@ Configuration Capability
    :security: NO
    :safety: QM
    :rationale: Applications need to be configurable without requiring modification or rebuilding of the application software.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -112,7 +112,7 @@ Logging Capabilities
    :security: NO
    :safety: QM
    :rationale: Logging enables development, integration, operation, and troubleshooting by providing diagnostic and runtime information about SW-platform components and applications.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -126,7 +126,7 @@ Logging Capabilities
    :security: NO
    :safety: QM
    :rationale: Log data preserved across platform restart cycles is required to analyze failures that cause a restart or prevent normal system operation.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -157,7 +157,7 @@ Storage Capabilities
    :security: NO
    :safety: QM
    :rationale: Applications need to preserve data across application restarts and platform power cycles.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -170,7 +170,7 @@ Storage Capabilities
    :security: NO
    :safety: QM
    :rationale: Applications require a simple persistent storage mechanism for structured data that can be addressed and retrieved by key.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -198,7 +198,7 @@ Storage Capabilities
    :security: YES
    :safety: QM
    :rationale: Security-related persistent data may influence the security behavior of the system and therefore needs to be protected against unauthorized access and modification.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -219,7 +219,7 @@ Common synchronized time across the vehicle/distributed ECUs.
    :security: NO
    :safety: QM
    :rationale: A synchronized vehicle time base enables events occurring across distributed vehicle systems to be consistently timestamped, correlated, and ordered.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -272,7 +272,7 @@ Time related to an external absolute reference, e.g. UTC.
    :security: YES
    :safety: QM
    :rationale: An absolute time reference enables applications and platform services to timestamp data and evaluate time-dependent information such as certificates and tokens.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -286,7 +286,7 @@ Time related to an external absolute reference, e.g. UTC.
    :security: YES
    :safety: QM
    :rationale: Enables applications to timestamp and correlate data and events using a common absolute time reference.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -365,7 +365,7 @@ Application Execution Models
    :security: NO
    :safety: QM
    :rationale: Real-time and cyclic applications require predictable activation of application functionality based on defined timing constraints.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -379,7 +379,7 @@ Application Execution Models
    :security: NO
    :safety: QM
    :rationale: Data-processing applications require execution models in which application functionality is activated by the availability or change of data.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -394,7 +394,7 @@ Application Execution Models
    :security: NO
    :safety: QM
    :rationale: Service-oriented applications require application functionality to be invoked on demand in response to incoming requests.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -412,7 +412,7 @@ Process and Execution Management
    :security: NO
    :safety: QM
    :rationale: Applications require coordinated lifecycle management of their processes during startup, recovery, and shutdown.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -426,7 +426,7 @@ Process and Execution Management
    :security: NO
    :safety: QM
    :rationale: Applications require coordinated activation and execution of activities according to their execution model and timing constraints.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -440,7 +440,7 @@ Process and Execution Management
    :security: NO
    :safety: QM
    :rationale: Application functionality distributed across multiple processes requires coordinated execution of dependent activities.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -497,7 +497,7 @@ Internal Communication
    :security: NO
    :safety: QM
    :rationale: Software components deployed in separate processes require communication mechanisms for exchanging data and coordinating their interaction.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -511,7 +511,7 @@ Internal Communication
    :security: NO
    :safety: QM
    :rationale: Software components deployed within the same process require communication mechanisms for exchanging data and coordinating their interaction without requiring inter-process communication.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -525,7 +525,7 @@ Internal Communication
    :security: NO
    :safety: QM
    :rationale: Software components implemented in different supported programming languages require compatible data representations to exchange data without language-specific representation dependencies.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -542,7 +542,7 @@ External Communication
    :security: NO
    :safety: QM
    :rationale: Automotive systems require communication with systems outside the SW-platform's own communication and runtime domain using different communication technologies.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -558,7 +558,7 @@ Communication Technologies
    :security: NO
    :safety: QM
    :rationale: The platform needs to integrate into different automotive system architectures and communicate with external systems using established automotive communication technologies.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -571,7 +571,7 @@ Communication Technologies
    :security: NO
    :safety: QM
    :rationale: The platform needs to interoperate with automotive systems using SOME/IP-based service-oriented communication.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -635,7 +635,7 @@ Diagnostic Infrastructure
    :security: NO
    :safety: QM
    :rationale: Applications and SW-platform components need a common mechanism to report and manage diagnostic faults consistently across the platform.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -652,7 +652,7 @@ SOVD Diagnostics
    :security: YES
    :safety: QM
    :rationale: SOVD enables standardized and scalable diagnostic access for software-defined vehicle architectures.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -666,7 +666,7 @@ SOVD Diagnostics
    :security: YES
    :safety: QM
    :rationale: Diagnostic users need access to Diagnostic Trouble Codes for production, maintenance, fault analysis, and service activities.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -679,7 +679,7 @@ SOVD Diagnostics
    :security: YES
    :safety: QM
    :rationale: OEMs and vehicle projects require project-specific diagnostic functionality in addition to standardized diagnostic services.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -695,7 +695,7 @@ Diagnostic Interoperability
    :security: YES
    :safety: QM
    :rationale: Existing UDS-based diagnostic infrastructure needs to remain usable during the transition to SOVD-based diagnostics.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -709,7 +709,7 @@ Diagnostic Interoperability
    :security: YES
    :safety: QM
    :rationale: SOVD-based diagnostic systems need to interact with vehicle ECUs that provide diagnostics via UDS.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -725,7 +725,7 @@ Distributed Diagnostics
    :security: YES
    :safety: QM
    :rationale: Vehicle diagnostics need to operate across distributed vehicle architectures comprising multiple ECUs and network segments.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -748,7 +748,7 @@ Cryptographic Services
    :security: YES
    :safety: QM
    :rationale: Security-related applications and platform services require cryptographic operations to protect the confidentiality, integrity, and authenticity of data.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -762,7 +762,7 @@ Cryptographic Services
    :security: YES
    :safety: QM
    :rationale: Cryptographic operations require random values with sufficient entropy for security-related use.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -778,7 +778,7 @@ Key and Credential Management
    :security: YES
    :safety: QM
    :rationale: Security-related applications and platform services require controlled management of cryptographic keys throughout their lifecycle.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -792,7 +792,7 @@ Key and Credential Management
    :security: YES
    :safety: QM
    :rationale: Certificate-based authentication and secure communication require certificates and associated trust information to be managed throughout their lifecycle.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -806,7 +806,7 @@ Key and Credential Management
    :security: YES
    :safety: QM
    :rationale: Cryptographic keys and other security-sensitive assets may require protection against unauthorized access and extraction beyond software-based isolation.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1376,7 +1376,7 @@ Availability
    :security: NO
    :safety: QM
    :rationale: Applications and platform services may require continued or restored operation following recoverable failures to maintain required system availability.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1401,7 +1401,7 @@ Cybersecurity Capability
    :security: YES
    :safety: QM
    :rationale: Security-related applications require platform capabilities that support the implementation of cybersecurity functions and measures up to CAL-2.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1423,7 +1423,7 @@ Identity and Access Management
    :security: YES
    :safety: QM
    :rationale: Security-relevant resources and services require identification of entities and controlled access according to their assigned permissions.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1437,7 +1437,7 @@ Identity and Access Management
    :security: YES
    :safety: QM
    :rationale: Security-relevant platform resources and services require protection against unauthorized access and interaction between applications and processes.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1451,7 +1451,7 @@ Identity and Access Management
    :security: YES
    :safety: QM
    :rationale: Diagnostic interfaces provide access to system information and functions that may affect system operation and configuration and therefore require protection against unauthorized access.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1486,7 +1486,7 @@ Platform Integrity and Hardening
    :security: YES
    :safety: QM
    :rationale: The integrity and authenticity of software executed during platform startup need to be verified to prevent unauthorized or manipulated software from being loaded.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1499,7 +1499,7 @@ Platform Integrity and Hardening
    :security: YES
    :safety: QM
    :rationale: Platform software needs protection against exploitation of software vulnerabilities that could compromise the confidentiality, integrity, or availability of security-relevant platform functions.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1523,7 +1523,7 @@ Security Lifecycle
    :security: YES
    :safety: QM
    :rationale: Software updates can modify security-relevant platform functionality and therefore need protection against unauthorized or manipulated update artifacts.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1537,7 +1537,7 @@ Security Lifecycle
    :security: YES
    :safety: QM
    :rationale: Activation of platform and application features needs to be protected against unauthorized modification or activation.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1563,7 +1563,7 @@ Communication Efficiency
    :security: NO
    :safety: QM
    :rationale: High-bandwidth and latency-sensitive applications require efficient data exchange while minimizing unnecessary copying of communication payloads.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1579,7 +1579,7 @@ Timing and Latency
    :security: NO
    :safety: QM
    :rationale: Time-critical automotive applications require short application cycles to meet their end-to-end timing constraints.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1685,7 +1685,7 @@ Operating System Portability
    :security: NO
    :safety: QM
    :rationale: Compliance with standardized POSIX interfaces enables portability of SW-platform components across supported operating systems.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1705,7 +1705,7 @@ Operating System Portability
    :security: NO
    :safety: QM
    :rationale: QNX support enables deployment of the SW-platform on operating system environments used for production automotive systems.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1718,7 +1718,7 @@ Operating System Portability
    :security: NO
    :safety: QM
    :rationale: Linux support enables deployment of the SW-platform across development and Linux-based target environments.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1803,7 +1803,7 @@ API Compatibility & Standardization
    :security: NO
    :safety: QM
    :rationale: A defined API lifecycle enables predictable evolution of application-facing APIs and supports long-term reuse of application software.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1818,7 +1818,7 @@ API Compatibility & Standardization
    :security: NO
    :safety: QM
    :rationale: Use of established standards promotes interoperability and integration with external software ecosystems while reducing dependency on proprietary interfaces.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1868,7 +1868,7 @@ Configuration and Evolution
    :security: NO
    :safety: QM
    :rationale: Vehicle programs require controlled management of software variants across different vehicle configurations and SW-platform releases.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -1989,7 +1989,7 @@ Development
    :security: NO
    :safety: QM
    :rationale: Support for C++ and Rust enables application development using programming languages suitable for performance-critical and safety-related automotive software.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -2013,7 +2013,7 @@ Debugging
    :security: NO
    :safety: QM
    :rationale: Target debugging enables developers to analyze and diagnose software behavior during integration, testing, and in-vehicle operation.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -2048,7 +2048,7 @@ Observability and Tracing
    :security: NO
    :safety: QM
    :rationale: Communication tracing enables analysis of message flow, timing, and communication behavior across internal and external communication paths.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
@@ -2095,7 +2095,7 @@ Testing and Simulation
    :security: NO
    :safety: QM
    :rationale: Mockable platform interfaces enable isolated unit, component, and integration testing of applications without requiring the complete SW-platform runtime environment.
-   :status: valid
+   :status: valid_inspected
    :version: 1
    :valid_from: v1.0.0
 
