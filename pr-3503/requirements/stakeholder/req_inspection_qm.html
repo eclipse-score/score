@@ -623,7 +623,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <div class="need_container docutils container" id="SNCB-7d5ab247">
+  <div class="need_container docutils container" id="SNCB-cc4ef93c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__stakeholder_req_inspection_qm">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -717,57 +717,93 @@ See also <a class="external_link reference external" href="https://eclipse-score
 <tr class="row-odd"><td><p>REQ_02_01</p></td>
 <td><p>Is the requirement description <em>comprehensible</em> ?</p></td>
 <td><p>If you think the requirement is hard to understand, comment here.</p></td>
-<td></td>
-<td></td>
+<td><p>NO</p></td>
+<td><p>Findings:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="index.html#stkh_req__communication__extensible_external" title="stkh_req__communication__extensible_external"><em class="xref need">Extensible External Communi... (stkh_req__communication__extensible_external)</em></a> talks about “<strong>extensible</strong>” communication. It is not clear what this implies.</p></li>
+<li><p><a class="reference internal" href="index.html#stkh_req__communication__intra_process" title="stkh_req__communication__intra_process"><em class="xref need">Intra-process Communication (stkh_req__communication__intra_process)</em></a> - it is not clear what the platform shall offer here, usually this is provided by the programming language.</p></li>
+</ul>
+</td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>REQ_02_02</p></td>
 <td><p>Is the requirement description <em>unambiguous</em> ?</p></td>
 <td><p>Especially search for “weak words” like “about”, “etc.”, “relevant” and others (see the internet documentation on this). This check shall be supported by tooling.</p></td>
-<td></td>
-<td><p>Automated weak word check is enabled.</p></td>
+<td><p>NO</p></td>
+<td><p>Automated weak word check (see <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_desc_weak">gd_req__req_desc_weak</a>) is enabled but not complete. Findings</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="index.html#stkh_req__performance__short_cycles" title="stkh_req__performance__short_cycles"><em class="xref need">Short Application Cycle Sup... (stkh_req__performance__short_cycles)</em></a> refers to “<strong>defined</strong>” conditions, where are those defined. Also reference to “<strong>supported</strong>” target which should really be the reference target only.</p></li>
+<li><p><a class="reference internal" href="index.html#stkh_req__execution__process_lifecycle" title="stkh_req__execution__process_lifecycle"><em class="xref need">Process Lifecycle Management (stkh_req__execution__process_lifecycle)</em></a> is a functional requirement linked to at least three features, so it seems to be very interpretable.</p></li>
+<li><p><a class="reference internal" href="index.html#stkh_req__communication__technologies" title="stkh_req__communication__technologies"><em class="xref need">Communication Technologies (stkh_req__communication__technologies)</em></a> is very generic asking for “<strong>established</strong>” technologies, while <a class="reference internal" href="index.html#stkh_req__communication__someip" title="stkh_req__communication__someip"><em class="xref need">SOME/IP Communication (stkh_req__communication__someip)</em></a> and <a class="reference internal" href="index.html#stkh_req__communication__dds" title="stkh_req__communication__dds"><em class="xref need">DDS Communication (stkh_req__communication__dds)</em></a> are specific, suggest to remove the generic one.</p></li>
+</ul>
+</td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>REQ_02_03</p></td>
 <td><p>Is the requirement description <em>atomic</em> ?</p></td>
 <td><p>A good way to think about this is to consider if the requirement may be tested by one (positive) test case or needs more of these. The requirement formulation template should also avoid being non-atomic already. Note that there are cases where also non-atomic requirements are the better ones, for example if those are better understandable.</p></td>
-<td></td>
-<td></td>
+<td><p>YES</p></td>
+<td><p>The nature of stakeholder level requirements is to collect functionalities belonging together, so the “atomicity” is not always completely given. But in a acceptable degree.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>REQ_02_04</p></td>
 <td><p>Is the requirement description <em>feasible</em> ?</p></td>
 <td><p>If at the time of the inspection the requirement has already some implementation, the answer is yes. This can be checked via traces, but also <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_impl">gd_req__req_attr_impl</a> shows this. In case the requirement has no implementation at the time of inspection (i.e. not implemented at least as “proof-of-concept”), a development expert should be invited to the Pull-Request review to explicitly check this item.</p></td>
-<td></td>
-<td></td>
+<td><p>NO</p></td>
+<td><p>Several of the requirements do not have feature requirements linked, it must be checked if this is by accident of because of non-feasibility:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="index.html#stkh_req__logging__persistent" title="stkh_req__logging__persistent"><em class="xref need">Persistent Logging (stkh_req__logging__persistent)</em></a> - feasible but is potentially not implemented in v1.0.0</p></li>
+<li><p><a class="reference internal" href="index.html#stkh_req__storage__secure" title="stkh_req__storage__secure"><em class="xref need">Secure Storage (stkh_req__storage__secure)</em></a> - feasible but is potentially not implemented in v1.0.0</p></li>
+<li><p><a class="reference internal" href="index.html#stkh_req__execution__scheduling" title="stkh_req__execution__scheduling"><em class="xref need">Application Execution and S... (stkh_req__execution__scheduling)</em></a> - likely implemented but overseen as input for the features</p></li>
+<li><p><a class="reference internal" href="index.html#stkh_req__execution__cross_process_sync" title="stkh_req__execution__cross_process_sync"><em class="xref need">Cross-process Synchronization (stkh_req__execution__cross_process_sync)</em></a> - likely implemented but overseen as input for the features</p></li>
+<li><p><a class="reference internal" href="index.html#stkh_req__diagnostics__fault_reporting" title="stkh_req__diagnostics__fault_reporting"><em class="xref need">Fault Reporting Infrastructure (stkh_req__diagnostics__fault_reporting)</em></a>, <a class="reference internal" href="index.html#stkh_req__diagnostics__custom_services" title="stkh_req__diagnostics__custom_services"><em class="xref need">Extensibility of Diagnostic... (stkh_req__diagnostics__custom_services)</em></a>, <a class="reference internal" href="index.html#stkh_req__diagnostics__uds_tester_compat" title="stkh_req__diagnostics__uds_tester_compat"><em class="xref need">Compatibility with UDS Testers (stkh_req__diagnostics__uds_tester_compat)</em></a> - diagnostics feature not part of v1.0.0</p></li>
+<li><p><a class="reference internal" href="index.html#stkh_req__security__hardware_backed_storage" title="stkh_req__security__hardware_backed_storage"><em class="xref need">Hardware-backed Secure Storage (stkh_req__security__hardware_backed_storage)</em></a> - reference HW not available in v1.0.0</p></li>
+<li><p><a class="reference internal" href="index.html#stkh_req__security__platform_hardening" title="stkh_req__security__platform_hardening"><em class="xref need">Platform Hardening (stkh_req__security__platform_hardening)</em></a> - feasible but is potentially not implemented in v1.0.0</p></li>
+<li><p><a class="reference internal" href="index.html#stkh_req__security__secure_software_update" title="stkh_req__security__secure_software_update"><em class="xref need">Secure Software Update (stkh_req__security__secure_software_update)</em></a> - feasible but not implemented in v1.0.0</p></li>
+<li><p><a class="reference internal" href="index.html#stkh_req__security__secure_feature_activation" title="stkh_req__security__secure_feature_activation"><em class="xref need">Secure Feature Activation (stkh_req__security__secure_feature_activation)</em></a> - feasible but is potentially not implemented in v1.0.0</p></li>
+<li><p><a class="reference internal" href="index.html#stkh_req__security__secure_boot" title="stkh_req__security__secure_boot"><em class="xref need">Secure Boot (stkh_req__security__secure_boot)</em></a> - it is not clear if this can be a platform feature, very low level.</p></li>
+<li><p><a class="reference internal" href="index.html#stkh_req__communication__zero_copy" title="stkh_req__communication__zero_copy"><em class="xref need">Zero-Copy Communication (stkh_req__communication__zero_copy)</em></a> - already implemented, link to feat req needed</p></li>
+<li><p><a class="reference internal" href="index.html#stkh_req__compatibility__qnx" title="stkh_req__compatibility__qnx"><em class="xref need">QNX Platform Support (stkh_req__compatibility__qnx)</em></a>, <a class="reference internal" href="index.html#stkh_req__compatibility__linux" title="stkh_req__compatibility__linux"><em class="xref need">Linux Platform Support (stkh_req__compatibility__linux)</em></a> - are realized by doing Linux and QNX builds and runs, can we link to something in the reference_integration?</p></li>
+<li><p><a class="reference internal" href="index.html#stkh_req__compatibility__managed_app_apis" title="stkh_req__compatibility__managed_app_apis"><em class="xref need">Managed Application APIs (stkh_req__compatibility__managed_app_apis)</em></a> - is asking for a process, which (as far as I know) is not existing, but is feasible</p></li>
+<li><p><a class="reference internal" href="index.html#stkh_req__communication__intra_process" title="stkh_req__communication__intra_process"><em class="xref need">Intra-process Communication (stkh_req__communication__intra_process)</em></a> - it is not clear what the platform shall offer here, usually this is provided by the programming language. And QM seems to be not sufficient if it is a valid requirement.</p></li>
+</ul>
+</td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>REQ_02_05</p></td>
 <td><p>Is the requirement description <em>independent from implementation</em> ?</p></td>
 <td><p>This checkpoint should improve requirements definition in the sense that the “what” is described and not the “how” - the latter should be described in architecture/design derived from the requirement. But there can also be a good reason for this, for example we would require using a file format like JSON and even specify the formatting standard already on stakeholder requirement level because we want to be compatible. A finding in this checkpoint does not mean there is a safety problem in the requirement.</p></td>
-<td></td>
-<td></td>
+<td><p>YES</p></td>
+<td><p>The stakeholder requirements are generally high-level enough to allow different implementations, but some restrictions as towards the used protocols (SOME/IP, UDS, SOVD) or external components (QNX 8) are not avoidable in safety related automotive context.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>REQ_03_01</p></td>
 <td><p>Is the <em>rationale</em> correct?</p></td>
 <td><p>Rationales explain why the stakeholder level requirements were created. Do those cover the requirement?</p></td>
-<td></td>
-<td></td>
+<td><p>YES</p></td>
+<td><p>Rationales are matching the stakeholder requirements and explain these.</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>REQ_04_01</p></td>
 <td><p>Is the requirement <em>internally and externally consistent</em>?</p></td>
 <td><p>Does the requirement contradict other requirements within the same or higher levels? Is the description of the requirement consistent with all its attributes (if not already part of another check, e.g. does the title fit?).</p></td>
-<td></td>
-<td></td>
+<td><p>NO</p></td>
+<td><p>Findings:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="index.html#stkh_req__security__cal_2_support" title="stkh_req__security__cal_2_support"><em class="xref need">Cybersecurity Assurance Lev... (stkh_req__security__cal_2_support)</em></a> is “<strong>non-functional</strong>” but refers to (other) functional capabilities.</p></li>
+<li><p>Sections “Security Service Capabilities” and “Cybersecurity” exist. Not clear why this is divided.</p></li>
+<li><p>Several requirements are like “higher-level stakeholder requirements” with other detailing the functions, example: <a class="reference internal" href="index.html#stkh_req__security__cryptographic_services" title="stkh_req__security__cryptographic_services"><em class="xref need">Cryptographic Services (stkh_req__security__cryptographic_services)</em></a>. Could better only be an “informative” item, not a requirement.</p></li>
+<li><p>All the requirements in “Engineering Lifecycle” could be set to valid_from: v1.0.0 and linked to already implemented process.</p></li>
+<li><p>As this will not be observable on the target, requirement <a class="reference internal" href="index.html#stkh_req__test__mockable_interfaces" title="stkh_req__test__mockable_interfaces"><em class="xref need">Mockable Platform Interfaces (stkh_req__test__mockable_interfaces)</em></a> should be set to “Non-Functional”</p></li>
+</ul>
+</td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>REQ_05_01</p></td>
 <td><p>Do the software requirements consider <em>timing constraints</em>?</p></td>
 <td><p>This checkpoint encourages to think about timing constraints even if those are not explicitly mentioned in the parent requirement. If the reviewer of a requirement already knows or suspects that the code execution will be consuming a lot of time, one should think of the expectation of a “user”.</p></td>
-<td></td>
-<td></td>
+<td><p>NO</p></td>
+<td><p><a class="reference internal" href="index.html#stkh_req__performance__short_cycles" title="stkh_req__performance__short_cycles"><em class="xref need">Short Application Cycle Sup... (stkh_req__performance__short_cycles)</em></a> establishes a timing requirement on execution. May need to add an assumed timing for start-up (and shut-down)?</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>REQ_06_01</p></td>
@@ -780,15 +816,22 @@ See also <a class="external_link reference external" href="https://eclipse-score
 <tr class="row-even"><td><p>REQ_07_01</p></td>
 <td><p>Is the <em>safety</em> attribute set correctly?</p></td>
 <td><p>For the top level requirements (and also all AoU) this needs to be checked manually for correctness.</p></td>
-<td></td>
-<td></td>
+<td><p>NO</p></td>
+<td><p>Finding: It is not quite clear how the ASIL/QM settings are intended in section “Time Capabilities”, for example why have <a class="reference internal" href="index.html#stkh_req__time__vehicle_time_api" title="stkh_req__time__vehicle_time_api"><em class="xref need">Vehicle Time Base API (stkh_req__time__vehicle_time_api)</em></a> and <a class="reference internal" href="index.html#stkh_req__time__vehicle_time_sync" title="stkh_req__time__vehicle_time_sync"><em class="xref need">Vehicle Time Base Synchroni... (stkh_req__time__vehicle_time_sync)</em></a> different ASIL? Needs expert inteview.</p>
+<p>For some requirements it may seem that the “safety=asil_b” is missing, for example <a class="reference internal" href="index.html#stkh_req__common__base_libraries" title="stkh_req__common__base_libraries"><em class="xref need">Base Libraries (stkh_req__common__base_libraries)</em></a>, this is done because not all the functionality is safety relevant and this will then be defined specifically in feature level.</p>
+<p>Another example are the communication requirements, for these the safety is required in separate <a class="reference internal" href="index.html#stkh_req__communication__safe" title="stkh_req__communication__safe"><em class="xref need">Safe Communication (stkh_req__communication__safe)</em></a> so the feature/component level can be decomposed.</p>
+<p>The value of the attribute may still be updated as required by security analysis.</p>
+</td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p>REQ_07_02</p></td>
 <td><p>Is the <em>security</em> attribute set correctly?</p></td>
 <td><p>For the top level requirements (and also all AoU) this needs to be checked manually for correctness.</p></td>
-<td></td>
-<td></td>
+<td><p>YES</p></td>
+<td><p>For some requirements it may seem that the “security=yes” is missing, for example <a class="reference internal" href="index.html#stkh_req__common__base_libraries" title="stkh_req__common__base_libraries"><em class="xref need">Base Libraries (stkh_req__common__base_libraries)</em></a>, this is done because not all the functionality is security relevant and this will then be defined specifically in feature level.</p>
+<p>Another example are the communication requirements, where already on stakeholder level the differentiation into the specific security protected communication means is done.</p>
+<p>The value of the attribute may still be updated as required by security analysis.</p>
+</td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p>REQ_08_01</p></td>
@@ -801,9 +844,9 @@ See also <a class="external_link reference external" href="https://eclipse-score
 <tr class="row-odd"><td><p>REQ_09_01</p></td>
 <td><p>Do those requirements cover assumed safety mechanisms needed by the hardware and system?</p></td>
 <td><p>Note that stakeholder requirements covering safety mechanisms come from rationales.</p></td>
-<td></td>
-<td></td>
-<td></td>
+<td><p>n/a</p></td>
+<td><p>Not relevant for this selection of QM requirements</p></td>
+<td><p>n/a</p></td>
 </tr>
 </tbody>
 </table>
@@ -813,17 +856,15 @@ See also <a class="external_link reference external" href="https://eclipse-score
 <div class="needstable_wrapper docutils container" id="needtable-requirements/stakeholder/req_inspection_qm-0">
 <div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-requirements/stakeholder/req_inspection_qm-0-table_node">
 <colgroup>
-<col style="width: 29.4%" />
-<col style="width: 17.6%" />
-<col style="width: 17.6%" />
-<col style="width: 11.8%" />
-<col style="width: 11.8%" />
-<col style="width: 11.8%" />
+<col style="width: 35.7%" />
+<col style="width: 21.4%" />
+<col style="width: 14.3%" />
+<col style="width: 14.3%" />
+<col style="width: 14.3%" />
 </colgroup>
 <thead>
 <tr class="row-odd"><th class="head needs_col_id" data-col="id" scope="col"><p>ID</p></th>
 <th class="head needs_col_status" data-col="status" scope="col"><p>Status</p></th>
-<th class="head needs_col_tags" data-col="tags" scope="col"><p>Tags</p></th>
 <th class="head needs_col_valid_from" data-col="valid_from" scope="col"><p>Valid From</p></th>
 <th class="head needs_col_safety" data-col="safety" scope="col"><p>Safety</p></th>
 <th class="head needs_col_security" data-col="security" scope="col"><p>Security</p></th>
@@ -832,385 +873,330 @@ See also <a class="external_link reference external" href="https://eclipse-score
 <tbody>
 <tr class="need row-even" data-need-id="stkh_req__time__absolute_time_api"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__time__absolute_time_api">stkh_req__time__absolute_time_api</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__time__absolute_time_sync"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__time__absolute_time_sync">stkh_req__time__absolute_time_sync</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__execution__scheduling"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__execution__scheduling">stkh_req__execution__scheduling</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__dependability__availability"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__dependability__availability">stkh_req__dependability__availability</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__common__base_libraries"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__common__base_libraries">stkh_req__common__base_libraries</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__security__certificate_management"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__certificate_management">stkh_req__security__certificate_management</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__communication__technologies"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__communication__technologies">stkh_req__communication__technologies</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__observability__com_tracing"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__observability__com_tracing">stkh_req__observability__com_tracing</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__diagnostics__uds_ecus"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__diagnostics__uds_ecus">stkh_req__diagnostics__uds_ecus</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__diagnostics__uds_tester_compat"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__diagnostics__uds_tester_compat">stkh_req__diagnostics__uds_tester_compat</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__communication__x_lang_comp"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__communication__x_lang_comp">stkh_req__communication__x_lang_comp</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__execution__cross_process_sync"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__execution__cross_process_sync">stkh_req__execution__cross_process_sync</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__security__key_management"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__key_management">stkh_req__security__key_management</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__security__cryptographic_services"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__cryptographic_services">stkh_req__security__cryptographic_services</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__security__cal_2_support"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__cal_2_support">stkh_req__security__cal_2_support</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__storage__data_persistency"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__storage__data_persistency">stkh_req__storage__data_persistency</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__execution__data_driven"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__execution__data_driven">stkh_req__execution__data_driven</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__diagnostics__via_sovd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__diagnostics__via_sovd">stkh_req__diagnostics__via_sovd</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__diagnostics__distributed_support"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__diagnostics__distributed_support">stkh_req__diagnostics__distributed_support</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__diagnostics__custom_services"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__diagnostics__custom_services">stkh_req__diagnostics__custom_services</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__communication__extensible_external"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__communication__extensible_external">stkh_req__communication__extensible_external</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__diagnostics__fault_reporting"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__diagnostics__fault_reporting">stkh_req__diagnostics__fault_reporting</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__configuration__file_based"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__configuration__file_based">stkh_req__configuration__file_based</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__security__hardware_backed_storage"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__hardware_backed_storage">stkh_req__security__hardware_backed_storage</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__security__iam"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__iam">stkh_req__security__iam</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__communication__inter_process"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__communication__inter_process">stkh_req__communication__inter_process</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__communication__intra_process"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__communication__intra_process">stkh_req__communication__intra_process</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__storage__key_value_store"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__storage__key_value_store">stkh_req__storage__key_value_store</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__compatibility__linux"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__compatibility__linux">stkh_req__compatibility__linux</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__logging__support"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__logging__support">stkh_req__logging__support</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__compatibility__managed_app_apis"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__compatibility__managed_app_apis">stkh_req__compatibility__managed_app_apis</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__security__mandatory_access_control"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__mandatory_access_control">stkh_req__security__mandatory_access_control</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__test__mockable_interfaces"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__test__mockable_interfaces">stkh_req__test__mockable_interfaces</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__logging__persistent"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__logging__persistent">stkh_req__logging__persistent</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__security__platform_hardening"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__platform_hardening">stkh_req__security__platform_hardening</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__portability__posix"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__portability__posix">stkh_req__portability__posix</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__execution__process_lifecycle"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__execution__process_lifecycle">stkh_req__execution__process_lifecycle</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__dev__programming_languages"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__dev__programming_languages">stkh_req__dev__programming_languages</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__compatibility__qnx"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__compatibility__qnx">stkh_req__compatibility__qnx</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__diagnostics__dtc_read_sovd"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__diagnostics__dtc_read_sovd">stkh_req__diagnostics__dtc_read_sovd</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__execution__request_driven"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__execution__request_driven">stkh_req__execution__request_driven</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__diagnostics__secure_access"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__diagnostics__secure_access">stkh_req__diagnostics__secure_access</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__security__secure_boot"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__secure_boot">stkh_req__security__secure_boot</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__security__secure_feature_activation"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__secure_feature_activation">stkh_req__security__secure_feature_activation</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__security__secure_random"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__secure_random">stkh_req__security__secure_random</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__security__secure_software_update"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__security__secure_software_update">stkh_req__security__secure_software_update</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__storage__secure"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__storage__secure">stkh_req__storage__secure</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>YES</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__performance__short_cycles"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__performance__short_cycles">stkh_req__performance__short_cycles</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__communication__someip"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__communication__someip">stkh_req__communication__someip</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__compatibility__standard_interface"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__compatibility__standard_interface">stkh_req__compatibility__standard_interface</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__dev__debugging"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__dev__debugging">stkh_req__dev__debugging</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__execution__time_based"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__execution__time_based">stkh_req__execution__time_based</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__configuration__variant_management"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__configuration__variant_management">stkh_req__configuration__variant_management</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-odd" data-need-id="stkh_req__time__vehicle_time_sync"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__time__vehicle_time_sync">stkh_req__time__vehicle_time_sync</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
 </tr>
 <tr class="need row-even" data-need-id="stkh_req__communication__zero_copy"><td class="needs_id"><p><a class="reference internal" href="index.html#stkh_req__communication__zero_copy">stkh_req__communication__zero_copy</a></p></td>
 <td class="needs_status"><p>valid_inspected</p></td>
-<td class="needs_tags"><p></p></td>
 <td class="needs_valid_from"><p>v1.0.0</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_security"><p>NO</p></td>
