@@ -13,7 +13,7 @@
    # *******************************************************************************
 
 
-.. document:: Stakeholder Requirements Inspection Checklist - QM
+.. document:: Stakeholder Requirements Inspection - QM
    :id: doc__stakeholder_req_inspection_qm
    :status: valid
    :version: 1
@@ -146,7 +146,7 @@ Note: If a Review ID is not applicable for your requirement, then state ""n/a" i
 The following requirements in "valid_inspected" state are in the scope of this inspection:
 
 .. needtable::
-   :filter: "stakeholder" in docname and "requirements" in docname and docname is not None and status == "valid_inspected"
+   :filter: "stakeholder" in docname and "requirements" in docname and docname is not None and status == "valid_inspected" and safety == "QM"
    :style: table
    :types: stkh_req
    :columns: id;status;tags;valid_from;safety;security
