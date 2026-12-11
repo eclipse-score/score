@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../../../../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom.css?v=2e2696d1" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../../../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../../../../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../../../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../../../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../../../../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'modules/feo/feo/docs/architecture/component_architecture';</script>
     <script>
@@ -656,7 +653,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <div class="need_container docutils container" id="SNCB-c21a6bb3">
+  <div class="need_container docutils container" id="SNCB-c489237a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__component_feo_architecture">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -732,7 +729,7 @@ considerations and Rust compiler constraints. (Rust proc-macros must reside in t
 </section>
 <section id="static-architecture">
 <h2>Static Architecture<a class="headerlink" href="#static-architecture" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-659582d8">
+<div class="need_container docutils container" id="SNCB-79c136f5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp table" id="comp__feo_main">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -779,7 +776,7 @@ considerations and Rust compiler constraints. (Rust proc-macros must reside in t
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-fea11c7d">
+<div class="need_container docutils container" id="SNCB-eb42dec5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_sta table" id="comp_arc_sta__feo__main">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -811,7 +808,7 @@ considerations and Rust compiler constraints. (Rust proc-macros must reside in t
 </tr>
 <tr class="content row-odd"><td class="content" colspan="6"><figure class="align-center">
 <p class="plantuml">
-<object data="../../../../../_images/plantuml-fe0aed4286de7524fe845993266aa16b803483aa.svg" type="image/svg+xml" style="width:2144px;height:567px;background:#FFFFFF;"></object></p>
+<object data="../../../../../_images/plantuml-fe0aed4286de7524fe845993266aa16b803483aa.svg" type="image/svg+xml" style="width:2145px;height:568px;background:#FFFFFF;"></object></p>
 </figure>
 </td>
 </tr>
@@ -832,7 +829,7 @@ considerations and Rust compiler constraints. (Rust proc-macros must reside in t
 </section>
 <section id="dynamic-architecture">
 <h2>Dynamic Architecture<a class="headerlink" href="#dynamic-architecture" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-5fa3d70e">
+<div class="need_container docutils container" id="SNCB-b20b8500">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_dyn table" id="comp_arc_dyn__feo__main">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -866,7 +863,7 @@ considerations and Rust compiler constraints. (Rust proc-macros must reside in t
 of activities to processes as well as on the activity dependency graph defining the task chain.
 As an example, we consider the simple task chain and process distribution depicted in the following diagram</p>
 <p class="plantuml">
-<object data="../../../../../_images/plantuml-564a4f0e762d4971494c2b5781efdbd38f7302a4.svg" type="image/svg+xml" style="width:355px;height:298px;background:#FFFFFF;"></object></p>
+<object data="../../../../../_images/plantuml-564a4f0e762d4971494c2b5781efdbd38f7302a4.svg" type="image/svg+xml" style="width:354px;height:299px;background:#FFFFFF;"></object></p>
 <p>For this task chain, a possible call sequence is shown below.</p>
 <figure class="align-center">
 <p class="plantuml">
@@ -891,7 +888,7 @@ As an example, we consider the simple task chain and process distribution depict
 </section>
 <section id="interfaces">
 <h2>Interfaces<a class="headerlink" href="#interfaces" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-ab7e0f7f">
+<div class="need_container docutils container" id="SNCB-a09e1799">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int table" id="real_arc_int__feo__primary_config">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -937,7 +934,7 @@ As an example, we consider the simple task chain and process distribution depict
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-2ec58b56">
+<div class="need_container docutils container" id="SNCB-5e652e80">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int table" id="real_arc_int__feo__primary">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -983,7 +980,7 @@ As an example, we consider the simple task chain and process distribution depict
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-4cc4ec4e">
+<div class="need_container docutils container" id="SNCB-6bff5d35">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int table" id="real_arc_int__feo__secondary_config">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1029,7 +1026,7 @@ As an example, we consider the simple task chain and process distribution depict
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f009cb1b">
+<div class="need_container docutils container" id="SNCB-b8a4077a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int table" id="real_arc_int__feo__secondary">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1075,7 +1072,7 @@ As an example, we consider the simple task chain and process distribution depict
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-553d5e2c">
+<div class="need_container docutils container" id="SNCB-b63c88d9">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int table" id="real_arc_int__feo__activity">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
