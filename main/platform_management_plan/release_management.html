@@ -642,7 +642,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <div class="need_container docutils container" id="SNCB-6a4f0768">
+  <div class="need_container docutils container" id="SNCB-1b97a18f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__platform_release_management_plan">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -715,19 +715,57 @@ It does not contain the binary produced in the CI build, as this is not a qualif
 the user will need to re-build in the context of their system. Furthermore the binary build with Bazel
 is reproducible, so this can be re-created from source any time.</p>
 </section>
-<section id="release-types">
-<h3>Release Types<a class="headerlink" href="#release-types" title="Link to this heading">#</a></h3>
-<p>Release types are strongly associated with the release version numbering, which is explained in
-“Identification” section below.</p>
-<p>S-CORE has two major kinds of releases: experimental and official. These correspond with the “feature flags”
-defined in <a class="reference internal" href="project_management.html#doc__project_mgt_plan" title="doc__project_mgt_plan"><em class="xref need">Project Management Plan (doc__project_mgt_plan)</em></a>.</p>
+<section id="release-types-and-maturity">
+<h3>Release Types and Maturity<a class="headerlink" href="#release-types-and-maturity" title="Link to this heading">#</a></h3>
+<p>A release has two independent properties:</p>
 <ul class="simple">
-<li><p><strong>Experimental</strong> means that the development artifacts needed for the safety package work products may be incomplete.
-These releases are done during development phase to be able to sync between the module repositories.</p></li>
-<li><p><strong>Official</strong> means that the processes are fully executed to produce all work products and are documented
-with a release note as in <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/release_management/guidance/release_templates.html#gd_temp__rel_plat_rel_note">gd_temp__rel_plat_rel_note</a> or <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/release_management/guidance/release_templates.html#gd_temp__rel_mod_rel_note">gd_temp__rel_mod_rel_note</a>.
-For an official release also consider <a class="reference external" href="https://www.eclipse.org/projects/handbook/#release-releases">Eclipse Project Handbook - Releases</a>.</p></li>
+<li><p><strong>Version type:</strong> a pre-release (<code class="docutils literal notranslate"><span class="pre">MAJOR.MINOR.PATCH-&lt;pre-release-tag&gt;</span></code>) or an official release, see
+“Identification” below. Pre-releases are done during development to sync between the module repositories.</p></li>
+<li><p><strong>Maturity</strong> of a module, as defined in <a class="reference internal" href="../design_decisions/strategy/DR-003-strat.html#dec_rec__strat__module_maturity_levels" title="dec_rec__strat__module_maturity_levels"><em class="xref need">Module Maturity Classification (dec_rec__strat__module_maturity_levels)</em></a>:</p>
+<ul>
+<li><p><strong>Experimental:</strong> the process artifacts are missing or incomplete, so no statement about the quality of the
+module is possible.</p></li>
+<li><p><strong>Preview:</strong> all process artifacts are present, and they document the major deviations that still exist,
+e.g. requirements not yet implemented or not yet tested.</p></li>
+<li><p><strong>Release:</strong> all process artifacts are present, all requirements are implemented and verified, only minor
+deviations remain.</p></li>
 </ul>
+</li>
+</ul>
+<p>Each module declares its maturity in the <code class="docutils literal notranslate"><span class="pre">maturity</span></code> option of its <code class="docutils literal notranslate"><span class="pre">mod</span></code> need. The module release note
+(<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/release_management/guidance/release_templates.html#gd_temp__rel_mod_rel_note">gd_temp__rel_mod_rel_note</a>) states it, and the platform release note (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/release_management/guidance/release_templates.html#gd_temp__rel_plat_rel_note">gd_temp__rel_plat_rel_note</a>)
+lists it for every module.</p>
+<p>Every official release, of every maturity, is verified and approved as described in
+“Release Verification and Approval” below. The maturity tells how complete the evidence is, not whether the
+process was followed.</p>
+<p>Independent of its maturity, a module can contain experimental features behind feature flags with the
+<code class="docutils literal notranslate"><span class="pre">experimental_</span></code> prefix, see <a class="reference internal" href="../contribute/general/feature_flags.html#feature-flags"><span class="std std-ref">Feature Flags</span></a>.</p>
+<section id="maturity-of-a-platform-release">
+<h4>Maturity of a Platform Release<a class="headerlink" href="#maturity-of-a-platform-release" title="Link to this heading">#</a></h4>
+<p>A platform release has no maturity of its own. It integrates modules of different maturity and lists the
+maturity of each module.</p>
+<p>The verification evidence of the platform release is the consistent set of verifications, see
+“Consistent Set of Verifications” in <a class="reference internal" href="software_verification.html#doc__verification_plan" title="doc__verification_plan"><em class="xref need">Software Verification Plan (doc__verification_plan)</em></a>.</p>
+</section>
+<section id="relation-to-the-eclipse-release-process">
+<h4>Relation to the Eclipse Release Process<a class="headerlink" href="#relation-to-the-eclipse-release-process" title="Link to this heading">#</a></h4>
+<p>The maturity is an S-CORE classification. It does not change what the
+<a class="reference external" href="https://www.eclipse.org/projects/handbook/#release-releases">Eclipse Project Handbook - Releases</a>
+requires:</p>
+<ul class="simple">
+<li><p>The Eclipse IP Due Diligence Process is an ongoing obligation of the project team, not a review
+per release or per module. All content of an official release, of every maturity, must be vetted
+by it, including module versions published in the S-CORE Bazel registry.</p></li>
+<li><p>Major and minor releases are allowed for one year after a successful Eclipse release or progress review.
+This review covers the project, not a single release or maturity. Service releases (PATCH) based on such a
+release need no review.</p></li>
+<li><p>Pre-releases correspond to Eclipse milestone builds: they need no review and may contain content whose IP
+review is not yet finished, but its licenses must be known and compatible, and they must be clearly labelled as
+pre-release.</p></li>
+<li><p>While S-CORE is in the incubation phase, it follows the
+<a class="reference external" href="https://www.eclipse.org/projects/handbook/#incubation-branding">incubation branding</a>.</p></li>
+</ul>
+</section>
 </section>
 <section id="release-planning-and-execution">
 <h3>Release Planning and Execution<a class="headerlink" href="#release-planning-and-execution" title="Link to this heading">#</a></h3>
@@ -883,7 +921,11 @@ template state (see “Work Product Quality Goals” in <a class="reference inte
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives-and-scope">Objectives and scope</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#approach">Approach</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#release-scope">Release Scope</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#release-types">Release Types</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#release-types-and-maturity">Release Types and Maturity</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#maturity-of-a-platform-release">Maturity of a Platform Release</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#relation-to-the-eclipse-release-process">Relation to the Eclipse Release Process</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#release-planning-and-execution">Release Planning and Execution</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#weekly-pre-release-check">Weekly Pre-Release Check</a></li>
 </ul>
