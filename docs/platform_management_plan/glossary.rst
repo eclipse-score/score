@@ -56,13 +56,21 @@ PMP Terms
       A branch derived from main and used to prepare a release with restricted
       changes such as fixes and verification improvements.
 
-   Experimental Release
-      A release during development where safety-package related artifacts may
-      still be incomplete.
+   Pre-Release
+      A release with a pre-release tag in its version (e.g. 1.0.0-alpha),
+      done during development to sync between the module repositories. It
+      corresponds to an Eclipse milestone build.
 
    Official Release
-      A release with full process execution and documented release evidence,
-      including release notes and verification artifacts.
+      A release without a pre-release tag, verified and approved as described
+      in the release management plan and documented with a release note. A
+      module release states the maturity of the module, a platform release
+      the maturity of each module it contains.
+
+   Maturity
+      Classification of a module as Experimental, Preview or Release,
+      depending on how complete its process artifacts and its requirement
+      coverage are, see :need:`dec_rec__strat__module_maturity_levels`.
 
    Platform Verification
       Verification activity at integrated platform level, including platform
