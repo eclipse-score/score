@@ -113,7 +113,7 @@ Integration & Release process
 - **Weekly pre-release check:** problems between module releases are found early, see
   :ref:`Weekly Pre-Release Check <pmp_rm_pre_release_check>`.
 - **Release:** release candidate branch → release note with module versions and **maturity** per module
-  (Release / Experimental / Preview, :need:`DR-003 <dec_rec__strat__module_maturity_levels>`).
+  (Release / Preview / Experimental, :need:`DR-003 <dec_rec__strat__module_maturity_levels>`).
 
 Module Maturity
 ^^^^^^^^^^^^^^^
@@ -130,11 +130,11 @@ users how far each one is.
      - Process artifacts
      - Requirements
      - Quality statement
-   * - **Preview**
+   * - **Experimental**
      - none or incomplete
      - undetermined
      - not possible
-   * - **Experimental**
+   * - **Preview**
      - complete
      - not all implemented / tested, gaps are transparent
      - yes, with known gaps
@@ -144,8 +144,8 @@ users how far each one is.
      - yes
 
 - **Artifacts first:** without the process artifacts (verification report, traceability, inspection
-  checklists) no quality statement is possible, so the module stays Preview.
-- **Declared by the module:** each module sets ``:maturity: preview | experimental | release`` on its ``mod``
+  checklists) no quality statement is possible, so the module stays Experimental.
+- **Declared by the module:** each module sets ``:maturity: experimental | preview | release`` on its ``mod``
   need in its own docs (docs-as-code); the release note shows it per module.
 - **Not yet defined:** exact border between minor and major deviations, who approves a level, and downgrades
   when the process changes.
