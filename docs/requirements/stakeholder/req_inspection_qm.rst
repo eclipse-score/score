@@ -65,50 +65,78 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
     * - REQ_02_01
       - Is the requirement description *comprehensible* ?
       - If you think the requirement is hard to understand, comment here.
-      -
-      -
+      - NO
+      - Findings:
+
+        - :need:`stkh_req__communication__extensible_external` talks about "**extensible**" communication. It is not clear what this implies.
+        - :need:`stkh_req__communication__intra_process` - it is not clear what the platform shall offer here, usually this is provided by the programming language.
       -
     * - REQ_02_02
       - Is the requirement description *unambiguous* ?
       - Especially search for "weak words" like "about", "etc.", "relevant" and others (see the internet documentation on this). This check shall be supported by tooling.
-      -
-      - Automated weak word check is enabled.
+      - NO
+      - Automated weak word check (see :need:`gd_req__req_desc_weak`) is enabled but not complete. Findings
+
+        - :need:`stkh_req__performance__short_cycles` refers to "**defined**" conditions, where are those defined. Also reference to "**supported**" target which should really be the reference target only.
+        - :need:`stkh_req__execution__process_lifecycle` is a functional requirement linked to at least three features, so it seems to be very interpretable.
+        - :need:`stkh_req__communication__technologies` is very generic asking for "**established**" technologies, while :need:`stkh_req__communication__someip` and :need:`stkh_req__communication__dds` are specific, suggest to remove the generic one.
       -
     * - REQ_02_03
       - Is the requirement description *atomic* ?
       - A good way to think about this is to consider if the requirement may be tested by one (positive) test case or needs more of these. The requirement formulation template should also avoid being non-atomic already. Note that there are cases where also non-atomic requirements are the better ones, for example if those are better understandable.
-      -
-      -
+      - YES
+      - The nature of stakeholder level requirements is to collect functionalities belonging together, so the "atomicity" is not always completely given. But in a acceptable degree.
       -
     * - REQ_02_04
       - Is the requirement description *feasible* ?
       - If at the time of the inspection the requirement has already some implementation, the answer is yes. This can be checked via traces, but also :need:`gd_req__req_attr_impl` shows this. In case the requirement has no implementation at the time of inspection (i.e. not implemented at least as "proof-of-concept"), a development expert should be invited to the Pull-Request review to explicitly check this item.
-      -
-      -
+      - NO
+      - Several of the requirements do not have feature requirements linked, it must be checked if this is by accident of because of non-feasibility:
+
+        - :need:`stkh_req__logging__persistent` - feasible but is potentially not implemented in v1.0.0
+        - :need:`stkh_req__storage__secure` - feasible but is potentially not implemented in v1.0.0
+        - :need:`stkh_req__execution__scheduling` - likely implemented but overseen as input for the features
+        - :need:`stkh_req__execution__cross_process_sync` - likely implemented but overseen as input for the features
+        - :need:`stkh_req__diagnostics__fault_reporting`, :need:`stkh_req__diagnostics__custom_services`, :need:`stkh_req__diagnostics__uds_tester_compat` - diagnostics feature not part of v1.0.0
+        - :need:`stkh_req__security__hardware_backed_storage` - reference HW not available in v1.0.0
+        - :need:`stkh_req__security__platform_hardening` - feasible but is potentially not implemented in v1.0.0
+        - :need:`stkh_req__security__secure_software_update` - feasible but not implemented in v1.0.0
+        - :need:`stkh_req__security__secure_feature_activation` - feasible but is potentially not implemented in v1.0.0
+        - :need:`stkh_req__security__secure_boot` - it is not clear if this can be a platform feature, very low level.
+        - :need:`stkh_req__communication__zero_copy` - already implemented, link to feat req needed
+        - :need:`stkh_req__compatibility__qnx`, :need:`stkh_req__compatibility__linux` - are realized by doing Linux and QNX builds and runs, can we link to something in the reference_integration?
+        - :need:`stkh_req__compatibility__managed_app_apis` - is asking for a process, which (as far as I know) is not existing, but is feasible
+        - :need:`stkh_req__communication__intra_process` - it is not clear what the platform shall offer here, usually this is provided by the programming language. And QM seems to be not sufficient if it is a valid requirement.
       -
     * - REQ_02_05
       - Is the requirement description *independent from implementation* ?
       - This checkpoint should improve requirements definition in the sense that the "what" is described and not the "how" - the latter should be described in architecture/design derived from the requirement. But there can also be a good reason for this, for example we would require using a file format like JSON and even specify the formatting standard already on stakeholder requirement level because we want to be compatible. A finding in this checkpoint does not mean there is a safety problem in the requirement.
-      -
-      -
+      - YES
+      - The stakeholder requirements are generally high-level enough to allow different implementations, but some restrictions as towards the used protocols (SOME/IP, UDS, SOVD) or external components (QNX 8) are not avoidable in safety related automotive context.
       -
     * - REQ_03_01
       - Is the *rationale* correct?
       - Rationales explain why the stakeholder level requirements were created. Do those cover the requirement?
-      -
-      -
+      - YES
+      - Rationales are matching the stakeholder requirements and explain these.
       -
     * - REQ_04_01
       - Is the requirement *internally and externally consistent*?
       - Does the requirement contradict other requirements within the same or higher levels? Is the description of the requirement consistent with all its attributes (if not already part of another check, e.g. does the title fit?).
-      -
-      -
+      - NO
+      - Findings:
+
+        - :need:`stkh_req__security__cal_2_support` is "**non-functional**" but refers to (other) functional capabilities.
+        - Sections "Security Service Capabilities" and "Cybersecurity" exist. Not clear why this is divided.
+        - Several requirements are like "higher-level stakeholder requirements" with other detailing the functions, example: :need:`stkh_req__security__cryptographic_services`. Could better only be an "informative" item, not a requirement.
+        - All the requirements in "Engineering Lifecycle" could be set to valid_from: v1.0.0 and linked to already implemented process.
+        - As this will not be observable on the target, requirement :need:`stkh_req__test__mockable_interfaces` should be set to "Non-Functional"
       -
     * - REQ_05_01
       - Do the software requirements consider *timing constraints*?
       - This checkpoint encourages to think about timing constraints even if those are not explicitly mentioned in the parent requirement. If the reviewer of a requirement already knows or suspects that the code execution will be consuming a lot of time, one should think of the expectation of a "user".
-      -
-      -
+      - NO
+      - :need:`stkh_req__performance__short_cycles` establishes a timing requirement on execution. May need to add an assumed timing for start-up (and shut-down)?
       -
     * - REQ_06_01
       - Does the requirement consider *external interfaces*?
@@ -119,14 +147,24 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
     * - REQ_07_01
       - Is the *safety* attribute set correctly?
       - For the top level requirements (and also all AoU) this needs to be checked manually for correctness.
-      -
-      -
+      - NO
+      - Finding: It is not quite clear how the ASIL/QM settings are intended in section "Time Capabilities", for example why have :need:`stkh_req__time__vehicle_time_api` and :need:`stkh_req__time__vehicle_time_sync` different ASIL? Needs expert inteview.
+
+        For some requirements it may seem that the "safety=asil_b" is missing, for example :need:`stkh_req__common__base_libraries`, this is done because not all the functionality is safety relevant and this will then be defined specifically in feature level.
+
+        Another example are the communication requirements, for these the safety is required in separate :need:`stkh_req__communication__safe` so the feature/component level can be decomposed.
+
+        The value of the attribute may still be updated as required by security analysis.
       -
     * - REQ_07_02
       - Is the *security* attribute set correctly?
       - For the top level requirements (and also all AoU) this needs to be checked manually for correctness.
-      -
-      -
+      - YES
+      - For some requirements it may seem that the "security=yes" is missing, for example :need:`stkh_req__common__base_libraries`, this is done because not all the functionality is security relevant and this will then be defined specifically in feature level.
+
+        Another example are the communication requirements, where already on stakeholder level the differentiation into the specific security protected communication means is done.
+
+        The value of the attribute may still be updated as required by security analysis.
       -
     * - REQ_08_01
       - Is the requirement *verifiable*?
@@ -137,9 +175,9 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
     * - REQ_09_01
       - Do those requirements cover assumed safety mechanisms needed by the hardware and system?
       - Note that stakeholder requirements covering safety mechanisms come from rationales.
-      -
-      -
-      -
+      - n/a
+      - Not relevant for this selection of QM requirements
+      - n/a
 
 Note: If a Review ID is not applicable for your requirement, then state ""n/a" in status and comment accordingly in remarks.
 
@@ -149,6 +187,6 @@ The following requirements in "valid_inspected" state are in the scope of this i
    :filter: "stakeholder" in docname and "requirements" in docname and docname is not None and status == "valid_inspected" and safety == "QM"
    :style: table
    :types: stkh_req
-   :columns: id;status;tags;valid_from;safety;security
-   :colwidths: 25,15,15,10,10,10
+   :columns: id;status;valid_from;safety;security
+   :colwidths: 25,15,10,10,10
    :sort: title
