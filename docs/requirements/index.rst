@@ -29,4 +29,6 @@ non-functional requirements and platform assumptions describe this for S-CORE.
    :maxdepth: 2
 
    stakeholder/index
+   stakeholder/req_inspection
    platform_assumptions/index
+   platform_assumptions/aou_inspection
