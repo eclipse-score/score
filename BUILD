@@ -37,23 +37,66 @@ exports_files([
 ])
 
 docs(
+    bundles = [
+        {
+            "bundle": "//docs/features/ai_platform:docs",
+            "mount_at": "features/ai_platform",
+        },
+        {
+            "bundle": "//docs/features/baselibs:docs",
+            "mount_at": "features/baselibs",
+        },
+        {
+            "bundle": "//docs/features/code_generation:docs",
+            "mount_at": "features/code_generation",
+        },
+        {
+            "bundle": "//docs/features/communication:docs",
+            "mount_at": "features/communication",
+        },
+        {
+            "bundle": "//docs/features/configuration:docs",
+            "mount_at": "features/configuration",
+        },
+        {
+            "bundle": "//docs/features/daal:docs",
+            "mount_at": "features/daal",
+        },
+        {
+            "bundle": "//docs/features/diagnostics:docs",
+            "mount_at": "features/diagnostics",
+        },
+        {
+            "bundle": "//docs/features/feo:docs",
+            "mount_at": "features/feo",
+        },
+        {
+            "bundle": "//docs/features/lifecycle:docs",
+            "mount_at": "features/lifecycle",
+        },
+        {
+            "bundle": "//docs/features/log_and_trace:docs",
+            "mount_at": "features/log_and_trace",
+        },
+        {
+            "bundle": "//docs/features/orchestration:docs",
+            "mount_at": "features/orchestration",
+        },
+        {
+            "bundle": "//docs/features/persistency:docs",
+            "mount_at": "features/persistency",
+        },
+        {
+            "bundle": "//docs/features/crypto:docs",
+            "mount_at": "features/crypto",
+        },
+        {
+            "bundle": "//docs/features/time:docs",
+            "mount_at": "features/time",
+        },
+    ],
     external_needs = [
         "@score_docs_as_code//:needs_json_file",
         "@score_process_description//:needs_json_file",
     ],
-)
-
-# Expose the requirements for cross-repository use without a nested BUILD file,
-# which would exclude them from //:docs' root-level glob.
-exports_files(
-    ["docs/features/log_and_trace/requirements/index.rst"],
-    visibility = ["//visibility:public"],
-)
-
-# Preserve the previously published file label after flattening Log and Trace.
-# Needs traceability is maintained separately through stable requirement IDs.
-alias(
-    name = "docs/features/log_and_trace/logging/requirements/index.rst",
-    actual = ":docs/features/log_and_trace/requirements/index.rst",
-    visibility = ["//visibility:public"],
 )
