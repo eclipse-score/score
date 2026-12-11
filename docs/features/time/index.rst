@@ -61,7 +61,7 @@ In-Vehicle Time Synchronization
 
 Within the vehicle, synchronization ensures that all ECUs reference a consistent internal time. In modern architectures, this is achieved by designating a statically defined Time Grand Master, typically a zonal controller equipped with a fast-booting microcontroller and responsible for early vehicle functions such as key detection. This controller synchronizes with the external time source and propagates time over the in-vehicle network.
 
-The synchronization protocols relevant here are primarily Ethernet-based. The focus lies on gPTP (IEEE 802.1AS) and the corresponding specifications in AUTOSAR Adaptive to ensure compatibility with existing ECUs. :term:`Syntonization`, the alignment of clock frequency, is as essential as :term:`Synchronization` and must be supported to maintain long-term timing consistency.
+The synchronization protocols relevant here are primarily Ethernet-based. The focus lies on gPTP (see :term:`IEEE 802.1AS-2011`) and the corresponding specifications in AUTOSAR Adaptive to ensure compatibility with existing ECUs. :term:`Syntonization`, the alignment of clock frequency, is as essential as :term:`Synchronization` and must be supported to maintain long-term timing consistency.
 
 Bridging between different network domains (e.g., Ethernet to CAN) is outside the scope of this feature. In the system context, the High-Performance Computer (HPC) is assumed to be a slave in the time distribution topology and connects via Ethernet to the grandmaster. Time synchronization within CAN segments, typically handled by zonal controllers, is not covered by this feature.
 
@@ -143,24 +143,16 @@ the :term:`TimePoint` in security-sensitive operations.
 Safety Impact
 =============
 
-The Time feature separates the ASIL of the *clock interface* (a safety element that must not
-interfere with the ASIL_B components calling it) from the *integrity of the time value* it
-delivers:
+The :term:`Vehicle Time` and :term:`Absolute Time` access APIs are rated ASIL_B to support their use by
+ASIL-B applications and to require freedom from interference for consuming components. This API rating
+does not classify the synchronized time values or their status as ASIL_B data; those remain QM in the
+current feature requirements. Applications shall not infer that a synchronized time value or status is
+suitable for a safety-related decision from the API rating alone. Any ASIL-B claim for synchronized
+time data requires a separately defined and justified safety concept.
 
-* **Clock interfaces — ASIL_B.** The :term:`Vehicle Clock`, :term:`Local Clock` and
-  :term:`Absolute Clock` are developed as ASIL_B elements: access is free from interference for
-  the consuming components. For the Local Clock and Absolute Clock this relies on the platform/OS
-  assumptions of use (see :need:`aou_req__platform__os_safety_functions`).
-* **Time-value integrity — per domain.**
+The :term:`High-Resolution Steady Clock` and :term:`Steady Clock` retain their separate ASIL_B
+stakeholder and feature requirements.
 
-  * :term:`Vehicle Time` — **ASIL_B**. Its :term:`Snapshot` carries a :term:`Time point qualifier`
-    distinguishing ASIL-B data from QM data; the ASIL-B value integrity is achieved only if
-    :need:`aou_req__feature_time__veh_time_integrity` is fulfilled.
-  * :term:`Local Clock` bases (steady, monotonic, high-resolution) — **ASIL_B**. They expose no
-    runtime qualifier; the ASIL-B value integrity is achieved only if
-    :need:`aou_req__platform__os_safety_functions` is fulfilled.
-  * :term:`Absolute Time` — **QM** value. It is externally sourced and cannot be raised above QM;
-    its :term:`accuracy qualifier` and :term:`security qualifier` are QM runtime signals.
 
 Terms and Definitions
 =====================

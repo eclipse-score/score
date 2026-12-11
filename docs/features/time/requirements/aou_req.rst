@@ -26,60 +26,6 @@ Time Feature Assumption of Use Requirements
 Assumptions of Use
 ==================
 
-Vehicle Time Integration
-------------------------
-
-.. aou_req:: Vehicle time value integrity
-   :id: aou_req__feature_time__veh_time_integrity
-   :reqtype: Non-Functional
-   :security: NO
-   :safety: ASIL_B
-   :status: valid
-   :version: 1
-
-   The integrity of the vehicle time *value* is not guaranteed by :term:`score::time` alone. If the
-   system using :term:`score::time` has the safety goal to treat the vehicle time as ASIL-B data, the
-   system integrator shall establish end-to-end integrity by suitable measures, e.g.:
-
-   * integrity protection along the time-distribution chain (grand master, intermediate masters,
-     time-aware bridges/switches), and/or
-   * a receiver-side qualification/monitoring mechanism that evaluates the qualifiers provided by
-     :term:`score::time` (see :need:`feat_req__time__vehicle_time_time_pt_qual`) and reacts per the project safety concept.
-
-   Note 1: :term:`score::time` provides the qualifier/detection hooks; the concrete integrity
-   mechanism, its redundancy, the safety reaction and the end-to-end safety argument are
-   project-specific and outside the scope of the :term:`score::time` SEooC.
-
-   Note 2: If this assumption is not fulfilled, the vehicle time value integrity falls back to QM
-   and must be marked accordingly in the project documentation.
-
-.. aou_req:: Vehicle time integrity result reflected in qualifier
-   :id: aou_req__feature_time__veh_time_qual_reflect
-   :reqtype: Non-Functional
-   :security: NO
-   :safety: ASIL_B
-   :status: valid
-   :version: 3
-
-   Where the integrity check for the vehicle time is realized as a :term:`score::time` extension, the
-   system integrator shall ensure its result is reflected in the :term:`time point qualifier`
-   (see :need:`feat_req__time__vehicle_time_time_pt_qual`).
-
-.. aou_req:: Scheduling configuration of score::time
-   :id: aou_req__feature_time__veh_sched_config
-   :reqtype: Non-Functional
-   :security: NO
-   :safety: ASIL_B
-   :status: valid
-   :version: 1
-
-   The system integrator shall configure the scheduling of :term:`score::time` and provide CPU time so that the
-   time synchronization data and the :term:`Vehicle Time status` reach their consumers within the time budget
-   derived from the fault tolerant time interval of the consuming functions.
-
-   Note: the scheduling configuration covers e.g. the priorities, the core assignment and the CPU time budget of the
-   processes of score::time.
-
 .. aou_req:: Vehicle Time gPTP domain configuration
    :id: aou_req__feature_time__veh_domain_config
    :reqtype: Non-Functional
@@ -89,9 +35,11 @@ Vehicle Time Integration
    :version: 1
 
    The system integrator shall configure the gPTP domain of the :term:`Vehicle Time` according to the
-   project-specific requirements (see :need:`feat_req__time__veh_gptp_slave`).
+   project-specific requirements (see :need:`feat_req__time__veh_domain_config`).
 
-   Note: the domain selects the gPTP synchronization domain used for the :term:`Vehicle Time`.
+   .. note::
+
+      The domain selects the gPTP synchronization domain used for the :term:`Vehicle Time`.
 
 .. aou_req:: Vehicle Time slave port configuration
    :id: aou_req__feature_time__veh_port_config
@@ -104,7 +52,9 @@ Vehicle Time Integration
    The system integrator shall configure the network interface of the gPTP slave port according to the
    project-specific requirements (see :need:`feat_req__time__veh_gptp_slave`).
 
-   Note: the network interface selects the slave port used to exchange gPTP messages.
+   .. note::
+
+      The network interface selects the slave port used to exchange gPTP messages.
 
 .. aou_req:: Local hardware clock configuration
    :id: aou_req__feature_time__veh_hw_clock_config
@@ -118,7 +68,9 @@ Vehicle Time Integration
    :term:`Vehicle Time` according to the project-specific requirements
    (see :need:`feat_req__time__hw_clock_sync`).
 
-   Note: this selection identifies the local hardware clocks that are synchronized to the :term:`Vehicle Time`.
+   .. note::
+
+      This selection identifies the local hardware clocks that are synchronized to the :term:`Vehicle Time`.
 
 .. aou_req:: Follow_Up receipt timeout configuration
    :id: aou_req__feature_time__veh_fup_tmo_config
@@ -131,7 +83,9 @@ Vehicle Time Integration
    The system integrator shall configure the Follow_Up receipt timeout according to the project-specific
    requirements (see :need:`feat_req__time__veh_fup_timeout`).
 
-   Note: the timeout controls how long after the reception of a Sync message its Follow_Up message is awaited.
+   .. note::
+
+      The timeout controls how long after the reception of a Sync message its Follow_Up message is awaited.
 
 .. aou_req:: Peer delay request interval configuration
    :id: aou_req__feature_time__veh_pdelay_int_config
@@ -144,7 +98,9 @@ Vehicle Time Integration
    The system integrator shall configure the Pdelay_Req interval according to the project-specific requirements
    (see :need:`feat_req__time__veh_pdelay_interval`).
 
-   Note: the interval controls the time between consecutive Pdelay_Req messages.
+   .. note::
+
+      The interval controls the time between consecutive Pdelay_Req messages.
 
 .. aou_req:: Peer delay discard threshold configuration
    :id: aou_req__feature_time__veh_pdelay_disc_config
@@ -157,83 +113,124 @@ Vehicle Time Integration
    The system integrator shall configure the peer delay discard threshold according to the project-specific
    requirements (see :need:`feat_req__time__veh_pdelay_discard`).
 
-   Note: the threshold controls the calculated peer delay above which a peer delay measurement is discarded.
+   .. note::
+
+      The threshold controls the calculated peer delay above which a peer delay measurement is discarded.
+
+.. aou_req:: Vehicle Time asCapable evaluation configuration
+   :id: aou_req__feature_time__veh_ascapable_config
+   :reqtype: Non-Functional
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+
+   Where the project requires the gPTP slave port to remain eligible for gPTP communication regardless of the
+   peer-delay-based ``asCapable`` result, the system integrator shall disable the ``asCapable`` evaluation.
+   Otherwise, the integrator shall leave it enabled (see :need:`feat_req__time__veh_ascapable_config`).
+
+.. aou_req:: Rate correction configuration
+   :id: aou_req__feature_time__veh_rate_comp_config
+   :reqtype: Non-Functional
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+
+   The system integrator shall enable or disable rate correction according to the project-specific requirements
+   (see :need:`feat_req__time__veh_rate_comp`).
+
+   .. note::
+
+      Rate correction is enabled by default. The system integrator shall disable it only when the
+      required synchronization accuracy is met without rate correction
+      (see :need:`feat_req__time__veh_sync_accuracy`).
 
 .. aou_req:: Vehicle Time synchronization timeout configuration
    :id: aou_req__feature_time__veh_timeout_config
    :reqtype: Non-Functional
    :security: NO
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
-   :version: 2
+   :version: 1
 
    The system integrator shall configure the synchronization timeout period according to the project-specific
    requirements (see :need:`feat_req__time__veh_status_timeout`).
 
-   Note: the period controls how long after the last reception of time synchronization information a timeout is
-   indicated if no further information is received.
+   .. note::
+
+      The period controls how long after the last reception of time synchronization information a timeout is
+      indicated if no further information is received.
 
 .. aou_req:: Vehicle Time startup timeout configuration
    :id: aou_req__feature_time__veh_start_tmo_config
    :reqtype: Non-Functional
    :security: NO
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
 
    The system integrator shall configure the startup timeout period according to the project-specific
    requirements (see :need:`feat_req__time__veh_startup_timeout`).
 
-   Note: the period controls how long after the feature starts a timeout is indicated if no time synchronization
-   information has been received.
+   .. note::
+
+      The period controls how long after the feature starts a timeout is indicated if no time synchronization
+      information has been received.
 
 .. aou_req:: Vehicle Time leap to the future threshold configuration
    :id: aou_req__feature_time__veh_leap_fut_config
    :reqtype: Non-Functional
    :security: NO
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
-   :version: 2
+   :version: 1
 
    The system integrator shall configure the time leap to the future threshold according to the project-specific
    requirements (see :need:`feat_req__time__veh_status_leap_fut`).
 
-   Note: the threshold controls how far the updated Vehicle Time may be ahead of the time predicted for the Sync
-   ingress instant before a time leap to the future is indicated, when leap evaluation is enabled.
+   .. note::
+
+      The threshold controls how far the updated Vehicle Time may be ahead of the time predicted for the Sync
+      ingress instant before a time leap to the future is indicated, when leap evaluation is enabled.
 
 .. aou_req:: Vehicle Time leap to the past threshold configuration
    :id: aou_req__feature_time__veh_leap_past_config
    :reqtype: Non-Functional
    :security: NO
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
-   :version: 2
+   :version: 1
 
    The system integrator shall configure the time leap to the past threshold according to the project-specific
    requirements (see :need:`feat_req__time__veh_status_leap_past`).
 
-   Note: the threshold controls how far the updated Vehicle Time may be behind the time predicted for the Sync
-   ingress instant before a time leap to the past is indicated, when leap evaluation is enabled.
+   .. note::
+
+      The threshold controls how far the updated Vehicle Time may be behind the time predicted for the Sync
+      ingress instant before a time leap to the past is indicated, when leap evaluation is enabled.
 
 .. aou_req:: Time leap debounce period configuration
    :id: aou_req__feature_time__veh_debounce_config
    :reqtype: Non-Functional
    :security: NO
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
 
    The system integrator shall configure the time leap debounce period after the first synchronization according to
    the project-specific requirements (see :need:`feat_req__time__veh_leap_debounce`).
 
-   Note: the period controls how long leap evaluation is skipped after the first synchronization. With a period
-   of zero, only the first synchronization is excluded.
+   .. note::
+
+      The period controls how long leap evaluation is skipped after the first synchronization. With a period
+      of zero, only the first synchronization is excluded.
 
 .. aou_req:: Time leap indication healing count configuration
    :id: aou_req__feature_time__veh_heal_count_config
    :reqtype: Non-Functional
    :security: NO
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
 
@@ -241,14 +238,16 @@ Vehicle Time Integration
    to clear each time leap indication according to the project-specific requirements
    (see :need:`feat_req__time__veh_leap_heal` and :need:`feat_req__time__veh_leap_past_heal`).
 
-   Note: the count controls how many consecutive updates without a leap in a given direction clear that direction's
-   indication. Both directions use the same configured count, but their progress is counted independently.
+   .. note::
+
+      The count controls how many consecutive updates without a leap in a given direction clear that direction's
+      indication. Both directions use the same configured count, but their progress is counted independently.
 
 .. aou_req:: Time leap evaluation after timeout configuration
    :id: aou_req__feature_time__veh_leap_tmo_config
    :reqtype: Non-Functional
    :security: NO
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
 
@@ -256,16 +255,16 @@ Vehicle Time Integration
    is evaluated for a time leap according to the project-specific requirements
    (see :need:`feat_req__time__veh_leap_after_timeout`).
 
-   Note: this choice controls whether leap evaluation is skipped or performed for the first synchronization update
-   received after a timeout.
+   .. note::
+
+      This choice controls whether leap evaluation is skipped or performed for the first synchronization update
+      received after a timeout.
 
 Vehicle Time Usage
 ------------------
 
-A Vehicle Time :term:`Snapshot` carries two independent pieces of information about its :term:`TimePoint`:
-the :term:`Vehicle Time status` tells whether the TimePoint is meaningful, and the :term:`time point qualifier`
-tells whether the TimePoint may be treated as ASIL-B data. The following assumptions describe how the user
-combines both.
+A Vehicle Time :term:`Snapshot` carries the :term:`Vehicle Time status`, which tells whether its :term:`TimePoint`
+is meaningful. The following assumptions describe how the user evaluates it.
 
 .. aou_req:: Elapsed time measurement
    :id: aou_req__feature_time__elapsed_time_clock
@@ -275,34 +274,39 @@ combines both.
    :status: valid
    :version: 1
 
-   The user shall measure elapsed time within one ECU with the :term:`Steady Clock`.
+   The user shall measure elapsed time within one ECU with the :term:`Steady Clock` or the
+   :term:`High-Resolution Steady Clock`.
 
-   Note: the :term:`Vehicle Time` is not :term:`monotonic`; a time synchronization update may decrease it.
+   .. note::
+
+      The :term:`Vehicle Time`, the :term:`Absolute Time` and the :term:`System Clock` are not :term:`monotonic`;
+      a time synchronization update or a setting of the clock may decrease them.
 
 .. aou_req:: Vehicle Time status evaluation
    :id: aou_req__feature_time__veh_status_eval
    :reqtype: Non-Functional
    :security: NO
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
 
    The user shall use a :term:`TimePoint` only if the :term:`Vehicle Time status` of the same :term:`Snapshot`
    fulfils the requirements of the user's use case.
 
-.. aou_req:: Vehicle Time time point qualifier evaluation
-   :id: aou_req__feature_time__veh_tpq_eval
+Absolute Time Integration
+-------------------------
+
+.. aou_req:: Absolute Time sample scale
+   :id: aou_req__feature_time__abs_sample_scale
    :reqtype: Non-Functional
-   :security: NO
-   :safety: ASIL_B
+   :security: YES
+   :safety: QM
    :status: valid
    :version: 1
 
-   The user shall treat a :term:`TimePoint` as ASIL-B data only if the :term:`time point qualifier` of the same
-   :term:`Snapshot` indicates ASIL-B data.
-
-Absolute Time Integration
--------------------------
+   The system integrator shall ensure that each :term:`Absolute Time sample` provided to :term:`score::time` is
+   expressed as :term:`Unix time`. If a source uses another time scale, the integration shall convert it to Unix
+   time before delivery according to a defined conversion policy, including its leap-second handling.
 
 .. aou_req:: Absolute Time qualifier evaluation
    :id: aou_req__feature_time__abs_qual_eval
@@ -315,7 +319,9 @@ Absolute Time Integration
    The user shall use an :term:`Absolute Time` :term:`TimePoint` only if the :term:`accuracy qualifier` and the
    :term:`security qualifier` of the same :term:`Snapshot` fulfil the requirements of the user's use case.
 
-   Note: the security qualifier depends on external conditions, e.g. the connectivity to a secure time source.
+   .. note::
+
+      The security qualifier depends on external conditions, e.g. the connectivity to a secure time source.
 
 .. aou_req:: Absolute Time accuracy validity period configuration
    :id: aou_req__feature_time__abs_acc_period_config
@@ -329,8 +335,10 @@ Absolute Time Integration
    indicates "Inaccuracy not available" according to the project-specific requirements
    (see :need:`feat_req__time__abs_acc_degrade`).
 
-   Note: the period controls how long after the last Absolute Time sample was processed the accuracy qualifier
-   changes to "Inaccuracy not available".
+   .. note::
+
+      The period controls how long after the last Absolute Time sample was processed the accuracy qualifier
+      changes to "Inaccuracy not available".
 
 .. aou_req:: Absolute Time security degradation period configuration
    :id: aou_req__feature_time__abs_sec_period_config
@@ -344,10 +352,24 @@ Absolute Time Integration
    degrades to "Time trustworthy" according to the project-specific requirements
    (see :need:`feat_req__time__abs_sec_degrade`).
 
-   Note: the period controls how long after the last sample with "Time very trustworthy" was processed the security
-   qualifier degrades to "Time trustworthy".
+   .. note::
 
-.. aou_req:: System Clock default value configuration
+      The period controls how long after the last sample with "Time very trustworthy" was processed the security
+      qualifier degrades to "Time trustworthy".
+
+.. aou_req:: Single System Clock writer
+   :id: aou_req__feature_time__sys_single_writer
+   :reqtype: Non-Functional
+   :security: YES
+   :safety: QM
+   :status: valid
+   :version: 1
+
+   After :term:`score::time` has started System Clock synchronization (unless disabled, see
+   :need:`feat_req__time__sys_clock_sync_disable`), the system integrator shall ensure that no other software sets or
+   adjusts the :term:`System Clock`.
+
+.. aou_req:: Initial time configuration
    :id: aou_req__feature_time__sys_default_config
    :reqtype: Non-Functional
    :security: YES
@@ -355,10 +377,11 @@ Absolute Time Integration
    :status: valid
    :version: 1
 
-   The system integrator shall configure the default :term:`Absolute Time` value for the System Clock during startup,
-   (see :need:`feat_req__time__sys_clock_set_startup`).
-
-   Note: this default value is used during system startup if no previous :term:`Absolute Time` is available.
+   The system integrator shall configure the project-specific initial time used by the :term:`score::time` feature
+   to initialize :term:`Absolute Time` and, when System Clock synchronization is not disabled
+   (see :need:`feat_req__time__sys_clock_sync_disable`) and no Absolute Time of the previous :term:`ECU lifecycle`
+   is available, the :term:`System Clock` during startup
+   (see :need:`feat_req__time__abs_initial_value`, :need:`feat_req__time__sys_clock_set_startup`).
 
 .. aou_req:: System Clock setting threshold configuration
    :id: aou_req__feature_time__sys_threshold_config
@@ -368,14 +391,12 @@ Absolute Time Integration
    :status: valid
    :version: 1
 
-   The system integrator shall configure the difference between the System Clock and the Absolute Time above which
-   the System Clock is set according to the project-specific requirements
-   (see :need:`feat_req__time__sys_clock_set`).
+   When System Clock synchronization is not disabled (see :need:`feat_req__time__sys_clock_sync_disable`), the system
+   integrator shall configure, according to the project-specific requirements, the maximum absolute difference between
+   the :term:`System Clock` and the :term:`Absolute Time` that is left unchanged (see
+   :need:`feat_req__time__sys_clock_set`).
 
-   Note: the threshold controls the difference between the System Clock and the Absolute Time above which the
-   System Clock is set, subject to the minimum accuracy and security level.
-
-.. aou_req:: System Clock minimum accuracy configuration
+.. aou_req:: System Clock maximum inaccuracy configuration
    :id: aou_req__feature_time__sys_min_acc_config
    :reqtype: Non-Functional
    :security: YES
@@ -383,11 +404,9 @@ Absolute Time Integration
    :status: valid
    :version: 1
 
-   The system integrator shall configure the minimum accuracy of the Absolute Time for setting the System Clock
-   according to the project-specific requirements (see :need:`feat_req__time__sys_clock_min_acc`).
-
-   Note: the limit controls which accuracy qualifiers permit setting the System Clock:
-   the system clock shall be set in case the when the new value is at lease as accurate as the given limit.
+   When System Clock synchronization is not disabled (see :need:`feat_req__time__sys_clock_sync_disable`), the system
+   integrator shall configure the maximum inaccuracy of the Absolute Time for setting the System Clock according to the
+   project-specific requirements (see :need:`feat_req__time__sys_clock_set`).
 
 .. aou_req:: System Clock minimum security level configuration
    :id: aou_req__feature_time__sys_min_sec_config
@@ -397,8 +416,25 @@ Absolute Time Integration
    :status: valid
    :version: 1
 
-   The system integrator shall configure the minimum security level of the Absolute Time for setting the System
-   Clock according to the project-specific requirements (see :need:`feat_req__time__sys_clock_min_sec`).
+   When System Clock synchronization is not disabled (see :need:`feat_req__time__sys_clock_sync_disable`), the system
+   integrator shall configure the minimum security level of the Absolute Time for setting the System Clock according to
+   the project-specific requirements (see :need:`feat_req__time__sys_clock_set`).
 
-   Note: the minimum level controls which security qualifiers permit setting the System Clock; a lower level
-   prevents setting it.
+Persistent Storage
+------------------
+
+.. aou_req:: Storage of retained data
+   :id: aou_req__feature_time__retained_data_storage
+   :reqtype: Non-Functional
+   :security: YES
+   :safety: QM
+   :status: valid
+   :version: 1
+
+   The system integrator shall provide persistent storage for the data retained by :term:`score::time` that keeps
+   the data from one :term:`ECU lifecycle` to the next and protects it against unauthorized modification
+   (see :need:`feat_req__time__veh_pdelay_retain`, :need:`feat_req__time__abs_retain`).
+
+   .. note::
+
+      A modified retained Absolute Time can move the :term:`System Clock` at startup.

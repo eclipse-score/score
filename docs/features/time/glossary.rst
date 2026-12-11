@@ -1,16 +1,16 @@
 ..
-  # *******************************************************************************
-  # Copyright (c) 2026 Contributors to the Eclipse Foundation
-  #
-  # See the NOTICE file(s) distributed with this work for additional
-  # information regarding copyright ownership.
-  #
-  # This program and the accompanying materials are made available under the
-  # terms of the Apache License Version 2.0 which is available at
-  # https://www.apache.org/licenses/LICENSE-2.0
-  #
-  # SPDX-License-Identifier: Apache-2.0
-  # *******************************************************************************
+   # *******************************************************************************
+   # Copyright (c) 2026 Contributors to the Eclipse Foundation
+   #
+   # See the NOTICE file(s) distributed with this work for additional
+   # information regarding copyright ownership.
+   #
+   # This program and the accompanying materials are made available under the
+   # terms of the Apache License Version 2.0 which is available at
+   # https://www.apache.org/licenses/LICENSE-2.0
+   #
+   # SPDX-License-Identifier: Apache-2.0
+   # *******************************************************************************
 
 Glossary
 ========
@@ -23,6 +23,10 @@ Time Feature
       The Time feature. It provides applications with access to several time bases — local,
       vehicle and absolute — through a uniform :term:`Clock` interface, and owns the
       synchronization of the platform-external time bases.
+
+    ECU lifecycle
+      The period from the startup to the shutdown of the ECU on which :term:`score::time` runs.
+      The :term:`score::time` feature runs once per ECU lifecycle; it is not restarted within an ECU lifecycle.
 
 Core Time Model
 ---------------
@@ -78,8 +82,8 @@ Core Time Model
       :term:`System Clock` is not monotonic (it may jump backward).
 
     Steady
-      Property of a :term:`Clock` whose TimePoints advance in fixed increments of exactly
-      ``1 / frequency``, without jumps or rate adjustments.
+      Property of a :term:`Clock` whose TimePoints are monotonic and are not set or rate-adjusted by synchronization
+      or another time base. The clock's actual rate may still vary due to physical oscillator tolerance.
 
     Delay Tag
       A timestamp of an event — a datagram, frame, message, or any produced value — expressed in
@@ -110,12 +114,12 @@ all provided by the single :term:`Local Clock` interface.
       availability checks and subscription to synchronization events, on top of reading the time.
 
     Local Clock
-      The :term:`Clock` interface that provides the local, non-synchronized time bases —
+      The :term:`Clock` interface that provides the local time bases —
       :term:`Steady Clock`, :term:`System Clock` and :term:`High-Resolution Steady Clock`. They need no
       initialization and are always available.
 
     Steady Clock
-      A :term:`monotonic` local time base that is changed only by the passage of time: no interface, no time
+      A :term:`steady` local time base that is changed only by the passage of time: no interface, no time
       synchronization and no other time base sets it or adjusts its rate. This makes it the standard choice for
       measuring elapsed time and computing timeouts.
 
@@ -123,12 +127,12 @@ all provided by the single :term:`Local Clock` interface.
       A wall-clock (:term:`UTC`-based) local time base — the OS ``CLOCK_REALTIME``, also reachable through
       standard POSIX (``clock_gettime``) and C++ (``std::chrono::system_clock``) APIs. It may jump
       or be adjusted, so it is used for calendar timestamps, not for measuring elapsed time. Its
-      value is kept aligned to :term:`Absolute Time` by :term:`score::time`; consumers reading it
-      thus obtain the absolute time, but as QM data without the :term:`accuracy qualifier` and
-      :term:`security qualifier`.
+      value may be set from :term:`Absolute Time` by :term:`score::time` when enabled by the project.
+      The System Clock does not carry the :term:`accuracy qualifier` or :term:`security qualifier`;
+      its alignment with Absolute Time is not guaranteed.
 
     High-Resolution Steady Clock
-      A monotonic, nanosecond-resolution local time base optimized for low-overhead timing.
+      A :term:`Steady Clock` with nanosecond resolution, optimized for low-overhead timing.
       Used for tight timing loops and deadline checks.
 
     Local Reference Time
@@ -168,9 +172,7 @@ Time Quality and Status
       The status concept attached to a :term:`Vehicle Time` :term:`Snapshot`. It indicates
       the reliability of the time value — for example whether it is synchronized, whether a
       timeout occurred, and whether the time leaped to the future or the past — together with
-      a rate-deviation measurement. It also carries the :term:`Time point qualifier`. Together they
-      let a caller decide both whether the time value is reliable and whether it may be treated as
-      ASIL-B data.
+      a rate-deviation measurement. It lets a caller decide whether the time value is reliable.
 
     Accuracy qualifier
       An indication of how accurate a :term:`TimePoint` is, i.e. how close it is to the
@@ -180,17 +182,6 @@ Time Quality and Status
     Security qualifier
       An indication of the security level of a :term:`TimePoint`, i.e. whether it may be
       treated as trustworthy data or not.
-
-    Time point qualifier
-      An indication of the integrity level of a :term:`TimePoint`, i.e. whether it may be
-      treated as ASIL-B data or only as QM data.
-
-    Safe Vehicle Time
-      Property of the :term:`Vehicle Time` provided with ASIL-B integrity: a Vehicle Time that has not
-      been synchronized, has timed out or has leaped is indicated as such in the :term:`Vehicle Time status`
-      within a bounded time, and a :term:`TimePoint` is indicated as ASIL-B data by the
-      :term:`time point qualifier` only after an integrity check has confirmed it. Safe does not mean that
-      the Vehicle Time is always correct.
 
     Absolute Time status
       The status concept attached to an :term:`Absolute Time` :term:`Snapshot`. It indicates the :term:`accuracy qualifier` and
@@ -205,8 +196,12 @@ Synchronization Infrastructure
       network.
 
     gPTP
-      Generalized Precision Time Protocol, the IEEE 802.1AS profile of the
+      Generalized Precision Time Protocol, the :term:`IEEE 802.1AS-2011` profile of the
       :term:`PTP` used for in-vehicle Ethernet time synchronization.
+
+    IEEE 802.1AS-2011
+      IEEE standard for timing and synchronization for time-sensitive applications in bridged
+      local area networks. Clause and figure references in this feature refer to the 2011 edition.
 
     Syntonization
       Alignment of clock *frequency* (rate) between nodes, as opposed to :term:`Synchronization`
@@ -223,5 +218,5 @@ Synchronization Infrastructure
 
     Synchronized
       The latched indication in the :term:`Vehicle Time status` that the :term:`Vehicle Time` has been synchronized
-      to the :term:`Grand Master` at least once during the :term:`score::time` feature lifecycle. It remains set
+      to the :term:`Grand Master` at least once during the current :term:`ECU lifecycle`. It remains set
       after a loss of synchronization; the timeout indication reports that loss.
