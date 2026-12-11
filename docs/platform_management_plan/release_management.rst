@@ -85,8 +85,10 @@ Maturity of a Platform Release
 """"""""""""""""""""""""""""""
 
 A platform release has no maturity of its own. It integrates modules of different maturity and lists the
-maturity of each module. Statements made for the platform release, such as those of the safety package, apply
-only to the modules with maturity Release.
+maturity of each module.
+
+The verification evidence of the platform release is the consistent set of verifications, see
+"Consistent Set of Verifications" in :need:`doc__verification_plan`.
 
 Relation to the Eclipse Release Process
 """""""""""""""""""""""""""""""""""""""
@@ -95,8 +97,9 @@ The maturity is an S-CORE classification. It does not change what the
 `Eclipse Project Handbook - Releases <https://www.eclipse.org/projects/handbook/#release-releases>`_
 requires:
 
-* The Eclipse IP Due Diligence Process applies at all times. All content of an official release must have passed
-  it, independent of the maturity. This includes module versions published in the S-CORE Bazel registry.
+* The Eclipse IP Due Diligence Process is an ongoing obligation of the project team, not a review
+  per release or per module. All content of an official release, of every maturity, must be vetted
+  by it, including module versions published in the S-CORE Bazel registry.
 * Major and minor releases are allowed for one year after a successful Eclipse release or progress review.
   This review covers the project, not a single release or maturity. Service releases (PATCH) based on such a
   release need no review.
