@@ -85,8 +85,6 @@ Tailoring of security activities:
 
 The following ISO SAE 21434 defined security work products are not relevant for the S-CORE SW platform development:
 
-* Because Eclipse OSS project handbook applies and all content is public: :need:`std_wp__isosae21434__org_management_551`
-
 * Damage scenarios and impact ratings depend on the item. However, the platform is developed out of context and has no item.
   Without them no risk values and no risk treatment decisions can be determined. These are determined by the system integrator:
   :need:`std_wp__isosae21434__assessment_15331`, :need:`std_wp__isosae21434__assessment_15531`,
@@ -103,24 +101,26 @@ But also some activities based on requirements defining what has to be done to c
 * Because no risk values and no risk treatment decisions are determined (see above): :need:`std_req__isosae21434__assessment_15821`,
   :need:`std_req__isosae21434__assessment_15822`, :need:`std_req__isosae21434__assessment_15921`
 
-* Because S-CORE is not planning to do a cybersecurity assessment: the requirements of ISO/SAE 21434 clause 6.4.8 (RQ-06-24 to RQ-06-32),
-  ``std_req__isosae21434__prj_management_6481`` to ``std_req__isosae21434__prj_management_6489``
+* Because S-CORE is not planning to do a cybersecurity assessment (see :need:`gd_guidl__security_tailored`): the requirements of
+  ISO/SAE 21434 clause 6.4.8, :need:`std_req__isosae21434__prj_management_6481` to :need:`std_req__isosae21434__prj_management_6489`
 
 Also the following S-CORE security activities and work products are tailored out:
 
-* Because S-CORE is not planning formal security reviews and a security audit (see ``gd_guidl__security_tailored``
-  in the process description): :need:`wf__p_formal_security_rv` with :need:`wp__fdr_reports_security`, and
-  :need:`wf__p_fs_audit_security` with :need:`wp__audit_report_security`.
+* Because S-CORE is not planning formal security reviews (see :need:`gd_guidl__security_tailored`):
+  :need:`wf__p_formal_security_rv` with :need:`wp__fdr_reports_security`.
   ISO/SAE 21434 does not require formal document reviews; the security work products are approved as defined in their workflows.
+
+* Because S-CORE is not planning a separate security audit (see :need:`gd_guidl__security_tailored`):
+  :need:`wf__p_fs_audit_security` with :need:`wp__audit_report_security`.
+  The ISO/SAE 21434 cybersecurity audit is an organizational audit; its report (:need:`std_wp__isosae21434__org_management_555`)
+  is provided by :need:`wp__process_strategy` and :need:`wp__process_description`, with audits supported by
+  :need:`rl__security_external_auditor` (see :need:`doc_concept__process_management`).
 
 The clauses 7, 9, 11, 12 and 14 of ISO/SAE 21434 are not relevant for the platform, as defined in the process description
 (clause 7 because the project is organized as open source project, the others because they are in responsibility of the system integrator).
 
 Summary: :need:`wp__tailoring_work_products` links to all the work products which are tailored out in the platform security plan,
 to be able to demonstrate completeness in `REPLACE_external_standards`
-
-The requirements in literal notation are defined in the next release of the process description; they are linked when
-the process description dependency is updated.
 
 Approach
 ++++++++
@@ -250,7 +250,7 @@ The security lifecycle of the S-CORE project is initiated at the project set-up 
 Note that the Eclipse Foundation also defines `project phases <https://www.eclipse.org/projects/handbook/#starting-project-phases>`_.
 Eclipse definition is more about the process maturity for the whole project, if we are in Mature Phase, we latest will have the project lifecycle as defined in our process description.
 Nevertheless, Security Development and even Security Package release is independent from Mature and Incubation Phase as the completeness and appropriateness of the platform process and artifacts
-is determined by the security activities defined in this plan (a security audit is currently not planned, see the tailoring above) and not by Eclipse project reviews.
+is determined by the security activities defined in this plan (no separate security audit is currently planned, see the tailoring above) and not by Eclipse project reviews.
 
 Security Requirements
 ^^^^^^^^^^^^^^^^^^^^^
@@ -354,7 +354,11 @@ Security Management Feature Specific Work Products
 
 See feature tree documents (created by using `doc__feature_example_security_planning_wp` in the module_template):
 
-<link to document for every feature>
+`Lifecycle Security Planning <https://eclipse-score.github.io/lifecycle/main/features/lifecycle/security_planning/index.html>`__
+
+`Persistency Security Planning <https://eclipse-score.github.io/persistency/main/features/persistency/security_planning/index.html>`__
+
+Note: planned list of features according to :ref:`releases` - all features missing in the above list have no security planning performed.
 
 Security Work Products Status Charts
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
