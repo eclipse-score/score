@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=c1bc121d" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2e2696d1" />
   
   <!-- So that users can add custom icons -->
@@ -59,8 +58,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'users_guide/project_at_a_glance';</script>
     <script>
@@ -726,7 +723,7 @@ platforms (see <a class="reference internal" href="project_basics/integration_pr
 <li><p><strong>Weekly pre-release check:</strong> problems between module releases are found early, see
 <a class="reference internal" href="../platform_management_plan/release_management.html#pmp-rm-pre-release-check"><span class="std std-ref">Weekly Pre-Release Check</span></a>.</p></li>
 <li><p><strong>Release:</strong> release candidate branch → release note with module versions and <strong>maturity</strong> per module
-(Release / Experimental / Preview, <a class="reference internal" href="../design_decisions/strategy/DR-003-strat.html#dec_rec__strat__module_maturity_levels" title="dec_rec__strat__module_maturity_levels"><em class="xref need">DR-003 (dec_rec__strat__module_maturity_levels)</em></a>).</p></li>
+(Release / Preview / Experimental, <a class="reference internal" href="../design_decisions/strategy/DR-003-strat.html#dec_rec__strat__module_maturity_levels" title="dec_rec__strat__module_maturity_levels"><em class="xref need">DR-003 (dec_rec__strat__module_maturity_levels)</em></a>).</p></li>
 </ul>
 </section>
 <section id="module-maturity">
@@ -749,12 +746,12 @@ users how far each one is.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><strong>Preview</strong></p></td>
+<tr class="row-even"><td><p><strong>Experimental</strong></p></td>
 <td><p>none or incomplete</p></td>
 <td><p>undetermined</p></td>
 <td><p>not possible</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Experimental</strong></p></td>
+<tr class="row-odd"><td><p><strong>Preview</strong></p></td>
 <td><p>complete</p></td>
 <td><p>not all implemented / tested, gaps are transparent</p></td>
 <td><p>yes, with known gaps</p></td>
@@ -769,8 +766,8 @@ users how far each one is.</p>
 </div>
 <ul class="simple">
 <li><p><strong>Artifacts first:</strong> without the process artifacts (verification report, traceability, inspection
-checklists) no quality statement is possible, so the module stays Preview.</p></li>
-<li><p><strong>Declared by the module:</strong> each module sets <code class="docutils literal notranslate"><span class="pre">:maturity:</span> <span class="pre">preview</span> <span class="pre">|</span> <span class="pre">experimental</span> <span class="pre">|</span> <span class="pre">release</span></code> on its <code class="docutils literal notranslate"><span class="pre">mod</span></code>
+checklists) no quality statement is possible, so the module stays Experimental.</p></li>
+<li><p><strong>Declared by the module:</strong> each module sets <code class="docutils literal notranslate"><span class="pre">:maturity:</span> <span class="pre">experimental</span> <span class="pre">|</span> <span class="pre">preview</span> <span class="pre">|</span> <span class="pre">release</span></code> on its <code class="docutils literal notranslate"><span class="pre">mod</span></code>
 need in its own docs (docs-as-code); the release note shows it per module.</p></li>
 <li><p><strong>Not yet defined:</strong> exact border between minor and major deviations, who approves a level, and downgrades
 when the process changes.</p></li>
