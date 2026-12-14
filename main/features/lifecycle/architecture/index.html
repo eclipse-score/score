@@ -585,6 +585,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../log_and_trace/index.html">Log and Trace</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../orchestration/index.html">Orchestration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../persistency/index.html">Persistency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../smon/index.html">System Monitoring</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../time/index.html">Time</a></li>
 </ul>
 </div>
@@ -651,7 +652,7 @@
                   
   <section id="lifecycle-architecture">
 <h1>Lifecycle Architecture<a class="headerlink" href="#lifecycle-architecture" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-f1ddf763">
+<div class="need_container docutils container" id="SNCB-1ed58f90">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__lifecycle_architecture">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -697,7 +698,7 @@
 </div>
 <section id="lifecycle-feature">
 <h2>Lifecycle Feature<a class="headerlink" href="#lifecycle-feature" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-05751de7">
+<div class="need_container docutils container" id="SNCB-421e1800">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat table" id="feat__lifecycle">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -746,7 +747,7 @@
 <section id="logical-interfaces">
 <h2>Logical Interfaces<a class="headerlink" href="#logical-interfaces" title="Link to this heading">#</a></h2>
 <p><strong>Lifecycle</strong></p>
-<div class="need_container docutils container" id="SNCB-b45a0363">
+<div class="need_container docutils container" id="SNCB-cec4505f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int table" id="logic_arc_int__lifecycle__lifecycle_if">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -797,7 +798,7 @@ It calls the Initialize() and Run() methods in sequence which need to be impleme
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-5cc3e3f1">
+<div class="need_container docutils container" id="SNCB-5180ce09">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__initialize">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -853,7 +854,7 @@ It calls the Initialize() and Run() methods in sequence which need to be impleme
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-2f036786">
+<div class="need_container docutils container" id="SNCB-80c51da4">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__run">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -909,7 +910,7 @@ It calls the Initialize() and Run() methods in sequence which need to be impleme
 </div>
 </div>
 <p><strong>Report Running</strong></p>
-<div class="need_container docutils container" id="SNCB-30d28ba4">
+<div class="need_container docutils container" id="SNCB-1a82a524">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int table" id="logic_arc_int__lifecycle__report_running_if">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -959,7 +960,7 @@ The interface only offers a simple function without the sourrounding framework o
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-09e08685">
+<div class="need_container docutils container" id="SNCB-f5bafd8d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__report_running">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1016,7 +1017,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </div>
 </div>
 <p><strong>Alive</strong></p>
-<div class="need_container docutils container" id="SNCB-364216fc">
+<div class="need_container docutils container" id="SNCB-cbb22dee">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int table" id="logic_arc_int__lifecycle__alive_if">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1065,7 +1066,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-cbf8a7d0">
+<div class="need_container docutils container" id="SNCB-413080c1">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__report_alive">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1120,7 +1121,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-384dc588">
+<div class="need_container docutils container" id="SNCB-da9ebb13">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__report_failure">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1176,7 +1177,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </div>
 </div>
 <p><strong>Control</strong></p>
-<div class="need_container docutils container" id="SNCB-e17a2969">
+<div class="need_container docutils container" id="SNCB-fd0e95a7">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int table" id="logic_arc_int__lifecycle__controlif">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1225,7 +1226,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-864960f7">
+<div class="need_container docutils container" id="SNCB-9cfda807">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__activate_target">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1282,7 +1283,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-d8aea1dc">
+<div class="need_container docutils container" id="SNCB-35faa10b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__get_act_target">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1337,7 +1338,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-c8184717">
+<div class="need_container docutils container" id="SNCB-e5fac5c0">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__reg_callback">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1393,7 +1394,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </div>
 </div>
 <p><strong>Deadline</strong></p>
-<div class="need_container docutils container" id="SNCB-d79a89c1">
+<div class="need_container docutils container" id="SNCB-d5497183">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int table" id="logic_arc_int__lifecycle__deadline_monitor_if">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1441,7 +1442,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-3a79a94b">
+<div class="need_container docutils container" id="SNCB-8b763741">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__min_time">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1485,7 +1486,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-6dcd70c1">
+<div class="need_container docutils container" id="SNCB-1418fff9">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__max_time">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1529,7 +1530,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-4c2317f7">
+<div class="need_container docutils container" id="SNCB-beeda7a3">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__link_cond_dl">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1573,7 +1574,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-16072df8">
+<div class="need_container docutils container" id="SNCB-d1d407f7">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__start">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1617,7 +1618,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-d20f163e">
+<div class="need_container docutils container" id="SNCB-a736e639">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__end">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1661,7 +1662,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-145c6acb">
+<div class="need_container docutils container" id="SNCB-33faf14d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__timer_expiry">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1705,7 +1706,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-e76ba9f1">
+<div class="need_container docutils container" id="SNCB-6834d76c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__enable_mon">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1749,7 +1750,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-6d6dd721">
+<div class="need_container docutils container" id="SNCB-347f65ff">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__disable_mon">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1793,7 +1794,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-1c0b6107">
+<div class="need_container docutils container" id="SNCB-3095f539">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__check_cfg">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1838,7 +1839,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </div>
 </div>
 <p><strong>Logical</strong></p>
-<div class="need_container docutils container" id="SNCB-dd6687f1">
+<div class="need_container docutils container" id="SNCB-c104a203">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int table" id="logic_arc_int__lifecycle__logical_monitor_if">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1886,7 +1887,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-7da9ee9d">
+<div class="need_container docutils container" id="SNCB-eea19db9">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__entry_point">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1930,7 +1931,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-3f72921f">
+<div class="need_container docutils container" id="SNCB-2366df58">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__exit_point">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1974,7 +1975,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-806055fd">
+<div class="need_container docutils container" id="SNCB-f4655a92">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__allowed_trans">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2018,7 +2019,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-e11ca77b">
+<div class="need_container docutils container" id="SNCB-454921d5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__link_cond_lg">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2062,7 +2063,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-760c4adc">
+<div class="need_container docutils container" id="SNCB-a2b9f938">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__rec_checkpoint">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2106,7 +2107,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-bba9ef6a">
+<div class="need_container docutils container" id="SNCB-d8bcf3b2">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__enable">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2150,7 +2151,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-0f432feb">
+<div class="need_container docutils container" id="SNCB-39fa756b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__disable">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2194,7 +2195,7 @@ Failure to report would eventually result in an activation timeout and forced te
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-29969254">
+<div class="need_container docutils container" id="SNCB-5bcbaf54">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__lifecycle__verify">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
