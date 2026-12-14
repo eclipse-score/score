@@ -624,7 +624,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <div class="need_container docutils container" id="SNCB-bc48c355">
+  <div class="need_container docutils container" id="SNCB-8abc4691">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__stakeholder_req_inspection_aou">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -716,6 +716,7 @@ See also <a class="external_link reference external" href="https://eclipse-score
 <ul class="simple">
 <li><p>For <a class="reference internal" href="index.html#aou_req__platform__no_heap_alloc_after_init" title="aou_req__platform__no_heap_alloc_after_init"><em class="xref need">Avoidance of heap allocatio... (aou_req__platform__no_heap_alloc_after_init)</em></a>, the assumption uses “<strong>should</strong>” rather than the requirement template’s “<strong>shall</strong>”. Is avoiding allocations after initialization mandatory, or intentionally a recommendation with justified exceptions? Please clarify the intended obligation before marking this AoU inspected.</p></li>
 <li><p>For <a class="reference internal" href="index.html#aou_req__platform__veh_time_e2e_integrity" title="aou_req__platform__veh_time_e2e_integrity"><em class="xref need">Vehicle time end-to-end int... (aou_req__platform__veh_time_e2e_integrity)</em></a>, this assumption uses “<strong>must</strong>” rather than “<strong>shall</strong>” as specified by the requirement formulation template. Could we align the wording with the template and confirm the intended mandatory obligation before marking it inspected?</p></li>
+<li><p>In <a class="reference internal" href="index.html#aou_req__platform__ut_execution_consistency" title="aou_req__platform__ut_execution_consistency"><em class="xref need">Unit test execution across ... (aou_req__platform__ut_execution_consistency)</em></a>, the note says the integrator shall check that test results are equivalent and analyze any differences. The requirement formulation template says notes are not verified. Could these obligations be moved into the AoU text if they are intended to be required?</p></li>
 </ul>
 </td>
 <td></td>
@@ -735,6 +736,8 @@ See also <a class="external_link reference external" href="https://eclipse-score
 <ul class="simple">
 <li><p>Could you point to the configured automated weak-word check and its results for these AoUs? My targeted text scan identified wording that needs clarification, but I have not verified the configured check or its output.</p></li>
 <li><p>For <a class="reference internal" href="index.html#aou_req__platform__bug_fixing" title="aou_req__platform__bug_fixing"><em class="xref need">Bug fixing (aou_req__platform__bug_fixing)</em></a>, what criteria determine whether bugs are fixed in a “<strong>predictable manner</strong>”? The note suggests looking at past treatment or a service-level process, but does not define an acceptance boundary. Could this be clarified?</p></li>
+<li><p><a class="reference internal" href="index.html#aou_req__platform__testing" title="aou_req__platform__testing"><em class="xref need">SW-platform testing (aou_req__platform__testing)</em></a> says to run the tests or provide equivalent argumentation, but it does not say what to do if a test fails. The bug-reporting AoU requires bugs to be reported, but does not say whether they must be fixed or otherwise considered before use. Could this be clarified?</p></li>
+<li><p><a class="reference internal" href="index.html#aou_req__platform__no_mixed_asil" title="aou_req__platform__no_mixed_asil"><em class="xref need">No mixed ASIL (aou_req__platform__no_mixed_asil)</em></a> applies to safety application components, but does not say what is required of a QM application component in the same process. Process isolation would not separate those components. Could we clarify how interference from a QM component is prevented?</p></li>
 </ul>
 </td>
 <td></td>
