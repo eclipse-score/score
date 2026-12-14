@@ -15,9 +15,19 @@
 ETAS KVS change impact analysis
 ===============================
 
-.. warning::
-
-   Draft template for :doc:`../DR-004-arch`, not an approved assessment. Follows the recommended `Impact Analysis Template <https://eclipse-score.github.io/process_description/main/process_areas/change_management/guidance/change_management_impact_analysis_template.html>`_. Completion status belongs in the FEP tracker.
+.. gd_temp:: ETAS KVS change impact analysis
+   :id: gd_temp__etas_kvs_change_impact_analysis
+   :status: valid
+   :version: 3
+   :complies: std_req__aspice_40__SUP-10-BP2[version==1],
+              std_req__aspice_40__iic-18-57[version==1],
+              std_req__iso26262__support_8431[version==1],
+              std_req__iso26262__support_8432[version==1],
+              std_req__isopas8926__44612[version==1],
+              std_req__isopas8926__4462[version==1],
+              std_req__iso26262__management_644[version==1],
+              std_req__isopas8926__4431[version==1],
+              std_req__iso26262__management_6452[version==1]
 
 
 Type of Change Request
