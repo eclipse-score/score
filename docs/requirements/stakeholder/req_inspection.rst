@@ -83,6 +83,7 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
         - :need:`stkh_req__safety__e2e_protection` - "detecting faults" names no fault model; the rationale lists corruption, loss, repetition and incorrect sequencing, the requirement text does not.
         - "may affect" in :need:`stkh_req__safety__hw_self_test`, :need:`stkh_req__safety__mem_error_correction` and :need:`stkh_req__safety__safe_startup_reset`, and "safety-relevant" in :need:`stkh_req__safety__flow_monitoring` and :need:`stkh_req__safety__error_report_timing` are accepted, as the bound is the safety concept of the integrating system.
         - Accepted, because the bound is set outside the SW-platform: "applicable safety concept or Assumption of Use" in :need:`stkh_req__safety__error_report_timing`, "where correction is supported by the underlying hardware" in :need:`stkh_req__safety__mem_error_correction`.
+        - :need:`stkh_req__time__high_res_clock_api` asks for a “high-resolution clock”, but does not say what resolution is needed or where it is defined. How can we tell whether the clock meets this requirement?
       - same issue as REQ_02_01
     * - REQ_02_03
       - Is the requirement description *atomic* ?

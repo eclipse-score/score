@@ -64,6 +64,7 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
 
         - For :need:`aou_req__platform__no_heap_alloc_after_init`, the assumption uses “**should**” rather than the requirement template’s “**shall**”. Is avoiding allocations after initialization mandatory, or intentionally a recommendation with justified exceptions? Please clarify the intended obligation before marking this AoU inspected.
         - For :need:`aou_req__platform__veh_time_e2e_integrity`, this assumption uses “**must**” rather than “**shall**” as specified by the requirement formulation template. Could we align the wording with the template and confirm the intended mandatory obligation before marking it inspected?
+        - In :need:`aou_req__platform__ut_execution_consistency`, the note says the integrator shall check that test results are equivalent and analyze any differences. The requirement formulation template says notes are not verified. Could these obligations be moved into the AoU text if they are intended to be required?
       -
     * - REQ_02_01
       - Is the requirement description *comprehensible* ?
@@ -79,6 +80,8 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
 
         - Could you point to the configured automated weak-word check and its results for these AoUs? My targeted text scan identified wording that needs clarification, but I have not verified the configured check or its output.
         - For :need:`aou_req__platform__bug_fixing`, what criteria determine whether bugs are fixed in a “**predictable manner**”? The note suggests looking at past treatment or a service-level process, but does not define an acceptance boundary. Could this be clarified?
+        - :need:`aou_req__platform__testing` says to run the tests or provide equivalent argumentation, but it does not say what to do if a test fails. The bug-reporting AoU requires bugs to be reported, but does not say whether they must be fixed or otherwise considered before use. Could this be clarified?
+        - :need:`aou_req__platform__no_mixed_asil` applies to safety application components, but does not say what is required of a QM application component in the same process. Process isolation would not separate those components. Could we clarify how interference from a QM component is prevented?
       -
     * - REQ_02_03
       - Is the requirement description *atomic* ?
@@ -92,14 +95,14 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
     * - REQ_02_04
       - Is the requirement description *feasible* ?
       - If at the time of the inspection the requirement has already some implementation, the answer is yes. This can be checked via traces, but also :need:`gd_req__req_attr_impl` shows this. In case the requirement has no implementation at the time of inspection (i.e. not implemented at least as "proof-of-concept"), a development expert should be invited to the Pull-Request review to explicitly check this item.
-      -
-      -
+      - Yes
+      - Found nothing more than already documented in other checklist items
       -
     * - REQ_02_05
       - Is the requirement description *independent from implementation* ?
       - This checkpoint should improve requirements definition in the sense that the "what" is described and not the "how" - the latter should be described in architecture/design derived from the requirement. But there can also be a good reason for this, for example we would require using a file format like JSON and even specify the formatting standard already on stakeholder requirement level because we want to be compatible. A finding in this checkpoint does not mean there is a safety problem in the requirement.
-      -
-      -
+      - Yes
+      - Some of the AoU prescribe a solution due to S-CORE platform architecture restrictions. This is acceptable as the user can always decide to reject the AoU and find his own solution for the safety failure resolution.
       -
     * - REQ_03_01
       - Is the *rationale* correct?
@@ -147,8 +150,8 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
     * - REQ_09_01
       - Do those requirements cover assumed safety mechanisms needed by the hardware and system?
       - Note that stakeholder requirements covering safety mechanisms come from rationales.
-      -
-      -
+      - Yes
+      - Found nothing more than already documented in other checklist items. Safety Mechanisms are required (e.g. from HW used by the system integrator) or expected to be used if provided by S-CORE. AoUs come from safety analysis, this is currently still ongoing.
       -
 
 Note: If a Review ID is not applicable for your requirement, then state ""n/a" in status and comment accordingly in remarks.
