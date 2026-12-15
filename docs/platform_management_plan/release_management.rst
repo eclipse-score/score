@@ -15,7 +15,7 @@
 .. document:: Release Management Plan
    :id: doc__platform_release_management_plan
    :status: draft
-   :version: 1
+   :version: 2
    :safety: ASIL_B
    :security: NO
    :tags: platform_management
@@ -125,8 +125,11 @@ time-span defined for this, but for the first releases a period of four weeks is
 With increasing maturity of the modules it is expected that this period can be reduced.
 
 As defined in the process, the releases on module and platform level need to be coordinated.
-Major version updates denote API incompatibility, so the modules in a platform release are expected to have the same
-major version.
+Modules follow semantic versioning, see "Identification" below. Platform releases (1.0, 1.1, ...) follow a release
+train, not semantic versioning: there is no compatibility guarantee between platform versions, and every platform
+release may contain breaking API changes. The reference integration may carry temporary patches against module
+releases; each of them is proposed to the module first (upstream first). This was decided by the Technical Lead
+Circle on 2026-11-23 (`minutes <https://github.com/orgs/eclipse-score/discussions/516>`_).
 
 For the release execution follow the steps described in :ref:`module_release_manual`.
 The platform release is prepared on a release branch of the
@@ -163,7 +166,8 @@ Identification
 
 1. Semantic Versioning Format
 
-   Use the format MAJOR.MINOR.PATCH for version numbers.
+   Use the format MAJOR.MINOR.PATCH for version numbers. Platform releases use the same format, but without the
+   compatibility meaning of the components below, see "Release Planning and Execution".
 
 
 2. Version Components
