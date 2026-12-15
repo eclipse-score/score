@@ -27,7 +27,7 @@ Platform Quality Report
    :tags:
 
 
-This document implements :need:`wp__qms_report` and based on the :need:`doc__platform_quality_plan` (version 2), which realizes :need:`wp__qms_plan`. It summarizes
+This document implements :need:`wp__qms_report` and based on the :need:`doc__platform_quality_plan` (version 3), which realizes :need:`wp__qms_plan`. It summarizes
 the results of the quality related activities. It shall be referred in the :need:`wp__platform_sw_release_note`
 of a platform release.
 
