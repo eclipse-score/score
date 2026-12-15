@@ -41,7 +41,7 @@ Task Management
    :satisfied_by: feat__orchestration[version==1]
    :status: valid
    :version: 1
-   :valid_from: v2.0.0
+   :valid_from: v1.0.0
 
    The executor shall provide a cooperative task runtime for async programming based on the definition of Rust's async model (see `Asynchronous Programming in Rust <https://rust-lang.github.io/async-book>`).
 
@@ -54,7 +54,7 @@ Task Management
    :satisfied_by: feat__orchestration[version==1]
    :status: valid
    :version: 1
-   :valid_from: v2.0.0
+   :valid_from: v1.0.0
 
    The executor shall provide guidelines for dividing long-running operations into smaller, cooperatively yielding segments.
 
@@ -67,7 +67,7 @@ Task Management
    :satisfied_by: feat__orchestration[version==1]
    :status: valid
    :version: 1
-   :valid_from: v2.0.0
+   :valid_from: v1.0.0
 
    The system shall support execution of tasks containing blocking calls on dedicated OS threads isolated from cooperative scheduling.
 
@@ -112,7 +112,7 @@ Thread Pool Configuration
    :satisfied_by: feat__orchestration[version==1]
    :status: valid
    :version: 1
-   :valid_from: v2.0.0
+   :valid_from: v1.0.0
 
    Executor instances shall run tasks on a statically configured thread pool with a fixed thread count.
 
@@ -125,7 +125,7 @@ Thread Pool Configuration
    :satisfied_by: feat__orchestration[version==1]
    :status: valid
    :version: 1
-   :valid_from: v2.0.0
+   :valid_from: v1.0.0
 
    Threads within an Executor not involved in safety-critical tasks shall share identical OS-level priority.
 
@@ -138,7 +138,7 @@ Thread Pool Configuration
    :satisfied_by: feat__orchestration[version==1]
    :status: valid
    :version: 1
-   :valid_from: v2.0.0
+   :valid_from: v1.0.0
 
    Thread affinity to CPU cores shall be configurable per Executor instance.
 
@@ -151,7 +151,7 @@ Thread Pool Configuration
    :satisfied_by: feat__orchestration[version==1]
    :status: valid
    :version: 1
-   :valid_from: v2.0.0
+   :valid_from: v1.0.0
 
    Executor instances shall isolate their thread pools from each other.
 
@@ -167,7 +167,7 @@ Task Scheduling
    :satisfied_by: feat__orchestration[version==1]
    :status: valid
    :version: 1
-   :valid_from: v2.0.0
+   :valid_from: v1.0.0
 
    Cooperative tasks within an Executor shall execute without internal priority distinctions.
 
@@ -180,7 +180,7 @@ Task Scheduling
    :satisfied_by: feat__orchestration[version==1]
    :status: valid
    :version: 1
-   :valid_from: v2.0.0
+   :valid_from: v1.0.0
 
    The Executor shall support FIFO or fairness-based scheduling among cooperative tasks.
 
@@ -193,7 +193,7 @@ Task Scheduling
    :satisfied_by: feat__orchestration[version==1]
    :status: valid
    :version: 1
-   :valid_from: v2.0.0
+   :valid_from: v1.0.0
 
    Scaling of Executor resources shall be achieved through additional Executor instances rather than dynamic thread scaling.
 
