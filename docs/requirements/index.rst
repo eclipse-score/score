@@ -30,3 +30,4 @@ non-functional requirements and platform assumptions describe this for S-CORE.
 
    stakeholder/index
    platform_assumptions/index
+   external_assumptions/os/index
