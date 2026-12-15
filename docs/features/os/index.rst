@@ -14,6 +14,8 @@
 
 .. _os_feature:
 
+.. Review of the Meta model for OS integration or AoU adaptation for OS: https://github.com/eclipse-score/score/issues/3540
+
 OS
 ##
 

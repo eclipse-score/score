@@ -57,6 +57,9 @@ The following modules are currently part of the S-CORE development
 architecture. The links below refer to the development documentation generated
 from the respective ``main`` branch.
 
+.. Create an automatism to reference Modules and their status in score_platform: https://github.com/eclipse-score/score/issues/3561
+
+
 .. list-table:: S-CORE Modules
    :header-rows: 1
 
@@ -97,9 +100,6 @@ from the respective ``main`` branch.
      - Experimental
 
    * - Orchestrator
-     - Preview
-
-   * - Operating System
      - Preview
 
    * - `Persistency <https://eclipse-score.github.io/persistency/main/module/index.html>`_
