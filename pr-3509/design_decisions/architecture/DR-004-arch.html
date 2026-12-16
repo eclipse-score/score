@@ -646,7 +646,7 @@
 <p class="admonition-title">Warning</p>
 <p>Working draft, 2026-11-20; not accepted or ready for Final Comment Period (FCP). TODO DR004-18: recheck provisional DR numbering before merge; no conflict was found on 2026-11-20.</p>
 </div>
-<div class="need_container docutils container" id="SNCB-68321f4d">
+<div class="need_container docutils container" id="SNCB-30a5d806">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_dec_rec table" id="dec_rec__arch__etas_kvs_integration">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -666,9 +666,9 @@
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
-<div class="line"><span class="needs_consequences"><span class="needs_label">consequences: </span><span class="needs_data">Existing C++ implementation will be gradually replaced by the ETAS KVS implementation through a staged integration process. Existing Rust implementation will be removed and replaced by the ETAS Rust binding.</span></span></div>
+<div class="line"><span class="needs_consequences"><span class="needs_label">consequences: </span><span class="needs_data">Existing C++ implementation will be gradually replaced by the ETAS KVS implementation through a staged integration process; the switch is targeted for v1.1.0, conditional on the readiness gates. Existing Rust implementation will be retained in parallel.</span></span></div>
 <div class="line"><span class="needs_context"><span class="needs_label">context: </span><span class="needs_data">ETAS offers an existing proprietary KVS implementation requiring an agreed integration, compatibility and verification strategy.</span></span></div>
-<div class="line"><span class="needs_decision"><span class="needs_label">decision: </span><span class="needs_data">Propose bottom-up integration alongside the existing KVS, followed by a gated switch to the ETAS C++ implementation and a Rust binding.</span></span></div>
+<div class="line"><span class="needs_decision"><span class="needs_label">decision: </span><span class="needs_data">Propose bottom-up integration alongside the existing KVS, followed by a gated switch to the ETAS C++ implementation.</span></span></div>
 <div class="line"><span class="needs_tracking"><span class="needs_label">tracking: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/score/issues/3513">score#3513</a></span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -707,14 +707,14 @@
 <section id="decision-proposed">
 <h2>Decision proposed<a class="headerlink" href="#decision-proposed" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
-<li><p>Retain the existing C++ implementation for S-CORE v1.0.</p></li>
-<li><p>After FEP acceptance and applicable contribution clearance, integrate reviewable ETAS component batches bottom-up under <code class="docutils literal notranslate"><span class="pre">score/kvs/&lt;component&gt;</span></code>.</p></li>
-<li><p>Keep implementations side-by-side temporarily, using distinct build targets and explicit selection; do not silently change existing defaults.</p></li>
-<li><p>Provide a Rust interface to the incoming C++ backend, replacing the independent Rust backend only after contract and FFI verification.</p></li>
-<li><p>Target the default switch and old-backend retirement for v1.1.0, conditional on completed compatibility/migration evidence, FIT, documentation and assurance reviews. Each component batch already needs its own tests and review documentation.</p></li>
+<li><p>Retain the existing C++ implementation as the only shipped C++ implementation for S-CORE v1.0.0; ETAS code is not part of the v1.0.0 release.</p></li>
+<li><p>After v1.0.0, FEP acceptance and applicable contribution clearance, integrate reviewable ETAS component batches bottom-up under <code class="docutils literal notranslate"><span class="pre">score/kvs/&lt;component&gt;</span></code>.</p></li>
+<li><p>Keep the C++ implementations side-by-side temporarily, using distinct build targets and explicit selection; the ETAS implementation is inactive by default and existing defaults are not silently changed.</p></li>
+<li><p>Retain the existing Rust implementation in parallel. A Rust binding to the ETAS C++ backend may be provided as an additional, optional implementation; replacing the existing Rust implementation is out of scope of this DR and requires a separate decision and impact analysis.</p></li>
+<li><p>Target the C++ default switch and retirement of the legacy C++ implementation for v1.1.0, conditional on the readiness gates (see “Readiness gates”). If the gates are not met, the legacy C++ implementation is retained and the switch is deferred. Each component batch already needs its own tests and review documentation.</p></li>
 </ol>
 <p>The FEP establishes the integration approach and architectural boundaries, not a complete implementation design. Component models, dependencies, configuration flows, interfaces and build-selection details are refined incrementally and reviewed with the corresponding component integration PRs. Each batch includes the documentation and tests needed to assess it; merging a batch does not replace the existing implementation or change its default selection.</p>
-<p>Rust-binding planning and design/verification follow-up are tracked in <a class="reference external" href="https://github.com/eclipse-score/persistency/issues/772">eclipse-score/persistency#772</a>. The independent Rust backend is replaced only after the binding’s contract and verification are complete.</p>
+<p>Rust-binding planning, FFI build dependencies, Rust consumer impact and design/verification follow-up are tracked in <a class="reference external" href="https://github.com/eclipse-score/persistency/issues/772">eclipse-score/persistency#772</a>. The existing Rust implementation, its tests and consumers remain unchanged by this DR.</p>
 </section>
 <section id="backwards-compatibility">
 <h2>Backwards Compatibility<a class="headerlink" href="#backwards-compatibility" title="Link to this heading">#</a></h2>
@@ -725,7 +725,7 @@
 <ul class="simple">
 <li><p>Port selected improvements: less replacement risk, but may duplicate ETAS work; the delivered delta must justify replacement.</p></li>
 <li><p>Single large replacement: shorter coexistence, but a larger review and rollback surface.</p></li>
-<li><p>Retain independent C++/Rust backends permanently: avoids new FFI obligations, but retains duplicated maintenance and parity work.</p></li>
+<li><p>Retain independent C++/Rust backends permanently: avoids new FFI obligations, but retains duplicated maintenance and parity work. Applied to the Rust implementation for the scope of this DR; consolidation may be revisited in a separate decision.</p></li>
 </ul>
 </section>
 <section id="rationale">
@@ -739,7 +739,7 @@
 <section id="readiness-gates">
 <h2>Readiness gates<a class="headerlink" href="#readiness-gates" title="Link to this heading">#</a></h2>
 <p>Before FCP, establish the integration scope, architectural boundaries, compatibility approach and impact assessment sufficiently for stakeholders to judge the proposal. Detailed component and Rust-binding design may mature through the reviewed implementation work described above; decisions needed to assess the proposal cannot be deferred as implementation details. Publication, review and Feature Team planning are tracked in GitHub.</p>
-<p>TODO DR004-19: before default switch/removal, merge required components, Rust binding, documentation and FIT; demonstrate accepted contracts or approved migrations; obtain assurance/integration/release dispositions; verify data-safe rollback or explicitly agree downgrade restrictions. Material deviations from the accepted design require a follow-up FEP.</p>
+<p>TODO DR004-19: before the C++ default switch and removal of the legacy C++ implementation (targeted for v1.1.0), merge required components, documentation and FIT; demonstrate accepted contracts or approved migrations; obtain assurance/integration/release dispositions; verify data-safe rollback or explicitly agree downgrade restrictions. Material deviations from the accepted design require a follow-up FEP.</p>
 </section>
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
