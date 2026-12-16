@@ -242,6 +242,23 @@ This is the highest level of integration. This is the level where the S-CORE SW-
 
    Note3: This applies also if the system integrator would replace a S-CORE SW-platform element with another SW element which is external to S-CORE.
 
+Assumptions on the SW platform integration
+------------------------------------------
+
+.. aou_req:: SW-platform use case
+   :id: aou_req__platform__use_case
+   :reqtype: Non-Functional
+   :security: YES
+   :safety: ASIL_B
+   :status: valid
+   :version: 1
+   :tags: user
+
+   If the system using the SW-platform has safety goals, the system integrator shall ensure the use cases and expectations (requirements) of the system towards the S-CORE SW platform (modules)
+   are matching with the (assumed) requirements of the S-CORE platform SEooC (on platform, feature and/or component level, as appropriate for the system requirements).
+
+   Note: This also applies to components of S-CORE which are qualified as pre-existing SW elements.
+
 .. aou_req:: SW-platform test completion
    :id: aou_req__platform__test_completion
    :reqtype: Non-Functional
@@ -251,7 +268,7 @@ This is the highest level of integration. This is the level where the S-CORE SW-
    :version: 1
    :tags: user
 
-   If the system using the SW-platform has safety goals, the system integrator shall check for correctness and completeness of SW-platform testing and add verification where needed.
+   If the system using the SW-platform has safety goals, the system integrator shall check for correctness and completeness of SW-platform level testing and add verification where needed.
 
    Note: The SW-platform integration tests provided by S-CORE for :need:`aou_req__platform__testing` are for demonstration purpose only,
    as described in the tailoring section of :need:`doc__score_platform_safety_plan` and thus do not claim correctness and completeness.

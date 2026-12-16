@@ -132,6 +132,8 @@ The following  ISO 26262 defined safety work products are not relevant for the S
 
 * Because the SW platform is not an safety item but an element: :need:`std_wp__iso26262__management_651`, hence impact analysis of the item level is tailored out
 
+* Because the SW platform cannot judge if the use case of a system integrator matches the functionality of a qualified SW component, :need:`std_wp__iso26262__support_1253` is not produced.
+
 But also some activities based on requirements defining what has to be done to create a workproduct which is in scope of the S-CORE platform are tailored:
 
 * Because those are not relevant for ASIL_B: :need:`std_req__iso26262__system_6423`,
