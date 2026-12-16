@@ -70,7 +70,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="SW-platform Assumptions" href="../platform_assumptions/index.html" />
+    <link rel="next" title="QM Stakeholder Requirement Inspection" href="req_inspection_qm.html" />
     <link rel="prev" title="Platform Requirements" href="../index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -561,6 +561,7 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Stakeholder Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="req_inspection_qm.html">QM Stakeholder Requirement Inspection</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../platform_assumptions/index.html">SW-platform Assumptions</a></li>
 </ul>
 </div>
@@ -624,7 +625,7 @@
                   
   <section id="stakeholder-requirements">
 <span id="id1"></span><h1>Stakeholder Requirements<a class="headerlink" href="#stakeholder-requirements" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-aedf9674">
+<div class="need_container docutils container" id="SNCB-f826b50c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__stakeholder_requirements">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -677,7 +678,7 @@
 <p>Common capabilities provide reusable functionality shared across
 SW-platform components and services to promote consistency, reuse,
 and maintainability across the platform.</p>
-<div class="need_container docutils container" id="SNCB-1f73ad2f">
+<div class="need_container docutils container" id="SNCB-138670ee">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__common__base_libraries">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -685,7 +686,7 @@ and maintainability across the platform.</p>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -733,7 +734,7 @@ applications and SW-platform components to support common runtime needs
 such as configuration, logging, storage, and time.</p>
 <section id="configuration-capability">
 <h4>Configuration Capability<a class="headerlink" href="#configuration-capability" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-eee610d6">
+<div class="need_container docutils container" id="SNCB-d9c9a677">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__configuration__file_based">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -741,7 +742,7 @@ such as configuration, logging, storage, and time.</p>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -782,7 +783,7 @@ of the application software.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-a303b0a6">
+<div class="need_container docutils container" id="SNCB-0ec351fe">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__configuration__safe">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -808,6 +809,7 @@ of the application software.</p></td>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">derives: <span class="derived_from"><span><a class="reference internal" href="../../features/configuration/config_mgmt/requirements/index.html#feat_req__config_mgmt__prm_initial_qualifier" title="stkh_req__configuration__safe">feat_req__config_mgmt__prm_initial_qualifier</a>, <a class="reference internal" href="../../features/configuration/config_mgmt/requirements/index.html#feat_req__config_mgmt__prm_set_qualifier" title="stkh_req__configuration__safe">feat_req__config_mgmt__prm_set_qualifier</a></span></span></div>
+<div class="line">mitigates: <span class="mitigated_by"><span><a class="reference internal" href="../../safety/platform_dfa.html#plat_saf_dfa__safety__shared_lib" title="stkh_req__configuration__safe">plat_saf_dfa__safety__shared_lib</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -829,7 +831,7 @@ of the application software.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-436cd0e1">
+<div class="need_container docutils container" id="SNCB-e2e53c20">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__configuration__secure">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -879,7 +881,7 @@ configuration data against unauthorized modification.</p></td>
 </section>
 <section id="logging-capabilities">
 <h4>Logging Capabilities<a class="headerlink" href="#logging-capabilities" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-b891535a">
+<div class="need_container docutils container" id="SNCB-4f2c6173">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__logging__support">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -887,7 +889,7 @@ configuration data against unauthorized modification.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -928,7 +930,7 @@ of log data.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-939de3c0">
+<div class="need_container docutils container" id="SNCB-dbb3ff10">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__logging__persistent">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -936,7 +938,7 @@ of log data.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -975,7 +977,7 @@ cycles to enable analysis after a restart.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-9c505ba0">
+<div class="need_container docutils container" id="SNCB-d01e9200">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__logging__early_startup">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1026,7 +1028,7 @@ startup.</p></td>
 </section>
 <section id="storage-capabilities">
 <h4>Storage Capabilities<a class="headerlink" href="#storage-capabilities" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-fc48619f">
+<div class="need_container docutils container" id="SNCB-7b555700">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__storage__data_persistency">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1034,7 +1036,7 @@ startup.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -1074,7 +1076,7 @@ application data.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-bbded4a7">
+<div class="need_container docutils container" id="SNCB-39fce5ec">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__storage__key_value_store">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1082,7 +1084,7 @@ application data.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -1122,7 +1124,7 @@ application data.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-4bb4dcb3">
+<div class="need_container docutils container" id="SNCB-f179805c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__storage__safe">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1149,6 +1151,7 @@ application data.</p></td>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">derives: <span class="derived_from"><span><a class="reference internal" href="../../features/persistency/requirements/index.html#feat_req__persistency__atomic_store" title="stkh_req__storage__safe">feat_req__persistency__atomic_store</a>, <a class="reference internal" href="../../features/persistency/requirements/index.html#feat_req__persistency__cached_access" title="stkh_req__storage__safe">feat_req__persistency__cached_access</a>, <a class="reference internal" href="../../features/persistency/requirements/index.html#feat_req__persistency__default_value_get" title="stkh_req__storage__safe">feat_req__persistency__default_value_get</a>, <a class="reference internal" href="../../features/persistency/requirements/index.html#feat_req__persistency__default_values" title="stkh_req__storage__safe">feat_req__persistency__default_values</a>, <a class="reference internal" href="../../features/persistency/requirements/index.html#feat_req__persistency__dynamic_memory_alloc" title="stkh_req__storage__safe">feat_req__persistency__dynamic_memory_alloc</a>, <a class="reference internal" href="../../features/persistency/requirements/index.html#feat_req__persistency__integrity_check" title="stkh_req__storage__safe">feat_req__persistency__integrity_check</a>, <a class="reference internal" href="../../features/persistency/requirements/index.html#feat_req__persistency__multiple_app" title="stkh_req__storage__safe">feat_req__persistency__multiple_app</a>, <a class="reference internal" href="../../features/persistency/requirements/index.html#feat_req__persistency__recovery_from_reset" title="stkh_req__storage__safe">feat_req__persistency__recovery_from_reset</a>, <a class="reference internal" href="../../features/persistency/requirements/index.html#feat_req__persistency__reset_resistant" title="stkh_req__storage__safe">feat_req__persistency__reset_resistant</a>, <a class="reference internal" href="../../features/persistency/requirements/index.html#feat_req__persistency__reset_to_default" title="stkh_req__storage__safe">feat_req__persistency__reset_to_default</a>, <a class="reference internal" href="../../features/persistency/requirements/index.html#feat_req__persistency__snapshot_create" title="stkh_req__storage__safe">feat_req__persistency__snapshot_create</a>, <a class="reference internal" href="../../features/persistency/requirements/index.html#feat_req__persistency__snapshot_remove" title="stkh_req__storage__safe">feat_req__persistency__snapshot_remove</a>, <a class="reference internal" href="../../features/persistency/requirements/index.html#feat_req__persistency__snapshot_restore" title="stkh_req__storage__safe">feat_req__persistency__snapshot_restore</a>, <a class="reference internal" href="../../features/persistency/requirements/index.html#feat_req__persistency__storage_backends" title="stkh_req__storage__safe">feat_req__persistency__storage_backends</a>, <a class="reference internal" href="../../features/persistency/requirements/index.html#feat_req__persistency__support_datatype_keys" title="stkh_req__storage__safe">feat_req__persistency__support_datatype_keys</a>, <a class="reference internal" href="../../features/persistency/requirements/index.html#feat_req__persistency__support_datatype_value" title="stkh_req__storage__safe">feat_req__persistency__support_datatype_value</a>, <a class="reference internal" href="../../features/persistency/requirements/index.html#feat_req__persistency__tooling" title="stkh_req__storage__safe">feat_req__persistency__tooling</a>, <a class="reference internal" href="../../features/persistency/requirements/index.html#feat_req__persistency__versioning" title="stkh_req__storage__safe">feat_req__persistency__versioning</a></span></span></div>
+<div class="line">mitigates: <span class="mitigated_by"><span><a class="reference internal" href="../../safety/platform_dfa.html#plat_saf_dfa__safety__stack_failure" title="stkh_req__storage__safe">plat_saf_dfa__safety__stack_failure</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -1172,7 +1175,7 @@ across storage and retrieval operations.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-a5af6339">
+<div class="need_container docutils container" id="SNCB-69c6e9bb">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__storage__secure">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1180,7 +1183,7 @@ across storage and retrieval operations.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -1225,7 +1228,7 @@ persistent data against unauthorized access and modification.</p></td>
 <section id="vehicle-time">
 <h5>Vehicle Time<a class="headerlink" href="#vehicle-time" title="Link to this heading">#</a></h5>
 <p>Common synchronized time across the vehicle/distributed ECUs.</p>
-<div class="need_container docutils container" id="SNCB-4526bbe0">
+<div class="need_container docutils container" id="SNCB-dbc1e88c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__time__vehicle_time_sync">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1233,7 +1236,7 @@ persistent data against unauthorized access and modification.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -1273,7 +1276,7 @@ external vehicle time source.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-57e8f208">
+<div class="need_container docutils container" id="SNCB-9b284a9c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__time__vehicle_time_api">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1329,7 +1332,7 @@ integrity of the provided vehicle time information.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-8f112d3a">
+<div class="need_container docutils container" id="SNCB-79733a7b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__time__local_clock_sync">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1380,7 +1383,7 @@ synchronized vehicle time base.</p></td>
 <section id="absolute-time">
 <h5>Absolute Time<a class="headerlink" href="#absolute-time" title="Link to this heading">#</a></h5>
 <p>Time related to an external absolute reference, e.g. UTC.</p>
-<div class="need_container docutils container" id="SNCB-e089c5c2">
+<div class="need_container docutils container" id="SNCB-c8a6d7ee">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__time__absolute_time_sync">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1388,7 +1391,7 @@ synchronized vehicle time base.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -1428,7 +1431,7 @@ external absolute time source.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-7df858bd">
+<div class="need_container docutils container" id="SNCB-f05fec23">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__time__absolute_time_api">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1436,7 +1439,7 @@ external absolute time source.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -1480,7 +1483,7 @@ absolute time base.</p></td>
 <section id="local-clocks">
 <h5>Local Clocks<a class="headerlink" href="#local-clocks" title="Link to this heading">#</a></h5>
 <p>Local clocks used for durations, scheduling and measurements.</p>
-<div class="need_container docutils container" id="SNCB-e22176b5">
+<div class="need_container docutils container" id="SNCB-b70c2698">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__time__high_res_clock_api">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1506,6 +1509,7 @@ absolute time base.</p></td>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">derives: <span class="derived_from"><span><a class="reference internal" href="../../features/time/requirements/index.html#feat_req__time__high_res_clock_api" title="stkh_req__time__high_res_clock_api">feat_req__time__high_res_clock_api</a></span></span></div>
+<div class="line">mitigates: <span class="mitigated_by"><span><a class="reference internal" href="../../safety/platform_dfa.html#plat_saf_dfa__safety__stack_failure" title="stkh_req__time__high_res_clock_api">plat_saf_dfa__safety__stack_failure</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -1541,7 +1545,7 @@ interference and clock data integrity at OS and hardware level.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-bf6f364f">
+<div class="need_container docutils container" id="SNCB-58cb8ba9">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__time__monotonic_clock_api">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1567,6 +1571,7 @@ interference and clock data integrity at OS and hardware level.</p>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">derives: <span class="derived_from"><span><a class="reference internal" href="../../features/time/requirements/index.html#feat_req__time__monotonic_clock_api" title="stkh_req__time__monotonic_clock_api">feat_req__time__monotonic_clock_api</a></span></span></div>
+<div class="line">mitigates: <span class="mitigated_by"><span><a class="reference internal" href="../../safety/platform_dfa.html#plat_saf_dfa__safety__stack_failure" title="stkh_req__time__monotonic_clock_api">plat_saf_dfa__safety__stack_failure</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -1612,7 +1617,7 @@ required to structure, activate, coordinate, schedule, and manage
 applications and their execution on the SW-platform.</p>
 <section id="application-execution-models">
 <h4>Application Execution Models<a class="headerlink" href="#application-execution-models" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-a2bb72f2">
+<div class="need_container docutils container" id="SNCB-5625164c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__execution__time_based">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1620,7 +1625,7 @@ applications and their execution on the SW-platform.</p>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -1661,7 +1666,7 @@ conditions.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-56a2c8d7">
+<div class="need_container docutils container" id="SNCB-985040cb">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__execution__data_driven">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1669,7 +1674,7 @@ conditions.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -1710,7 +1715,7 @@ change of input data.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-295ddb8a">
+<div class="need_container docutils container" id="SNCB-90da6370">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__execution__request_driven">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1718,7 +1723,7 @@ change of input data.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -1762,7 +1767,7 @@ requests.</p></td>
 </section>
 <section id="process-and-execution-management">
 <h4>Process and Execution Management<a class="headerlink" href="#process-and-execution-management" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-668acbbb">
+<div class="need_container docutils container" id="SNCB-06fb1a20">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__execution__process_lifecycle">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1770,7 +1775,7 @@ requests.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -1810,7 +1815,7 @@ processes, including startup, shutdown, and recovery.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-0c2d9518">
+<div class="need_container docutils container" id="SNCB-3613ae8b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__execution__scheduling">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1818,7 +1823,7 @@ processes, including startup, shutdown, and recovery.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -1857,7 +1862,7 @@ application activities according to their execution model.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-43eecef6">
+<div class="need_container docutils container" id="SNCB-db324d14">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__execution__cross_process_sync">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1865,7 +1870,7 @@ application activities according to their execution model.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -1907,7 +1912,7 @@ application activities across process boundaries.</p></td>
 </section>
 <section id="safety-related-execution">
 <h4>Safety-related Execution<a class="headerlink" href="#safety-related-execution" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-3f5b23c3">
+<div class="need_container docutils container" id="SNCB-3912d739">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__execution__safe">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1957,7 +1962,7 @@ safety-related computation up to ASIL-B.</p></td>
 </section>
 <section id="operational-mode-management">
 <h4>Operational Mode Management<a class="headerlink" href="#operational-mode-management" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-a1e868ae">
+<div class="need_container docutils container" id="SNCB-ad71f4ea">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__execution__op_mode_transition">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2013,7 +2018,7 @@ and interaction between software components within the SW-platform and with
 external systems across supported communication technologies.</p>
 <section id="internal-communication">
 <h4>Internal Communication<a class="headerlink" href="#internal-communication" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-63642bf1">
+<div class="need_container docutils container" id="SNCB-1080f1d5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__communication__inter_process">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2021,7 +2026,7 @@ external systems across supported communication technologies.</p>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -2061,7 +2066,7 @@ deployed in separate processes.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-3c942420">
+<div class="need_container docutils container" id="SNCB-4e4ca580">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__communication__intra_process">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2069,7 +2074,7 @@ deployed in separate processes.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -2109,7 +2114,7 @@ deployed within the same process.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-5ce9d9af">
+<div class="need_container docutils container" id="SNCB-e0ac8d93">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__communication__x_lang_comp">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2117,7 +2122,7 @@ deployed within the same process.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -2160,7 +2165,7 @@ supported programming languages.</p></td>
 </section>
 <section id="external-communication">
 <h4>External Communication<a class="headerlink" href="#external-communication" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-82c0ad34">
+<div class="need_container docutils container" id="SNCB-ab07ff8a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__communication__extensible_external">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2168,7 +2173,7 @@ supported programming languages.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -2211,7 +2216,7 @@ established communication technologies.</p></td>
 </section>
 <section id="communication-technologies">
 <h4>Communication Technologies<a class="headerlink" href="#communication-technologies" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-eec0509a">
+<div class="need_container docutils container" id="SNCB-82b364ff">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__communication__technologies">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2219,7 +2224,7 @@ established communication technologies.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -2259,7 +2264,7 @@ required for integration into automotive system architectures.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-690f6a0b">
+<div class="need_container docutils container" id="SNCB-a9148c99">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__communication__someip">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2267,7 +2272,7 @@ required for integration into automotive system architectures.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -2306,7 +2311,7 @@ required for integration into automotive system architectures.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-934fd71a">
+<div class="need_container docutils container" id="SNCB-ff46bdd0">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__communication__dds">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2355,7 +2360,7 @@ required for integration into automotive system architectures.</p></td>
 </section>
 <section id="safety-related-communication">
 <h4>Safety-related Communication<a class="headerlink" href="#safety-related-communication" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-1239c3a6">
+<div class="need_container docutils container" id="SNCB-5681773f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__communication__safe">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2413,7 +2418,7 @@ report, access, and analyze diagnostic information and to support diagnostic
 operations across applications, SW-platform components, and vehicle systems.</p>
 <section id="diagnostic-infrastructure">
 <h4>Diagnostic Infrastructure<a class="headerlink" href="#diagnostic-infrastructure" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-a9320828">
+<div class="need_container docutils container" id="SNCB-448b8921">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__diagnostics__auto_diagnostics">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2460,7 +2465,7 @@ SW-platform components, and vehicle-level diagnostic systems.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-99bf45e5">
+<div class="need_container docutils container" id="SNCB-22015cde">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__diagnostics__fault_reporting">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2468,7 +2473,7 @@ SW-platform components, and vehicle-level diagnostic systems.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -2512,7 +2517,7 @@ diagnostic fault information.</p></td>
 </section>
 <section id="sovd-diagnostics">
 <h4>SOVD Diagnostics<a class="headerlink" href="#sovd-diagnostics" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-fabdfbfd">
+<div class="need_container docutils container" id="SNCB-7967c335">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__diagnostics__via_sovd">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2520,7 +2525,7 @@ diagnostic fault information.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -2560,7 +2565,7 @@ with ISO 17978.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-3b44d765">
+<div class="need_container docutils container" id="SNCB-4ce523d5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__diagnostics__dtc_read_sovd">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2568,7 +2573,7 @@ with ISO 17978.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -2608,7 +2613,7 @@ via SOVD.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-22ddef52">
+<div class="need_container docutils container" id="SNCB-990964ba">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__diagnostics__custom_services">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2616,7 +2621,7 @@ via SOVD.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -2659,7 +2664,7 @@ services and routines accessible via SOVD.</p></td>
 </section>
 <section id="diagnostic-interoperability">
 <h4>Diagnostic Interoperability<a class="headerlink" href="#diagnostic-interoperability" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-f95d53a7">
+<div class="need_container docutils container" id="SNCB-0c8604ad">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__diagnostics__uds_tester_compat">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2667,7 +2672,7 @@ services and routines accessible via SOVD.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -2707,7 +2712,7 @@ testers to SOVD-based diagnostic services.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-8deed363">
+<div class="need_container docutils container" id="SNCB-2abc820b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__diagnostics__uds_ecus">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2715,7 +2720,7 @@ testers to SOVD-based diagnostic services.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -2758,7 +2763,7 @@ SOVD-based diagnostic systems.</p></td>
 </section>
 <section id="distributed-diagnostics">
 <h4>Distributed Diagnostics<a class="headerlink" href="#distributed-diagnostics" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-4fc98963">
+<div class="need_container docutils container" id="SNCB-1557ffa2">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__diagnostics__distributed_support">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2766,7 +2771,7 @@ SOVD-based diagnostic systems.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -2815,7 +2820,7 @@ services provided by the SW-platform for use by applications and
 SW-platform components.</p>
 <section id="cryptographic-services">
 <h4>Cryptographic Services<a class="headerlink" href="#cryptographic-services" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-0326550c">
+<div class="need_container docutils container" id="SNCB-7261562c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__security__cryptographic_services">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2823,7 +2828,7 @@ SW-platform components.</p>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -2863,7 +2868,7 @@ applications and SW-platform components.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-da1df4d2">
+<div class="need_container docutils container" id="SNCB-ea3ba7c1">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__security__secure_random">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2871,7 +2876,7 @@ applications and SW-platform components.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -2914,7 +2919,7 @@ generation for security-related applications and SW-platform components.</p></td
 </section>
 <section id="key-and-credential-management">
 <h4>Key and Credential Management<a class="headerlink" href="#key-and-credential-management" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-acbc67d1">
+<div class="need_container docutils container" id="SNCB-f1832765">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__security__key_management">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2922,7 +2927,7 @@ generation for security-related applications and SW-platform components.</p></td
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -2962,7 +2967,7 @@ used by security-related applications and SW-platform components.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-616dcc0a">
+<div class="need_container docutils container" id="SNCB-0cb6915f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__security__certificate_management">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2970,7 +2975,7 @@ used by security-related applications and SW-platform components.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -3010,7 +3015,7 @@ associated trust information.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-635e683d">
+<div class="need_container docutils container" id="SNCB-6d921f36">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__security__hardware_backed_storage">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -3018,7 +3023,7 @@ associated trust information.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -3060,7 +3065,7 @@ keys and other security-sensitive assets.</p></td>
 </section>
 <section id="secure-communication">
 <h4>Secure Communication<a class="headerlink" href="#secure-communication" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-2eee4b5d">
+<div class="need_container docutils container" id="SNCB-13566feb">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__security__secoc">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -3110,7 +3115,7 @@ integrity, and freshness of security-related onboard communication.</p></td>
 </section>
 <section id="network-security">
 <h4>Network Security<a class="headerlink" href="#network-security" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-570f953e">
+<div class="need_container docutils container" id="SNCB-028f41d5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__security__network_filtering">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -3157,7 +3162,7 @@ according to configurable network security policies.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-481a6290">
+<div class="need_container docutils container" id="SNCB-00234aa7">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__security__ipsec">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -3203,7 +3208,7 @@ according to configurable network security policies.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-519fc43e">
+<div class="need_container docutils container" id="SNCB-96510ee3">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__security__macsec">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -3252,7 +3257,7 @@ according to configurable network security policies.</p></td>
 </section>
 <section id="security-monitoring">
 <h4>Security Monitoring<a class="headerlink" href="#security-monitoring" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-bd6556da">
+<div class="need_container docutils container" id="SNCB-7882150a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__security__event_reporting">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -3309,7 +3314,7 @@ components to report security-relevant events.</p></td>
 integrate, manage, and execute AI/ML workloads on the SW-platform.</p>
 <section id="ai-workload-execution">
 <h4>AI Workload Execution<a class="headerlink" href="#ai-workload-execution" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-81619a08">
+<div class="need_container docutils container" id="SNCB-82b668cd">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__ai__ml_workloads">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -3357,7 +3362,7 @@ integrate, manage, and execute AI/ML workloads on the SW-platform.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-ddc0ca85">
+<div class="need_container docutils container" id="SNCB-6de63121">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__ai__genai_workloads">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -3409,7 +3414,7 @@ workloads.</p></td>
 </section>
 <section id="ai-application-integration">
 <h4>AI Application Integration<a class="headerlink" href="#ai-application-integration" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-13cc0817">
+<div class="need_container docutils container" id="SNCB-04677341">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__ai__interactive_genai">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -3458,7 +3463,7 @@ models into interactive applications.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-711be6fd">
+<div class="need_container docutils container" id="SNCB-0ebef8a5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__ai__vehicle_integration">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -3510,7 +3515,7 @@ to access permitted vehicle information and interact with vehicle services.</p><
 </section>
 <section id="ai-model-management">
 <h4>AI Model Management<a class="headerlink" href="#ai-model-management" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-39b15379">
+<div class="need_container docutils container" id="SNCB-4f5b3b65">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__ai__model_lifecycle">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -3562,7 +3567,7 @@ including versioning, update, and rollback.</p></td>
 </section>
 <section id="ai-safety">
 <h4>AI Safety<a class="headerlink" href="#ai-safety" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-47da7eb7">
+<div class="need_container docutils container" id="SNCB-3509a0a8">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__ai__safety_support">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -3612,7 +3617,7 @@ ASIL-B.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-98a9af9d">
+<div class="need_container docutils container" id="SNCB-fa13508f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__ai__predictable_execution">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -3661,7 +3666,7 @@ workloads used by safety-related applications.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-b1c59751">
+<div class="need_container docutils container" id="SNCB-ae506fa2">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__ai__action_governance">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -3714,7 +3719,7 @@ security constraints before execution.</p></td>
 </section>
 <section id="ai-security">
 <h4>AI Security<a class="headerlink" href="#ai-security" title="Link to this heading">#</a></h4>
-<div class="need_container docutils container" id="SNCB-57193c4a">
+<div class="need_container docutils container" id="SNCB-fa422373">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__ai__model_integrity">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -3774,7 +3779,7 @@ if authenticity or integrity cannot be successfully verified.</p></td>
 and system behaviors required from the SW-platform.</p>
 <section id="safety-capability">
 <h3>Safety Capability<a class="headerlink" href="#safety-capability" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-dd040055">
+<div class="need_container docutils container" id="SNCB-3d1d9648">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__safety__asil_b_support">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -3836,7 +3841,7 @@ safety-related stakeholder requirements in subsections like:</p>
 </section>
 <section id="fault-detection-and-monitoring">
 <h3>Fault Detection and Monitoring<a class="headerlink" href="#fault-detection-and-monitoring" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-d0b99018">
+<div class="need_container docutils container" id="SNCB-7fc976db">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__safety__health_management">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -3863,6 +3868,7 @@ safety-related stakeholder requirements in subsections like:</p>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">derives: <span class="derived_from"><span><a class="reference internal" href="../../features/feo/requirements/index.html#feat_req__feo__act_stepping_error" title="stkh_req__safety__health_management">feat_req__feo__act_stepping_error</a>, <a class="reference internal" href="../../features/feo/requirements/index.html#feat_req__feo__act_timeout" title="stkh_req__safety__health_management">feat_req__feo__act_timeout</a>, <a class="reference internal" href="../../features/feo/requirements/index.html#feat_req__feo__alive_supervision" title="stkh_req__safety__health_management">feat_req__feo__alive_supervision</a>, <a class="reference internal" href="../../features/feo/requirements/index.html#feat_req__feo__deadline_supervision" title="stkh_req__safety__health_management">feat_req__feo__deadline_supervision</a>, <a class="reference internal" href="../../features/feo/requirements/index.html#feat_req__feo__logical_supervision" title="stkh_req__safety__health_management">feat_req__feo__logical_supervision</a>, <a class="reference internal" href="../../features/feo/requirements/index.html#feat_req__feo__trustable_computation" title="stkh_req__safety__health_management">feat_req__feo__trustable_computation</a>, <a class="reference internal" href="../../features/lifecycle/requirements/index.html#feat_req__lifecycle__hm_checkpoint" title="stkh_req__safety__health_management">feat_req__lifecycle__hm_checkpoint</a>, <a class="reference internal" href="../../features/lifecycle/requirements/index.html#feat_req__lifecycle__hm_deadline" title="stkh_req__safety__health_management">feat_req__lifecycle__hm_deadline</a>, <a class="reference internal" href="../../features/lifecycle/requirements/index.html#feat_req__lifecycle__hm_logical" title="stkh_req__safety__health_management">feat_req__lifecycle__hm_logical</a>, <a class="reference internal" href="../../features/lifecycle/requirements/index.html#feat_req__lifecycle__lm_self_health_check" title="stkh_req__safety__health_management">feat_req__lifecycle__lm_self_health_check</a>, <a class="reference internal" href="../../features/lifecycle/requirements/index.html#feat_req__lifecycle__prog_lang" title="stkh_req__safety__health_management">feat_req__lifecycle__prog_lang</a></span></span></div>
+<div class="line">mitigates: <span class="mitigated_by"><span><a class="reference internal" href="../../safety/platform_dfa.html#plat_saf_dfa__safety__execution_flow" title="stkh_req__safety__health_management">plat_saf_dfa__safety__execution_flow</a>, <a class="reference internal" href="../../safety/platform_dfa.html#plat_saf_dfa__safety__execution_timing" title="stkh_req__safety__health_management">plat_saf_dfa__safety__execution_timing</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -3885,7 +3891,7 @@ application activities, including alive, deadline, and logical supervision.</p><
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-cc9f0105">
+<div class="need_container docutils container" id="SNCB-9b3ccf6f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__safety__flow_monitoring">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -3911,7 +3917,8 @@ application activities, including alive, deadline, and logical supervision.</p><
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span></span></div>
+<div class="line"><span><div class="line">mitigates: <span class="mitigated_by"><span><a class="reference internal" href="../../safety/platform_dfa.html#plat_saf_dfa__safety__execution_timing" title="stkh_req__safety__flow_monitoring">plat_saf_dfa__safety__execution_timing</a></span></span></div>
+</span></div>
 </div>
 </td>
 <td class="meta" colspan="3"></td>
@@ -3947,7 +3954,7 @@ applicable safety requirements.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-a527a090">
+<div class="need_container docutils container" id="SNCB-848b23da">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__safety__e2e_protection">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -3973,7 +3980,8 @@ applicable safety requirements.</p>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span></span></div>
+<div class="line"><span><div class="line">mitigates: <span class="mitigated_by"><span><a class="reference internal" href="../../safety/platform_dfa.html#plat_saf_dfa__safety__communication_errors" title="stkh_req__safety__e2e_protection">plat_saf_dfa__safety__communication_errors</a>, <a class="reference internal" href="../../safety/platform_dfa.html#plat_saf_dfa__safety__stack_failure" title="stkh_req__safety__e2e_protection">plat_saf_dfa__safety__stack_failure</a></span></span></div>
+</span></div>
 </div>
 </td>
 <td class="meta" colspan="3"></td>
@@ -3998,7 +4006,7 @@ detecting faults affecting safety-related communication.</p></td>
 </section>
 <section id="hardware-fault-detection-and-mitigation">
 <h3>Hardware Fault Detection and Mitigation<a class="headerlink" href="#hardware-fault-detection-and-mitigation" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-90caf238">
+<div class="need_container docutils container" id="SNCB-c590a059">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__safety__hw_self_test">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -4053,7 +4061,7 @@ by the SW-platform.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-cb846c0a">
+<div class="need_container docutils container" id="SNCB-290cca7a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__safety__mem_error_correction">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -4112,7 +4120,7 @@ and used by the SW-platform.</p>
 </section>
 <section id="freedom-from-interference">
 <h3>Freedom from Interference<a class="headerlink" href="#freedom-from-interference" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-4b55a44c">
+<div class="need_container docutils container" id="SNCB-c7f05fc9">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__safety__memory_protection">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -4138,7 +4146,8 @@ and used by the SW-platform.</p>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span></span></div>
+<div class="line"><span><div class="line">mitigates: <span class="mitigated_by"><span><a class="reference internal" href="../../safety/platform_dfa.html#plat_saf_dfa__safety__over_underflow" title="stkh_req__safety__memory_protection">plat_saf_dfa__safety__over_underflow</a></span></span></div>
+</span></div>
 </div>
 </td>
 <td class="meta" colspan="3"></td>
@@ -4168,7 +4177,7 @@ configured and used by the SW-platform.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-0a86e8e2">
+<div class="need_container docutils container" id="SNCB-9291d9a5">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__safety__dma_protection">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -4223,7 +4232,7 @@ configured and used by the SW-platform.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-41f1ca15">
+<div class="need_container docutils container" id="SNCB-8c7d1e1c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__safety__shared_resource_protection">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -4272,7 +4281,7 @@ hardware resources.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-96d1fded">
+<div class="need_container docutils container" id="SNCB-5bb81187">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__safety__asil_consistency_process">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -4297,7 +4306,8 @@ hardware resources.</p></td>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v2.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span></span></div>
+<div class="line"><span><div class="line">mitigates: <span class="mitigated_by"><span><a class="reference internal" href="../../safety/platform_dfa.html#plat_saf_dfa__safety__memory_overwrites" title="stkh_req__safety__asil_consistency_process">plat_saf_dfa__safety__memory_overwrites</a>, <a class="reference internal" href="../../safety/platform_dfa.html#plat_saf_dfa__safety__shared_lib" title="stkh_req__safety__asil_consistency_process">plat_saf_dfa__safety__shared_lib</a></span></span></div>
+</span></div>
 </div>
 </td>
 <td class="meta" colspan="3"></td>
@@ -4323,7 +4333,7 @@ process.</p></td>
 </section>
 <section id="fault-reaction">
 <h3>Fault Reaction<a class="headerlink" href="#fault-reaction" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-ecb35c99">
+<div class="need_container docutils container" id="SNCB-12cc5c81">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__safety__safe_startup_reset">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -4372,7 +4382,7 @@ during startup and reset that may affect safety-related operation.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-63e044df">
+<div class="need_container docutils container" id="SNCB-e53268fb">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__safety__external_supervision">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -4428,7 +4438,7 @@ watchdog, voltage monitoring, or a power management integrated circuit
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-900daec0">
+<div class="need_container docutils container" id="SNCB-d4e581fe">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__safety__error_reporting">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -4454,7 +4464,8 @@ watchdog, voltage monitoring, or a power management integrated circuit
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v2.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span></span></div>
+<div class="line"><span><div class="line">mitigates: <span class="mitigated_by"><span><a class="reference internal" href="../../safety/platform_dfa.html#plat_saf_dfa__safety__wrong_data" title="stkh_req__safety__error_reporting">plat_saf_dfa__safety__wrong_data</a></span></span></div>
+</span></div>
 </div>
 </td>
 <td class="meta" colspan="3"></td>
@@ -4476,7 +4487,7 @@ affected application.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-a409fec6">
+<div class="need_container docutils container" id="SNCB-5ac4ae2c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__safety__safe_state">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -4502,7 +4513,8 @@ affected application.</p></td>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span></span></div>
+<div class="line"><span><div class="line">mitigates: <span class="mitigated_by"><span><a class="reference internal" href="../../safety/platform_dfa.html#plat_saf_dfa__safety__execution_timing" title="stkh_req__safety__safe_state">plat_saf_dfa__safety__execution_timing</a></span></span></div>
+</span></div>
 </div>
 </td>
 <td class="meta" colspan="3"></td>
@@ -4531,7 +4543,7 @@ information or mechanism required to trigger that reaction.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f0773bac">
+<div class="need_container docutils container" id="SNCB-4ffedde9">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__safety__error_report_timing">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -4590,7 +4602,7 @@ the underlying fault.</p>
 </section>
 <section id="fault-tolerance">
 <h3>Fault Tolerance<a class="headerlink" href="#fault-tolerance" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-2e909177">
+<div class="need_container docutils container" id="SNCB-1155f29b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__safety__sw_lockstep">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -4641,7 +4653,7 @@ software with mechanisms for detecting divergent execution results.</p></td>
 </section>
 <section id="availability">
 <h3>Availability<a class="headerlink" href="#availability" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-3d764486">
+<div class="need_container docutils container" id="SNCB-2b393107">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__dependability__availability">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -4649,7 +4661,7 @@ software with mechanisms for detecting divergent execution results.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -4698,7 +4710,7 @@ applications and platform services following recoverable failures.</p></td>
 behaviors required from the SW-platform.</p>
 <section id="cybersecurity-capability">
 <h3>Cybersecurity Capability<a class="headerlink" href="#cybersecurity-capability" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-594b176d">
+<div class="need_container docutils container" id="SNCB-eb4bf9d7">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__security__cal_2_support">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -4706,7 +4718,7 @@ behaviors required from the SW-platform.</p>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -4756,7 +4768,7 @@ development and operation of security-related applications up to CAL-2.</p>
 </section>
 <section id="identity-and-access-management">
 <h3>Identity and Access Management<a class="headerlink" href="#identity-and-access-management" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-2972fa29">
+<div class="need_container docutils container" id="SNCB-4ce968af">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__security__iam">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -4764,7 +4776,7 @@ development and operation of security-related applications up to CAL-2.</p>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -4805,7 +4817,7 @@ security-relevant platform resources and services.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-b12bbeec">
+<div class="need_container docutils container" id="SNCB-5c2ac64f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__security__mandatory_access_control">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -4813,7 +4825,7 @@ security-relevant platform resources and services.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -4854,7 +4866,7 @@ according to defined security policies.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-b6c67d14">
+<div class="need_container docutils container" id="SNCB-2eecc854">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__diagnostics__secure_access">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -4862,7 +4874,7 @@ according to defined security policies.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -4905,7 +4917,7 @@ functions and data to authorized entities.</p></td>
 </section>
 <section id="id2">
 <h3>Secure Communication<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-5a44b3d4">
+<div class="need_container docutils container" id="SNCB-900371d9">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__communication__secure">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -4956,7 +4968,7 @@ by the applicable cybersecurity concept.</p></td>
 </section>
 <section id="platform-integrity-and-hardening">
 <h3>Platform Integrity and Hardening<a class="headerlink" href="#platform-integrity-and-hardening" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-a0e4df78">
+<div class="need_container docutils container" id="SNCB-55ed750e">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__security__secure_boot">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -4964,7 +4976,7 @@ by the applicable cybersecurity concept.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -5003,7 +5015,7 @@ integrity of software before it is executed during platform startup.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-c95dfc64">
+<div class="need_container docutils container" id="SNCB-c55a4e99">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__security__platform_hardening">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -5011,7 +5023,7 @@ integrity of software before it is executed during platform startup.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -5060,7 +5072,7 @@ operating-system hardening features.</p>
 </section>
 <section id="security-lifecycle">
 <h3>Security Lifecycle<a class="headerlink" href="#security-lifecycle" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-317871d3">
+<div class="need_container docutils container" id="SNCB-86de5dab">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__security__secure_software_update">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -5068,7 +5080,7 @@ operating-system hardening features.</p>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -5108,7 +5120,7 @@ before installation.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f040da93">
+<div class="need_container docutils container" id="SNCB-153c2335">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__security__secure_feature_activation">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -5116,7 +5128,7 @@ before installation.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -5165,7 +5177,7 @@ resource utilization, determinism, and energy-efficiency properties
 expected from the SW-platform.</p>
 <section id="communication-efficiency">
 <h3>Communication Efficiency<a class="headerlink" href="#communication-efficiency" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-1e36bceb">
+<div class="need_container docutils container" id="SNCB-be889527">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__communication__zero_copy">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -5173,7 +5185,7 @@ expected from the SW-platform.</p>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -5215,7 +5227,7 @@ exchange of large data payloads.</p></td>
 </section>
 <section id="timing-and-latency">
 <h3>Timing and Latency<a class="headerlink" href="#timing-and-latency" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-d253e08a">
+<div class="need_container docutils container" id="SNCB-4e51408f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__performance__short_cycles">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -5223,7 +5235,7 @@ exchange of large data payloads.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -5263,7 +5275,7 @@ supported target configurations under defined reference conditions.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-2f5b987f">
+<div class="need_container docutils container" id="SNCB-b9508d27">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__performance__realtime">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -5313,7 +5325,7 @@ activities and events for which explicit response-time bounds are specified.</p>
 </section>
 <section id="startup-performance">
 <h3>Startup Performance<a class="headerlink" href="#startup-performance" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-f5168337">
+<div class="need_container docutils container" id="SNCB-439d5177">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__performance__startup">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -5363,7 +5375,7 @@ startup and resume from supported low-power states.</p></td>
 </section>
 <section id="quality-of-service-and-resource-management">
 <h3>Quality of Service and Resource Management<a class="headerlink" href="#quality-of-service-and-resource-management" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-8ace7e1d">
+<div class="need_container docutils container" id="SNCB-20d63738">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__performance__qos">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -5421,7 +5433,7 @@ shared platform resources, including:</p>
 </section>
 <section id="runtime-efficiency">
 <h3>Runtime Efficiency<a class="headerlink" href="#runtime-efficiency" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-278a4d2e">
+<div class="need_container docutils container" id="SNCB-daaaa32a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__performance__runtime_efficiency">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -5473,7 +5485,7 @@ utilization.</p></td>
 </section>
 <section id="power-efficiency">
 <h3>Power Efficiency<a class="headerlink" href="#power-efficiency" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-ad15501b">
+<div class="need_container docutils container" id="SNCB-3e8a7057">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__performance__low_power">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -5528,7 +5540,7 @@ operation and energy-saving operating modes.</p></td>
 <p>“Where can S-CORE execute?”</p>
 <section id="operating-system-portability">
 <h3>Operating System Portability<a class="headerlink" href="#operating-system-portability" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-f19c555e">
+<div class="need_container docutils container" id="SNCB-c6df8371">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__portability__posix">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -5536,7 +5548,7 @@ operation and energy-saving operating modes.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -5583,7 +5595,7 @@ across supported operating systems compliant with IEEE Std 1003.1
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-632cca68">
+<div class="need_container docutils container" id="SNCB-6ccac499">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__compatibility__qnx">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -5591,7 +5603,7 @@ across supported operating systems compliant with IEEE Std 1003.1
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -5630,7 +5642,7 @@ across supported operating systems compliant with IEEE Std 1003.1
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-1e780094">
+<div class="need_container docutils container" id="SNCB-962b0a6a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__compatibility__linux">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -5638,7 +5650,7 @@ across supported operating systems compliant with IEEE Std 1003.1
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -5681,7 +5693,7 @@ target systems.</p></td>
 </section>
 <section id="hardware-platform-compatibility">
 <h3>Hardware Platform Compatibility<a class="headerlink" href="#hardware-platform-compatibility" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-86d8967a">
+<div class="need_container docutils container" id="SNCB-4f4969d7">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__compatibility__processor_arch">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -5728,7 +5740,7 @@ x86-64 processor architectures.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-6216b991">
+<div class="need_container docutils container" id="SNCB-1d502542">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__compatibility__hw_acceleration">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -5778,7 +5790,7 @@ accelerators for compute-intensive workloads.</p></td>
 </section>
 <section id="virtualized-and-containerized-execution">
 <h3>Virtualized and Containerized Execution<a class="headerlink" href="#virtualized-and-containerized-execution" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-52bd9fdf">
+<div class="need_container docutils container" id="SNCB-b6d12924">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__compatibility__virt_exec">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -5825,7 +5837,7 @@ for development and testing.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-12d1f974">
+<div class="need_container docutils container" id="SNCB-25b19674">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__compatibility__container_exec">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -5879,7 +5891,7 @@ using containerization mechanisms.</p></td>
 <p>“How can S-CORE evolve and integrate?”</p>
 <section id="api-compatibility-standardization">
 <h3>API Compatibility &amp; Standardization<a class="headerlink" href="#api-compatibility-standardization" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-87c045bf">
+<div class="need_container docutils container" id="SNCB-4eb07485">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__compatibility__managed_app_apis">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -5887,7 +5899,7 @@ using containerization mechanisms.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -5928,7 +5940,7 @@ and removal.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f32145ac">
+<div class="need_container docutils container" id="SNCB-ef0d4406">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__compatibility__standard_interface">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -5936,7 +5948,7 @@ and removal.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -5977,7 +5989,7 @@ standards exist for the required functionality.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-1513be7b">
+<div class="need_container docutils container" id="SNCB-cd954fc9">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__compatibility__stable_app_interface">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -6028,7 +6040,7 @@ incompatible changes are required.</p></td>
 </section>
 <section id="integration">
 <h3>Integration<a class="headerlink" href="#integration" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-bff97286">
+<div class="need_container docutils container" id="SNCB-23292315">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__integration__multi_repo">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -6079,7 +6091,7 @@ SW-platform.</p></td>
 </section>
 <section id="configuration-and-evolution">
 <h3>Configuration and Evolution<a class="headerlink" href="#configuration-and-evolution" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-67ae382d">
+<div class="need_container docutils container" id="SNCB-3c648c42">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__configuration__variant_management">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -6087,7 +6099,7 @@ SW-platform.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -6131,7 +6143,7 @@ and SW-platform releases.</p></td>
 </section>
 <section id="engineering-lifecycle">
 <h3>Engineering Lifecycle<a class="headerlink" href="#engineering-lifecycle" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-b84879cc">
+<div class="need_container docutils container" id="SNCB-5d8f4757">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__eng__assumptions_and_decisions">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -6179,7 +6191,7 @@ affected engineering artifacts.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-fb353687">
+<div class="need_container docutils container" id="SNCB-9f73d27a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__requirements__traceability">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -6227,7 +6239,7 @@ requirements across all requirements levels.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-36ac4103">
+<div class="need_container docutils container" id="SNCB-ec14c143">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__requirements__as_code">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -6278,7 +6290,7 @@ workflow.</p></td>
 </section>
 <section id="cooperation-and-intellectual-property">
 <h3>Cooperation and Intellectual Property<a class="headerlink" href="#cooperation-and-intellectual-property" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-27908721">
+<div class="need_container docutils container" id="SNCB-3820584c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__cooperation__ip_protection">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -6333,7 +6345,7 @@ to other platform participants.</p></td>
 <p>“How can developers build, observe, debug and test with it?”</p>
 <section id="development">
 <h3>Development<a class="headerlink" href="#development" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-eaf42e6c">
+<div class="need_container docutils container" id="SNCB-56329696">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__dev__idl_support">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -6382,7 +6394,7 @@ artifacts for supported programming languages.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-a5c7867a">
+<div class="need_container docutils container" id="SNCB-e77071d6">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__dev__toolchain">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -6437,7 +6449,7 @@ platform and application development.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-db3b7dc9">
+<div class="need_container docutils container" id="SNCB-9016d4bc">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__dev__programming_languages">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -6445,7 +6457,7 @@ platform and application development.</p>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -6497,7 +6509,7 @@ level supported by the SW-platform as defined in
 </section>
 <section id="debugging">
 <h3>Debugging<a class="headerlink" href="#debugging" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-059f527b">
+<div class="need_container docutils container" id="SNCB-895fcf38">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__dev__debugging">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -6505,7 +6517,7 @@ level supported by the SW-platform as defined in
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -6548,7 +6560,7 @@ when enabled by the applicable operational mode.</p></td>
 </section>
 <section id="observability-and-tracing">
 <h3>Observability and Tracing<a class="headerlink" href="#observability-and-tracing" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-27e2704e">
+<div class="need_container docutils container" id="SNCB-57273bf7">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__observability__exec_tracing">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -6604,7 +6616,7 @@ execution contexts across supported computation units, including:</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-5c366dec">
+<div class="need_container docutils container" id="SNCB-899d16d4">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__observability__com_tracing">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -6612,7 +6624,7 @@ execution contexts across supported computation units, including:</p>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -6652,7 +6664,7 @@ internal and external communication paths.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-8a1718cf">
+<div class="need_container docutils container" id="SNCB-e2ab4ada">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__observability__memory_tracing">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -6700,7 +6712,7 @@ data transfer.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-96cfce1c">
+<div class="need_container docutils container" id="SNCB-28ca1428">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__observability__ai_workloads">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -6754,7 +6766,7 @@ development and in-field operation.</p></td>
 </section>
 <section id="testing-and-simulation">
 <h3>Testing and Simulation<a class="headerlink" href="#testing-and-simulation" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-7f2c2cef">
+<div class="need_container docutils container" id="SNCB-b45f0157">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__test__mockable_interfaces">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -6762,7 +6774,7 @@ development and in-field operation.</p></td>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
-<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid_inspected</span></span></span></div>
 <div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
 <div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
 </div>
@@ -6802,7 +6814,7 @@ mocked for unit, component, and integration testing of applications.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-a00897e1">
+<div class="need_container docutils container" id="SNCB-5779e3ed">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__test__reprocessing">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -6853,7 +6865,7 @@ simulation.</p></td>
 </section>
 <section id="analysis">
 <h3>Analysis<a class="headerlink" href="#analysis" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-52f72db2">
+<div class="need_container docutils container" id="SNCB-b7c4b96f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__analysis__performance">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -6906,7 +6918,7 @@ and applications over time, including:</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-48843595">
+<div class="need_container docutils container" id="SNCB-a2643edf">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_stkh_req table" id="stkh_req__analysis__timing">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -6978,11 +6990,11 @@ against defined timing requirements.</p></td>
       </div>
     </a>
     <a class="right-next"
-       href="../platform_assumptions/index.html"
+       href="req_inspection_qm.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">SW-platform Assumptions</p>
+        <p class="prev-next-title">QM Stakeholder Requirement Inspection</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
