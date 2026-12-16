@@ -642,7 +642,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <div class="need_container docutils container" id="SNCB-8e765bd7">
+  <div class="need_container docutils container" id="SNCB-bd2a888a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__platform_release_management_plan">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -663,7 +663,7 @@
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">platform_management</span></span></span></div>
 <div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
-<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/release_management/release_workproducts.html#wp__platform_sw_release_plan">wp__platform_sw_release_plan</a></span></span></div>
 </span></div>
@@ -779,8 +779,11 @@ This period will be planned by the <a class="external_link reference external" h
 time-span defined for this, but for the first releases a period of four weeks is recommended as good practice.
 With increasing maturity of the modules it is expected that this period can be reduced.</p>
 <p>As defined in the process, the releases on module and platform level need to be coordinated.
-Major version updates denote API incompatibility, so the modules in a platform release are expected to have the same
-major version.</p>
+Modules follow semantic versioning, see “Identification” below. Platform releases (1.0, 1.1, …) follow a release
+train, not semantic versioning: there is no compatibility guarantee between platform versions, and every platform
+release may contain breaking API changes. The reference integration may carry temporary patches against module
+releases; each of them is proposed to the module first (upstream first). This was decided by the Technical Lead
+Circle on 2026-11-23 (<a class="reference external" href="https://github.com/orgs/eclipse-score/discussions/516">minutes</a>).</p>
 <p>For the release execution follow the steps described in <a class="reference internal" href="../contribute/general/release_guide.html#module-release-manual"><span class="std std-ref">Module Release Manual</span></a>.
 The platform release is prepared on a release branch of the
 <a class="reference external" href="https://github.com/eclipse-score/reference_integration">reference integration</a>,
@@ -799,8 +802,8 @@ include unreleased code. The results are discussed in the Integration &amp; Rele
 <p>Before a module or platform release is finalized, it is verified and approved by the
 <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_roles.html#rl__quality_manager">rl__quality_manager</a> and the <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/roles/index.html#rl__project_lead">rl__project_lead</a> (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/release_management/release_workflow.html#wf__vy_ap_modrelease">wf__vy_ap_modrelease</a>,
 <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/release_management/release_workflow.html#wf__vy_ap_pltrelease">wf__vy_ap_pltrelease</a>). This confirms that the process conformance check
-(<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workproducts.html#wp__qms_report">wp__qms_report</a>) has been performed and the <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workproducts.html#wp__qms_plan">wp__qms_plan</a> is up to date, as
-described in the Quantitative Quality Goals of the <a class="reference internal" href="quality_management.html#doc__platform_quality_plan" title="doc__platform_quality_plan"><em class="xref need">Platform Quality Management... (doc__platform_quality_plan)</em></a>.</p>
+(<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workproducts.html#wp__qms_report">wp__qms_report</a>) has been performed where the Quantitative Quality Goals of the
+<a class="reference internal" href="quality_management.html#doc__platform_quality_plan" title="doc__platform_quality_plan"><em class="xref need">Platform Quality Management... (doc__platform_quality_plan)</em></a> require it, and that the <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workproducts.html#wp__qms_plan">wp__qms_plan</a> is up to date.</p>
 <p>This also confirms that the required Work Product Reviews (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workflow.html#wf__exe_wp_review">wf__exe_wp_review</a>) have been
 performed and passed, as documented in <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/verification/verification_workproducts.html#wp__verification_platform_ver_report">wp__verification_platform_ver_report</a> or
 <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/verification/verification_workproducts.html#wp__verification_module_ver_report">wp__verification_module_ver_report</a>, and that work products are not left in draft or
@@ -810,7 +813,8 @@ template state (see “Work Product Quality Goals” in <a class="reference inte
 <h3>Identification<a class="headerlink" href="#identification" title="Link to this heading">#</a></h3>
 <ol class="arabic">
 <li><p>Semantic Versioning Format</p>
-<p>Use the format MAJOR.MINOR.PATCH for version numbers.</p>
+<p>Use the format MAJOR.MINOR.PATCH for version numbers. Platform releases use the same format, but without the
+compatibility meaning of the components below, see “Release Planning and Execution”.</p>
 </li>
 <li><p>Version Components</p>
 <ul class="simple">
