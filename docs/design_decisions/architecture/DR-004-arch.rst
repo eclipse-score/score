@@ -23,11 +23,11 @@ DR-004-Arch: Integrate the ETAS KVS implementation
    :id: dec_rec__arch__etas_kvs_integration
    :status: proposed
    :context: ETAS offers an existing proprietary KVS implementation requiring an agreed integration, compatibility and verification strategy.
-   :decision: Propose bottom-up integration alongside the existing KVS, followed by a gated switch to the ETAS C++ implementation and a Rust binding.
+   :decision: Propose bottom-up integration alongside the existing KVS, followed by a gated switch to the ETAS C++ implementation.
    :tracking: https://github.com/eclipse-score/score/issues/3513
    :version: 1
    :affects: feat__persistency
-   :consequences: Existing C++ implementation will be gradually replaced by the ETAS KVS implementation through a staged integration process. Existing Rust implementation will be removed and replaced by the ETAS Rust binding.
+   :consequences: Existing C++ implementation will be gradually replaced by the ETAS KVS implementation through a staged integration process; the switch is targeted for v1.1.0, conditional on the readiness gates. Existing Rust implementation will be retained in parallel.
 
 * Author: `@tizava <https://github.com/tizava>`_.
 * Shepherd: `@umaucher <https://github.com/umaucher>`_.
@@ -42,15 +42,15 @@ Persistency currently provides C++ and Rust implementations. ETAS proposes integ
 Decision proposed
 -----------------
 
-1. Retain the existing C++ implementation for S-CORE v1.0.
-2. After FEP acceptance and applicable contribution clearance, integrate reviewable ETAS component batches bottom-up under ``score/kvs/<component>``.
-3. Keep implementations side-by-side temporarily, using distinct build targets and explicit selection; do not silently change existing defaults.
-4. Provide a Rust interface to the incoming C++ backend, replacing the independent Rust backend only after contract and FFI verification.
-5. Target the default switch and old-backend retirement for v1.1.0, conditional on completed compatibility/migration evidence, FIT, documentation and assurance reviews. Each component batch already needs its own tests and review documentation.
+1. Retain the existing C++ implementation as the only shipped C++ implementation for S-CORE v1.0.0; ETAS code is not part of the v1.0.0 release.
+2. After v1.0.0, FEP acceptance and applicable contribution clearance, integrate reviewable ETAS component batches bottom-up under ``score/kvs/<component>``.
+3. Keep the C++ implementations side-by-side temporarily, using distinct build targets and explicit selection; the ETAS implementation is inactive by default and existing defaults are not silently changed.
+4. Retain the existing Rust implementation in parallel. A Rust binding to the ETAS C++ backend may be provided as an additional, optional implementation; replacing the existing Rust implementation is out of scope of this DR and requires a separate decision and impact analysis.
+5. Target the C++ default switch and retirement of the legacy C++ implementation for v1.1.0, conditional on the readiness gates (see "Readiness gates"). If the gates are not met, the legacy C++ implementation is retained and the switch is deferred. Each component batch already needs its own tests and review documentation.
 
 The FEP establishes the integration approach and architectural boundaries, not a complete implementation design. Component models, dependencies, configuration flows, interfaces and build-selection details are refined incrementally and reviewed with the corresponding component integration PRs. Each batch includes the documentation and tests needed to assess it; merging a batch does not replace the existing implementation or change its default selection.
 
-Rust-binding planning and design/verification follow-up are tracked in `eclipse-score/persistency#772 <https://github.com/eclipse-score/persistency/issues/772>`_. The independent Rust backend is replaced only after the binding's contract and verification are complete.
+Rust-binding planning, FFI build dependencies, Rust consumer impact and design/verification follow-up are tracked in `eclipse-score/persistency#772 <https://github.com/eclipse-score/persistency/issues/772>`_. The existing Rust implementation, its tests and consumers remain unchanged by this DR.
 
 Backwards Compatibility
 -----------------------
@@ -62,7 +62,7 @@ Alternatives Considered
 
 * Port selected improvements: less replacement risk, but may duplicate ETAS work; the delivered delta must justify replacement.
 * Single large replacement: shorter coexistence, but a larger review and rollback surface.
-* Retain independent C++/Rust backends permanently: avoids new FFI obligations, but retains duplicated maintenance and parity work.
+* Retain independent C++/Rust backends permanently: avoids new FFI obligations, but retains duplicated maintenance and parity work. Applied to the Rust implementation for the scope of this DR; consolidation may be revisited in a separate decision.
 
 Rationale
 ---------
@@ -79,7 +79,7 @@ Readiness gates
 
 Before FCP, establish the integration scope, architectural boundaries, compatibility approach and impact assessment sufficiently for stakeholders to judge the proposal. Detailed component and Rust-binding design may mature through the reviewed implementation work described above; decisions needed to assess the proposal cannot be deferred as implementation details. Publication, review and Feature Team planning are tracked in GitHub.
 
-TODO DR004-19: before default switch/removal, merge required components, Rust binding, documentation and FIT; demonstrate accepted contracts or approved migrations; obtain assurance/integration/release dispositions; verify data-safe rollback or explicitly agree downgrade restrictions. Material deviations from the accepted design require a follow-up FEP.
+TODO DR004-19: before the C++ default switch and removal of the legacy C++ implementation (targeted for v1.1.0), merge required components, documentation and FIT; demonstrate accepted contracts or approved migrations; obtain assurance/integration/release dispositions; verify data-safe rollback or explicitly agree downgrade restrictions. Material deviations from the accepted design require a follow-up FEP.
 
 References
 ----------
