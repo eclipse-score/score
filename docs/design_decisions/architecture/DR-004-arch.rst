@@ -31,7 +31,7 @@ DR-004-Arch: Integrate the ETAS KVS implementation
 
 * Author: `@tizava <https://github.com/tizava>`_.
 * Shepherd: `@umaucher <https://github.com/umaucher>`_.
-* Classification: Enhancement / major Feature Modification proposed; see TODO DR004-07 in the impact analysis.
+* Classification: Enhancement / major Feature Modification proposed. See chapter "Type of Change Request" in :doc:`DR-004-arch/impact-analysis` for more details.
 * Umbrella epic: `eclipse-score/persistency#735 <https://github.com/eclipse-score/persistency/issues/735>`_; focused delivery topics use sub-issues.
 
 Context / Problem
@@ -55,7 +55,7 @@ Rust-binding planning and design/verification follow-up are tracked in `eclipse-
 Backwards Compatibility
 -----------------------
 
-API compatibility is the goal; expected non-API changes and transition requirements are described in :doc:`DR-004-arch/impact-analysis` under TODO DR004-07.
+API compatibility is the goal; expected non-API changes and transition requirements are described in :doc:`DR-004-arch/impact-analysis` under "API & Storage Format Deltas" and "Potential Impact on the platform".
 
 Alternatives Considered
 -----------------------
