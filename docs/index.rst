@@ -322,7 +322,7 @@ Infrastructure and Tooling
    contribute/index
 
    Quality <quality/qms_report.rst>
-   Process improvement report v1.0.0 <quality/process_improvement_report_v1_0_0.rst>
+   Process improvement report v1.0 <quality/process_improvement_report_v1_0.rst>
    Releases <score_releases/index.rst>
    Tools <score_tools/index.rst>
    PMP <platform_management_plan/index.rst>

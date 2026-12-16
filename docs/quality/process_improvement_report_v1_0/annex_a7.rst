@@ -15,7 +15,7 @@
 Annex A7 – Modules at v1.0.0: work products and quality criteria
 ================================================================
 
-Evidence for section 3.3 and 3.4 of the process improvement report. Source: the published documentation of
+Evidence for findings I-03 and I-21 to I-24. Source: the published documentation of
 reference_integration ``v1.0.0`` (gh-pages ``v1.0.0/``: ``needs.json``, ``coverage_summary.json``,
 ``static_analysis_summary.json``, ``metrics.json``), built with docs-as-code 10.0.0; the module safety plans at the
 versions pinned in ``known_good.json`` of ``v1.0.0``. Counted on 2026-12-15.

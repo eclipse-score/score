@@ -416,8 +416,8 @@ Quality related work products
       - Status
 
     * - :need:`wp__process_impr_report`
-      - :need:`doc__score_process_impr_report_v1_0_0`
-      - :ndf:`copy('status', need_id='doc__score_process_impr_report_v1_0_0')`
+      - :need:`doc__score_process_impr_report_v1_0`
+      - :ndf:`copy('status', need_id='doc__score_process_impr_report_v1_0')`
 
     * - :need:`wp__qms_report`
       - :need:`doc__score_qms_report`
