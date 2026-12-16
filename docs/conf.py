@@ -11,11 +11,46 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
+import re
+from pathlib import Path
+import subprocess
+
 # Configuration file for the Sphinx documentation builder.
 
 project = "S-CORE"
 project_url = "https://eclipse-score.github.io/score"
 version = "0.1"
+
+# Read the package name from MODULE.bazel
+module_file = Path(__file__).resolve().parent.parent / "MODULE.bazel"
+module_content = module_file.read_text(encoding="utf-8")
+
+match = re.search(
+    r'\bmodule\s*\(\s*name\s*=\s*["\']([^"\']+)["\']',
+    module_content,
+)
+
+if not match:
+    raise ValueError("Could not determine module name from MODULE.bazel")
+
+package_name = match.group(1)
+
+def get_doc_version():
+    try:
+        # Use an exact Git tag if HEAD is tagged
+        tag = subprocess.run(
+            ["git", "describe", "--tags", "--exact-match"],
+            capture_output=True,
+            text=True,
+            check=True,
+            cwd=module_file.parent,
+        )
+        return tag.stdout.strip()
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return "main"
+
+
+doc_version = get_doc_version()
 
 extensions = [
     # TODO: remove plantuml here once
@@ -42,6 +77,11 @@ html_sidebars = {
 }
 
 html_theme_options = {
+    "logo": {
+        "text": f"{ package_name } | {doc_version}",
+        "image_light": "Eclipse-S-CORE-colour-horizontal.png",
+        "image_dark": "Eclipse-S-CORE-dark.png",
+    },
     "secondary_sidebar_items": {
         "users_guide/index": [],
         "**": ["page-toc", "edit-this-page", "sourcelink"],
