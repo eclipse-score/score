@@ -60,7 +60,7 @@ Community Level
 +++++++++++++++
 
 This is the lowest level of integration, the higher levels will build on this.
-It also contains expectations towards an supplier which can be used as criteria for supplier selection
+It also contains expectations towards a supplier which can be used as criteria for supplier selection
 by the system integrator. Building and running of external SW element is enabled, but no pro-active support from S-CORE
 is provided for e.g. build or test problems. No guarantees that S-CORE builds or runs with the external SW element.
 
@@ -413,7 +413,7 @@ In this section assumptions are described which need to be fulfilled by the syst
    - :need:`stkh_req__safety__mem_error_correction`
    - :need:`stkh_req__safety__external_supervision`
 
-   Note2: These safety mechanisms are mostly OS/Hypervisor/HW specific, so the system integrator can only expect S-CORE support for the reference OS/Hypervisor/HW combination.
+   Note: These safety mechanisms are mostly OS/Hypervisor/HW specific, so the system integrator can only expect S-CORE support for the reference OS/Hypervisor/HW combination.
 
 .. aou_req:: External Health Management
    :id: aou_req__platform__external_health_management
@@ -426,7 +426,7 @@ In this section assumptions are described which need to be fulfilled by the syst
 
    If the system using the SW-platform has safety goals, the system shall provide an external health management element which is able to initiate a safe system state.
 
-   Note: This can be an "External Hardware Watchdog" and/or "Voltage Moditoring" (see :need:`stkh_req__safety__external_supervision`)
+   Note: This can be an "External Hardware Watchdog" and/or "Voltage Monitoring" (see :need:`stkh_req__safety__external_supervision`)
 
 .. aou_req:: Process Isolation
    :id: aou_req__platform__process_isolation
@@ -455,7 +455,7 @@ In this section assumptions are described which need to be fulfilled by the syst
    - startup of OS
    - loading and starting of processes
    - management and restriction of process privileges
-   - process execution (including starting and stopping threads/processes according to priorities, mangement of interrupts and exceptions)
+   - process execution (including starting and stopping threads/processes according to priorities, management of interrupts and exceptions)
    - volatile memory management (including static, dynamic memory allocation and access)
    - filesystem access (data integrity of read-only-memory)
    - DMA
@@ -474,7 +474,7 @@ In this section assumptions are described which need to be fulfilled by the syst
    :version: 1
    :tags: environment
 
-   If the system using the SW-platform has the safety goal to achive end-to-end integrity of the vehicle time
+   If the system using the SW-platform has the safety goal to achieve end-to-end integrity of the vehicle time
    information, the involved external components (like the grand master clock, any intermediate master clock,
    and time-aware bridges/switches) must support respective measures for the integrity protection.
 

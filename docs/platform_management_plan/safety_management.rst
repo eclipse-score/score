@@ -460,6 +460,11 @@ Functional Safety Specific SW Platform Work Products
       - :need:`doc__stakeholder_req_inspection_asil`
       - :ndf:`copy('status', need_id='doc__stakeholder_req_inspection_asil')`
 
+    * - :need:`wp__requirements_inspect` (AoU)
+      - :ndf:`copy('status', need_id='wf__monitor_verify_requirements')`
+      - :need:`doc__stakeholder_req_inspection_aou`
+      - :ndf:`copy('status', need_id='doc__stakeholder_req_inspection_aou')`
+
     * - :need:`wp__platform_dfa`
       - :ndf:`copy('status', need_id='wf__analyse_platform_featarch')`
       - :need:`doc__score_platform_dfa`

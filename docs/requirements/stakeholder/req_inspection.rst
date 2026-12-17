@@ -63,14 +63,14 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
       - - :need:`stkh_req__safety__flow_monitoring` - subject is "Safety-relevant SW-platform components", not the SW-platform; it obliges the components (or their safety concept) instead of stating a platform capability.
         - All other requirements follow the template. The "Support means ..." notes explain, they add no obligation.
         - :need:`stkh_req__time__vehicle_time_api`, :need:`stkh_req__time__high_res_clock_api`, :need:`stkh_req__time__monotonic_clock_api` - the note "... requires :need:`aou_req__platform__veh_time_e2e_integrity`" resp. ":need:`aou_req__platform__os_safety_functions`" adds an obligation, but notes are not verified according to :need:`gd_temp__req_formulation`. Proposal: link the AoU outside the note or move the dependency into the requirement text.
-      - new issue to be created after inspection
+      - `#3617 <https://github.com/eclipse-score/score/issues/3617>`_
     * - REQ_02_01
       - Is the requirement description *comprehensible* ?
       - If you think the requirement is hard to understand, comment here.
       - NO
       - - Unclear what :need:`stkh_req__execution__safe` requires compared to :need:`stkh_req__safety__asil_b_support`
         - Agreed: :need:`stkh_req__execution__safe` adds no checkable content to :need:`stkh_req__safety__asil_b_support` and has no derived feature requirement. Proposal: set it to invalid, or name the execution capability it requires.
-      - new issue to be created after inspection
+      - `#3617 <https://github.com/eclipse-score/score/issues/3617>`_
     * - REQ_02_02
       - Is the requirement description *unambiguous* ?
       - Especially search for "weak words" like "about", "etc.", "relevant" and others (see the internet documentation on this). This check shall be supported by tooling.
@@ -84,14 +84,14 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
         - "may affect" in :need:`stkh_req__safety__hw_self_test`, :need:`stkh_req__safety__mem_error_correction` and :need:`stkh_req__safety__safe_startup_reset`, and "safety-relevant" in :need:`stkh_req__safety__flow_monitoring` and :need:`stkh_req__safety__error_report_timing` are accepted, as the bound is the safety concept of the integrating system.
         - Accepted, because the bound is set outside the SW-platform: "applicable safety concept or Assumption of Use" in :need:`stkh_req__safety__error_report_timing`, "where correction is supported by the underlying hardware" in :need:`stkh_req__safety__mem_error_correction`.
         - :need:`stkh_req__time__high_res_clock_api` asks for a “high-resolution clock”, but does not say what resolution is needed or where it is defined. How can we tell whether the clock meets this requirement?
-      - same issue as REQ_02_01
+      - `#3617 <https://github.com/eclipse-score/score/issues/3617>`_
     * - REQ_02_03
       - Is the requirement description *atomic* ?
       - A good way to think about this is to consider if the requirement may be tested by one (positive) test case or needs more of these. The requirement formulation template should also avoid being non-atomic already. Note that there are cases where also non-atomic requirements are the better ones, for example if those are better understandable.
       - NO
       - - Non-atomic, but acceptable for understandability: :need:`stkh_req__safety__mem_error_correction` (detection and correction), :need:`stkh_req__storage__safe` (integrity and consistency), :need:`stkh_req__safety__health_management` (alive, deadline and logical supervision), :need:`stkh_req__safety__safe_startup_reset` (detecting and handling).
         - :need:`stkh_req__safety__flow_monitoring` combines "use" and "or justify"; to be resolved with the rework from REQ_01_01.
-      - same issue as REQ_01_01
+      - `#3617 <https://github.com/eclipse-score/score/issues/3617>`_
     * - REQ_02_04
       - Is the requirement description *feasible* ?
       - If at the time of the inspection the requirement has already some implementation, the answer is yes. This can be checked via traces, but also :need:`gd_req__req_attr_impl` shows this. In case the requirement has no implementation at the time of inspection (i.e. not implemented at least as "proof-of-concept"), a development expert should be invited to the Pull-Request review to explicitly check this item.
@@ -99,11 +99,13 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
       - - In the scope of this inspection 9 of 19 requirements have no derived feature requirement; those are not implemented and could be postponed or transformed into AoU.
         - For the 10 requirements with derived feature requirements only the derivation was checked, not the implementation status.
         - :need:`stkh_req__safety__hw_self_test`, :need:`stkh_req__safety__mem_error_correction`, :need:`stkh_req__safety__memory_protection`, :need:`stkh_req__safety__dma_protection`, :need:`stkh_req__safety__external_supervision` - :need:`aou_req__platform__hardware_safety` makes the system provide the hardware mechanism; that the SW-platform can configure and use it ("support") is not shown, as no feature requirement derives from them. Development expert to confirm feasibility.
-        - :need:`stkh_req__safety__e2e_protection` - :need:`feat_req__some_ip_gateway__e2e_plugin_ifc` addresses E2E protection but derives only from :need:`stkh_req__communication__safe`.
+        - :need:`stkh_req__safety__e2e_protection` - :need:`feat_req__some_ip_gateway__e2e_plugin_ifc` addresses E2E protection but derives only from :need:`stkh_req__communication__safe`. The same applies to :need:`feat_req__com__data_corruption`, :need:`feat_req__com__data_loss`, :need:`feat_req__com__data_reordering` and :need:`feat_req__com__data_repetition`, which cover the fault model named in the rationale of :need:`stkh_req__safety__e2e_protection`.
         - :need:`stkh_req__safety__flow_monitoring` - realised by logical supervision (:need:`feat_req__lifecycle__hm_logical`), which derives only from :need:`stkh_req__safety__health_management`.
         - :need:`stkh_req__safety__safe_state` - no feature requirement notifies an external supervision mechanism; development expert to confirm feasibility.
         - :need:`stkh_req__execution__safe` - see REQ_02_01.
-      - new issue to be created after inspection
+        - The platform DFA uses requirements without derived feature requirement as mitigation: :need:`stkh_req__safety__flow_monitoring` and :need:`stkh_req__safety__safe_state` (:need:`plat_saf_dfa__safety__execution_timing`), :need:`stkh_req__safety__e2e_protection` (:need:`plat_saf_dfa__safety__communication_errors`, :need:`plat_saf_dfa__safety__stack_failure`), :need:`stkh_req__safety__memory_protection` (:need:`plat_saf_dfa__safety__over_underflow`). The mitigation argument therefore relies on requirements without implementation evidence.
+        - :need:`stkh_req__safety__hw_self_test`, :need:`stkh_req__safety__mem_error_correction`, :need:`stkh_req__safety__memory_protection`, :need:`stkh_req__safety__dma_protection`, :need:`stkh_req__safety__external_supervision` - the mechanisms are provided by hardware or external software. As long as no S-CORE implementation share is identified, these are assumptions on the environment and belong into the AoUs (they are already referenced by :need:`aou_req__platform__hardware_safety`). Overlaps: :need:`stkh_req__safety__external_supervision` with :need:`aou_req__platform__external_health_management`, :need:`stkh_req__safety__memory_protection` with :need:`aou_req__platform__process_isolation`.
+      - `#3617 <https://github.com/eclipse-score/score/issues/3617>`_
     * - REQ_02_05
       - Is the requirement description *independent from implementation* ?
       - This checkpoint should improve requirements definition in the sense that the "what" is described and not the "how" - the latter should be described in architecture/design derived from the requirement. But there can also be a good reason for this, for example we would require using a file format like JSON and even specify the formatting standard already on stakeholder requirement level because we want to be compatible. A finding in this checkpoint does not mean there is a safety problem in the requirement.
@@ -117,7 +119,7 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
       - NO
       - - :need:`stkh_req__safety__flow_monitoring` - the rationale concerns application activities, the requirement obliges SW-platform components.
         - :need:`stkh_req__execution__safe` and :need:`stkh_req__safety__asil_b_support` - the rationale restates the requirement; acceptable for the umbrella requirement :need:`stkh_req__safety__asil_b_support`.
-      - same issue as REQ_01_01
+      - `#3617 <https://github.com/eclipse-score/score/issues/3617>`_
     * - REQ_04_01
       - Is the requirement *internally and externally consistent*?
       - Does the requirement contradict other requirements within the same or higher levels? Is the description of the requirement consistent with all its attributes (if not already part of another check, e.g. does the title fit?).
@@ -127,14 +129,17 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
         - :need:`aou_req__platform__hardware_safety` lists the invalid :need:`stkh_req__safety__shared_resource_protection` (to be corrected in the AoU inspection).
         - :need:`stkh_req__safety__flow_monitoring` overlaps with the logical supervision in :need:`stkh_req__safety__health_management`; both require the same mechanism.
         - :need:`stkh_req__safety__error_report_timing` reports to the "responsible application or supervision mechanism", :need:`stkh_req__safety__error_reporting` to the "affected application"; use one term.
-        - The tag ``safety_mechanism`` is set for :need:`stkh_req__storage__safe`, but not for :need:`stkh_req__configuration__safe`, :need:`stkh_req__communication__safe` and :need:`stkh_req__safety__error_report_timing`.
-      - new issue to be created after inspection
+        - The tag ``safety_mechanism`` is used inconsistently: it is set for :need:`stkh_req__storage__safe`, but not for :need:`stkh_req__configuration__safe` and :need:`stkh_req__communication__safe`; it is also set for mechanisms provided by the environment (:need:`stkh_req__safety__hw_self_test`, :need:`stkh_req__safety__mem_error_correction`, :need:`stkh_req__safety__memory_protection`, :need:`stkh_req__safety__dma_protection`, :need:`stkh_req__safety__external_supervision`). The rule in :need:`doc__score_platform_safety_manual` (section "Safety Mechanisms") leaves open whether safety-related capabilities and environment mechanisms carry the tag. Rule to be clarified before the tags are corrected.
+        - The only feature requirement derived from :need:`stkh_req__safety__error_report_timing` is :need:`feat_req__persistency__bounded_execution`, which bounds the execution time of persistency operations and does not implement error reporting timing. Parent link to be checked.
+      - `#3617 <https://github.com/eclipse-score/score/issues/3617>`_
     * - REQ_05_01
       - Do the software requirements consider *timing constraints*?
       - This checkpoint encourages to think about timing constraints even if those are not explicitly mentioned in the parent requirement. If the reviewer of a requirement already knows or suspects that the code execution will be consuming a lot of time, one should think of the expectation of a "user".
-      - YES
+      - NO
       - - :need:`stkh_req__safety__error_report_timing` bounds the reporting to the application or supervision mechanism, which includes the notification of :need:`stkh_req__safety__safe_state`; deadline supervision is part of :need:`stkh_req__safety__health_management`.
-      -
+          The bound itself is defined neither by the SW-platform nor by an AoU: :need:`stkh_req__safety__error_report_timing` refers to "the applicable safety concept or Assumption of Use", and no platform AoU defines this reaction time. Either the SW-platform states its reporting time (e.g. in the platform safety manual), or an AoU obliges the system integrator to define and confirm it.
+        - :need:`stkh_req__time__high_res_clock_api` - see REQ_02_02
+      - `#3617 <https://github.com/eclipse-score/score/issues/3617>`_
     * - REQ_06_01
       - Does the requirement consider *external interfaces*?
       - This check is not needed, as on the level of stakeholder requirements interfaces do not need to be used to describe the function.
@@ -149,12 +154,12 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
         - **Finding**: The ASIL_B :need:`stkh_req__time__vehicle_time_api` relies on the QM :need:`stkh_req__time__vehicle_time_sync`; covered by :need:`aou_req__platform__veh_time_e2e_integrity`.
           That AoU asks external components to support integrity protection, but how are faults in the platform’s own synchronization handled?
           It is not clear if :need:`stkh_req__time__vehicle_time_api` just defines "FFI" for the API as ASIL_B but provides QM data as this relies on a QM sync (:need:`stkh_req__time__vehicle_time_sync`).
-      -
+      - `#3617 <https://github.com/eclipse-score/score/issues/3617>`_
     * - REQ_07_02
       - Is the *security* attribute set correctly?
       - For the top level requirements (and also all AoU) this needs to be checked manually for correctness.
       - YES
-      - - All requirements in scope are security NO. Their "integrity" means protection against faults; protection against unauthorised access is required separately by :need:`stkh_req__configuration__secure`, :need:`stkh_req__storage__secure` and :need:`stkh_req__communication__secure`.
+      - All requirements in scope are security NO. Their "integrity" means protection against faults; protection against unauthorised access is required separately by :need:`stkh_req__configuration__secure`, :need:`stkh_req__storage__secure` and :need:`stkh_req__communication__secure`.
       -
     * - REQ_08_01
       - Is the requirement *verifiable*?
@@ -168,9 +173,9 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
       - NO
       - - Hardware: :need:`stkh_req__safety__hw_self_test`, :need:`stkh_req__safety__safe_startup_reset`, :need:`stkh_req__safety__mem_error_correction`, :need:`stkh_req__safety__memory_protection`, :need:`stkh_req__safety__dma_protection`, :need:`stkh_req__safety__external_supervision`, as listed in :need:`aou_req__platform__hardware_safety`.
         - System: :need:`stkh_req__safety__safe_state`, :need:`stkh_req__safety__error_report_timing`, :need:`stkh_req__safety__e2e_protection`.
-        - **Finding**: Interference on shared hardware resources is covered in platform DFA, need to check if the invalid :need:`stkh_req__safety__shared_resource_protection` should be set to valid to completely cover the platform DFA.
+        - **Finding**: Interference on shared hardware resources is covered in platform DFA, need to check if the invalid :need:`stkh_req__safety__shared_resource_protection` should be set to valid to completely cover the platform DFA. :need:`aou_req__platform__process_isolation` states that timing isolation "may be covered" - need to clarify better the possible concept.
         - The AoUs this assessment relies on (:need:`aou_req__platform__hardware_safety`, :need:`aou_req__platform__veh_time_e2e_integrity`, :need:`aou_req__platform__os_safety_functions`) are not in the scope of this inspection; they have to be covered by the AoU inspection.
-      -
+      - `#3617 <https://github.com/eclipse-score/score/issues/3617>`_
 
 Note: If a Review ID is not applicable for your requirement, then state "n/a" in the "Passed" column and comment accordingly in remarks.
 
