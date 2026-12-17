@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Annex A2 – Quality management, software verification, configuration management &#8212; S-CORE  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score.css?v=5737673c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score_needs.css?v=6a6a7ab0" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score_design.css?v=f381fa98" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=c1bc121d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=2e2696d1" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
+    <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
+    <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'quality/process_improvement_report_v1_0/annex_a2';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://eclipse-score.github.io/score/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Annex A3 – Safety plan and security plan" href="annex_a3.html" />
+    <link rel="prev" title="Annex A1 – General rows, project management, release notes" href="annex_a1.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/Eclipse-S-CORE-colour-horizontal.png" class="logo__image only-light" alt="Eclipse S-CORE documentation - Home"/>
+    <img src="../../_static/Eclipse-S-CORE-dark.png" class="logo__image only-dark pst-js-only" alt="Eclipse S-CORE documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../users_guide/index.html">
+    User’s Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../architecture/index.html">
+    Platform Architecture
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../features/index.html">
+    Platform Features and Logical Interfaces
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../requirements/index.html">
+    Platform Requirements
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../contribute/index.html">
+    Contribute
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../qms_report.html">
+    Quality
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="../process_improvement_report_v1_0.html">
+    Process improvement report v1.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../score_releases/index.html">
+    Releases
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../score_tools/index.html">
+    Tools
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../platform_management_plan/index.html">
+    PMP
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../safety/index.html">
+    Safety
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://projects.eclipse.org/projects/automotive.score">
+    Eclipse
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../design_decisions/index.html">
+    Decision Records
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../introduction/index.html">
+    Eclipse S-CORE (Eclipse Safe Open Vehicle Core)
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../modules/index.html">
+    Modules
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/eclipse-score" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../users_guide/index.html">
+    User’s Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../architecture/index.html">
+    Platform Architecture
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../features/index.html">
+    Platform Features and Logical Interfaces
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../requirements/index.html">
+    Platform Requirements
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../contribute/index.html">
+    Contribute
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../qms_report.html">
+    Quality
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../process_improvement_report_v1_0.html">
+    Process improvement report v1.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../score_releases/index.html">
+    Releases
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../score_tools/index.html">
+    Tools
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../platform_management_plan/index.html">
+    PMP
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../safety/index.html">
+    Safety
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://projects.eclipse.org/projects/automotive.score">
+    Eclipse
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design_decisions/index.html">
+    Decision Records
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    Eclipse S-CORE (Eclipse Safe Open Vehicle Core)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../modules/index.html">
+    Modules
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/eclipse-score" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="annex_a1.html">Annex A1 – General rows, project management, release notes</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Annex A2 – Quality management, software verification, configuration management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a3.html">Annex A3 – Safety plan and security plan</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a4.html">Annex A4 – Tool management, problem resolution, change management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a5.html">Annex A5 – Previous audits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a6.html">Annex A6 – Responsible and approving roles of the sampled pull requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a7.html">Annex A7 – Modules at v1.0.0: work products and quality criteria</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../process_improvement_report_v1_0.html" class="nav-link">Process Improvement Report S-CORE v1.0</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Annex A2 – Quality management, software verification, configuration management</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="annex-a2-quality-management-software-verification-configuration-management">
+<h1>Annex A2 – Quality management, software verification, configuration management<a class="headerlink" href="#annex-a2-quality-management-software-verification-configuration-management" title="Link to this heading">#</a></h1>
+<p>Audit workflow: <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workflow.html#wf__exe_pltprocess_audit">wf__exe_pltprocess_audit</a>. Criteria: <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/guidance/quality_review_checklist.html#gd_chklst__review_checklist">gd_chklst__review_checklist</a>
+(process_description/process/process_areas/quality_management/guidance/quality_review_checklist.rst, rows QMP 192–260, CMP 276–304, SWV 378–406).</p>
+<p>Baseline:</p>
+<ul class="simple">
+<li><p>score docs at upstream/main 65c1ba3 (2026-12-10); paths below are relative to <code class="docutils literal notranslate"><span class="pre">score/docs/</span></code>.</p></li>
+<li><p>process_description at upstream/main 2d56850.</p></li>
+<li><p>reference_integration (RI): branches <code class="docutils literal notranslate"><span class="pre">main</span></code> (32826262ce), <code class="docutils literal notranslate"><span class="pre">releases/1_0</span></code> (56dfddd2af), <code class="docutils literal notranslate"><span class="pre">release_candidate_1_0</span></code> (b87e162a62),
+tag <code class="docutils literal notranslate"><span class="pre">v1.0.0-pre</span></code> (00205d1256, GitHub pre-release 2026-12-09), rendered docs <a class="reference external" href="https://eclipse-score.github.io/reference_integration/v1.0.0-pre/">https://eclipse-score.github.io/reference_integration/v1.0.0-pre/</a>.</p></li>
+<li><p>GitHub state queried 2026-12-10 (read-only). GitHub Projects boards (orgs/eclipse-score/projects/7, /21) were <strong>not</strong> readable (token lacks <code class="docutils literal notranslate"><span class="pre">read:project</span></code>); not evaluated.</p></li>
+</ul>
+<p>Verdict counts: see summary at the end.</p>
+<p>—</p>
+<section id="quality-management-plan-doc-platform-quality-plan-platform-management-plan-quality-management-rst-status-valid-version-2">
+<h2>1 Quality Management plan (<a class="reference internal" href="../../platform_management_plan/quality_management.html#doc__platform_quality_plan" title="doc__platform_quality_plan"><em class="xref need">Platform Quality Management... (doc__platform_quality_plan)</em></a>, platform_management_plan/quality_management.rst, status valid, version 2)<a class="headerlink" href="#quality-management-plan-doc-platform-quality-plan-platform-management-plan-quality-management-rst-status-valid-version-2" title="Link to this heading">#</a></h2>
+<p>Related: <a class="reference internal" href="../qms_report.html#doc__score_qms_report" title="doc__score_qms_report"><em class="xref need">Platform Quality Report (doc__score_qms_report)</em></a> (quality/qms_report.rst, <strong>status draft</strong>, version 1), <a class="reference internal" href="../../platform_management_plan/role_assignment/platform_quality_manager.html#doc__platform_quality_manager" title="doc__platform_quality_manager"><em class="xref need">Platform Quality Manager (doc__platform_quality_manager)</em></a>
+(platform_management_plan/role_assignment/platform_quality_manager.rst, valid).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Review Id</p></th>
+<th class="head"><p>passed</p></th>
+<th class="head"><p>Remarks with concrete evidence</p></th>
+<th class="head"><p>Proposed finding</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>QMP_00_01</p></td>
+<td><p>yes</p></td>
+<td><p>Purpose and quality-assurance approach quality_management.rst:27–36; standards table (ASPICE 4.0, ISO 26262:2018, ISO/SAE 21434:2021, ISO PAS 8926:2024) :56–77; scope :187–201 refers to <a class="reference internal" href="../../platform_management_plan/project_management.html#doc__project_mgt_plan" title="doc__project_mgt_plan"><em class="xref need">Project Management Plan (doc__project_mgt_plan)</em></a> (SEooC) and tailoring to the ASPICE 4.0 page; quantitative goals derive from <a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__safety__asil_b_support" title="stkh_req__safety__asil_b_support"><em class="xref need">ASIL-B SW-platform Support (stkh_req__safety__asil_b_support)</em></a> :121–159. Editorial: “:ISO 262626:2018” typo at :70 (also qms_report.rst:62).</p></td>
+<td><p>Correct the standard name “ISO 262626:2018” to “ISO 26262:2018” in quality_management.rst:70 and qms_report.rst:62.</p></td>
+</tr>
+<tr class="row-odd"><td><p>QMP_00_02</p></td>
+<td><p>partly</p></td>
+<td><p>Work product quality goals defined: quality_management.rst:162–185 (all WPs available and valid, templates/checklists used, plans up to date; target 100 %, no variation). Reachability/execution not shown: 4 of the platform management plans are still <code class="docutils literal notranslate"><span class="pre">draft</span></code> (index.rst <a class="reference internal" href="../../platform_management_plan/index.html#doc__platform_mgt_plan" title="doc__platform_mgt_plan"><em class="xref need">Platform Management Plan (doc__platform_mgt_plan)</em></a>, problem_resolution.rst, release_management.rst, safety_management.rst), as are <a class="reference internal" href="../../requirements/stakeholder/index.html#doc__stakeholder_requirements" title="doc__stakeholder_requirements"><em class="xref need">SW-platform stakeholder req... (doc__stakeholder_requirements)</em></a>, <a class="reference internal" href="../../safety/platform_safety_manual.html#doc__score_platform_safety_manual" title="doc__score_platform_safety_manual"><em class="xref need">Platform Safety Manual (doc__score_platform_safety_manual)</em></a>, <a class="reference internal" href="../../safety/platform_dfa.html#doc__score_platform_dfa" title="doc__score_platform_dfa"><em class="xref need">Platform DFA (doc__score_platform_dfa)</em></a>; 106 rst files in score/docs carry <code class="docutils literal notranslate"><span class="pre">:status:</span> <span class="pre">draft</span></code>. Issue <a class="reference external" href="https://github.com/eclipse-score/score/issues/3043">score#3043</a> “Work products have to be available and valid” (quality label, opened 2026-06-30, no assignee, no milestone) still open. qms_report.rst rows for <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/architecture_design/architecture_workproducts.html#wp__platform_arch">wp__platform_arch</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_workproducts.html#wp__platform_security_plan">wp__platform_security_plan</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_workproducts.html#wp__platform_security_manual">wp__platform_security_manual</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_workproducts.html#wp__sw_platform_sbom">wp__sw_platform_sbom</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/release_management/release_workproducts.html#wp__platform_sw_release_note">wp__platform_sw_release_note</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workproducts.html#wp__process_impr_report">wp__process_impr_report</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/tool_management/tool_management_workproducts.html#wp__tool_verification_report">wp__tool_verification_report</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/verification/verification_workproducts.html#wp__verification_platform_ver_report">wp__verification_platform_ver_report</a> show “-” (:313–355, :415–429).</p></td>
+<td><p>The work product quality goal “100 % available and valid, no variation” is not met for v1.0 (platform management, problem resolution, release management and safety plans in draft; <a class="reference external" href="https://github.com/eclipse-score/score/issues/3043">score#3043</a> open without owner).</p></td>
+</tr>
+<tr class="row-even"><td><p>QMP_00_03</p></td>
+<td><p>partly</p></td>
+<td><p>Roles named: <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_roles.html#rl__quality_manager">rl__quality_manager</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/roles/index.html#rl__project_lead">rl__project_lead</a> (quality_management.rst:41–43, :228–240), escalation roles :281–289, role needtable :214–223. QM role assigned to Markus Schu (masc2023), Volker Häussler (pandaedo), Philipp Ahmann (pahmann), platform_quality_manager.rst:29–35. Skill evidence “not published openly … checked in a dedicated review meeting” (:43–44); no record of that meeting found. Committer skill check “recorded/checked in the role assignment document” (quality_management.rst:239–240) – no committer training record exists in role_assignment/ (only QM, safety engineer, safety manager, security manager files).</p></td>
+<td><p>The committer training check required by quality_management.rst:234–240 is not recorded in any role assignment document.</p></td>
+</tr>
+<tr class="row-odd"><td><p>QMP_01_01</p></td>
+<td><p>partly</p></td>
+<td><p>Metrics with target/variation/metric defined (quality_management.rst:109–159). Tracking: qms_report.rst:85–108 lists all six QA activities as “Open” (activity 5 “On the job, not explicitly documented yet”); §1.4 “Test coverage” is an empty template (:431–435). Issue tracking: only 4 issues ever carried the <code class="docutils literal notranslate"><span class="pre">quality</span></code> label in eclipse-score/score (#3043 open; #3049, #3265, #3271 closed); 0 issues carry <code class="docutils literal notranslate"><span class="pre">quality``+``community:process</span></code>, which is the query qms_report.rst:446–447 uses for process improvement; label <code class="docutils literal notranslate"><span class="pre">quality</span></code> does not exist in process_description.</p></td>
+<td><p>Quality metrics are defined but not tracked: the QMS report shows every quality activity as “Open” and the quality label is used on 4 issues in total.</p></td>
+</tr>
+<tr class="row-even"><td><p>QMP_01_02</p></td>
+<td><p>yes</p></td>
+<td><p>Every quantitative goal (1–6) has target value and allowed variation, quality_management.rst:121–159; WP quality goals target 100 %/no variation :175–181. Goal 1 wording “has be done” (:124).</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>QMP_01_03</p></td>
+<td><p>partly</p></td>
+<td><p>Reporting: “reported as defined in the platform management plan” (quality_management.rst:277), but project_management.rst defines no cadence or recipients for <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workproducts.html#wp__qms_report">wp__qms_report</a> (no hit for qms_report/quality report). qms_report.rst:39–41 says it is updated at least with every platform release and approved by PL (quality_management.rst:42–43). For v1.0: qms_report is <code class="docutils literal notranslate"><span class="pre">draft</span></code> v1, content last changed 2026-12-01 (2ecfbb4a025, stakeholder rename) and 2026-10-08 (f5799964aab); the v1.0 release note (RI release_candidate_1_0 docs/s_core_v_1/releases/release_note_score_v1_0.rst) does not reference <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workproducts.html#wp__qms_report">wp__qms_report</a>, although qms_report.rst:31–32 requires it. Open issue <a class="reference external" href="https://github.com/eclipse-score/score/issues/3541">score#3541</a> (2026-11-27) “adapt the q-plan … QMS Report is up to date”.</p></td>
+<td><p>Quality reporting has no defined cadence or recipients in the PMP, and the v1.0 QMS report is a draft not referenced by the v1.0 release note.</p></td>
+</tr>
+<tr class="row-even"><td><p>QMP_02_01</p></td>
+<td><p>partly</p></td>
+<td><p>Plan delegates schedule to GitHub issues/project management (quality_management.rst:254–255). Milestone v1.0 (score, due 2026-12-14, 32 open/16 closed) contains <a class="reference external" href="https://github.com/eclipse-score/score/issues/2276">score#2276</a> “Safety Audit: S-Core v1.0” (assigned masc2023, PandaeDo; quality ML targets per process area) and #3418 “Tool Verification for S-CORE v1.0”, but no issue for the platform process audit, feature conformance checks, WP reviews or the platform release verification/approval (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/release_management/release_workflow.html#wf__vy_ap_pltrelease">wf__vy_ap_pltrelease</a>) required by table 3.2 (:83–106). Earlier cycle issues exist without milestone: <a class="reference external" href="https://github.com/eclipse-score/score/issues/2141">score#2141</a> conformance checks, #2115 WP reviews, #2158 quality trainings (all closed 2025-11-14/2026-08-26, #2141/#2158 closed with “Closed for now. Can be reopened”). Project boards 7/21 not readable.</p></td>
+<td><p>The QA activities of table 3.2 (process audit, conformance checks, WP reviews, release approval) are not planned as issues in milestone v1.0.</p></td>
+</tr>
+<tr class="row-odd"><td><p>QMP_03_01</p></td>
+<td><p>partly</p></td>
+<td><p>WP review approach: review via PR + checklists (quality_management.rst:183–185), release management requires WP reviews (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workflow.html#wf__exe_wp_review">wf__exe_wp_review</a>) documented in verification reports (release_management.rst:115–118). Execution: <a class="reference external" href="https://github.com/eclipse-score/score/issues/2115">score#2115</a> “Execute Work Product Reviews” closed 2025-11-14, <a class="reference external" href="https://github.com/eclipse-score/process_description/issues/564">process_description#564</a> “EPIC: Work Product Reviews” closed 2026-04-29 – neither links a review record; v1.0.0-pre platform verification report shows work products “68/180” found over expected (Verification Overview, “All features”).</p></td>
+<td><p>No record of the work product reviews (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workflow.html#wf__exe_wp_review">wf__exe_wp_review</a>) for v1.0 exists; the platform verification report shows 68 of 180 expected work products.</p></td>
+</tr>
+<tr class="row-even"><td><p>QMP_03_02</p></td>
+<td><p>partly</p></td>
+<td><p>Process audit approach: table 3.2 row 1 and goal 1 point to <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workflow.html#wf__exe_pltprocess_audit">wf__exe_pltprocess_audit</a> (quality_management.rst:89–91, :121–126); no description of who audits what, checklist use, or report location in the plan itself. Workflow output is <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workproducts.html#wp__process_impr_report">wp__process_impr_report</a> (process_description quality_workflow.rst:45), which qms_report.rst:415–417 lists as “-”. Execution evidence: PR <a class="reference external" href="https://github.com/eclipse-score/score/issues/3348">score#3348</a> “Fix audit findings pmp qlm” (2026-10-19) and <a class="reference external" href="https://github.com/eclipse-score/process_description/issues/835">process_description#835</a> show a previous plan audit; external exida audits tracked (<a class="reference external" href="https://github.com/eclipse-score/process_description/issues/869">process_description#869</a> “Resolve #8 Audit Findings” open, no assignee/milestone).</p></td>
+<td><p>The output of the platform process audit (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workproducts.html#wp__process_impr_report">wp__process_impr_report</a>) does not exist; the plan does not say where audit results are recorded.</p></td>
+</tr>
+<tr class="row-odd"><td><p>QMP_04_01</p></td>
+<td><p>partly</p></td>
+<td><p>Non-conformance handling stated only as goal 6 (“100 % of quality improvement, non-conformance issues are closed”, quality_management.rst:154–159) and the <code class="docutils literal notranslate"><span class="pre">quality</span></code> label (:264); the plan does not reference the problem resolution plan (<a class="reference internal" href="../../platform_management_plan/problem_resolution.html#doc__platform_problem_resolution_plan" title="doc__platform_problem_resolution_plan"><em class="xref need">Problem Resolution Plan (doc__platform_problem_resolution_plan)</em></a>, itself draft) for non-conformances. Related issues: 4 <code class="docutils literal notranslate"><span class="pre">quality</span></code> issues in score (see QMP_01_01).</p></td>
+<td><p>The plan defines no handling procedure for non-conformances beyond a label; link it to the problem resolution process.</p></td>
+</tr>
+<tr class="row-even"><td><p>QMP_04_02</p></td>
+<td><p>partly</p></td>
+<td><p>Resolution target: goal 6, 100 % closed, no variation (quality_management.rst:154–159). Tracking evidence: <a class="reference external" href="https://github.com/eclipse-score/score/issues/3043">score#3043</a> open since 2026-06-30 without assignee; <a class="reference external" href="https://github.com/eclipse-score/process_description/issues/869">process_description#869</a> open without assignee or milestone; 23 open process_description issues with “improv/finding/audit” in the title (e.g. <a class="reference external" href="https://github.com/eclipse-score/process_description/issues/477">process_description#477</a>, <a class="reference external" href="https://github.com/eclipse-score/process_description/issues/478">#478</a> since 2025-12-19).</p></td>
+<td><p>Non-conformance issues (<a class="reference external" href="https://github.com/eclipse-score/score/issues/3043">score#3043</a>, <a class="reference external" href="https://github.com/eclipse-score/process_description/issues/869">process_description#869</a>) are open without owner or due date, contrary to goal 6.</p></td>
+</tr>
+<tr class="row-odd"><td><p>QMP_04_03</p></td>
+<td><p>yes</p></td>
+<td><p>Three-step escalation QM → PL → project lead circle → Eclipse Foundation, with example causes incl. conflicts with safety/security managers: quality_management.rst:279–289.</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>QMP_04_04</p></td>
+<td><p>partly</p></td>
+<td><p>Mechanism: “Quality Manager is independent of the product delivery process”, escalation to PL (quality_management.rst:41–43, :279–283), cross-company review (:50–51). Facts against independence: the three elected QMs author the audited plans – quality_management.rst: commits by Volker Häussler/PandaeDo (e.g. 4e8b93a7d77, f5799964aab, 511abb4db9f) and Markus Schu (32bcd2b7aa5); software_verification.rst: Philipp Ahmann (e.g. cbe0d93539d, 85fbccf2b83, 37bef00a1f1) and Volker Häussler (70ecbc589fc); config_management.rst: the last five commits by PandaeDo (444dc07c93c … d890236ab61, 2026-11-06 to 2026-12-03, incl. the release-branch naming rule); qms_report.rst largely by Volker Häussler. QMs also act as module approvers in the release check (check_release_approvals log run 48533751952: score_persistency “PandaeDo”, score_crypto “masc2023, PandaeDo”). The plan does not state that a QM may not audit a plan they authored.</p></td>
+<td><p>Independence is not ensured at person level: the QMs author the plans they audit and approve module releases; the plan should require that an audit is performed by a QM who did not author the audited work product.</p></td>
+</tr>
+<tr class="row-odd"><td><p>QMP_05_01</p></td>
+<td><p>no</p></td>
+<td><p>Planned as table 3.2 row 6 “Process monitoring / Process improvement – continuously” (quality_management.rst:104–106); qms_report status “Open” (:105–108). <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workproducts.html#wp__process_impr_report">wp__process_impr_report</a> not available (qms_report.rst:415–417). The qms_report query for improvements (<code class="docutils literal notranslate"><span class="pre">quality</span></code> + <code class="docutils literal notranslate"><span class="pre">community:process</span></code>) returns 0 issues. Improvements are tracked in process_description instead (<a class="reference external" href="https://github.com/eclipse-score/process_description/issues/801">process_description#801</a>, <a class="reference external" href="https://github.com/eclipse-score/process_description/issues/608">#608</a>, <a class="reference external" href="https://github.com/eclipse-score/process_description/issues/869">#869</a> open; #872, #796 closed) without milestone or due date.</p></td>
+<td><p>Process improvement is not documented in the designated work product (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workproducts.html#wp__process_impr_report">wp__process_impr_report</a>) and not tracked with the label set the QMS report names.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Execution of table 3.2 (quality_management.rst:83–106) for v1.0:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>#</p></th>
+<th class="head"><p>Activity</p></th>
+<th class="head"><p>Evidence</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Platform process audit</p></td>
+<td><p>this audit (in progress); previous: <a class="reference external" href="https://github.com/eclipse-score/score/issues/3348">score#3348</a>, <a class="reference external" href="https://github.com/eclipse-score/process_description/issues/835">process_description#835</a>, <a class="reference external" href="https://github.com/eclipse-score/process_description/issues/562">process_description#562</a></p></td>
+<td><p>in progress, no <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workproducts.html#wp__process_impr_report">wp__process_impr_report</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Feature process conformance checks</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/issues/2141">score#2141</a> closed 2026-08-26 “Closed for now”; nothing for v1.0 features</p></td>
+<td><p>not evidenced for v1.0</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Work product review</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/issues/2115">score#2115</a>, <a class="reference external" href="https://github.com/eclipse-score/process_description/issues/564">process_description#564</a> closed without records</p></td>
+<td><p>not evidenced for v1.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Platform release verification and approval</p></td>
+<td><p>RI PR #565 (release_candidate_1_0 → releases/1_0) open; QM review by masc2023 only “COMMENTED” (2026-12-09, 2026-12-10); v0.10: PR #415 approved by PandaeDo among others</p></td>
+<td><p>open</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Process consulting / quality trainings</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/issues/2158">score#2158</a> closed “for now”; #710 epic closed; no attendance record</p></td>
+<td><p>not evidenced</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Process monitoring / improvement</p></td>
+<td><p>see QMP_05_01</p></td>
+<td><p>not evidenced</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>—</p>
+</section>
+<section id="software-verification-plan-doc-verification-plan-platform-management-plan-software-verification-rst-status-valid-version-1">
+<h2>2 Software Verification plan (<a class="reference internal" href="../../platform_management_plan/software_verification.html#doc__verification_plan" title="doc__verification_plan"><em class="xref need">Software Verification Plan (doc__verification_plan)</em></a>, platform_management_plan/software_verification.rst, status valid, version 1)<a class="headerlink" href="#software-verification-plan-doc-verification-plan-platform-management-plan-software-verification-rst-status-valid-version-1" title="Link to this heading">#</a></h2>
+<p>Execution evidence: RI <code class="docutils literal notranslate"><span class="pre">docs/verification_report/</span></code> (platform report <code class="docutils literal notranslate"><span class="pre">doc__platform_verification_report_latest</span></code>, :status: valid, :safety: QM, report_version v1.0) on <code class="docutils literal notranslate"><span class="pre">releases/1_0</span></code> (37 lines, no overview) and on <code class="docutils literal notranslate"><span class="pre">release_candidate_1_0</span></code>/tag <code class="docutils literal notranslate"><span class="pre">v1.0.0-pre</span></code> (87 lines, adds <code class="docutils literal notranslate"><span class="pre">doc__verification_overview</span></code>); rendered at …/v1.0.0-pre/verification_report/.</p>
+<p>v1.0.0-pre figures (rendered pages):</p>
+<ul class="simple">
+<li><p>Verification Overview “All features”: feature requirements 97 % valid, <strong>1 % fully / 9 % partly</strong> test-covered; component requirements 98 % valid, <strong>13 % fully / 47 % partly</strong>; line 91 %, branch 86 %; work products <strong>68/180</strong>.</p></li>
+<li><p>Coverage Analysis Summary (lines/functions/branches): baselibs 88.2/90.8/80.1, persistency 88.8/91.5/90.2, kyron 88.8/81.6/80.8, lifecycle 90.2/93.5/82.7, logging 89.9/88.2/82.9, time 88.8/90.2/82.3, <strong>crypto 54.9/66.2/52.0</strong> – every row marked “✅ pass”. No coverage for communication, config_management, diagnostics.</p></li>
+<li><p>Unit Test Execution Summary: 0 failed; skipped baselibs 52, crypto 30, communication 6, lifecycle 3, logging 2.</p></li>
+<li><p>Module verification reports (baselibs, persistency, lifecycle, crypto checked): every “Static Code Analysis” section reads “No static analysis data available for this module” (baselibs 16/16 components, lifecycle 2/2, persistency 1/1, crypto 1/1); no section on compiler warnings; no deviation/justification text.</p></li>
+<li><p>GitHub release v1.0.0-pre assets: SBOMs, test report zip, binaries – no SARIF; SARIF was attached only to v0.5.0-beta.</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Review Id</p></th>
+<th class="head"><p>passed</p></th>
+<th class="head"><p>Remarks with concrete evidence</p></th>
+<th class="head"><p>Proposed finding</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SWV_00_01</p></td>
+<td><p>yes</p></td>
+<td><p>Objectives (7 items) software_verification.rst:44–59; scope and constraints :61–67; three verification levels and ISO 26262-6 cl. 9–11 tailoring note :121–150; consistent set of verifications in RI :152–184.</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>SWV_00_02</p></td>
+<td><p>partly</p></td>
+<td><p>Methods table with level and QM/ASIL B applicability :263–307, tool-supported metadata :203–233, level by test path :237–261, optional methods :330–344. Followed only in part: inspection is required for ASIL B (:287–290) but the v1.0.0-pre overview shows 68/180 work products (requirements/architecture/implementation inspection, DFA, FMEA) present; static code analysis (:271–274) has no data in any module report checked.</p></td>
+<td><p>Mandatory methods “inspection” and “static code analysis” are not evidenced in the v1.0.0-pre verification reports.</p></td>
+</tr>
+<tr class="row-even"><td><p>SWV_00_03</p></td>
+<td><p>partly</p></td>
+<td><p>Derivation techniques table :350–377, QM rigor :385–390, optional techniques :392–397. Use is not visible: the platform and module reports show test links and fully/partly verification, not the <code class="docutils literal notranslate"><span class="pre">DerivationTechnique</span></code> distribution, so application per level cannot be checked; justification for non-use (note :381–383) not found.</p></td>
+<td><p>The verification reports do not show which derivation techniques were applied, so the “applicable … must be used” rule (:381–383) cannot be verified.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SWV_00_04</p></td>
+<td><p>no</p></td>
+<td><p>Criteria defined :399–449 (statement/branch 85 % QM, 100 % safety; requirement test coverage 100 %; executed/passed 100 %; no critical/high static findings; no compiler warnings), deviation rule :575–579, SARIF as release artifact :570–573. Reports (v1.0.0-pre): requirement coverage 1 %/13 % fully; line coverage 54.9–90.2 %, branch 52.0–90.2 % (below 100 % for ASIL B modules and crypto below the 85 % QM goal) yet all rows “✅ pass”; skipped tests 93 total without documented reasoning (:609–610); static analysis “No static analysis data available” in all checked module reports; no compiler-warning figure anywhere; no deviation rationale; no SARIF in release assets. qms_report.rst §1.4 test coverage empty (:431–435).</p></td>
+<td><p>None of the quality criteria of software_verification.rst:405–448 is shown as met for v1.0, deviations carry no rationale, and the coverage summary marks values below the plan’s goals as “pass”.</p></td>
+</tr>
+<tr class="row-even"><td><p>SWV_00_05</p></td>
+<td><p>partly</p></td>
+<td><p>Plan tools :726–767 (Bazel, GoogleTest, llvm-cov/llvm-profdata, ITF, Rust test); static analysis CodeQL/Clippy :536–561. Tool list score_tools/score_tools_evaluation_list.rst: gtest <code class="docutils literal notranslate"><span class="pre">doc_tool__gtest</span></code>, ITF <code class="docutils literal notranslate"><span class="pre">doc_tool__itf</span></code>, pytest, Bazel, clippy <code class="docutils literal notranslate"><span class="pre">doc_tool__clippy</span></code>, llvm-cov (2a-6/2b-4) listed; <strong>CodeQL (2a-4) version “T.B.D.”, verification report “&lt;link tbd&gt;”</strong> (:181–186); Ferrocene (5b-1, used for Rust coverage per plan :755) “&lt;link tbd&gt;” (:599–605); gcovr listed (2a-5) though plan moved to llvm-cov. Miri and clang-tidy are named in the v1.0 release note (line 149–150) but not in the verification plan. <a class="reference external" href="https://github.com/eclipse-score/score/issues/3418">score#3418</a> “Tool Verification for S-CORE v1.0” open.</p></td>
+<td><p>CodeQL and Ferrocene, used for v1.0 verification, have no tool verification report and no version in the tool list.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SWV_00_06</p></td>
+<td><p>partly</p></td>
+<td><p>Setups GoogleTest/Rust/ITF :769–779; environment QNX/Linux on aarch64/x86_64 :782–800; <strong>“The reference hardware is not yet decided.”</strong> :802 and placeholder section :804–809. RI runs further variants not described in the plan: workflows build_and_test_qnx, _linux, _linux_target, _ebclfsa, _autosd; v1.0.0-pre assets for EB aarch64 and Linux aarch64/x86_64.</p></td>
+<td><p>Verification setups and variants for v1.0 (EB corbos Linux, AutoSD, QNX/Linux targets) and the reference hardware are not described in the verification plan.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>—</p>
+</section>
+<section id="configuration-management-plan-doc-config-mgt-plan-platform-management-plan-config-management-rst-status-valid-version-1">
+<h2>3 Configuration Management plan (<a class="reference internal" href="../../platform_management_plan/config_management.html#doc__config_mgt_plan" title="doc__config_mgt_plan"><em class="xref need">Configuration Management Plan (doc__config_mgt_plan)</em></a>, platform_management_plan/config_management.rst, status valid, version 1)<a class="headerlink" href="#configuration-management-plan-doc-config-mgt-plan-platform-management-plan-config-management-rst-status-valid-version-1" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Review Id</p></th>
+<th class="head"><p>passed</p></th>
+<th class="head"><p>Remarks with concrete evidence</p></th>
+<th class="head"><p>Proposed finding</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CMP_00_01</p></td>
+<td><p>yes</p></td>
+<td><p>Purpose :27–31, ten objectives :34–48, configuration item definition referenced (:50).</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>CMP_00_02</p></td>
+<td><p>yes</p></td>
+<td><p>CM in place in concept, development and maintenance (:59–63); all work products in GitHub with sphinx-needs ids (:66–85); evidence: score, process_description, RI all tagged and released from GitHub (score v0.7.x tags, process_description v2.3.x tags, RI v0.5.0-alpha … v1.0.0-pre). The lifecycle statement is one sentence and does not say what changes between phases.</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>CMP_00_03</p></td>
+<td><p>partly</p></td>
+<td><p>Retrieval via GitHub history/blame and tags (:88–100). Gaps: “For release versioning rules check the respective section of release guideline” (:98) without a link; “For other artifacts: these are pulled into S-CORE integration repository by forking” (:100) is not what RI does (modules are referenced via Bazel registry/known_good). Followed: tags v0.7.0–v0.10.0 retrievable; v1.0.0-pre tag on release_candidate_1_0 (see CMP_00_04).</p></td>
+<td><p>Retrieval of “other artifacts” (:100) does not describe the actual mechanism (Bazel registry, pinned versions) and the versioning reference (:98) has no target.</p></td>
+</tr>
+<tr class="row-odd"><td><p>CMP_00_04</p></td>
+<td><p>no</p></td>
+<td><p>Rule (:122–131, :150–155): from v1.0 release branches are <code class="docutils literal notranslate"><span class="pre">release/&lt;major&gt;.&lt;minor&gt;</span></code>, older ones <code class="docutils literal notranslate"><span class="pre">releases/v_&lt;major&gt;_&lt;minor&gt;</span></code>; baseline tag <code class="docutils literal notranslate"><span class="pre">v&lt;major&gt;.&lt;minor&gt;.&lt;patch&gt;[-pre]</span></code> created <strong>on the release branch</strong>. Practice in RI: release branch is <code class="docutils literal notranslate"><span class="pre">releases/1_0</span></code> (matches neither form); tag <code class="docutils literal notranslate"><span class="pre">v1.0.0-pre</span></code> (00205d1256) sits on <code class="docutils literal notranslate"><span class="pre">release_candidate_1_0</span></code> – compare: releases/1_0 is 7 commits behind it, i.e. the tag is not on the release branch; <code class="docutils literal notranslate"><span class="pre">release_candidate_1_0</span></code> has no ruleset (GET rules/branches → empty) while <code class="docutils literal notranslate"><span class="pre">releases/1_0</span></code> has deletion/non_fast_forward/linear_history/pull_request/status_checks. GitHub pre-release v1.0.0-pre published 2026-12-09 15:53 while release PR #565 (release_candidate_1_0 → releases/1_0) is open and <code class="docutils literal notranslate"><span class="pre">check_release_approvals</span></code> failed 4 times (runs 48272357323, 48276394595, 48287635664, 48533751952: all 14 modules + Testing, Infrastructure, Technical_Leads “No approvals”). The workflow fires only for <code class="docutils literal notranslate"><span class="pre">startsWith(base.ref,</span> <span class="pre">'releases/')</span></code> (check_release_approvals.yml) – it would not run for the plan’s <code class="docutils literal notranslate"><span class="pre">release/1.0</span></code>. Plan line :140 names PL, the check requires “Technical_Leads” (antonkri, FScholPer, qor-lb). Earlier: v0.6.0 on <code class="docutils literal notranslate"><span class="pre">release/v0_6</span></code> (retracted). releases/1_0 is 0 ahead of main (:164–165 followed).</p></td>
+<td><p>Release branch naming, tag location and the approval check contradict config_management.rst:124–154 for v1.0 (branch <code class="docutils literal notranslate"><span class="pre">releases/1_0</span></code>, tag on unprotected <code class="docutils literal notranslate"><span class="pre">release_candidate_1_0</span></code>, approval workflow bound to <code class="docutils literal notranslate"><span class="pre">releases/</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p>CMP_00_05</p></td>
+<td><p>partly</p></td>
+<td><p>Backup/recovery delegated to the Eclipse Foundation (:171); long-term storage “additional measures are taken, see <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/configuration_management/guidance/configuration_process_req.html#gd_req__config_workproducts_storage">gd_req__config_workproducts_storage</a>” (:172), which requires every platform release stored permanently incl. used OSS tooling on project-owned servers (process_description configuration_process_req.rst:42–43). The plan names no measure, location or owner; no evidence of such storage found (GitHub release assets only: v1.0.0-pre 9 assets, v0.10.0 2, earlier 0–1). No reference to an Eclipse Foundation backup statement.</p></td>
+<td><p>The long-term storage required by <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/configuration_management/guidance/configuration_process_req.html#gd_req__config_workproducts_storage">gd_req__config_workproducts_storage</a> is neither described nor evidenced.</p></td>
+</tr>
+<tr class="row-odd"><td><p>CMP_00_06</p></td>
+<td><p>partly</p></td>
+<td><p>Tooling: GitHub (versioning), sphinx-needs, Bazel as CI build tool (:195–209). Not named: GitHub Actions, which the plan itself relies on for approval control (<code class="docutils literal notranslate"><span class="pre">check_release_approvals</span></code>, :142–144), and the S-CORE Bazel registry used for module versions (:137).</p></td>
+<td><p>GitHub Actions and the S-CORE Bazel registry, on which configuration control relies, are not listed as configuration management tools.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>—</p>
+</section>
+<section id="summary-of-verdicts">
+<h2>Summary of verdicts<a class="headerlink" href="#summary-of-verdicts" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Area</p></th>
+<th class="head"><p>yes</p></th>
+<th class="head"><p>partly</p></th>
+<th class="head"><p>no</p></th>
+<th class="head"><p>n.a.</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>QMP (14 rows)</p></td>
+<td><p>3 (00_01, 01_02, 04_03)</p></td>
+<td><p>10</p></td>
+<td><p>1 (05_01)</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>SWV (6 rows)</p></td>
+<td><p>1 (00_01)</p></td>
+<td><p>4</p></td>
+<td><p>1 (00_04)</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>CMP (6 rows)</p></td>
+<td><p>2 (00_01, 00_02)</p></td>
+<td><p>3</p></td>
+<td><p>1 (00_04)</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Total (26)</strong></p></td>
+<td><p><strong>6</strong></p></td>
+<td><p><strong>17</strong></p></td>
+<td><p><strong>3</strong></p></td>
+<td><p><strong>0</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Most important findings:</p>
+<ol class="arabic simple">
+<li><p>SWV_00_04: v1.0.0-pre reports meet none of the verification quality criteria (requirement coverage 1 %/13 % fully, crypto line coverage 54.9 %, no static analysis data, no compiler-warning figures, 93 skipped tests, no deviation rationale) while the coverage summary shows “pass”.</p></li>
+<li><p>CMP_00_04: release branch <code class="docutils literal notranslate"><span class="pre">releases/1_0</span></code>, tag <code class="docutils literal notranslate"><span class="pre">v1.0.0-pre</span></code> on the unprotected <code class="docutils literal notranslate"><span class="pre">release_candidate_1_0</span></code>, published before any release approval; the approval workflow only matches <code class="docutils literal notranslate"><span class="pre">releases/</span></code>, not the plan’s <code class="docutils literal notranslate"><span class="pre">release/&lt;major&gt;.&lt;minor&gt;</span></code>.</p></li>
+<li><p>QMP_04_04: the QMs author the plans under audit (config_management.rst last 5 commits, quality_management.rst, software_verification.rst) and approve module releases.</p></li>
+<li><p>QMP table 3.2 execution: no v1.0 evidence for conformance checks, WP reviews, trainings, improvement report; QMS report draft and not referenced by the v1.0 release note.</p></li>
+</ol>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="annex_a1.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Annex A1 – General rows, project management, release notes</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="annex_a3.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Annex A3 – Safety plan and security plan</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quality-management-plan-doc-platform-quality-plan-platform-management-plan-quality-management-rst-status-valid-version-2">1 Quality Management plan (<em class="xref need">doc__platform_quality_plan</em>, platform_management_plan/quality_management.rst, status valid, version 2)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#software-verification-plan-doc-verification-plan-platform-management-plan-software-verification-rst-status-valid-version-1">2 Software Verification plan (<em class="xref need">doc__verification_plan</em>, platform_management_plan/software_verification.rst, status valid, version 1)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-management-plan-doc-config-mgt-plan-platform-management-plan-config-management-rst-status-valid-version-1">3 Configuration Management plan (<em class="xref need">doc__config_mgt_plan</em>, platform_management_plan/config_management.rst, status valid, version 1)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-of-verdicts">Summary of verdicts</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/eclipse-score/score/edit/main/docs/quality/process_improvement_report_v1_0/annex_a2.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

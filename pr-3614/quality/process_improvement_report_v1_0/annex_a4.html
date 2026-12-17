@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Annex A4 – Tool management, problem resolution, change management &#8212; S-CORE  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score.css?v=5737673c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score_needs.css?v=6a6a7ab0" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score_design.css?v=f381fa98" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=c1bc121d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=2e2696d1" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
+    <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
+    <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'quality/process_improvement_report_v1_0/annex_a4';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://eclipse-score.github.io/score/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Annex A5 – Previous audits" href="annex_a5.html" />
+    <link rel="prev" title="Annex A3 – Safety plan and security plan" href="annex_a3.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/Eclipse-S-CORE-colour-horizontal.png" class="logo__image only-light" alt="Eclipse S-CORE documentation - Home"/>
+    <img src="../../_static/Eclipse-S-CORE-dark.png" class="logo__image only-dark pst-js-only" alt="Eclipse S-CORE documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../users_guide/index.html">
+    User’s Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../architecture/index.html">
+    Platform Architecture
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../features/index.html">
+    Platform Features and Logical Interfaces
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../requirements/index.html">
+    Platform Requirements
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../contribute/index.html">
+    Contribute
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../qms_report.html">
+    Quality
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="../process_improvement_report_v1_0.html">
+    Process improvement report v1.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../score_releases/index.html">
+    Releases
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../score_tools/index.html">
+    Tools
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../platform_management_plan/index.html">
+    PMP
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../safety/index.html">
+    Safety
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://projects.eclipse.org/projects/automotive.score">
+    Eclipse
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../design_decisions/index.html">
+    Decision Records
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../introduction/index.html">
+    Eclipse S-CORE (Eclipse Safe Open Vehicle Core)
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../modules/index.html">
+    Modules
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/eclipse-score" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../users_guide/index.html">
+    User’s Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../architecture/index.html">
+    Platform Architecture
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../features/index.html">
+    Platform Features and Logical Interfaces
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../requirements/index.html">
+    Platform Requirements
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../contribute/index.html">
+    Contribute
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../qms_report.html">
+    Quality
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../process_improvement_report_v1_0.html">
+    Process improvement report v1.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../score_releases/index.html">
+    Releases
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../score_tools/index.html">
+    Tools
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../platform_management_plan/index.html">
+    PMP
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../safety/index.html">
+    Safety
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://projects.eclipse.org/projects/automotive.score">
+    Eclipse
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design_decisions/index.html">
+    Decision Records
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    Eclipse S-CORE (Eclipse Safe Open Vehicle Core)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../modules/index.html">
+    Modules
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/eclipse-score" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="annex_a1.html">Annex A1 – General rows, project management, release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a2.html">Annex A2 – Quality management, software verification, configuration management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a3.html">Annex A3 – Safety plan and security plan</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Annex A4 – Tool management, problem resolution, change management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a5.html">Annex A5 – Previous audits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a6.html">Annex A6 – Responsible and approving roles of the sampled pull requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a7.html">Annex A7 – Modules at v1.0.0: work products and quality criteria</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../process_improvement_report_v1_0.html" class="nav-link">Process Improvement Report S-CORE v1.0</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Annex A4 – Tool management, problem resolution, change management</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="annex-a4-tool-management-problem-resolution-change-management">
+<h1>Annex A4 – Tool management, problem resolution, change management<a class="headerlink" href="#annex-a4-tool-management-problem-resolution-change-management" title="Link to this heading">#</a></h1>
+<p>Workflow: wf__exe_pltprocess_audit. Auditor role: platform Quality Manager. Date: 2026-12-10.</p>
+<p>Baseline:</p>
+<ul class="simple">
+<li><p>score <code class="docutils literal notranslate"><span class="pre">65c1ba3b4ea5d830d3571966c155b627f72e6b61</span></code> (2026-12-10). Paths below starting <code class="docutils literal notranslate"><span class="pre">score/docs/</span></code> refer to the
+extracted tree; on GitHub: <code class="docutils literal notranslate"><span class="pre">https://github.com/eclipse-score/score/blob/65c1ba3b4ea5d830d3571966c155b627f72e6b61/docs/...</span></code></p></li>
+<li><p>process_description <code class="docutils literal notranslate"><span class="pre">2d56850b67e9fc79ec46301ad8ee677845d2ebfb</span></code> (2026-12-10), paths <code class="docutils literal notranslate"><span class="pre">process_description/process/...</span></code></p></li>
+<li><p>Issue templates: org-wide <code class="docutils literal notranslate"><span class="pre">eclipse-score/.github</span></code> <code class="docutils literal notranslate"><span class="pre">.github/ISSUE_TEMPLATE/</span></code> (score has no own templates at 65c1ba3),
+last change <code class="docutils literal notranslate"><span class="pre">8001e21</span></code> (2026-10-16). Organisation issue types (API <code class="docutils literal notranslate"><span class="pre">orgs/eclipse-score/issue-types</span></code>):
+Task, Bug, Feature Request, Epic, Milestone, Product Increment.</p></li>
+<li><p>GitHub data (issues, PRs, labels) read on 2026-12-10 via <code class="docutils literal notranslate"><span class="pre">gh</span></code> (read-only).</p></li>
+</ul>
+<p>Criteria:</p>
+<ul class="simple">
+<li><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/tool_management/guidance/tool_management_checklist.html#gd_chklst__tool_cr_review">gd_chklst__tool_cr_review</a> v1 (<code class="docutils literal notranslate"><span class="pre">process_description/process/process_areas/tool_management/guidance/tool_management_checklist.rst:20-114</span></code>), rows 1–16</p></li>
+<li><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/problem_resolution/guidance/problem_resolution_checklist.html#gd_chklst__problem_cr_review">gd_chklst__problem_cr_review</a> v2 (<code class="docutils literal notranslate"><span class="pre">process_description/process/process_areas/problem_resolution/guidance/problem_resolution_checklist.rst:20-109</span></code>), rows 1–17</p></li>
+<li><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/change_management/guidance/change_management_checklist.html#gd_chklst__change_cr_review">gd_chklst__change_cr_review</a> v2 (<code class="docutils literal notranslate"><span class="pre">process_description/process/process_areas/change_management/guidance/change_management_checklist.rst:20-89</span></code>), rows 1–11</p></li>
+</ul>
+<p>Method: each row is judged (a) against the plan, where the row concerns the plan/process definition, and (b) against
+a sample. For the sample the remarks give one result per item; the verdict is “yes” only if all sampled items
+pass, “no” if none passes, otherwise “partly”. “n.a.” where a row cannot apply to the object.</p>
+<p>Limitation: the token used has no <code class="docutils literal notranslate"><span class="pre">read:project</span></code> scope, so GitHub Projects dashboard status (part of the status
+definition in both the PRP and the CMP) could not be read. Status rows are judged on issue state, state reason,
+and linked PR state only.</p>
+<p>—</p>
+<section id="samples">
+<h2>1 Samples<a class="headerlink" href="#samples" title="Link to this heading">#</a></h2>
+<section id="tool-verification-reports-tvr-score-docs-score-tools">
+<h3>1.1 Tool Verification Reports (TVR) – <code class="docutils literal notranslate"><span class="pre">score/docs/score_tools/</span></code><a class="headerlink" href="#tool-verification-reports-tvr-score-docs-score-tools" title="Link to this heading">#</a></h3>
+<p>“Closed” = status <code class="docutils literal notranslate"><span class="pre">evaluated</span></code> (evaluation completed and merged); “open” = status <code class="docutils literal notranslate"><span class="pre">draft</span></code>. No TVR is in status
+<code class="docutils literal notranslate"><span class="pre">qualified</span></code>, <code class="docutils literal notranslate"><span class="pre">released</span></code> or <code class="docutils literal notranslate"><span class="pre">rejected</span></code> (13 TVRs: 6 evaluated, 7 draft).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>#</p></th>
+<th class="head"><p>Item</p></th>
+<th class="head"><p>Status / TCL / tool_version</p></th>
+<th class="head"><p>Last change</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>T1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">doc_tool__doc_as_code</span></code> – <a class="reference external" href="https://github.com/eclipse-score/score/blob/65c1ba3b4ea5d830d3571966c155b627f72e6b61/docs/score_tools/tools_documentation/doc_as_code.rst">tools_documentation/doc_as_code.rst</a></p></td>
+<td><p>evaluated / LOW / v8.1.2 (v4)</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/pull/3451">#3451</a> 2026-11-10, approved masc2023</p></td>
+</tr>
+<tr class="row-odd"><td><p>T2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">doc_tool__pytest</span></code> – <a class="reference external" href="https://github.com/eclipse-score/score/blob/65c1ba3b4ea5d830d3571966c155b627f72e6b61/docs/score_tools/tools_testing_frameworks/pytest.rst">tools_testing_frameworks/pytest.rst</a></p></td>
+<td><p>evaluated / LOW / 9.0.3</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/pull/2717">#2717</a> 2026-10-06, approved masc2023</p></td>
+</tr>
+<tr class="row-even"><td><p>T3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">doc_tool__clippy</span></code> – <a class="reference external" href="https://github.com/eclipse-score/score/blob/65c1ba3b4ea5d830d3571966c155b627f72e6b61/docs/score_tools/tools_static_analysis_code_quality/clippy.rst">tools_static_analysis_code_quality/clippy.rst</a></p></td>
+<td><p>evaluated / HIGH / 1.90.0</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/pull/3122">#3122</a> 2026-07-27 (attributes only)</p></td>
+</tr>
+<tr class="row-odd"><td><p>T4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">doc_tool__clang_tidy</span></code> – <a class="reference external" href="https://github.com/eclipse-score/score/blob/65c1ba3b4ea5d830d3571966c155b627f72e6b61/docs/score_tools/tools_static_analysis_code_quality/clang-tidy.rst">clang-tidy.rst</a></p></td>
+<td><p>evaluated / LOW / 19.1.1</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/pull/2917">#2917</a> 2026-05-21, approved masc2023</p></td>
+</tr>
+<tr class="row-even"><td><p>T5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">doc_tool__clang_format</span></code> – <a class="reference external" href="https://github.com/eclipse-score/score/blob/65c1ba3b4ea5d830d3571966c155b627f72e6b61/docs/score_tools/tools_static_analysis_code_quality/clang-format.rst">clang-format.rst</a></p></td>
+<td><p>evaluated / HIGH / 19.1.1</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/pull/2920">#2920</a> 2026-05-20, approved masc2023</p></td>
+</tr>
+<tr class="row-odd"><td><p>T6 (open)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">doc_tool__github</span></code> – <a class="reference external" href="https://github.com/eclipse-score/score/blob/65c1ba3b4ea5d830d3571966c155b627f72e6b61/docs/score_tools/tools_vc_cicd/github.rst">tools_vc_cicd/github.rst</a></p></td>
+<td><p>draft / HIGH / cloud</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/pull/3547">#3547</a> 2026-11-27, approved masc2023</p></td>
+</tr>
+<tr class="row-even"><td><p>T7 (open)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">doc_tool__bazel</span></code> – <a class="reference external" href="https://github.com/eclipse-score/score/blob/65c1ba3b4ea5d830d3571966c155b627f72e6b61/docs/score_tools/tools_build_development/bazel.rst">tools_build_development/bazel.rst</a></p></td>
+<td><p>draft / LOW / 8.3.0</p></td>
+<td><p>91bdea9 2026-06-19</p></td>
+</tr>
+<tr class="row-odd"><td><p>T8 (open)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">doc_tool__qcc</span></code> – <a class="reference external" href="https://github.com/eclipse-score/score/blob/65c1ba3b4ea5d830d3571966c155b627f72e6b61/docs/score_tools/tools_compiler/qcc.rst">tools_compiler/qcc.rst</a></p></td>
+<td><p>draft / LOW / 8.x</p></td>
+<td><p>91bdea9 2026-06-19</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Plus the tracking epic <a class="reference external" href="https://github.com/eclipse-score/score/issues/3418">eclipse-score/score#3418</a> “Tool Verification
+for S-CORE v1.0” (type Epic, milestone v1.0, open, created 2026-11-03, no assignee, no labels, no sub-issues, no
+linked PRs, all 7 DoD boxes unchecked).</p>
+</section>
+<section id="problem-reports-issue-type-bug-in-eclipse-score-score">
+<h3>1.2 Problem reports – issue type <code class="docutils literal notranslate"><span class="pre">Bug</span></code> in eclipse-score/score<a class="headerlink" href="#problem-reports-issue-type-bug-in-eclipse-score-score" title="Link to this heading">#</a></h3>
+<p>Only <strong>5</strong> Bug-type issues were closed after 2026-09-01 and only <strong>2</strong> are open in total; all are sampled. The third
+open item is #3425, a problem reported outside the Bug type.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>#</p></th>
+<th class="head"><p>Item</p></th>
+<th class="head"><p>State</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>P1</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/issues/2943">#2943</a> Broken links in PMP/Safety Management Plan</p></td>
+<td><p>closed 2026-11-03 by aschemmel-tech</p></td>
+<td><p>label bug, ms v0.8</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/issues/3090">#3090</a> Requirements Inspection finding baselibs – REQ_10_01</p></td>
+<td><p>closed 2026-09-30 by aschemmel-tech (= author = assignee)</p></td>
+<td><p>ms v0.9</p></td>
+</tr>
+<tr class="row-even"><td><p>P3</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/issues/3057">#3057</a> Improvement of recommended action for check-commit-message</p></td>
+<td><p>closed 2026-09-29 by anmittag</p></td>
+<td><p>no assignee</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/issues/3145">#3145</a> Scrample link is broken in docs</p></td>
+<td><p>closed 2026-09-25 by PandaeDo</p></td>
+<td><p>via PR <a class="reference external" href="https://github.com/eclipse-score/score/pull/3243">#3243</a></p></td>
+</tr>
+<tr class="row-even"><td><p>P5</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/issues/3146">#3146</a> Broken docs reference to Baselibs Safety Manual</p></td>
+<td><p>closed 2026-09-15 by masc2023</p></td>
+<td><p>via PR <a class="reference external" href="https://github.com/eclipse-score/score/pull/3242">#3242</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>P6 (open)</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/issues/2548">#2548</a> OS does not follow process description</p></td>
+<td><p>open since 2026-02-05</p></td>
+<td><p>no assignee</p></td>
+</tr>
+<tr class="row-even"><td><p>P7 (open)</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/issues/2582">#2582</a> Remove empty mitigation_issue from feat_saf_dfa__persistency__execution_blocking</p></td>
+<td><p>open since 2026-02-11</p></td>
+<td><p>linked PR <a class="reference external" href="https://github.com/eclipse-score/score/pull/2581">#2581</a> closed unmerged</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8 (open)</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/issues/3425">#3425</a> Orchestrator: fix 3 safety requirement allocation warnings</p></td>
+<td><p>open since 2026-11-03</p></td>
+<td><p>no issue type, not from Bug template</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="change-requests-issue-type-feature-request-in-eclipse-score-score-47-closed-12-open">
+<h3>1.3 Change requests – issue type <code class="docutils literal notranslate"><span class="pre">Feature</span> <span class="pre">Request</span></code> in eclipse-score/score (47 closed, 12 open)<a class="headerlink" href="#change-requests-issue-type-feature-request-in-eclipse-score-score-47-closed-12-open" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>#</p></th>
+<th class="head"><p>Item</p></th>
+<th class="head"><p>State</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>C1</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/issues/2787">#2787</a> [Contribution Request] SOME/IP Communication Stack</p></td>
+<td><p>closed completed 2026-12-09 by LittleHuba</p></td>
+<td><p>label fep</p></td>
+</tr>
+<tr class="row-odd"><td><p>C2</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/issues/3261">#3261</a> Update of AI Platform</p></td>
+<td><p>closed completed 2026-10-26 by author</p></td>
+<td><p>no label, no linked PR</p></td>
+</tr>
+<tr class="row-even"><td><p>C3</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/issues/1418">#1418</a> Feature Modification Request FEO 1.0</p></td>
+<td><p>closed completed 2026-10-05</p></td>
+<td><p>label ft:feo only</p></td>
+</tr>
+<tr class="row-odd"><td><p>C4</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/issues/2310">#2310</a> Component request: VaJson in S-CORE</p></td>
+<td><p>closed completed 2026-05-19</p></td>
+<td><p>label feature_modification</p></td>
+</tr>
+<tr class="row-even"><td><p>C5</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/issues/3305">#3305</a> System Monitoring: Driver/Sensor framework</p></td>
+<td><p>closed not planned 2026-10-30</p></td>
+<td><p>rejected, merged into #3340</p></td>
+</tr>
+<tr class="row-odd"><td><p>C6 (open)</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/issues/3552">#3552</a> Kyron executor: ASIL_B → QM</p></td>
+<td><p>open since 2026-11-30</p></td>
+<td><p>implementation PR <a class="reference external" href="https://github.com/eclipse-score/score/pull/3554">#3554</a> merged 2026-12-01</p></td>
+</tr>
+<tr class="row-even"><td><p>C7 (open)</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/issues/3417">#3417</a> Feature Modification – add Fields, remove Signals (Communication)</p></td>
+<td><p>open since 2026-11-03</p></td>
+<td><p>no label, no linked PR</p></td>
+</tr>
+<tr class="row-odd"><td><p>C8 (open)</p></td>
+<td><p><a class="reference external" href="https://github.com/eclipse-score/score/issues/2334">#2334</a> Change: Security &amp; Cryptography</p></td>
+<td><p>open since 2025-12-12, ms v1.0</p></td>
+<td><p>linked only to <a class="reference external" href="https://github.com/eclipse-score/process_description/issues/443">process_description#443</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>—</p>
+</section>
+</section>
+<section id="tool-management-gd-chklst-tool-cr-review">
+<h2>2 Tool Management – gd_chklst__tool_cr_review<a class="headerlink" href="#tool-management-gd-chklst-tool-cr-review" title="Link to this heading">#</a></h2>
+<p>Plan: <a class="reference internal" href="../../platform_management_plan/tool_management.html#doc__platform_tool_management_plan" title="doc__platform_tool_management_plan"><em class="xref need">Tool Management Plan (doc__platform_tool_management_plan)</em></a> (<code class="docutils literal notranslate"><span class="pre">score/docs/platform_management_plan/tool_management.rst</span></code>), status valid, v1.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Row</p></th>
+<th class="head"><p>Object</p></th>
+<th class="head"><p>Passed</p></th>
+<th class="head"><p>Remarks with evidence</p></th>
+<th class="head"><p>Proposed finding</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>Identification “by its name or UID and its version” <code class="docutils literal notranslate"><span class="pre">tool_management.rst:67</span></code>; TVR template mandatory <code class="docutils literal notranslate"><span class="pre">:74-75</span></code>. But section “Tool Management Attributes” (<code class="docutils literal notranslate"><span class="pre">:59-63</span></code>) says “gd_req__tool_attr_uid are implemented as follows:” and is followed by nothing.</p></td>
+<td><p>Minor: empty attribute-implementation section in TMP (<code class="docutils literal notranslate"><span class="pre">tool_management.rst:59-63</span></code>); state how each <code class="docutils literal notranslate"><span class="pre">gd_req__tool_attr_*</span></code> is implemented or delete the stub.</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>Sample T1–T8</p></td>
+<td><p>yes</p></td>
+<td><p>All 8 carry a unique <code class="docutils literal notranslate"><span class="pre">doc_tool__*</span></code> id (e.g. <code class="docutils literal notranslate"><span class="pre">doc_as_code.rst:16</span></code>, <code class="docutils literal notranslate"><span class="pre">qcc.rst:16</span></code>). Tool list <code class="docutils literal notranslate"><span class="pre">score_tools_evaluation_list.rst</span></code> maps rows 2a-6, 2b-4, 5a-3 (three different tools: Clang+llvm-cov, Rust llvm-cov, Clang compiler) all to the single report <code class="docutils literal notranslate"><span class="pre">doc_tool__clang</span></code>.</p></td>
+<td><p>Minor: one TVR covers three tool-list entries; confirm the clang TVR scope covers llvm-cov/profdata for Rust coverage or split it.</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>Plan</p></td>
+<td><p>partly</p></td>
+<td><p>Version is part of identification (<code class="docutils literal notranslate"><span class="pre">:67</span></code>), but the plan does not describe how the documented <code class="docutils literal notranslate"><span class="pre">tool_version</span></code> is checked against the version used, although process requires it (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/tool_management/guidance/tool_management_reqs.html#gd_req__tool_version_check">gd_req__tool_version_check</a>, <code class="docutils literal notranslate"><span class="pre">tool_management_reqs.rst:142-153</span></code>). Tool list footnote: version “preliminary. Exact version must be derived before every platform release” (<code class="docutils literal notranslate"><span class="pre">score_tools_evaluation_list.rst:684-685</span></code>).</p></td>
+<td><p>Major: TMP does not define the tool-version-match check (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/tool_management/guidance/tool_management_reqs.html#gd_req__tool_version_check">gd_req__tool_version_check</a>); no evidence it is executed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Sample T1–T8</p></td>
+<td><p>no</p></td>
+<td><p>T1 report <code class="docutils literal notranslate"><span class="pre">v8.1.2</span></code> (<code class="docutils literal notranslate"><span class="pre">doc_as_code.rst:19</span></code>), tool list <code class="docutils literal notranslate"><span class="pre">7.0.1</span></code> (<code class="docutils literal notranslate"><span class="pre">score_tools_evaluation_list.rst:67</span></code>), score uses <code class="docutils literal notranslate"><span class="pre">score_docs_as_code</span> <span class="pre">10.0.0</span></code> (score <code class="docutils literal notranslate"><span class="pre">MODULE.bazel:55</span></code> &#64;65c1ba3). T7 report <code class="docutils literal notranslate"><span class="pre">8.3.0</span></code> (<code class="docutils literal notranslate"><span class="pre">bazel.rst:19</span></code>), score and reference_integration <code class="docutils literal notranslate"><span class="pre">.bazelversion</span></code> = <code class="docutils literal notranslate"><span class="pre">8.8.2</span></code>. T4/T5 <code class="docutils literal notranslate"><span class="pre">19.1.1</span></code>, install snippet <code class="docutils literal notranslate"><span class="pre">toolchains_llvm</span> <span class="pre">1.4.0</span></code> (<code class="docutils literal notranslate"><span class="pre">clang-tidy.rst:68</span></code>, <code class="docutils literal notranslate"><span class="pre">clang-format.rst:63</span></code>); logging uses <code class="docutils literal notranslate"><span class="pre">toolchains_llvm</span> <span class="pre">1.8.0</span></code>, reference_integration <code class="docutils literal notranslate"><span class="pre">llvm_version</span> <span class="pre">22.1.7</span></code> (<code class="docutils literal notranslate"><span class="pre">bazel_common/unified_toolchains.MODULE.bazel:32</span></code>, HEAD 2026-12-09). T3 “1.90.0 (see [1])” / “&gt;= 1.90.0”, T8 “8.x”, T6 “cloud”, T2 “9.0.3” with footnote “preliminary” (<code class="docutils literal notranslate"><span class="pre">pytest.rst</span></code> footnote [1]). No sampled TVR states a version verified against the build.</p></td>
+<td><p><strong>Major</strong>: tool versions in TVRs do not match the versions used in the v1.0 baseline (docs-as-code 8.1.2/7.0.1 vs 10.0.0; Bazel 8.3.0 vs 8.8.2); TVR evidence does not apply to the tools actually used.</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Plan</p></td>
+<td><p>partly</p></td>
+<td><p>Plan statuses: <code class="docutils literal notranslate"><span class="pre">identified</span></code> (<code class="docutils literal notranslate"><span class="pre">:81</span></code>), <code class="docutils literal notranslate"><span class="pre">evaluated</span></code> (<code class="docutils literal notranslate"><span class="pre">:123</span></code>), <code class="docutils literal notranslate"><span class="pre">qualified</span></code> (<code class="docutils literal notranslate"><span class="pre">:147</span></code>), <code class="docutils literal notranslate"><span class="pre">released</span></code> (<code class="docutils literal notranslate"><span class="pre">:153</span></code>), <code class="docutils literal notranslate"><span class="pre">rejected</span></code> (<code class="docutils literal notranslate"><span class="pre">:156</span></code>). Process statuses: draft, evaluated, qualified, released, rejected (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/tool_management/guidance/tool_management_reqs.html#gd_req__tool_attr_status">gd_req__tool_attr_status</a>, <code class="docutils literal notranslate"><span class="pre">tool_management_reqs.rst:35-49</span></code>; checklist row 3). <code class="docutils literal notranslate"><span class="pre">identified</span></code> is not an allowed value; TVRs use <code class="docutils literal notranslate"><span class="pre">draft</span></code>. Plan itself is valid v1.</p></td>
+<td><p>Minor: TMP status <code class="docutils literal notranslate"><span class="pre">identified</span></code> contradicts <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/tool_management/guidance/tool_management_reqs.html#gd_req__tool_attr_status">gd_req__tool_attr_status</a> (<code class="docutils literal notranslate"><span class="pre">draft</span></code>); align.</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>Sample T1–T8</p></td>
+<td><p>partly</p></td>
+<td><p>Status defined on all 8. T1, T2, T4 are <code class="docutils literal notranslate"><span class="pre">evaluated</span></code> with TCL LOW and qualification pending — consistent. But no TVR in the whole list is <code class="docutils literal notranslate"><span class="pre">released</span></code>, i.e. none has passed <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/tool_management/tool_management_workflow.html#wf__tool_approve_tool_verification_report">wf__tool_approve_tool_verification_report</a> (approved_by <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/roles/index.html#rl__project_lead">rl__project_lead</a>, <code class="docutils literal notranslate"><span class="pre">tool_management_workflow.rst:85-97</span></code>) for v1.0. Epic #3418 DoD box “checked why verification docs are filled but the status is still draft” unchecked.</p></td>
+<td><p><strong>Major</strong>: 0 of 13 TVRs released for v1.0; tools with TCL LOW (docs-as-code, pytest, clang-tidy, Bazel, QCC, gtest, ITF) are not qualified. Release v1.0 relies on unqualified TCL LOW tools for safety work products.</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>Purpose/use cases delegated to the TVR template (<code class="docutils literal notranslate"><span class="pre">:74-75</span></code>; template “Scope and purpose”, <code class="docutils literal notranslate"><span class="pre">tool_verification_report_template.rst:60-65</span></code>, use-case table <code class="docutils literal notranslate"><span class="pre">:148-189</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Sample T1–T8</p></td>
+<td><p>partly</p></td>
+<td><p>Use cases per malfunction given in T1 (<code class="docutils literal notranslate"><span class="pre">doc_as_code.rst:152ff</span></code>, derived from process reqs), T2 (one use case “Run tests and generate test report”), T4/T5 (one generic use case), T6 (13 rows), T7 (15 rows), T8 (7 rows). T3 lists “False-negative/False-positive” as use cases (<code class="docutils literal notranslate"><span class="pre">clippy.rst:72ff</span></code>) – these are malfunctions, not uses. T2, T4, T7 state “requirements must be derived” but none derived (<code class="docutils literal notranslate"><span class="pre">pytest.rst</span></code> “Requirements and testing aspects”, <code class="docutils literal notranslate"><span class="pre">clang-tidy.rst:165ff</span></code>, <code class="docutils literal notranslate"><span class="pre">bazel.rst:296ff</span></code>).</p></td>
+<td><p>Minor: T3 use cases are malfunctions; T2/T4/T7 purposes not detailed enough to derive tool requirements (qualification precondition).</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>Template section “Inputs and outputs” (<code class="docutils literal notranslate"><span class="pre">tool_verification_report_template.rst:68-70</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>Sample T1–T8</p></td>
+<td><p>yes</p></td>
+<td><p>Inputs listed in all 8 (e.g. <code class="docutils literal notranslate"><span class="pre">clippy.rst:40</span></code>, <code class="docutils literal notranslate"><span class="pre">clang-tidy.rst:39</span></code>, <code class="docutils literal notranslate"><span class="pre">github.rst:37ff</span></code>, <code class="docutils literal notranslate"><span class="pre">qcc.rst:38</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>As row 5.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Sample T1–T8</p></td>
+<td><p>yes</p></td>
+<td><p>Outputs listed in all 8 (e.g. <code class="docutils literal notranslate"><span class="pre">clang-format.rst</span></code> “Outputs: Formatted source code, Logs”; <code class="docutils literal notranslate"><span class="pre">bazel.rst:45-49</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Plan</p></td>
+<td><p>partly</p></td>
+<td><p>“The configuration of tools is part of the doc__config_mgt_plan” (<code class="docutils literal notranslate"><span class="pre">:79</span></code>); template asks “how the tool is configured in order to be used in safe/secure way” only as a tip (<code class="docutils literal notranslate"><span class="pre">template:109</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>7</p></td>
+<td><p>Sample T1–T8</p></td>
+<td><p>partly</p></td>
+<td><p>Concrete configuration referenced in T3 (<code class="docutils literal notranslate"><span class="pre">clippy.rst:55</span></code> score_rust_policies), T8 (toolchain snippet <code class="docutils literal notranslate"><span class="pre">qcc.rst:63-98</span></code>, but <code class="docutils literal notranslate"><span class="pre">sha256</span> <span class="pre">=</span> <span class="pre">&quot;&lt;SHA256_CHECKSUM&gt;&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">version</span> <span class="pre">=</span> <span class="pre">&quot;0.0.6&quot;</span></code> placeholder), T1 (Bazel/rules_python). T4/T5 name only “Configuration files (e.g. .clang-tidy-*)” without referencing the baseline <code class="docutils literal notranslate"><span class="pre">.clang-tidy</span></code> of score_cpp_policies that the SDP mandates (<code class="docutils literal notranslate"><span class="pre">software_development.rst:165-168</span></code>). T2 “Configuration files”; T6 “configure workflows” generic.</p></td>
+<td><p>Minor: TVR configuration does not reference the configuration actually used (clang-tidy baseline, pytest config).</p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>Template “Environment” section (<code class="docutils literal notranslate"><span class="pre">template:120-122</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>Sample T1–T8</p></td>
+<td><p>yes</p></td>
+<td><p>All 8 have an Environment section (e.g. <code class="docutils literal notranslate"><span class="pre">doc_as_code.rst:144-150</span></code>, <code class="docutils literal notranslate"><span class="pre">pytest.rst</span></code> Environment, <code class="docutils literal notranslate"><span class="pre">qcc.rst:109</span></code>). Content is thin for T3/T4/T5 (“Requires Linux and Bazel build environment”).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>Template “Available information” with links (<code class="docutils literal notranslate"><span class="pre">template:84-96</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>9</p></td>
+<td><p>Sample T1–T8</p></td>
+<td><p>yes</p></td>
+<td><p>Links in all 8 (e.g. <code class="docutils literal notranslate"><span class="pre">clang-tidy.rst</span></code> official repo/doc, <code class="docutils literal notranslate"><span class="pre">github.rst:52-60</span></code>, <code class="docutils literal notranslate"><span class="pre">qcc.rst:54-57</span></code>). T1 links to docs-as-code v8.1.2 pages while v10.0.0 is used (see row 2).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>10</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>Template tip “tool usage constraints/limitations” (<code class="docutils literal notranslate"><span class="pre">template:96</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>Sample T1–T8</p></td>
+<td><p>partly</p></td>
+<td><p>Explicit “Usage constraints” in T6 (<code class="docutils literal notranslate"><span class="pre">github.rst:56-59</span></code>), T7 (<code class="docutils literal notranslate"><span class="pre">bazel.rst:67-69</span></code>), T4 scope (“not used … as a safety measure”, <code class="docutils literal notranslate"><span class="pre">clang-tidy.rst:33-35</span></code>), T5 scope. None in T1, T2, T3, T8 (T8 refers to QCC safety manual only in qualification section).</p></td>
+<td><p>Minor: usage constraints missing in T1, T2, T3, T8.</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>Step 1 “Based on the found malfunctions” (<code class="docutils literal notranslate"><span class="pre">:103</span></code>); qualification analyses “(to be added, after Safety/Security Analyses have been merged)” (<code class="docutils literal notranslate"><span class="pre">:145</span></code>).</p></td>
+<td><p>Minor: open marker <code class="docutils literal notranslate"><span class="pre">tool_management.rst:145</span></code> without owner/trigger.</p></td>
+</tr>
+<tr class="row-odd"><td><p>11</p></td>
+<td><p>Sample T1–T8</p></td>
+<td><p>yes</p></td>
+<td><p>Malfunction tables in all 8 (T2 7 rows, T3 2, T4 3, T5 2, T6 13, T7 15, T8 7). T3 malfunctions are classes (false negative/positive) not tool malfunctions per use.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>12</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>Threats considered in Steps 1–2 (<code class="docutils literal notranslate"><span class="pre">:103</span></code>, <code class="docutils literal notranslate"><span class="pre">:110-112</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p>Sample T1–T8</p></td>
+<td><p>no</p></td>
+<td><p>Only T1 has a threat analysis (one threat “source tampering”, <code class="docutils literal notranslate"><span class="pre">doc_as_code.rst:286-313</span></code>). T2–T8 security tables are entirely <code class="docutils literal notranslate"><span class="pre">TBD</span></code> (<code class="docutils literal notranslate"><span class="pre">pytest.rst:188-192</span></code>, <code class="docutils literal notranslate"><span class="pre">clippy.rst:124-127</span></code>, <code class="docutils literal notranslate"><span class="pre">clang-tidy.rst:149-152</span></code>, <code class="docutils literal notranslate"><span class="pre">clang-format.rst:130-133</span></code>, <code class="docutils literal notranslate"><span class="pre">github.rst:233-236</span></code>, <code class="docutils literal notranslate"><span class="pre">bazel.rst:281-284</span></code>, <code class="docutils literal notranslate"><span class="pre">qcc.rst:202-205</span></code>). Across all 13 TVRs, 12 have the security table <code class="docutils literal notranslate"><span class="pre">TBD</span></code>. All of T2–T8 except clang have <code class="docutils literal notranslate"><span class="pre">security_affected:</span> <span class="pre">YES</span></code>. T3 security section titled “security evaluation of Rustfmt” (<code class="docutils literal notranslate"><span class="pre">clippy.rst:111</span></code>).</p></td>
+<td><p><strong>Major</strong>: security evaluation (threats) not performed for 12 of 13 TVRs, yet T2–T5 are in status <code class="docutils literal notranslate"><span class="pre">evaluated</span></code> (approved by committer/safety/security manager per <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/tool_management/tool_management_workflow.html#wf__tool_evaluate_tool">wf__tool_evaluate_tool</a>). ISO/SAE 21434 5.4.5 claim of the template (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/tool_management/guidance/tool_management_template.html#gd_temp__tool_management_verif_rpt_template">gd_temp__tool_management_verif_rpt_template</a>) not evidenced.</p></td>
+</tr>
+<tr class="row-even"><td><p>13</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>Tool impact YES/NO defined (<code class="docutils literal notranslate"><span class="pre">:101-106</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>13</p></td>
+<td><p>Sample T1–T8</p></td>
+<td><p>partly</p></td>
+<td><p>Impact per malfunction given in all 8 (safety). Inconsistencies: T4 scope says “safety and security impact of Clang-Tidy is NO” (<code class="docutils literal notranslate"><span class="pre">clang-tidy.rst:35</span></code>) while malfunction 1 impact = yes, TCL LOW, <code class="docutils literal notranslate"><span class="pre">safety_affected:</span> <span class="pre">YES</span></code>. T3 <code class="docutils literal notranslate"><span class="pre">safety_affected:</span> <span class="pre">YES</span></code> (<code class="docutils literal notranslate"><span class="pre">clippy.rst:21</span></code>) while all malfunctions impact = no. Security impact missing (row 12).</p></td>
+<td><p>Minor: contradictory impact statements in T3 and T4.</p></td>
+</tr>
+<tr class="row-even"><td><p>14</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>Step 2 measures/controls (<code class="docutils literal notranslate"><span class="pre">:110-112</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>14</p></td>
+<td><p>Sample T1–T8</p></td>
+<td><p>partly</p></td>
+<td><p>Safety measures named in T1, T2 (“(implicit) Check test run status”, review), T5 (“Compile source code after formatting”), T6, T7, T8. Security controls only in T1 (PR review).</p></td>
+<td><p>(covered by row 12 finding)</p></td>
+</tr>
+<tr class="row-even"><td><p>15</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>Step 2 detection YES/NO (<code class="docutils literal notranslate"><span class="pre">:113-114</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>15</p></td>
+<td><p>Sample T1–T8</p></td>
+<td><p>partly</p></td>
+<td><p>Safety detection per malfunction in all 8; security detection only in T1.</p></td>
+<td><p>(covered by row 12 finding)</p></td>
+</tr>
+<tr class="row-even"><td><p>16</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>TCL rule (<code class="docutils literal notranslate"><span class="pre">:118-121</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>16</p></td>
+<td><p>Sample T1–T8</p></td>
+<td><p>partly</p></td>
+<td><p>TCL attribute set on all 8, consistent with the safety tables for T1, T2, T4, T5, T7, T8 (min of rows). T6 GitHub <code class="docutils literal notranslate"><span class="pre">tcl:</span> <span class="pre">HIGH</span></code> with all rows high, but security not evaluated. T3 HIGH consistent. Because the security evaluation is missing (row 12), the TCL of T2–T8 is based on safety only, contrary to the plan’s step 1 “malfunctions or threats”.</p></td>
+<td><p>(covered by row 12 finding)</p></td>
+</tr>
+<tr class="row-even"><td><p>–</p></td>
+<td><p>Execution, version attribute</p></td>
+<td><p>no</p></td>
+<td><p>T6 GitHub: use case added in <a class="reference external" href="https://github.com/eclipse-score/score/pull/3547">#3547</a> (significant change) but <code class="docutils literal notranslate"><span class="pre">:version:</span> <span class="pre">1</span></code> (<code class="docutils literal notranslate"><span class="pre">github.rst:18</span></code>) unchanged; <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/tool_management/guidance/tool_management_reqs.html#gd_req__tool_attr_need_version">gd_req__tool_attr_need_version</a> (<code class="docutils literal notranslate"><span class="pre">tool_management_reqs.rst:51-62</span></code>) requires increment.</p></td>
+<td><p>Minor: TVR <code class="docutils literal notranslate"><span class="pre">version</span></code> not incremented on change (T6).</p></td>
+</tr>
+<tr class="row-odd"><td><p>–</p></td>
+<td><p>Execution, completeness of identification</p></td>
+<td><p>no</p></td>
+<td><p>Tool list: 21 tools “Relevant YES”, 6 without TVR (<code class="docutils literal notranslate"><span class="pre">&lt;link</span> <span class="pre">tbd&gt;</span></code>): clang-analyzer (<code class="docutils literal notranslate"><span class="pre">:170</span></code>), CodeQL (<code class="docutils literal notranslate"><span class="pre">:186</span></code>), gcovr (<code class="docutils literal notranslate"><span class="pre">:194</span></code>), Ferrocene (<code class="docutils literal notranslate"><span class="pre">5b-1</span></code>, <code class="docutils literal notranslate"><span class="pre">:598</span></code>), Rust standard (<code class="docutils literal notranslate"><span class="pre">5b-2</span></code>, <code class="docutils literal notranslate"><span class="pre">:606</span></code>), GitHub Actions (<code class="docutils literal notranslate"><span class="pre">6-3</span></code>, <code class="docutils literal notranslate"><span class="pre">:647</span></code>). Epic #3418 lists clang-analyzer, CodeQL, gcovr, GitHub Actions but <strong>not Ferrocene/Rust</strong>, has no assignee and no linked work after 5 weeks. Tool list itself <code class="docutils literal notranslate"><span class="pre">:status:</span> <span class="pre">draft</span></code> (<code class="docutils literal notranslate"><span class="pre">score_tools_evaluation_list.rst:17</span></code>).</p></td>
+<td><p><strong>Major</strong>: 6 relevant tools without TVR for v1.0, including the Rust compiler (Ferrocene) used for ASIL code; #3418 does not cover Ferrocene/Rust, is unassigned and shows no progress.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>—</p>
+</section>
+<section id="problem-resolution-gd-chklst-problem-cr-review">
+<h2>3 Problem Resolution – gd_chklst__problem_cr_review<a class="headerlink" href="#problem-resolution-gd-chklst-problem-cr-review" title="Link to this heading">#</a></h2>
+<p>Plan: <a class="reference internal" href="../../platform_management_plan/problem_resolution.html#doc__platform_problem_resolution_plan" title="doc__platform_problem_resolution_plan"><em class="xref need">Problem Resolution Plan (doc__platform_problem_resolution_plan)</em></a> (<code class="docutils literal notranslate"><span class="pre">score/docs/platform_management_plan/problem_resolution.rst</span></code>),
+<strong>status draft</strong>, v1 (<code class="docutils literal notranslate"><span class="pre">:17</span></code>). Issue template: <code class="docutils literal notranslate"><span class="pre">eclipse-score/.github/.github/ISSUE_TEMPLATE/5_Bug.yml</span></code> (referred to
+below as Bug.yml). Process template: <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/problem_resolution/guidance/problem_resolution_template.html#gd_temp__problem_template">gd_temp__problem_template</a> v2 (<code class="docutils literal notranslate"><span class="pre">problem_resolution_template.rst</span></code>).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Row</p></th>
+<th class="head"><p>Object</p></th>
+<th class="head"><p>Passed</p></th>
+<th class="head"><p>Remarks with evidence</p></th>
+<th class="head"><p>Proposed finding</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>–</p></td>
+<td><p>Plan status</p></td>
+<td><p>no</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">:status:</span> <span class="pre">draft</span></code> (<code class="docutils literal notranslate"><span class="pre">problem_resolution.rst:17</span></code>) at the v1.0 baseline; per <a class="reference internal" href="../../platform_management_plan/documentation_management.html#doc__documentation_mgt_plan" title="doc__documentation_mgt_plan"><em class="xref need">Documentation Management Plan (doc__documentation_mgt_plan)</em></a> “Draft: … not completed” (<code class="docutils literal notranslate"><span class="pre">documentation_management.rst:69-70</span></code>). Same for <code class="docutils literal notranslate"><span class="pre">vulnerability_management.rst:16</span></code>.</p></td>
+<td><p><strong>Major</strong>: Problem Resolution Plan (and Vulnerability Management Plan) not released for v1.0.</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>Plan</p></td>
+<td><p>partly</p></td>
+<td><p>Template mandated (<code class="docutils literal notranslate"><span class="pre">:75</span></code>); plan says it “is automatically included in the ISSUE <strong>Problem Report</strong>” (<code class="docutils literal notranslate"><span class="pre">:77-79</span></code>) – the issue template is named <code class="docutils literal notranslate"><span class="pre">Bug</span></code> (Bug.yml:14). Plan names fields that do not exist in Bug.yml: “Affected Version part” (<code class="docutils literal notranslate"><span class="pre">:141-142</span></code>), “Expected Closure Version part” (<code class="docutils literal notranslate"><span class="pre">:186</span></code>), “ASIL classification part” (<code class="docutils literal notranslate"><span class="pre">:183</span></code>); Bug.yml has “First/Last Affected Release”, “Expected Fixed Release”, no ASIL field (Bug.yml:87-135).</p></td>
+<td><p>Minor: PRP describes an outdated issue template (names and fields).</p></td>
+</tr>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Sample P1–P8</p></td>
+<td><p>partly</p></td>
+<td><p>P1–P5 created from Bug.yml (sections present). P6, P7 from an older template (“Affected Version”, “Expected Closure Version”, “ASIL classification”). P8 #3425 is a problem (safety components without allocated safety requirements) but raised without type and without the Bug template (“What/Acceptance Criteria/How”).</p></td>
+<td><p>Minor: safety-related problem #3425 not handled as Problem Report.</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Plan</p></td>
+<td><p>partly</p></td>
+<td><p>Bug.yml lacks process-template topics: submitter (implicit GitHub author), <strong>stakeholder</strong>, <strong>detection version</strong>, urgency, <strong>Problem closure where safety is affected</strong>, <strong>Problem escalations</strong> (<code class="docutils literal notranslate"><span class="pre">problem_resolution_template.rst:118-216</span></code>). Only Description and Classification are <code class="docutils literal notranslate"><span class="pre">required:</span> <span class="pre">true</span></code> (Bug.yml:28-29, 85-86).</p></td>
+<td><p><strong>Major</strong>: Bug issue template does not implement <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/problem_resolution/guidance/problem_resolution_template.html#gd_temp__problem_template">gd_temp__problem_template</a> v2 (no stakeholder, detection version, safety-closure rationale, escalation fields).</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>Sample P1–P8</p></td>
+<td><p>no</p></td>
+<td><p>P3 Analysis results and Solution <code class="docutils literal notranslate"><span class="pre">_No</span> <span class="pre">response_</span></code>; P2, P3, P4, P5 “How to reproduce”/”Supporting Information” empty or partly; P7 Solution body is the fix proposal only; P6 Solution “tbd.”; P1 “Problem notifications” absent (created before 8001e21). None of P1–P8 has all template topics filled.</p></td>
+<td><p>Major (see row 2 plan).</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>UID = issue number (<code class="docutils literal notranslate"><span class="pre">:90</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Sample P1–P8</p></td>
+<td><p>yes</p></td>
+<td><p>Issue numbers.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>Title = issue title (<code class="docutils literal notranslate"><span class="pre">:124</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>Sample P1–P8</p></td>
+<td><p>yes</p></td>
+<td><p>All titles describe the problem.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>Status mapping (<code class="docutils literal notranslate"><span class="pre">:92-122</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Sample P1–P8</p></td>
+<td><p>partly</p></td>
+<td><p>Closed items: P1–P5 state <code class="docutils literal notranslate"><span class="pre">closed/completed</span></code>. P1 closed 2026-11-03, 5 months after the fix was needed, with milestone v0.8 still set although v0.8 was released earlier. P7 open although the affected need no longer exists in score docs (<code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">execution_blocking</span> <span class="pre">score/docs</span></code> = no hit) and its PR #2581 was closed unmerged; expected closure 0.5 long passed. Projects status not readable (limitation).</p></td>
+<td><p>Minor: stale problem status (P7 obsolete but open; P1 milestone not maintained).</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Plan</p></td>
+<td><p>no</p></td>
+<td><p>Submitter attribute not mapped in the PRP (no occurrence of “submitter” in <code class="docutils literal notranslate"><span class="pre">problem_resolution.rst</span></code>); template requires it (<code class="docutils literal notranslate"><span class="pre">problem_resolution_template.rst:39-43</span></code>).</p></td>
+<td><p>Minor: map submitter (GitHub author) in the PRP.</p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p>Sample P1–P8</p></td>
+<td><p>yes</p></td>
+<td><p>GitHub author recorded on all (e.g. P1 masc2023, P4 nicu1989).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>7</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">:126-139</span></code>.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Sample P1–P8</p></td>
+<td><p>partly</p></td>
+<td><p>Description present on all; root cause/impact recorded in P1, P2, P4, P5, P7, P8; not in P3 (request for improved hint), P6 (“For example required component requirements are missing”).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>Plan</p></td>
+<td><p>partly</p></td>
+<td><p>Stakeholder = Assignees (<code class="docutils literal notranslate"><span class="pre">:154-156</span></code>), with “(under discussion, compare #870)”.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>Sample P1–P8</p></td>
+<td><p>partly</p></td>
+<td><p>Assignee set: P1, P2, P8. No assignee: P3 (question “which team … you are assigning the bug?” 2026-07-06 unanswered), P4, P5, P6 (question “who is in charge?” 2026-03-12, answer names a person, nobody assigned since), P7.</p></td>
+<td><p>Minor: problem reports without responsible stakeholder (P3–P7).</p></td>
+</tr>
+<tr class="row-odd"><td><p>9</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>Category (<code class="docutils literal notranslate"><span class="pre">:177-183</span></code>); Safety/Security Manager confirmation (<code class="docutils literal notranslate"><span class="pre">:151-152</span></code>, <code class="docutils literal notranslate"><span class="pre">:244-245</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>Sample P1–P8</p></td>
+<td><p>no</p></td>
+<td><p>All Bug-template items have both category boxes unticked; no Safety/Security Manager confirmation or disconfirmation recorded in any of P1–P8. P5 concerns the <strong>platform safety manual</strong> (<code class="docutils literal notranslate"><span class="pre">docs/safety/platform_safety_manual.rst</span></code>), P1 the <strong>Safety Management Plan</strong>, P2 a stakeholder-requirement inspection finding, P8 safety-relevant components without safety requirements – each a candidate for safety relevance.</p></td>
+<td><p><strong>Major</strong>: safety/security relevance of problem reports is not confirmed/disconfirmed by the Safety/Security Manager (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/problem_resolution/guidance/problem_resolution_reqs.html#gd_req__problem_attr_safety_affected">gd_req__problem_attr_safety_affected</a>), including problems in safety work products.</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>Plan</p></td>
+<td><p>partly</p></td>
+<td><p>Classification identifiers (<code class="docutils literal notranslate"><span class="pre">:158-174</span></code>), table column “Label” with <code class="docutils literal notranslate"><span class="pre">minor</span></code>…<code class="docutils literal notranslate"><span class="pre">blocker</span></code>; none of these labels exists in eclipse-score/score (65 labels, API 2026-12-10). The value comes from the template dropdown.</p></td>
+<td><p>Minor: PRP refers to non-existent labels.</p></td>
+</tr>
+<tr class="row-even"><td><p>10</p></td>
+<td><p>Sample P1–P8</p></td>
+<td><p>partly</p></td>
+<td><p>P1–P7 classified (all Minor). P8 unclassified. P5 (safety manual reference broken) classified Minor; template note “In case of doubt, a safety or security relevant problem shall always classified as blocker” (<code class="docutils literal notranslate"><span class="pre">problem_resolution_template.rst</span></code> classification note) not considered.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>11</p></td>
+<td><p>Plan</p></td>
+<td><p>partly</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">:141-146</span></code> require first/last affected versions; detection version not mentioned; Bug.yml has no detection-version field.</p></td>
+<td><p>(covered by row 2 finding)</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p>Sample P1–P8</p></td>
+<td><p>partly</p></td>
+<td><p>First/last affected given in P1–P5 (mostly “not released (main)”); P6/P7 one “Affected Version”; P8 none. Detection version recorded in none.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">:186-187</span></code>.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>12</p></td>
+<td><p>Sample P1–P8</p></td>
+<td><p>partly</p></td>
+<td><p>Set in P1–P7. P1 expected 0.8, closed after v0.8; P7 expected 0.5, still open; P8 none.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>13</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>Solution part (<code class="docutils literal notranslate"><span class="pre">:148</span></code>), effectiveness check at closure (<code class="docutils literal notranslate"><span class="pre">:292-293</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>13</p></td>
+<td><p>Sample P1–P5 (closed)</p></td>
+<td><p>partly</p></td>
+<td><p>P4, P5 solved by merged PRs with approvals (#3243, #3242); P2 by PRs #3093, #3295 (linked); P3 by PR #3244 (linked via cross-reference, issue Solution empty). P1: no PR linked, closure comment “links corrected” only. Effectiveness verification not recorded in any (only PR merge).</p></td>
+<td><p>Minor: P1 closed without evidence of the implemented measure.</p></td>
+</tr>
+<tr class="row-odd"><td><p>14</p></td>
+<td><p>Plan</p></td>
+<td><p>no</p></td>
+<td><p>No escalation rule in the PRP; process template has “Problem escalations” (<code class="docutils literal notranslate"><span class="pre">problem_resolution_template.rst:210-216</span></code>), checklist row 14 asks for escalation to Safety/Security Manager.</p></td>
+<td><p>Minor: PRP defines no escalation for overdue/pending problems.</p></td>
+</tr>
+<tr class="row-even"><td><p>14</p></td>
+<td><p>Sample P6–P8 (open)</p></td>
+<td><p>no</p></td>
+<td><p>P6 open 10 months, P7 open 10 months past expected closure 0.5, no escalation recorded; P8 no escalation needed yet (1 month).</p></td>
+<td><p>(covered above)</p></td>
+</tr>
+<tr class="row-odd"><td><p>15</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>Notification rules <code class="docutils literal notranslate"><span class="pre">:130-135</span></code>, <code class="docutils literal notranslate"><span class="pre">:249-262</span></code>.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>15</p></td>
+<td><p>Sample P1–P8</p></td>
+<td><p>no</p></td>
+<td><p>P1–P7 created before the “Problem notifications” field existed (8001e21, 2026-10-16) and record nothing on notification; P8 (after) not on Bug template. P5 (platform safety manual) and P1 (Safety Management Plan) would need an explicit statement.</p></td>
+<td><p>Minor: notification decision not recorded (no sample after template change available).</p></td>
+</tr>
+<tr class="row-odd"><td><p>16</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">:295-299</span></code>.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>16</p></td>
+<td><p>Sample P1–P8</p></td>
+<td><p>n.a.</p></td>
+<td><p>No sampled item is marked safety-affected (see row 9 – classification itself is the gap).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>17</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">:298-299</span></code> (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/problem_resolution/guidance/problem_resolution_reqs.html#gd_req__problem_check_safety_rationale">gd_req__problem_check_safety_rationale</a>); Bug.yml has no field for it (row 2).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>17</p></td>
+<td><p>Sample P1–P8</p></td>
+<td><p>n.a.</p></td>
+<td><p>As row 16.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>–</p></td>
+<td><p>Execution, closure independence</p></td>
+<td><p>partly</p></td>
+<td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/problem_resolution/guidance/problem_resolution_reqs.html#gd_req__problem_check_closing">gd_req__problem_check_closing</a>: closed manually by a committer. P2 opened, assigned, implemented (PR #3093 author) and closed by the same person; P1 implemented and closed by the assignee. P4, P5 closed by a code owner not the implementer.</p></td>
+<td><p>Observation: no independent closure check for P1, P2 (PRP <code class="docutils literal notranslate"><span class="pre">:289-293</span></code> requires the Committer to check effectiveness).</p></td>
+</tr>
+<tr class="row-even"><td><p>–</p></td>
+<td><p>Execution, volume</p></td>
+<td><p>–</p></td>
+<td><p>Only 7 Bug-type issues touched in 2026-09..12 in the platform repo; problems are mostly tracked in module repos (PRP <code class="docutils literal notranslate"><span class="pre">:310-313</span></code> permits this). Platform sample therefore covers only the platform repo.</p></td>
+<td><p>Observation: extend the audit sample to module repositories for v1.0.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>—</p>
+</section>
+<section id="change-management-gd-chklst-change-cr-review">
+<h2>4 Change Management – gd_chklst__change_cr_review<a class="headerlink" href="#change-management-gd-chklst-change-cr-review" title="Link to this heading">#</a></h2>
+<p>Plan: <a class="reference internal" href="../../platform_management_plan/change_management.html#doc__platform_change_management_plan" title="doc__platform_change_management_plan"><em class="xref need">Change Management Plan (doc__platform_change_management_plan)</em></a> (<code class="docutils literal notranslate"><span class="pre">score/docs/platform_management_plan/change_management.rst</span></code>), status
+valid, v3. Issue templates <code class="docutils literal notranslate"><span class="pre">1a_FeatureRequest.yml</span></code>, <code class="docutils literal notranslate"><span class="pre">1b_ComponentenRequest.yml</span></code> (eclipse-score/.github).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Row</p></th>
+<th class="head"><p>Object</p></th>
+<th class="head"><p>Passed</p></th>
+<th class="head"><p>Remarks with evidence</p></th>
+<th class="head"><p>Proposed finding</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Plan</p></td>
+<td><p>partly</p></td>
+<td><p>Feature/Component Request templates mandated (<code class="docutils literal notranslate"><span class="pre">:97-100</span></code>, <code class="docutils literal notranslate"><span class="pre">:358-362</span></code>); ISSUE templates “Feature Request” / “Component Request” (<code class="docutils literal notranslate"><span class="pre">:107-111</span></code>). Both issue templates link to the <strong>Decision Record</strong> template instead of the feature/component request templates (1a/1b “Use following template within a PR … Change Management Decision Record Template”). <code class="docutils literal notranslate"><span class="pre">1b</span></code> sets <code class="docutils literal notranslate"><span class="pre">type:</span> <span class="pre">'Component</span> <span class="pre">Request'</span></code>, but the organisation has <strong>no issue type “Component Request”</strong> (types: Task, Bug, Feature Request, Epic, Milestone, Product Increment; 0 issues of that type org-wide).</p></td>
+<td><p><strong>Major</strong>: CR type “Component/Component Modification” cannot be recorded as the CMP defines (<code class="docutils literal notranslate"><span class="pre">change_management.rst:146-151</span></code>, <code class="docutils literal notranslate"><span class="pre">:308</span></code>): issue type does not exist, labels <code class="docutils literal notranslate"><span class="pre">component_request</span></code>/<code class="docutils literal notranslate"><span class="pre">component_modification</span></code> do not exist in score (labels list 2026-12-10).</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>Sample C1–C8</p></td>
+<td><p>partly</p></td>
+<td><p>Template used: C2, C5, C6 (Component template, recorded as type Feature Request), C7. Not used: C1 (contribution-request text), C3 (checklist only), C4 (own table, comment by masc2023 2025-12-17 “does not follow Process”), C8 (older template).</p></td>
+<td><p>Minor: 4 of 8 CRs not on the CR template.</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>Attribute mapping <code class="docutils literal notranslate"><span class="pre">:246-321</span></code>.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Sample C1–C8</p></td>
+<td><p>partly</p></td>
+<td><p>Complete: C6. Gaps: C2 impact “None because there is no implementation there”, no safety/security box ticked (not even “none”); C3 none of the fields; C4 “Impact Analysis todo(insert link)”; C5 impact “NA” with Safety and Security Analysis ticked as expected changes while relevance = none; C7 impact present but security not addressed; C1 no fields.</p></td>
+<td><p>Major (with row 6).</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>UID = issue number (<code class="docutils literal notranslate"><span class="pre">:250</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>Sample C1–C8</p></td>
+<td><p>yes</p></td>
+<td><p>Issue numbers.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">:284</span></code>.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Sample C1–C8</p></td>
+<td><p>yes</p></td>
+<td><p>Titles state the change.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p>Date = issue creation, starting version = base commit of linked PR (<code class="docutils literal notranslate"><span class="pre">:291-294</span></code>), reason/description (<code class="docutils literal notranslate"><span class="pre">:286-289</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>Sample C1–C8</p></td>
+<td><p>partly</p></td>
+<td><p>Date and description on all. Starting version only derivable where a PR is linked: C1 (<a class="reference external" href="https://github.com/eclipse-score/communication/issues/1498">communication#1498</a> open), C4 (#2358 closed), C6 (#3554). C2, C3, C5, C7, C8 have no linked PR, so the starting version is not identifiable. Reason stated in C2, C6, C7, C8.</p></td>
+<td><p>Minor: starting version not identifiable for CRs without linked PR.</p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p>Plan</p></td>
+<td><p>partly</p></td>
+<td><p>Impact Analysis Template “should be used, if applicable” (<code class="docutils literal notranslate"><span class="pre">:99-100</span></code>, <code class="docutils literal notranslate"><span class="pre">:361-362</span></code>), whereas <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/change_management/guidance/change_management_reqs.html#gd_req__change_attr_impact_description">gd_req__change_attr_impact_description</a> makes the analysis content (affected elements, interfaces, connected elements, parties, schedule) mandatory (<code class="docutils literal notranslate"><span class="pre">change_management_reqs.rst</span></code> description req).</p></td>
+<td><p>Minor: CMP makes the impact analysis optional; process requires its content.</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Sample C1–C8</p></td>
+<td><p>partly</p></td>
+<td><p>Full impact analysis (elements, interfaces, connected elements, WPs requiring modification, parties): C6 only. Partial: C7 (platform/safety/licence, no interfaces), C8 (“only the feature requirements … affected”). None/placeholder: C1, C2, C3, C4, C5.</p></td>
+<td><p><strong>Major</strong>: impact analysis missing or placeholder in 5 of 8 CRs, incl. closed C2 (requirements change, ASIL not stated) and C4 (ASIL_B component).</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Plan</p></td>
+<td><p>yes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">:298-306</span></code> (none/safety/security + ASIL QM/ASIL_B).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p>7</p></td>
+<td><p>Sample C1–C8</p></td>
+<td><p>partly</p></td>
+<td><p>Set: C4 (Safety, ASIL_B), C5 (none, QM), C6 (Safety, QM), C7 (Safety, ASIL_B), C8 (Security, QM). Missing: C1, C3, C2 (ASIL QM but no relevance box). “Safety/Security experts must confirm or deny” (<code class="docutils literal notranslate"><span class="pre">:405-406</span></code>): confirmation recorded in none; C6: safety manager pool member approved PR #3554 (PandaeDo) – implicit only. C7 Communication feature (ASIL_B) “Security … analysis done on implemented architecture” without security box.</p></td>
+<td><p>Major: safety/security relevance not confirmed by Safety/Security Manager in any sampled CR (<code class="docutils literal notranslate"><span class="pre">change_management.rst:405-406</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>Plan</p></td>
+<td><p>partly</p></td>
+<td><p>Types and labels (<code class="docutils literal notranslate"><span class="pre">:131-155</span></code>); component types not implementable (row 1).</p></td>
+<td><p>(row 1 finding)</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>Sample C1–C8</p></td>
+<td><p>partly</p></td>
+<td><p>Label correct: C5 feature_request, C8 feature_modification. Wrong: C4 is a component request labelled <code class="docutils literal notranslate"><span class="pre">feature_modification</span></code>. Missing label: C1 (only fep), C2, C3, C6 (component modification), C7 (feature modification).</p></td>
+<td><p>Minor: CR type label missing/wrong in 6 of 8.</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>Plan</p></td>
+<td><p>partly</p></td>
+<td><p>“Expected Changes of work products” part (<code class="docutils literal notranslate"><span class="pre">:312-314</span></code>) – checkboxes of WP categories, not links; distinction affected vs requiring modification not provided by the template.</p></td>
+<td><p>Minor: CMP/template do not provide links to affected WPs (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/change_management/guidance/change_management_reqs.html#gd_req__change_attr_affected_wp">gd_req__change_attr_affected_wp</a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p>9</p></td>
+<td><p>Sample C1–C8</p></td>
+<td><p>partly</p></td>
+<td><p>Links to affected WPs: C6 (needs ids, PR #3554, <a class="reference external" href="https://github.com/eclipse-score/kyron/issues/185">kyron#185</a>/#186), C8 (feature page links), C2/C3/C7 none (categories only), C4 PR link only, C1 feature page link.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>10</p></td>
+<td><p>Plan</p></td>
+<td><p>partly</p></td>
+<td><p>Assignee mapped (<code class="docutils literal notranslate"><span class="pre">:319-321</span></code>); <strong>due date</strong> only through Expected Implementation Version (<code class="docutils literal notranslate"><span class="pre">:316-317</span></code>); no rule for who records it at acceptance.</p></td>
+<td><p>Minor.</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>Sample C1–C8</p></td>
+<td><p>partly</p></td>
+<td><p>Assignee set: C1, C2, C4, C7, C8. None: C3, C5 (rejected – n.a.), C6. Due date: C2 “2.0”, C4 “1.0”, C6/C7/C8 “1.0”; C8 has milestone v1.0 but is still open 2 days before the baseline date, with only an open process_description issue linked. Acceptance decision recorded: C1 (FT decision 2026-12-07 with minutes link), C4 (FT meeting notes link), C5 (rejection with reason). Not recorded: C2, C3, C6, C7, C8.</p></td>
+<td><p><strong>Major</strong>: accept/reject decision not documented for C2, C3, C6, C7, C8 (<code class="docutils literal notranslate"><span class="pre">change_management.rst:405</span></code>); C6 implementation PR #3554 merged 2026-12-01 while the CR and its dependency #3557 are still open without a recorded decision.</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p>Plan</p></td>
+<td><p>partly</p></td>
+<td><p>Verification methods/schedule only via the optional Impact Analysis Template (<code class="docutils literal notranslate"><span class="pre">:105</span></code>); no issue field. Closure requires verification “successful” (<code class="docutils literal notranslate"><span class="pre">:441-442</span></code>).</p></td>
+<td><p>Minor.</p></td>
+</tr>
+<tr class="row-odd"><td><p>11</p></td>
+<td><p>Sample C1–C8</p></td>
+<td><p>partly</p></td>
+<td><p>Verification method stated: C6 (“docs-as-code checks; review by Safety Manager”), C7 (“requirements inspection template”). Schedule: C6 (“before Kyron reaches Experimental maturity”), C7 (“1-2 days”), C8 (“3d”). None in C1–C5.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>–</p></td>
+<td><p>Execution, closure</p></td>
+<td><p>no</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">:421-445</span></code>: close only when all linked ISSUEs/PRs closed or merged and verification successful. C1 closed 2026-12-09 with linked PRs still open (<a class="reference external" href="https://github.com/eclipse-score/communication/issues/1498">communication#1498</a>, <a class="reference external" href="https://github.com/eclipse-score/communication/issues/1671">#1671</a>, <a class="reference external" href="https://github.com/eclipse-score/communication/issues/1672">#1672</a>, inc_someip_gateway#435) and DoD box “Consensus … within 4 weeks” unchecked. C2 closed by its author, no linked PR, no review. C3 closed without comment or linked PR (sub-issue #1464 closed).</p></td>
+<td><p><strong>Major</strong>: CRs closed without the closure conditions of the CMP (C1, C2, C3).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>—</p>
+</section>
+<section id="brief-observations-no-dedicated-checklist-no-verdict">
+<h2>5 Brief observations (no dedicated checklist, no verdict)<a class="headerlink" href="#brief-observations-no-dedicated-checklist-no-verdict" title="Link to this heading">#</a></h2>
+<section id="documentation-management-plan-documentation-management-rst-valid-v4">
+<h3>5.1 Documentation Management Plan (<code class="docutils literal notranslate"><span class="pre">documentation_management.rst</span></code>, valid v4)<a class="headerlink" href="#documentation-management-plan-documentation-management-rst-valid-v4" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Lifecycle draft/valid (<code class="docutils literal notranslate"><span class="pre">:66-70</span></code>): at the v1.0 baseline 98 <code class="docutils literal notranslate"><span class="pre">document</span></code> needs in score are <code class="docutils literal notranslate"><span class="pre">draft</span></code>, 62 <code class="docutils literal notranslate"><span class="pre">valid</span></code>
+(grep of <code class="docutils literal notranslate"><span class="pre">:status:</span></code> after <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">document::</span></code> in <code class="docutils literal notranslate"><span class="pre">score/docs</span></code>). In <code class="docutils literal notranslate"><span class="pre">platform_management_plan/</span></code>, 7 of 15 documents are
+draft: safety_management, problem_resolution, vulnerability_management, security_management, release_management,
+glossary, index. A v1.0 release with draft safety, security and problem-resolution plans contradicts “Valid: The
+document is completed and approved”.</p></li>
+<li><p>Review rule “at least by one CODEOWNER who is not the author” (<code class="docutils literal notranslate"><span class="pre">:76-77</span></code>): observed in all sampled tool PRs
+(#3547, #3451, #2717, #2917, #2920 approved by masc2023, a CODEOWNER of <code class="docutils literal notranslate"><span class="pre">/docs/score_tools/</span></code> per CODEOWNERS; author
+differs). Approval is single-person; the TVR workflow <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/tool_management/tool_management_workflow.html#wf__tool_evaluate_tool">wf__tool_evaluate_tool</a> requires committer, safety manager
+and security manager – one person holding all three roles approved; the record does not state in which role.</p></li>
+<li><p>“Approver/Reviewer generated automatically during the documentation build” (<code class="docutils literal notranslate"><span class="pre">:58-61</span></code>): not verifiable from source
+without a build; no such attribute appears in the RST sources.</p></li>
+</ul>
+</section>
+<section id="software-development-plan-software-development-rst-valid-v1">
+<h3>5.2 Software Development Plan (<code class="docutils literal notranslate"><span class="pre">software_development.rst</span></code>, valid v1)<a class="headerlink" href="#software-development-plan-software-development-rst-valid-v1" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>“clang-tidy shall be executed in the CI of each module” and each module maintains its own <code class="docutils literal notranslate"><span class="pre">.clang-tidy</span></code>
+(<code class="docutils literal notranslate"><span class="pre">:165-168</span></code>): <code class="docutils literal notranslate"><span class="pre">.clang-tidy</span></code> present in baselibs, communication, persistency, lifecycle, logging; a CI step running
+clang-tidy was found in baselibs (<code class="docutils literal notranslate"><span class="pre">lint.yml</span></code>), communication, logging (<code class="docutils literal notranslate"><span class="pre">clang_tidy.yml</span></code>); <strong>not found</strong> in lifecycle
+workflows (<code class="docutils literal notranslate"><span class="pre">_codeql.yml</span></code>, <code class="docutils literal notranslate"><span class="pre">_iwyu.yml</span></code>, <code class="docutils literal notranslate"><span class="pre">on-pr.yml</span></code> …) nor directly in persistency (reusable <code class="docutils literal notranslate"><span class="pre">static-analysis.yml</span></code>
+runs “Clippy via Bazel build” with config <code class="docutils literal notranslate"><span class="pre">lint</span></code>; clang-tidy inclusion not evident).</p></li>
+<li><p>“Each module shall run Clippy in its CI via the <code class="docutils literal notranslate"><span class="pre">clippy_strict</span></code> aspect … fail_on_violation=true” (<code class="docutils literal notranslate"><span class="pre">:178-181</span></code>):
+lifecycle runs Clippy via <code class="docutils literal notranslate"><span class="pre">actions-rs/toolchain</span></code> + cargo in <code class="docutils literal notranslate"><span class="pre">on-pr.yml</span></code> (cargo, not the Bazel aspect, and the plan
+states Cargo <code class="docutils literal notranslate"><span class="pre">[lints]</span></code> are not applied to Bazel builds); logging has Rust code (<code class="docutils literal notranslate"><span class="pre">//score/mw/log/rust/...</span></code>) but no
+Clippy workflow was found. Module repos read at HEAD 2026-12-10, not pinned to the reference integration.</p></li>
+<li><p>Toolchain versions in the SDP-referenced toolchains (GCC 12.2.0 and 15.3.0 in baselibs, QNX SDP 8.0.4) vs TVR gcc
+“12.x”, qcc “8.x”: the TVRs do not cover GCC 15.3.0.</p></li>
+</ul>
+</section>
+<section id="vulnerability-management-plan-vulnerability-management-rst-draft-v1">
+<h3>5.3 Vulnerability Management Plan (<code class="docutils literal notranslate"><span class="pre">vulnerability_management.rst</span></code>, <strong>draft</strong> v1)<a class="headerlink" href="#vulnerability-management-plan-vulnerability-management-rst-draft-v1" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Confidential reporting via “GitHub private vulnerability reporting” (<code class="docutils literal notranslate"><span class="pre">:110-115</span></code>): API
+<code class="docutils literal notranslate"><span class="pre">repos/eclipse-score/score/private-vulnerability-reporting</span></code> returns <code class="docutils literal notranslate"><span class="pre">{&quot;enabled&quot;:false}</span></code> for the platform repo.</p></li>
+<li><p>Labels <code class="docutils literal notranslate"><span class="pre">security</span></code>, <code class="docutils literal notranslate"><span class="pre">vulnerability</span></code> and severity labels (<code class="docutils literal notranslate"><span class="pre">:119</span></code>, <code class="docutils literal notranslate"><span class="pre">:379</span></code> “T.B.D.”) do not exist in score.</p></li>
+<li><p>“Dependencies are continuously monitored … automated tools” (<code class="docutils literal notranslate"><span class="pre">:84</span></code>), Dependabot (<code class="docutils literal notranslate"><span class="pre">:182</span></code>): score
+<code class="docutils literal notranslate"><span class="pre">.github/dependabot.yml</span></code> covers github-actions, pip and docker only, not the Bazel module dependencies
+(<code class="docutils literal notranslate"><span class="pre">MODULE.bazel</span></code>) that carry the platform’s dependency graph; 0 open Dependabot alerts, 0 open code-scanning alerts.</p></li>
+<li><p>Tool setup tracked in <a class="reference external" href="https://github.com/eclipse-score/score/issues/2640">#2640</a> “Setup Tools/Documentation for
+vulnerability Management” – open since 2026-03-02, milestone v1.0.</p></li>
+</ul>
+<p>—</p>
+</section>
+</section>
+<section id="verdict-counts">
+<h2>6 Verdict counts<a class="headerlink" href="#verdict-counts" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Checklist</p></th>
+<th class="head"><p>yes</p></th>
+<th class="head"><p>partly</p></th>
+<th class="head"><p>no</p></th>
+<th class="head"><p>n.a.</p></th>
+<th class="head"><p>Total</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Tool (rows 1–16 × plan/sample + 2 execution rows)</p></td>
+<td><p>19</p></td>
+<td><p>11</p></td>
+<td><p>4</p></td>
+<td><p>0</p></td>
+<td><p>34</p></td>
+</tr>
+<tr class="row-odd"><td><p>Problem (rows 1–17 × plan/sample + plan status + closure-independence row)</p></td>
+<td><p>13</p></td>
+<td><p>14</p></td>
+<td><p>7</p></td>
+<td><p>2</p></td>
+<td><p>36</p></td>
+</tr>
+<tr class="row-even"><td><p>Change (rows 1–11 × plan/sample + 1 execution row)</p></td>
+<td><p>7</p></td>
+<td><p>15</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>23</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Total</strong></p></td>
+<td><p><strong>39</strong></p></td>
+<td><p><strong>40</strong></p></td>
+<td><p><strong>12</strong></p></td>
+<td><p><strong>2</strong></p></td>
+<td><p><strong>93</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>(The “volume” observation row in section 3 carries no verdict and is not counted.)</p>
+</section>
+<section id="proposed-findings-consolidated">
+<h2>7 Proposed findings (consolidated)<a class="headerlink" href="#proposed-findings-consolidated" title="Link to this heading">#</a></h2>
+<p>Major</p>
+<ol class="arabic simple">
+<li><p>TM-1: TVR tool versions do not match the versions used (docs-as-code 8.1.2/7.0.1 vs 10.0.0; Bazel 8.3.0 vs 8.8.2);
+<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/tool_management/guidance/tool_management_reqs.html#gd_req__tool_version_check">gd_req__tool_version_check</a> not defined in TMP nor executed.</p></li>
+<li><p>TM-2: 0 of 13 TVRs released; TCL LOW tools (docs-as-code, pytest, clang-tidy, Bazel, QCC, gtest, ITF) not qualified
+for v1.0.</p></li>
+<li><p>TM-3: Security evaluation <code class="docutils literal notranslate"><span class="pre">TBD</span></code> in 12 of 13 TVRs; four of them nevertheless <code class="docutils literal notranslate"><span class="pre">evaluated</span></code>.</p></li>
+<li><p>TM-4: 6 relevant tools without TVR (incl. Ferrocene/Rust compiler); epic #3418 omits Ferrocene/Rust, unassigned,
+no progress.</p></li>
+<li><p>PR-1: Problem Resolution Plan (and Vulnerability Management Plan) in status draft at v1.0.</p></li>
+<li><p>PR-2: Bug issue template does not implement <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/problem_resolution/guidance/problem_resolution_template.html#gd_temp__problem_template">gd_temp__problem_template</a> v2 (stakeholder, detection version,
+safety-closure rationale, escalation missing); template topics incomplete in all sampled reports.</p></li>
+<li><p>PR-3: Safety/security relevance of problem reports never confirmed/disconfirmed by the Safety/Security Manager,
+including problems in the platform safety manual and Safety Management Plan.</p></li>
+<li><p>CM-1: Component CR type not implementable (no issue type “Component Request”, no <code class="docutils literal notranslate"><span class="pre">component_*</span></code> labels); issue
+templates link the Decision Record template instead of the request templates.</p></li>
+<li><p>CM-2: Impact analysis missing or placeholder in 5 of 8 sampled CRs.</p></li>
+<li><p>CM-3: Accept/reject decision and Safety/Security confirmation not documented (C2, C3, C6, C7, C8); #3554
+implemented before a recorded decision on #3552.</p></li>
+<li><p>CM-4: CRs closed without the CMP closure conditions (C1 with open linked PRs, C2/C3 without PR or review).</p></li>
+</ol>
+<p>Minor: TMP empty attribute section and <code class="docutils literal notranslate"><span class="pre">identified</span></code> status; open marker <code class="docutils literal notranslate"><span class="pre">tool_management.rst:145</span></code>; T3/T4
+contradictory impact; TVR <code class="docutils literal notranslate"><span class="pre">version</span></code> not incremented (T6); missing usage constraints; PRP outdated template names,
+non-existent labels, no submitter mapping, no escalation rule; stale problem status (P1, P7); problem reports
+without stakeholder; CMP impact analysis “if applicable”; CR labels missing/wrong; no links to affected WPs / due
+date / verification schedule fields.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="annex_a3.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Annex A3 – Safety plan and security plan</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="annex_a5.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Annex A5 – Previous audits</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#samples">1 Samples</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tool-verification-reports-tvr-score-docs-score-tools">1.1 Tool Verification Reports (TVR) – <code class="docutils literal notranslate"><span class="pre">score/docs/score_tools/</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-reports-issue-type-bug-in-eclipse-score-score">1.2 Problem reports – issue type <code class="docutils literal notranslate"><span class="pre">Bug</span></code> in eclipse-score/score</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#change-requests-issue-type-feature-request-in-eclipse-score-score-47-closed-12-open">1.3 Change requests – issue type <code class="docutils literal notranslate"><span class="pre">Feature</span> <span class="pre">Request</span></code> in eclipse-score/score (47 closed, 12 open)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tool-management-gd-chklst-tool-cr-review">2 Tool Management – gd_chklst__tool_cr_review</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-resolution-gd-chklst-problem-cr-review">3 Problem Resolution – gd_chklst__problem_cr_review</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#change-management-gd-chklst-change-cr-review">4 Change Management – gd_chklst__change_cr_review</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#brief-observations-no-dedicated-checklist-no-verdict">5 Brief observations (no dedicated checklist, no verdict)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation-management-plan-documentation-management-rst-valid-v4">5.1 Documentation Management Plan (<code class="docutils literal notranslate"><span class="pre">documentation_management.rst</span></code>, valid v4)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#software-development-plan-software-development-rst-valid-v1">5.2 Software Development Plan (<code class="docutils literal notranslate"><span class="pre">software_development.rst</span></code>, valid v1)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vulnerability-management-plan-vulnerability-management-rst-draft-v1">5.3 Vulnerability Management Plan (<code class="docutils literal notranslate"><span class="pre">vulnerability_management.rst</span></code>, <strong>draft</strong> v1)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verdict-counts">6 Verdict counts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proposed-findings-consolidated">7 Proposed findings (consolidated)</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/eclipse-score/score/edit/main/docs/quality/process_improvement_report_v1_0/annex_a4.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

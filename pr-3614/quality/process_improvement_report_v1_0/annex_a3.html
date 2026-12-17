@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Annex A3 – Safety plan and security plan &#8212; S-CORE  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score.css?v=5737673c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score_needs.css?v=6a6a7ab0" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score_design.css?v=f381fa98" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=c1bc121d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=2e2696d1" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
+    <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
+    <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'quality/process_improvement_report_v1_0/annex_a3';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://eclipse-score.github.io/score/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Annex A4 – Tool management, problem resolution, change management" href="annex_a4.html" />
+    <link rel="prev" title="Annex A2 – Quality management, software verification, configuration management" href="annex_a2.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/Eclipse-S-CORE-colour-horizontal.png" class="logo__image only-light" alt="Eclipse S-CORE documentation - Home"/>
+    <img src="../../_static/Eclipse-S-CORE-dark.png" class="logo__image only-dark pst-js-only" alt="Eclipse S-CORE documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../users_guide/index.html">
+    User’s Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../architecture/index.html">
+    Platform Architecture
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../features/index.html">
+    Platform Features and Logical Interfaces
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../requirements/index.html">
+    Platform Requirements
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../contribute/index.html">
+    Contribute
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../qms_report.html">
+    Quality
+  </a>
+</li>
+
+
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="../process_improvement_report_v1_0.html">
+    Process improvement report v1.0
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../score_releases/index.html">
+    Releases
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../score_tools/index.html">
+    Tools
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../platform_management_plan/index.html">
+    PMP
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../safety/index.html">
+    Safety
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://projects.eclipse.org/projects/automotive.score">
+    Eclipse
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../design_decisions/index.html">
+    Decision Records
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../introduction/index.html">
+    Eclipse S-CORE (Eclipse Safe Open Vehicle Core)
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../modules/index.html">
+    Modules
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/eclipse-score" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../users_guide/index.html">
+    User’s Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../architecture/index.html">
+    Platform Architecture
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../features/index.html">
+    Platform Features and Logical Interfaces
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../requirements/index.html">
+    Platform Requirements
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../contribute/index.html">
+    Contribute
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../qms_report.html">
+    Quality
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../process_improvement_report_v1_0.html">
+    Process improvement report v1.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../score_releases/index.html">
+    Releases
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../score_tools/index.html">
+    Tools
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../platform_management_plan/index.html">
+    PMP
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../safety/index.html">
+    Safety
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://projects.eclipse.org/projects/automotive.score">
+    Eclipse
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design_decisions/index.html">
+    Decision Records
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    Eclipse S-CORE (Eclipse Safe Open Vehicle Core)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../modules/index.html">
+    Modules
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/eclipse-score" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="annex_a1.html">Annex A1 – General rows, project management, release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a2.html">Annex A2 – Quality management, software verification, configuration management</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Annex A3 – Safety plan and security plan</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a4.html">Annex A4 – Tool management, problem resolution, change management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a5.html">Annex A5 – Previous audits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a6.html">Annex A6 – Responsible and approving roles of the sampled pull requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annex_a7.html">Annex A7 – Modules at v1.0.0: work products and quality criteria</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../process_improvement_report_v1_0.html" class="nav-link">Process Improvement Report S-CORE v1.0</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Annex A3 – Safety plan and security plan</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="annex-a3-safety-plan-and-security-plan">
+<h1>Annex A3 – Safety plan and security plan<a class="headerlink" href="#annex-a3-safety-plan-and-security-plan" title="Link to this heading">#</a></h1>
+<p>Workflow: <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workflow.html#wf__exe_pltprocess_audit">wf__exe_pltprocess_audit</a>. Criteria: <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/guidance/quality_review_checklist.html#gd_chklst__review_checklist">gd_chklst__review_checklist</a> rows SafMP_00_01 -&gt; <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_management/guidance/checklist_safety_plan.html#gd_chklst__safety_plan">gd_chklst__safety_plan</a>, SecMP_00_01 -&gt; <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/guidance/checklist_security_plan.html#gd_chklst__security_plan">gd_chklst__security_plan</a>.</p>
+<p>Baseline</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Commit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>score (audited object)</p></td>
+<td><p>upstream/main 65c1ba3 (2026-12-10), extract <code class="docutils literal notranslate"><span class="pre">score/docs</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>process description (criteria)</p></td>
+<td><p>upstream/main 2d56850 (2026-12-10) = tag v2.3.2</p></td>
+</tr>
+<tr class="row-even"><td><p>score’s own process dependency</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">score_process_description</span></code> 2.3.1 (<code class="docutils literal notranslate"><span class="pre">MODULE.bazel:56</span></code>). v2.3.1 does <strong>not</strong> contain <code class="docutils literal notranslate"><span class="pre">gd_guidl__security_tailored</span></code>; it arrived with 2d56850 / v2.3.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>module_template (security plan checklist rows)</p></td>
+<td><p>origin/main 5f75bbc0 (2026-12-10), <code class="docutils literal notranslate"><span class="pre">docs/module/security_mgt/module_security_plan_fdr.rst</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>GitHub states</p></td>
+<td><p>read 2026-12-10</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Paths below: <code class="docutils literal notranslate"><span class="pre">SM</span></code> = <code class="docutils literal notranslate"><span class="pre">score/docs/platform_management_plan/safety_management.rst</span></code>, <code class="docutils literal notranslate"><span class="pre">SEC</span></code> = <code class="docutils literal notranslate"><span class="pre">.../security_management.rst</span></code>, <code class="docutils literal notranslate"><span class="pre">VUL</span></code> = <code class="docutils literal notranslate"><span class="pre">.../vulnerability_management.rst</span></code>, <code class="docutils literal notranslate"><span class="pre">RA/</span></code> = <code class="docutils literal notranslate"><span class="pre">.../role_assignment/</span></code>, <code class="docutils literal notranslate"><span class="pre">SAF/</span></code> = <code class="docutils literal notranslate"><span class="pre">score/docs/safety/</span></code>.</p>
+<ol class="arabic simple" start="0">
+<li><p>Criteria observations (process description)</p></li>
+</ol>
+<hr class="docutils" />
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>#</p></th>
+<th class="head"><p>Observation</p></th>
+<th class="head"><p>Evidence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>C1</p></td>
+<td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_management/guidance/checklist_safety_plan.html#gd_chklst__safety_plan">gd_chklst__safety_plan</a> points to <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/folder_templates/platform/docs/safety_mgt/platform_safety_plan_fdr.html#doc__platform_safety_plan_fdr">doc__platform_safety_plan_fdr</a>, which is the <strong>template</strong> in <code class="docutils literal notranslate"><span class="pre">process_description/process/folder_templates/platform/docs/safety_mgt/platform_safety_plan_fdr.rst:21</span></code>, not score’s instance <a class="reference internal" href="../../safety/fdr_reports_safety_platform_safety_plan.html#doc__score_platform_safety_plan_fdr" title="doc__score_platform_safety_plan_fdr"><em class="xref need">S-CORE Platform Safety Plan... (doc__score_platform_safety_plan_fdr)</em></a>. The 11 rows were taken from the score instance (identical wording).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">checklist_safety_plan.rst:38</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>C2</p></td>
+<td><p>score’s FDR instance dropped the template’s “Reference” column (ISO 26262-2 clause per row); row-to-clause traceability (<code class="docutils literal notranslate"><span class="pre">:complies:</span></code> 6451…64111 of the checklist) is lost in the instance.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">diff</span></code> template vs <code class="docutils literal notranslate"><span class="pre">SAF/fdr_reports_safety_platform_safety_plan.rst</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>C3</p></td>
+<td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/guidance/checklist_security_plan.html#gd_chklst__security_plan">gd_chklst__security_plan</a> is titled “Module Security Plan Formal Review Checklist” and links only the module template; there is no platform security plan checklist/template. Rows used: module_template 5f75bbc0, rows 1–14.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">checklist_security_plan.rst:18,45</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>C4</p></td>
+<td><p>Formal security reviews (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_workflow.html#wf__p_formal_security_rv">wf__p_formal_security_rv</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_workproducts.html#wp__fdr_reports_security">wp__fdr_reports_security</a>) and the separate security audit (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_workflow.html#wf__p_fs_audit_security">wf__p_fs_audit_security</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_workproducts.html#wp__audit_report_security">wp__audit_report_security</a>) are tailored out in <code class="docutils literal notranslate"><span class="pre">gd_guidl__security_tailored</span></code>; the guideline requires the tailoring to be confirmed in the project plan (“Reasoning given below must be confirmed there”).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">process_description/.../security_management_guideline.rst:138-144,</span> <span class="pre">220-231</span></code>; <code class="docutils literal notranslate"><span class="pre">checklist_security_plan.rst:47</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Applicability decision for the security checklist:</strong> the security plan checklist is applied here as <strong>audit criteria for plan content</strong> (via SecMP_00_01 of the QM review checklist), not as a formal security review. Consequently all 14 rows still apply. Only the parts that ask for the formal security review and the security audit as <em>planned activities</em> (row 3) are judged against the tailoring: they are satisfied if the plan states the tailoring with rationale, and n.a. as execution evidence. The organisational cybersecurity audit (ISO/SAE 21434 clause 5, WP-05-05) is <strong>not</strong> tailored out; PD assigns it to <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/process_management/process_management_workproducts.html#wp__process_strategy">wp__process_strategy</a>/<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/process_management/process_management_workproducts.html#wp__process_description">wp__process_description</a> with <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_roles.html#rl__security_external_auditor">rl__security_external_auditor</a>.</p>
+<ol class="arabic simple">
+<li><p>Safety plan – <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_management/guidance/checklist_safety_plan.html#gd_chklst__safety_plan">gd_chklst__safety_plan</a> applied to <a class="reference internal" href="../../platform_management_plan/safety_management.html#doc__score_platform_safety_plan" title="doc__score_platform_safety_plan"><em class="xref need">Platform Safety Plan (doc__score_platform_safety_plan)</em></a></p></li>
+</ol>
+<hr class="docutils" />
+<p>Document under audit: <code class="docutils literal notranslate"><span class="pre">SM</span></code> (<a class="reference internal" href="../../platform_management_plan/safety_management.html#doc__score_platform_safety_plan" title="doc__score_platform_safety_plan"><em class="xref need">Platform Safety Plan (doc__score_platform_safety_plan)</em></a>, <code class="docutils literal notranslate"><span class="pre">:status:</span> <span class="pre">draft</span></code>, <code class="docutils literal notranslate"><span class="pre">:version:</span> <span class="pre">2</span></code>, <code class="docutils literal notranslate"><span class="pre">SM:15-22</span></code>); it also serves as platform safety package (<code class="docutils literal notranslate"><span class="pre">SM:433-436</span></code> “this document”).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Checklist row id</p></th>
+<th class="head"><p>Passed</p></th>
+<th class="head"><p>Remarks with evidence</p></th>
+<th class="head"><p>Proposed finding</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SafMP-1 Rationale for safety work product tailoring included?</p></td>
+<td><p>partly</p></td>
+<td><p>Project-wide tailoring with per-group rationale exists (<code class="docutils literal notranslate"><span class="pre">SM:79-145</span></code>): integrator WPs, target testing, calibration, distributed development, HW, proven in use, ASIL decomposition, HSI, item-level impact analysis, ASIL-dependent requirements, no assessment. Weak points: (a) confirmation reviews 6.4.10 tailored out with a circular rationale (“only performs verification reviews … and no confirmation reviews”, <code class="docutils literal notranslate"><span class="pre">SM:144-145</span></code>) – no argument why an SEooC need not perform them or that the integrator does; (b) “no safety assessment” (<code class="docutils literal notranslate"><span class="pre">SM:140-142</span></code>) has no reference to who performs it (integrator); (c) <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/standards/iso26262/iso26262.html#std_req__iso26262__management_64610">std_req__iso26262__management_64610</a> (distributed development) is listed among WPs (<code class="docutils literal notranslate"><span class="pre">SM:115</span></code>) – acceptable but mixed.</p></td>
+<td><p><strong>F-S1 (minor)</strong>: Give a substantive rationale for tailoring out confirmation reviews and the functional safety assessment (who takes over, e.g. the integrator via the safety manual).</p></td>
+</tr>
+<tr class="row-odd"><td><p>SafMP-2 Impact analysis planned for re-use of SW (every release after the first)?</p></td>
+<td><p>partly</p></td>
+<td><p>Only “In case of a change request on an existing feature … safety planning … based on an impact analysis” (<code class="docutils literal notranslate"><span class="pre">SM:86</span></code>). No statement that each subsequent platform release (re-use of the v1.0 baseline) gets an impact analysis; <code class="docutils literal notranslate"><span class="pre">change_management.rst:99-102</span></code> provides the impact analysis template for change requests only.</p></td>
+<td><p><strong>F-S2 (minor)</strong>: State that every release after the first formal release is planned on the basis of an impact analysis against the previous baseline, and where it is recorded.</p></td>
+</tr>
+<tr class="row-even"><td><p>SafMP-3 All safety management activities defined (incl. formal document review and safety audit)?</p></td>
+<td><p>partly</p></td>
+<td><p>Planned: FDRs for safety plan, safety package, safety analyses &amp; DFA (<code class="docutils literal notranslate"><span class="pre">SM:438-451</span></code>); safety audit “performed by external experts” (<code class="docutils literal notranslate"><span class="pre">SM:453-456</span></code>); reporting/escalation (<code class="docutils literal notranslate"><span class="pre">SM:257-278</span></code>). Gaps: (a) audit report link points to <a class="reference external" href="https://github.com/eclipse-score/process_description/issues/518">process_description#518</a> (audit #6, <strong>closed</strong> 2026-11-02, <a class="github reference external" href="https://github.com/eclipse-score/process_description/issues/518">eclipse-score/process_description#518</a>); the current audit is #8, <a class="reference external" href="https://github.com/eclipse-score/process_description/issues/869">process_description#869</a> <strong>open</strong> with Action_19 (safety anomaly management) still open (<a class="github reference external" href="https://github.com/eclipse-score/process_description/issues/869">eclipse-score/process_description#869</a>); no audit report document is referenced, WP status “intermediate”; (b) no FDR planned for the platform safety manual, no <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/requirements_workproducts.html#wp__requirements_inspect">wp__requirements_inspect</a> row (added only by open PR <a class="github reference external" href="https://github.com/eclipse-score/score/pull/3502">eclipse-score/score#3502</a>); (c) the release-gating safety audit (<code class="docutils literal notranslate"><span class="pre">SM:286-287</span></code>) and the v1.0 audit issue <a class="github reference external" href="https://github.com/eclipse-score/score/issues/2276">eclipse-score/score#2276</a> (open) are not linked from the plan. <strong>Execution:</strong> all three FDRs are unfilled templates – <code class="docutils literal notranslate"><span class="pre">SAF/fdr_reports_safety_platform_safety_plan.rst:36</span></code> reviewer placeholder, all 11 rows <code class="docutils literal notranslate"><span class="pre">[YES</span> <span class="pre">|</span> <span class="pre">NO</span> <span class="pre">]</span></code> (<code class="docutils literal notranslate"><span class="pre">:52-103</span></code>), <code class="docutils literal notranslate"><span class="pre">:status:</span> <span class="pre">draft</span></code>; <code class="docutils literal notranslate"><span class="pre">SAF/fdr_reports_safety_package.rst</span></code> 4 of 5 rows <code class="docutils literal notranslate"><span class="pre">[YES</span> <span class="pre">|</span> <span class="pre">NO</span> <span class="pre">]</span></code>, row 2 “NO – argument intentionally not provided”; <code class="docutils literal notranslate"><span class="pre">SAF/fdr_reports_safety_analyses_DFA.rst</span></code> all rows <code class="docutils literal notranslate"><span class="pre">&lt;yes|no&gt;</span></code>.</p></td>
+<td><p><strong>F-S3 (major)</strong>: The formal document reviews of the platform safety plan, safety package and platform DFA have not been performed for v1.0 (FDR reports are templates, reviewer not named). <strong>F-S4 (minor)</strong>: Update the audit report row to the current audit (<a class="reference external" href="https://github.com/eclipse-score/process_description/issues/869">process_description#869</a>) and link the v1.0 safety audit (<a class="reference external" href="https://github.com/eclipse-score/score/issues/2276">score#2276</a>); add the requirements/AoU inspection row.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SafMP-4 All activities for system and SW development, integration and verification defined?</p></td>
+<td><p>yes</p></td>
+<td><p>System level out of scope with rationale (<code class="docutils literal notranslate"><span class="pre">SM:88-105</span></code>); SW development -&gt; <code class="docutils literal notranslate"><span class="pre">software_development</span></code> (<code class="docutils literal notranslate"><span class="pre">SM:304-306</span></code>); verification -&gt; <code class="docutils literal notranslate"><span class="pre">software_verification</span></code> (<code class="docutils literal notranslate"><span class="pre">SM:308-310</span></code>); WPs <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/implementation/implementation_workproducts.html#wp__sw_development_plan">wp__sw_development_plan</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/verification/verification_workproducts.html#wp__verification_plan">wp__verification_plan</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/verification/verification_workproducts.html#wp__verification_platform_ver_report">wp__verification_platform_ver_report</a> (<code class="docutils literal notranslate"><span class="pre">SM:386-409</span></code>). Stakeholder requirements in scope with platform integration tests for demonstration (<code class="docutils literal notranslate"><span class="pre">SM:96-103</span></code>).</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>SafMP-5 All activities for safety analysis and DFA defined?</p></td>
+<td><p>partly</p></td>
+<td><p>Defined: <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_analysis/safety_analysis_workproducts.html#wp__platform_dfa">wp__platform_dfa</a> -&gt; <a class="reference internal" href="../../safety/platform_dfa.html#doc__score_platform_dfa" title="doc__score_platform_dfa"><em class="xref need">Platform DFA (doc__score_platform_dfa)</em></a> (<code class="docutils literal notranslate"><span class="pre">SM:458-461</span></code>), feature/module analyses via module safety plans (<code class="docutils literal notranslate"><span class="pre">SM:316-318</span></code>), FDR of analyses (<code class="docutils literal notranslate"><span class="pre">SM:448-451</span></code>). No approach section on safety analysis (only the WP table). <strong>Execution:</strong> <code class="docutils literal notranslate"><span class="pre">SAF/platform_dfa.rst</span></code> contains only the template code block (<code class="docutils literal notranslate"><span class="pre">:34-48</span></code>), <code class="docutils literal notranslate"><span class="pre">:status:</span> <span class="pre">draft</span></code>; content in open PR <a class="github reference external" href="https://github.com/eclipse-score/score/pull/3545">eclipse-score/score#3545</a> (review decision CHANGES_REQUESTED, 2026-12-08: references <code class="docutils literal notranslate"><span class="pre">feat_arc_sta__all__platform</span></code>, which is invalid); issue <a class="github reference external" href="https://github.com/eclipse-score/score/issues/2655">eclipse-score/score#2655</a> open (DoD: findings closed, DFA valid).</p></td>
+<td><p><strong>F-S5 (major)</strong>: Platform DFA not performed at baseline (template only); v1.0 cannot claim <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_analysis/safety_analysis_workproducts.html#wp__platform_dfa">wp__platform_dfa</a>. Track via <a class="reference external" href="https://github.com/eclipse-score/score/issues/2655">score#2655</a> / PR#3545.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SafMP-6 Activities for supporting processes (incl. tool management) defined?</p></td>
+<td><p>yes</p></td>
+<td><p>Tool management -&gt; <code class="docutils literal notranslate"><span class="pre">tool_management</span></code> (<code class="docutils literal notranslate"><span class="pre">SM:312-314</span></code>), <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/tool_management/tool_management_workproducts.html#wp__tool_verification_report">wp__tool_verification_report</a> (<code class="docutils literal notranslate"><span class="pre">SM:411-414</span></code>); quality -&gt; <code class="docutils literal notranslate"><span class="pre">quality_management</span></code> (<code class="docutils literal notranslate"><span class="pre">SM:321-323</span></code>); config/change/documentation via <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/platform_management/platform_management_workproducts.html#wp__platform_mgmt">wp__platform_mgmt</a> (<code class="docutils literal notranslate"><span class="pre">SM:356-359</span></code>). Observation: <code class="docutils literal notranslate"><span class="pre">SM:199</span></code> “The project has not implemented a quality management system yet” contradicts <code class="docutils literal notranslate"><span class="pre">SEC:133</span></code> “The project has implemented a quality management system”.</p></td>
+<td><p><strong>F-S6 (observation)</strong>: Align the QMS statement between safety and security plan.</p></td>
+</tr>
+<tr class="row-even"><td><p>SafMP-7 Responsible documented for all activities?</p></td>
+<td><p>partly</p></td>
+<td><p>Generic: “Resources and milestones are planned in Github Issues for all activities” (<code class="docutils literal notranslate"><span class="pre">SM:236</span></code>); single epic <a class="github reference external" href="https://github.com/eclipse-score/score/issues/2465">eclipse-score/score#2465</a> (assignee aschemmel-tech, milestone v1.0, open; 3 of 4 tasks open: inspections, FDRs, tool qualification). Sub-issues: #2655 (open, aschemmel-tech), #2715 (closed, no assignee). The WP table (<code class="docutils literal notranslate"><span class="pre">SM:420-471</span></code>) has no responsible column and no issue per WP; FDR reviewers not named.</p></td>
+<td><p><strong>F-S7 (minor)</strong>: Name the responsible (issue with assignee) for each platform safety WP, including the FDR reviewers.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SafMP-8 OSS components planned to be qualified?</p></td>
+<td><p>partly</p></td>
+<td><p>Only “When used, OSS components are qualified …” inside a tailoring bullet (<code class="docutils literal notranslate"><span class="pre">SM:113-115</span></code>); no list of OSS used at platform level, no planned qualification activity/WP (ISO 26262-8 clause 12) and no pointer to where modules record it.</p></td>
+<td><p><strong>F-S8 (minor)</strong>: Plan OSS component qualification explicitly (which components, by which WP, or state that modules carry it with the link to their plan section).</p></td>
+</tr>
+<tr class="row-even"><td><p>SafMP-9 Safety manager and project manager appointed?</p></td>
+<td><p>yes</p></td>
+<td><p>Safety manager pool (Schemmel, Schu, Häussler) in <code class="docutils literal notranslate"><span class="pre">RA/platform_safety_manager.rst</span></code> (<code class="docutils literal notranslate"><span class="pre">:status:</span> <span class="pre">valid</span></code>); project manager = Eclipse project lead (<code class="docutils literal notranslate"><span class="pre">SM:190</span></code>), PLC members in CODEOWNERS (<code class="docutils literal notranslate"><span class="pre">project_management.rst:78-82</span></code>). Observation: <code class="docutils literal notranslate"><span class="pre">SM:230</span></code> says “a dedicated safety manager” while the record names a pool of three without a lead.</p></td>
+<td><p><strong>F-S9 (observation)</strong>: State which pool member is accountable for the platform safety plan.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SafMP-10 Safety plan sufficiently linked to the project plan?</p></td>
+<td><p>yes</p></td>
+<td><p>Reporting in the Project Lead Circle per <a class="reference internal" href="../../platform_management_plan/project_management.html#doc__project_mgt_plan" title="doc__project_mgt_plan"><em class="xref need">Project Management Plan (doc__project_mgt_plan)</em></a> (<code class="docutils literal notranslate"><span class="pre">SM:257-265</span></code>); resource/milestone planning per <code class="docutils literal notranslate"><span class="pre">project_management</span></code> (<code class="docutils literal notranslate"><span class="pre">SM:236-238</span></code>); planning epic <a class="reference external" href="https://github.com/eclipse-score/score/issues/2465">score#2465</a> with milestone v1.0 (<code class="docutils literal notranslate"><span class="pre">SM:475</span></code>). Schedule “defined in section Platform Safety Plan below” (<code class="docutils literal notranslate"><span class="pre">SM:300-302</span></code>) is only the issue link – acceptable via milestone.</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>SafMP-11 Safety plan updated iteratively to show progress?</p></td>
+<td><p>partly</p></td>
+<td><p>WP status columns are generated by <code class="docutils literal notranslate"><span class="pre">:ndf:</span></code> (<code class="docutils literal notranslate"><span class="pre">SM:420-471</span></code>), so status is current. But: plan <code class="docutils literal notranslate"><span class="pre">:status:</span> <span class="pre">draft</span></code> at release time; “Deviations from Platform Safety Plan” is still the template placeholder (<code class="docutils literal notranslate"><span class="pre">SM:502-510</span></code>) although deviations exist (DFA, FDRs, audit findings open); last substantive change 2026-11-11 (5d0abeb).</p></td>
+<td><p><strong>F-S10 (major)</strong>: The plan/package is still draft and the deviations section is empty while known deviations exist (F-S3, F-S5, F-S12, <a class="reference external" href="https://github.com/eclipse-score/process_description/issues/869">process_description#869</a>). Record the deviations and release the plan.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Additional findings on referenced work products (safety package content)</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Id</p></th>
+<th class="head"><p>Finding</p></th>
+<th class="head"><p>Evidence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>F-S11 (minor)</p></td>
+<td><p>Safety manual realizes the wrong WP: <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_management/safety_management_workproducts.html#wp__module_safety_manual">wp__module_safety_manual</a> instead of <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_management/safety_management_workproducts.html#wp__platform_safety_manual">wp__platform_safety_manual</a> (the plan lists it under <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_management/safety_management_workproducts.html#wp__platform_safety_manual">wp__platform_safety_manual</a>).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SAF/platform_safety_manual.rst:25</span></code>; <code class="docutils literal notranslate"><span class="pre">SM:463-466</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>F-S12 (major)</p></td>
+<td><p>Safety manual is <code class="docutils literal notranslate"><span class="pre">:status:</span> <span class="pre">draft</span></code> although <a class="github reference external" href="https://github.com/eclipse-score/score/issues/2715">eclipse-score/score#2715</a> “Get Platform Safety Manual to valid state” was closed 2026-11-12. Content defects: broken link (missing opening backtick) <code class="docutils literal notranslate"><span class="pre">:150</span></code>; placeholders “tbd link to reference platform specification” <code class="docutils literal notranslate"><span class="pre">:103</span></code>, “&lt;link to add&gt;” <code class="docutils literal notranslate"><span class="pre">:104</span></code>; garbled sentence “This will require All the component’s …” <code class="docutils literal notranslate"><span class="pre">:134-135</span></code>; only 4 module safety manuals referenced (<code class="docutils literal notranslate"><span class="pre">:157-163</span></code>) vs 5 feature planning links in <code class="docutils literal notranslate"><span class="pre">SM:480-488</span></code> (logging missing).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SAF/platform_safety_manual.rst</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>F-S13 (observation)</p></td>
+<td><p>All platform safety WPs (<a class="reference internal" href="../../safety/platform_dfa.html#doc__score_platform_dfa" title="doc__score_platform_dfa"><em class="xref need">Platform DFA (doc__score_platform_dfa)</em></a>, <code class="docutils literal notranslate"><span class="pre">…_safety_manual</span></code>, three FDRs, the plan) are <code class="docutils literal notranslate"><span class="pre">draft</span></code>; only the role assignments are <code class="docutils literal notranslate"><span class="pre">valid</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">:status:</span></code> lines in <code class="docutils literal notranslate"><span class="pre">SAF/*.rst</span></code>, <code class="docutils literal notranslate"><span class="pre">SM:17</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>F-S14 (observation)</p></td>
+<td><p>Open inspection PRs <a class="github reference external" href="https://github.com/eclipse-score/score/pull/3502">eclipse-score/score#3502</a> (ASIL B stakeholder req), <a class="github reference external" href="https://github.com/eclipse-score/score/pull/3503">eclipse-score/score#3503</a> (QM stakeholder req), <a class="github reference external" href="https://github.com/eclipse-score/score/pull/3504">eclipse-score/score#3504</a> (platform AoU) are all REVIEW_REQUIRED; <a class="reference external" href="https://github.com/eclipse-score/score/issues/2465">score#2465</a> task “Initiate/perform Stakeholder Requirements and AoU Inspection” open.</p></td>
+<td><p>gh, 2026-12-10</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Result for SafMP_00_01: <strong>not passed</strong> (FDR not performed; plan and package draft; DFA empty).</p>
+<p>Re-check of F-S5 on 2026-12-15 (score <code class="docutils literal notranslate"><span class="pre">upstream/main</span></code> 50a224ac5b4, after <a class="reference external" href="https://github.com/eclipse-score/score/pull/3545">score PR #3545</a> merged 2026-12-15 by
+aschemmel-tech, approved by PandaeDo, masc2023, anmittag; process_description <code class="docutils literal notranslate"><span class="pre">upstream/main</span></code> 2d56850):
+<code class="docutils literal notranslate"><span class="pre">docs/safety/platform_dfa.rst</span></code> holds the initiator tables (20 applicable, 15 not) and 12 <code class="docutils literal notranslate"><span class="pre">plat_saf_dfa</span></code> entries;
+<a class="reference internal" href="../../safety/platform_dfa.html#doc__score_platform_dfa" title="doc__score_platform_dfa"><em class="xref need">Platform DFA (doc__score_platform_dfa)</em></a> is <code class="docutils literal notranslate"><span class="pre">:status:</span> <span class="pre">draft</span></code>, version 1. 6 entries are <code class="docutils literal notranslate"><span class="pre">sufficient:</span> <span class="pre">yes</span></code>, <code class="docutils literal notranslate"><span class="pre">valid</span></code>, with
+<code class="docutils literal notranslate"><span class="pre">mitigated_by</span></code>; 6 are <code class="docutils literal notranslate"><span class="pre">sufficient:</span> <span class="pre">no</span></code>, <code class="docutils literal notranslate"><span class="pre">draft</span></code>. Draft with an open mitigation is what <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_analysis/guidance/safety_analysis_process_reqs.html#gd_req__saf_attr_status">gd_req__saf_attr_status</a> and
+<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_analysis/guidance/safety_analysis_process_reqs.html#gd_req__saf_attr_mitigation_issue">gd_req__saf_attr_mitigation_issue</a> require: the DFA is performed and not finished. Mitigation issues:
+<code class="docutils literal notranslate"><span class="pre">exception_memory</span></code>, <code class="docutils literal notranslate"><span class="pre">dyn_memory</span></code> -&gt; <a class="reference external" href="https://github.com/eclipse-score/score/issues/3568">score#3568</a> (open, no assignee, no milestone); <code class="docutils literal notranslate"><span class="pre">over_underflow</span></code>,
+<code class="docutils literal notranslate"><span class="pre">communication_errors</span></code> -&gt; <a class="reference external" href="https://github.com/eclipse-score/score/issues/2655">score#2655</a> (closed by the merge, reopened 2026-12-15); <code class="docutils literal notranslate"><span class="pre">wrong_data</span></code>, <code class="docutils literal notranslate"><span class="pre">shared_lib</span></code> -&gt; none
+needed: the mitigation is defined and linked via <code class="docutils literal notranslate"><span class="pre">mitigated_by</span></code>, insufficient only because the stakeholder requirement
+is <code class="docutils literal notranslate"><span class="pre">valid_from:</span> <span class="pre">v2.0.0</span></code> (<a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__safety__error_reporting" title="stkh_req__safety__error_reporting"><em class="xref need">Error Reporting and Propaga... (stkh_req__safety__error_reporting)</em></a>, <a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__safety__asil_consistency_process" title="stkh_req__safety__asil_consistency_process"><em class="xref need">ASIL Consistency within a P... (stkh_req__safety__asil_consistency_process)</em></a>), so no new
+mitigation is needed (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_analysis/guidance/safety_analysis_process_reqs.html#gd_req__saf_attr_mitigation_issue">gd_req__saf_attr_mitigation_issue</a>), and <code class="docutils literal notranslate"><span class="pre">valid_from</span></code> schedules it. Observation for upstream:
+step 10 of <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_analysis/guidance/safety_analysis_guideline.html#gd_guidl__safety_analysis">gd_guidl__safety_analysis</a> (<code class="docutils literal notranslate"><span class="pre">safety_analysis_guideline.rst:107</span></code>) asks for an issue for every insufficient
+mitigation, stricter than the process requirement; <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_analysis/guidance/safety_analysis_process_reqs.html#gd_req__saf_attr_mitigated_by">gd_req__saf_attr_mitigated_by</a> (“If mitigation has not yet been
+implemented, do not use this option”) does not say whether a requirement not yet valid counts as implemented. The analysis basis links the v0.8.0 architecture (<code class="docutils literal notranslate"><span class="pre">:32</span></code>)
+although it is titled v1.0. <code class="docutils literal notranslate"><span class="pre">fdr_reports_safety_analyses_DFA.rst</span></code> is unchanged (template, reviewer placeholder).
+F-S5 is reduced to: DFA performed, not finished, conform to the process; not reviewed (FDR).</p>
+<ol class="arabic simple" start="2">
+<li><p>Security plan – <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/guidance/checklist_security_plan.html#gd_chklst__security_plan">gd_chklst__security_plan</a> (module_template rows) applied to <a class="reference internal" href="../../platform_management_plan/security_management.html#doc__score_platform_security_plan" title="doc__score_platform_security_plan"><em class="xref need">Platform Security Plan (doc__score_platform_security_plan)</em></a></p></li>
+</ol>
+<hr class="docutils" />
+<p>Document under audit: <code class="docutils literal notranslate"><span class="pre">SEC</span></code> (<code class="docutils literal notranslate"><span class="pre">:status:</span> <span class="pre">draft</span></code>, <code class="docutils literal notranslate"><span class="pre">:version:</span> <span class="pre">1</span></code>, last change a2d0b8b 2026-10-16), with <code class="docutils literal notranslate"><span class="pre">VUL</span></code> (<a class="reference internal" href="../../platform_management_plan/vulnerability_management.html#doc__platform_vulnerability_mgt_plan" title="doc__platform_vulnerability_mgt_plan"><em class="xref need">Platform Vulnerability Mana... (doc__platform_vulnerability_mgt_plan)</em></a>, draft v1). Column “PR #3512” says whether open PR <a class="github reference external" href="https://github.com/eclipse-score/score/pull/3512">eclipse-score/score#3512</a> (author janis-qorix, CHANGES_REQUESTED by masc2023 2026-12-10 and CryptoNutcase) would resolve the finding.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Checklist row id</p></th>
+<th class="head"><p>Passed</p></th>
+<th class="head"><p>Remarks with evidence</p></th>
+<th class="head"><p>Proposed finding</p></th>
+<th class="head"><p>PR #3512</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SecMP-1 Rationale for security WP tailoring included?</p></td>
+<td><p>no</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SEC:86-96</span></code>: <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/standards/isosae21434/isosae21434.html#std_wp__isosae21434__org_management_551">std_wp__isosae21434__org_management_551</a> listed twice with two different rationales (<code class="docutils literal notranslate"><span class="pre">:88</span></code>, <code class="docutils literal notranslate"><span class="pre">:90</span></code>); WP-05-05 (cybersecurity audit report, <code class="docutils literal notranslate"><span class="pre">org_management_555</span></code>) declared integrator responsibility although PD provides it via <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/process_management/process_management_workproducts.html#wp__process_strategy">wp__process_strategy</a>/<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/process_management/process_management_workproducts.html#wp__process_description">wp__process_description</a> (<code class="docutils literal notranslate"><span class="pre">security_management_guideline.rst:228-231</span></code>); assets (<code class="docutils literal notranslate"><span class="pre">assessment_15332</span></code>) and threat scenarios (<code class="docutils literal notranslate"><span class="pre">15431</span></code>) declared integrator work although PD plans platform/feature/component security analysis (<code class="docutils literal notranslate"><span class="pre">guideline:152-158</span></code>); clause 6.4.8 (<code class="docutils literal notranslate"><span class="pre">prj_management_6481</span></code>–<code class="docutils literal notranslate"><span class="pre">6489</span></code>) not tailored although <code class="docutils literal notranslate"><span class="pre">gd_guidl__security_tailored</span></code> requires the plan to confirm it; placeholder <code class="docutils literal notranslate"><span class="pre">REPLACE_external_standards</span></code> (<code class="docutils literal notranslate"><span class="pre">:96</span></code>).</p></td>
+<td><p><strong>F-C1 (major)</strong>: Tailoring list incomplete and contradictory to the process description.</p></td>
+<td><p>mostly: removes duplicate 551, drops 555/15332/15431 from integrator list, adds clause-15 split, 6.4.8, FDR and audit tailoring. Remaining: 6481–6489 and <code class="docutils literal notranslate"><span class="pre">gd_guidl__security_tailored</span></code> only as literals until dependency ≥ v2.3.2; WP-05-01 still declared irrelevant although process WPs claim it (masc2023 review); <code class="docutils literal notranslate"><span class="pre">REPLACE_external_standards</span></code> stays.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SecMP-2 Impact analysis planned for re-use (each release after the first)?</p></td>
+<td><p>partly</p></td>
+<td><p>Same wording as safety: change request only (<code class="docutils literal notranslate"><span class="pre">SEC:84</span></code>).</p></td>
+<td><p><strong>F-C2 (minor)</strong>: as F-S2.</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-even"><td><p>SecMP-3 All security management activities defined (incl. formal review and security audit/assessment)?</p></td>
+<td><p>no</p></td>
+<td><p>Formal reviews/audit tailored out in PD (C4) – execution n.a., but the plan must state it. Plan: FDR rows still listed with <code class="docutils literal notranslate"><span class="pre">&lt;Link</span> <span class="pre">to</span> <span class="pre">WP&gt;</span></code>/<code class="docutils literal notranslate"><span class="pre">&lt;automated&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">SEC:289-302</span></code>); audit row “currently tailored out” (<code class="docutils literal notranslate"><span class="pre">:304-307</span></code>) <strong>contradicts</strong> <code class="docutils literal notranslate"><span class="pre">:226-227</span></code> “completeness … determined by Security Audit”; assessment not mentioned. Organisational audit (WP-05-05) not linked.</p></td>
+<td><p><strong>F-C3 (major)</strong>: Plan does not record the tailoring of formal security reviews, security audit and assessment; release basis contradicts the WP table (<code class="docutils literal notranslate"><span class="pre">:227</span></code> vs <code class="docutils literal notranslate"><span class="pre">:307</span></code>).</p></td>
+<td><p>yes for tailoring statement and <code class="docutils literal notranslate"><span class="pre">:227</span></code> rewording; open per masc2023: distinguish “no separate security audit” from the retained organisational audit.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SecMP-4 Activities for SW development, integration and verification defined?</p></td>
+<td><p>yes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SEC:239-245</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">software_development</span></code>, <code class="docutils literal notranslate"><span class="pre">software_verification</span></code>; shared WP list <code class="docutils literal notranslate"><span class="pre">SM:330-414</span></code> via <code class="docutils literal notranslate"><span class="pre">SEC:266</span></code>.</p></td>
+<td><p>–</p></td>
+<td><p>n.a.</p></td>
+</tr>
+<tr class="row-even"><td><p>SecMP-5 Activities for security analysis (TARA) defined?</p></td>
+<td><p>no</p></td>
+<td><p>No security analysis section; <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_analysis/security_analysis_workproducts.html#wp__platform_security_analysis">wp__platform_security_analysis</a> (PD guideline <code class="docutils literal notranslate"><span class="pre">:154</span></code>) is not in the WP table (<code class="docutils literal notranslate"><span class="pre">SEC:271-322</span></code>); only an FDR row for “feature’s Security Analyses” (<code class="docutils literal notranslate"><span class="pre">:299-302</span></code>); tailoring declares assets/threat scenarios integrator work (<code class="docutils literal notranslate"><span class="pre">:90-93</span></code>). No platform security analysis exists in score.</p></td>
+<td><p><strong>F-C4 (major)</strong>: Platform security analysis not planned and not present.</p></td>
+<td><p>partly: states that platform/feature/component analysis covers assets, threats, attack paths, feasibility (ref. <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_analysis/guidance/security_analysis_guideline.html#gd_guidl__security_analysis">gd_guidl__security_analysis</a>) but adds no WP row/link for <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_analysis/security_analysis_workproducts.html#wp__platform_security_analysis">wp__platform_security_analysis</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SecMP-6 Supporting processes (tool, configuration, change management) defined?</p></td>
+<td><p>yes</p></td>
+<td><p>Tool <code class="docutils literal notranslate"><span class="pre">SEC:247-249</span></code>, quality <code class="docutils literal notranslate"><span class="pre">:256-258</span></code>; config/change/documentation via <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/platform_management/platform_management_workproducts.html#wp__platform_mgmt">wp__platform_mgmt</a> in shared list (<code class="docutils literal notranslate"><span class="pre">SEC:266</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">SM:356-359</span></code>).</p></td>
+<td><p>– (see F-S6)</p></td>
+<td><p>n.a.</p></td>
+</tr>
+<tr class="row-even"><td><p>SecMP-7 Responsible for all activities documented?</p></td>
+<td><p>no</p></td>
+<td><p>No planning issue/assignee for any security WP (safety has <a class="reference external" href="https://github.com/eclipse-score/score/issues/2465">score#2465</a>; no security equivalent found); <code class="docutils literal notranslate"><span class="pre">SEC:129</span></code> “Project role assignment is done in every feature development Security Plan” contradicts <code class="docutils literal notranslate"><span class="pre">RA/platform_security_manager.rst</span></code>; <code class="docutils literal notranslate"><span class="pre">:167</span></code> “Security managers are elected by rl__project_lead” contradicts the election by PR approval of existing security managers (<code class="docutils literal notranslate"><span class="pre">RA/platform_security_manager.rst</span></code> “Election”).</p></td>
+<td><p><strong>F-C5 (major)</strong>: No responsible per security activity; role assignment statements contradict the role record.</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p>SecMP-8 OTS/OSS components planned to be qualified?</p></td>
+<td><p>no</p></td>
+<td><p>Security plan has no OTS/OSS statement. <code class="docutils literal notranslate"><span class="pre">VUL:182,195</span></code> (Dependabot, CVE monitoring) covers vulnerability history only; no maintenance status/documentation sufficiency evaluation planned.</p></td>
+<td><p><strong>F-C6 (minor)</strong>: Plan OTS/OSS component evaluation.</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-even"><td><p>SecMP-9 Security manager and project lead appointed?</p></td>
+<td><p>partly</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RA/platform_security_manager.rst</span></code> (<code class="docutils literal notranslate"><span class="pre">:status:</span> <span class="pre">valid</span></code>): Schu, Häussler. Election section lists only Schu as elector (“elected if the above committers approve”) – Schu’s own election basis not recorded (nominees may not vote for themselves). Project lead as for safety.</p></td>
+<td><p><strong>F-C7 (minor)</strong>: Record on what basis the first security manager was elected; align <code class="docutils literal notranslate"><span class="pre">SEC:167</span></code>.</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p>SecMP-10 Security plan sufficiently linked to project plan?</p></td>
+<td><p>partly</p></td>
+<td><p>Reporting to TLC per <a class="reference internal" href="../../platform_management_plan/project_management.html#doc__project_mgt_plan" title="doc__project_mgt_plan"><em class="xref need">Project Management Plan (doc__project_mgt_plan)</em></a> (<code class="docutils literal notranslate"><span class="pre">SEC:201-209</span></code>), planning per <code class="docutils literal notranslate"><span class="pre">project_management</span></code> (<code class="docutils literal notranslate"><span class="pre">:173-175</span></code>); schedule “see linked issues below” (<code class="docutils literal notranslate"><span class="pre">:235-237</span></code>) but no issue is linked; <code class="docutils literal notranslate"><span class="pre">need:</span></code> without leading colon at <code class="docutils literal notranslate"><span class="pre">:237</span></code> renders as text. Security Management target for v1.0 is ML1 (<a class="reference external" href="https://github.com/eclipse-score/score/issues/2276">score#2276</a> table).</p></td>
+<td><p><strong>F-C8 (minor)</strong>: Link a planning issue/milestone; fix <code class="docutils literal notranslate"><span class="pre">:237</span></code>.</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-even"><td><p>SecMP-11 Security plan updated iteratively?</p></td>
+<td><p>no</p></td>
+<td><p>v1 draft, last change 2026-10-16; WP table placeholders <code class="docutils literal notranslate"><span class="pre">&lt;Link</span> <span class="pre">to</span> <span class="pre">WP&gt;</span></code>/<code class="docutils literal notranslate"><span class="pre">&lt;automated&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">SEC:286-322</span></code>); feature list placeholder <code class="docutils literal notranslate"><span class="pre">&lt;link</span> <span class="pre">to</span> <span class="pre">document</span> <span class="pre">for</span> <span class="pre">every</span> <span class="pre">feature&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">:331</span></code>); <code class="docutils literal notranslate"><span class="pre">REPLACE_processes_introduction</span></code> (<code class="docutils literal notranslate"><span class="pre">:233</span></code>); “See See” (<code class="docutils literal notranslate"><span class="pre">:231</span></code>); tailoring row links the PD <strong>template</strong> <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/folder_templates/platform/docs/security_mgt/platform_security_plan.html#doc__platform_security_plan">doc__platform_security_plan</a> instead of <a class="reference internal" href="../../platform_management_plan/security_management.html#doc__score_platform_security_plan" title="doc__score_platform_security_plan"><em class="xref need">Platform Security Plan (doc__score_platform_security_plan)</em></a> (<code class="docutils literal notranslate"><span class="pre">:316</span></code>, id defined only in <code class="docutils literal notranslate"><span class="pre">process_description/process/folder_templates/platform/docs/security_mgt/platform_security_plan.rst:21</span></code>).</p></td>
+<td><p><strong>F-C9 (major)</strong>: Plan not maintained to show status; wrong self-link.</p></td>
+<td><p>partly: replaces WP-table placeholders by real status (“not produced”/”tailored out”); feature placeholder <code class="docutils literal notranslate"><span class="pre">:331</span></code>, <code class="docutils literal notranslate"><span class="pre">:233</span></code>, <code class="docutils literal notranslate"><span class="pre">:316</span></code> remain.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SecMP-12 OoC component assumptions documented?</p></td>
+<td><p>partly</p></td>
+<td><p>28 platform AoUs carry <code class="docutils literal notranslate"><span class="pre">:security:</span> <span class="pre">YES</span></code> (<code class="docutils literal notranslate"><span class="pre">score/docs/requirements/platform_assumptions/index.rst</span></code>), but <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_workproducts.html#wp__platform_security_manual">wp__platform_security_manual</a> is not produced (<code class="docutils literal notranslate"><span class="pre">SEC:309-312</span></code> placeholder) and nothing compiles them for the integrator.</p></td>
+<td><p><strong>F-C10 (minor)</strong>: Provide the platform security manual (or state where the security AoUs are delivered).</p></td>
+<td><p>records “not produced” only.</p></td>
+</tr>
+<tr class="row-even"><td><p>SecMP-13 Activities for SBOM generation defined?</p></td>
+<td><p>yes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VUL:199-243</span></code>: SBOM per platform and module release, sbom-tool, formats, CISA minimum elements; <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_workproducts.html#wp__sw_platform_sbom">wp__sw_platform_sbom</a> in <code class="docutils literal notranslate"><span class="pre">SEC:319-322</span></code>. Execution: no platform SBOM in score (WP link placeholder).</p></td>
+<td><p><strong>F-C11 (observation)</strong>: Execution evidence for the v1.0 SBOM missing.</p></td>
+<td><p>records “not produced”.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SecMP-14 Regular vulnerability scans of the generated SBOM defined?</p></td>
+<td><p>partly</p></td>
+<td><p>Dependabot/CodeQL continuous scanning of dependencies (<code class="docutils literal notranslate"><span class="pre">VUL:180-183</span></code>) and CVE monitoring (<code class="docutils literal notranslate"><span class="pre">:195</span></code>); but <code class="docutils literal notranslate"><span class="pre">:243</span></code> states CVE data is not in the SBOM and is “handled by Dependabot” – no scan of the generated SBOM and no frequency defined.</p></td>
+<td><p><strong>F-C12 (minor)</strong>: Define scanning of the released SBOM (tool, frequency, owner).</p></td>
+<td><p>partly: adds triggers incl. “vulnerability concerns a component … listed in the SBOM of a supported release” (<code class="docutils literal notranslate"><span class="pre">VUL</span></code> new “Triggers”), with <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/standards/isosae21434/isosae21434.html#std_req__isosae21434__continual_8321">std_req__isosae21434__continual_8321</a>–<code class="docutils literal notranslate"><span class="pre">8323</span></code> links; frequency/tool still not defined.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Result for SecMP_00_01: <strong>not passed</strong>. PR #3512 would resolve F-C3 (except the organisational-audit distinction) and most of F-C1, and partly F-C4, F-C9, F-C12; it does not address F-C2, F-C5, F-C6, F-C7, F-C8, F-C10. It is blocked by its own dependency: the plan cannot link <code class="docutils literal notranslate"><span class="pre">gd_guidl__security_tailored</span></code> until score moves from process description 2.3.1 to ≥ 2.3.2. Its PR description names 2.2.4 as the current dependency; <code class="docutils literal notranslate"><span class="pre">MODULE.bazel:56</span></code> says 2.3.1.</p>
+<ol class="arabic simple" start="3">
+<li><p>Independence</p></li>
+</ol>
+<hr class="docutils" />
+<p>Authorship on score upstream/main 65c1ba3 (<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--follow</span> <span class="pre">--format=%an</span></code>; identities merged by person; most commits by others are bulk renames/version bumps).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Main authors (commits)</p></th>
+<th class="head"><p>Substantive content by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SM</span></code> safety plan</p></td>
+<td><p>Schemmel 31 (aschemmel-git/-tech), Häussler 10 (pandaedo/PandaeDo/Volker Häussler), Schu 9, Ahmann 4, ~20 others 1–2</p></td>
+<td><p>Schemmel (majority, last change 2026-11-11); Häussler d7c7629 “Include review findings” +180, 315ddf7 restructure; Schu tailoring 4b6372f. Ahmann: typo/link fixes only (97eb6b0, e40ca7b, a20cf44, 8528fef).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SEC</span></code> security plan</p></td>
+<td><p>Schu 5, Ahmann 2, Häussler 2, Schemmel 2, 3 others</p></td>
+<td><p>Schu: initial plan adef4eb (+454), a2d0b8b. Häussler, Ahmann: link/wording fixes.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">VUL</span></code></p></td>
+<td><p>Schu 7, Häussler 1, Juranek 1</p></td>
+<td><p>Schu</p></td>
+</tr>
+<tr class="row-odd"><td><p>FDRs (<code class="docutils literal notranslate"><span class="pre">SAF/fdr_*</span></code>)</p></td>
+<td><p>Häussler 4–6 each, Schemmel 2, Schu 0–2, Bachmann 2</p></td>
+<td><p>template copies by Häussler; no review content exists</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SAF/platform_dfa.rst</span></code></p></td>
+<td><p>1 each (Schu, Schemmel, Häussler, …)</p></td>
+<td><p>template only; content PR #3545 by Schemmel; changes requested by PandaeDo (Häussler) 2026-12-08 and masc2023</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SAF/platform_safety_manual.rst</span></code></p></td>
+<td><p>Häussler 6, Schemmel 8, Mittag (last, 2026-12-01), others</p></td>
+<td><p>mixed</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Role holders (<code class="docutils literal notranslate"><span class="pre">RA/</span></code>, all <code class="docutils literal notranslate"><span class="pre">:status:</span> <span class="pre">valid</span></code>):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Role</p></th>
+<th class="head"><p>Holders</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Quality manager (<a class="reference internal" href="../../platform_management_plan/role_assignment/platform_quality_manager.html#doc__platform_quality_manager" title="doc__platform_quality_manager"><em class="xref need">Platform Quality Manager (doc__platform_quality_manager)</em></a>)</p></td>
+<td><p>Markus Schu, Volker Häussler, Philipp Ahmann</p></td>
+</tr>
+<tr class="row-odd"><td><p>Safety manager (<a class="reference internal" href="../../platform_management_plan/role_assignment/platform_safety_manager.html#doc__platform_safety_manager" title="doc__platform_safety_manager"><em class="xref need">Platform Safety Manager (doc__platform_safety_manager)</em></a>)</p></td>
+<td><p>Alexander Schemmel, Markus Schu, Volker Häussler</p></td>
+</tr>
+<tr class="row-even"><td><p>Safety engineer (<a class="reference internal" href="../../platform_management_plan/role_assignment/platform_safety_engineer.html#doc__platform_safety_engineer" title="doc__platform_safety_engineer"><em class="xref need">Platform Safety Engineer (doc__platform_safety_engineer)</em></a>)</p></td>
+<td><p>Volker Häussler, Markus Schu</p></td>
+</tr>
+<tr class="row-odd"><td><p>Security manager (<a class="reference internal" href="../../platform_management_plan/role_assignment/platform_security_manager.html#doc__platform_security_manager" title="doc__platform_security_manager"><em class="xref need">Platform Security Manager (doc__platform_security_manager)</em></a>)</p></td>
+<td><p>Markus Schu, Volker Häussler</p></td>
+</tr>
+<tr class="row-even"><td><p>v1.0 safety audit issue <a class="reference external" href="https://github.com/eclipse-score/score/issues/2276">score#2276</a></p></td>
+<td><p>assignees masc2023 (Schu), PandaeDo (Häussler)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Observations</p>
+<ol class="arabic simple">
+<li><p><strong>Two of three quality managers (Schu, Häussler) are also safety manager, safety engineer and security manager, and both authored substantive content of the plans under audit</strong> (Häussler: safety plan, FDR templates, safety manual; Schu: security plan, vulnerability plan, safety plan tailoring). If either performs this process audit for the safety or security plan, the auditor audits own work and own role.</p></li>
+<li><p><strong>Philipp Ahmann</strong> is the only QM without a safety/security role and with editorial-only commits on both plans; he is the candidate who is independent of the plans’ content.</p></li>
+<li><p><strong>FDR reviewer independence</strong>: <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_management/safety_management_workflow.html#wf__p_formal_rv">wf__p_formal_rv</a> requires an “external” safety manager. All three safety managers have authored the safety plan (Schemmel majority, Häussler +180 lines, Schu tailoring), so no pool member is independent of the plan for its FDR. This is not yet visible only because the FDR has not been performed (F-S3). <strong>F-I1 (major)</strong>: Name an FDR reviewer who has not authored the plan (outside the current pool, or record the independence argument).</p></li>
+<li><p>The v1.0 safety audit issue (<a class="reference external" href="https://github.com/eclipse-score/score/issues/2276">score#2276</a>) is assigned to the two QM/SM double-role holders.</p></li>
+</ol>
+<ol class="arabic simple" start="4">
+<li><p>Counts</p></li>
+</ol>
+<hr class="docutils" />
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Checklist</p></th>
+<th class="head"><p>yes</p></th>
+<th class="head"><p>partly</p></th>
+<th class="head"><p>no</p></th>
+<th class="head"><p>n.a.</p></th>
+<th class="head"><p>rows</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Safety plan (SafMP-1…11)</p></td>
+<td><p>4</p></td>
+<td><p>7</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-odd"><td><p>Security plan (SecMP-1…14)</p></td>
+<td><p>3</p></td>
+<td><p>5</p></td>
+<td><p>6</p></td>
+<td><p>0</p></td>
+<td><p>14</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Formal security review / security audit: tailored out at process level; checked as “tailoring stated in plan” under SecMP-3, execution n.a.</p>
+<p>Findings: major F-S3, F-S5, F-S10, F-S12, F-C1, F-C3, F-C4, F-C5, F-C9, F-I1; minor F-S1, F-S2, F-S4, F-S7, F-S8, F-S11, F-C2, F-C6, F-C7, F-C8, F-C10, F-C12; observations F-S6, F-S9, F-S13, F-S14, F-C11, C1–C3.</p>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="annex_a2.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Annex A2 – Quality management, software verification, configuration management</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="annex_a4.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Annex A4 – Tool management, problem resolution, change management</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/eclipse-score/score/edit/main/docs/quality/process_improvement_report_v1_0/annex_a3.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
