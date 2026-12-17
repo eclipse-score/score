@@ -292,7 +292,7 @@ Columns of ``gd_chklst__qlm_platform_process_audit`` PPA_01: 01 workflows perfor
      - Quality activities 1–4 of the QMS plan neither planned nor performed for v1.0; :need:`wp__qms_report` draft, all activities "Open"; the release note references neither it nor any open non-conformance; committer skill check not recorded (A2 QMP_00_03, QMP_02_01, QMP_03_01, QMP_05_01)
      - Quality management: quality activities, :need:`wp__qms_report`
      - The quality activities are not planned as issues in the release milestones, so nobody is assigned to them.
-     - `score#3592 <https://github.com/eclipse-score/score/issues/3592>`__ to `score#3595 <https://github.com/eclipse-score/score/issues/3595>`__; `score#3541 <https://github.com/eclipse-score/score/issues/3541>`__
+     - `score#3609 <https://github.com/eclipse-score/score/issues/3609>`__; `score#3592 <https://github.com/eclipse-score/score/issues/3592>`__ to `score#3595 <https://github.com/eclipse-score/score/issues/3595>`__; `score#3541 <https://github.com/eclipse-score/score/issues/3541>`__
    * - I-02
      - 7 of 15 platform plans draft: index, safety, security, vulnerability, problem resolution, release management, glossary (A1 PMP_00_05)
      - Platform management: :need:`wp__platform_mgmt`
@@ -327,7 +327,7 @@ Columns of ``gd_chklst__qlm_platform_process_audit`` PPA_01: 01 workflows perfor
      - Release notes incomplete against the template (v0.10, v0.8, v0.5-beta, v0.6); several modules without a template-based release note. Until `score PR #3596 <https://github.com/eclipse-score/score/pull/3596>`__ (after the release) the plan contradicted the TLC decision of 2026-11-23 on platform versioning (A1 PMP_00_01, RMP_00_01)
      - Release management: platform and module release notes, :need:`doc__platform_release_management_plan`
      - The plan was not updated after the TLC decision; the templates are not applied.
-     - `score#3534 <https://github.com/eclipse-score/score/issues/3534>`__
+     - `score#3610 <https://github.com/eclipse-score/score/issues/3610>`__; `score#3534 <https://github.com/eclipse-score/score/issues/3534>`__
    * - I-10
      - The Bug template lacks fields of :need:`gd_temp__problem_template` (stakeholder, detection version, safety-closure rationale, escalation); safety and security relevance never confirmed by the managers in the sample (A4 PR-2, PR-3, minor items in section 7)
      - Problem resolution: problem reports
@@ -367,7 +367,7 @@ Columns of ``gd_chklst__qlm_platform_process_audit`` PPA_01: 01 workflows perfor
      - The quality plan relaxes goals 2–4 for "Feature is released as experimental" and applies goal 2 to "stable feature releases" (quality_management.rst:127–147); "stable" is undefined, and "experimental" now also names the lowest module maturity (`score PR #3577 <https://github.com/eclipse-score/score/pull/3577>`__). Which goals bind an Experimental or Preview module in an official release is not determined
      - Quality management: :need:`doc__platform_quality_plan` goals 2–4, :need:`wp__qms_report`
      - The release types were changed (`score PR #3577 <https://github.com/eclipse-score/score/pull/3577>`__, `#3580 <https://github.com/eclipse-score/score/pull/3580>`__) without adapting the quality goals; corrected by `score PR #3589 <https://github.com/eclipse-score/score/pull/3589>`__ after the release.
-     - `score#3590 <https://github.com/eclipse-score/score/issues/3590>`__
+     - `score#3611 <https://github.com/eclipse-score/score/issues/3611>`__; `score#3590 <https://github.com/eclipse-score/score/issues/3590>`__
    * - I-18
      - DR-003-Strat is ``proposed``, yet the release management plan uses it as the definition of maturity (release_management.rst:64–75). Undecided: who assigns and checks the maturity, minor vs major deviation, downgrading. Modules declare their level themselves; reference_integration patches set "preview" for Baselibs and Persistency; the release note states no maturity (A2, A7 section 1)
      - Release management: module maturity
@@ -387,32 +387,32 @@ Columns of ``gd_chklst__qlm_platform_process_audit`` PPA_01: 01 workflows perfor
      - 88 of 112 planned component inspections and safety analyses exist, 16 are valid. Preview modules: Baselibs 50 of 55 present, 14 valid; Persistency 2 of 5 valid; Lifecycle 0 of 10; Logging 0 of 4. None of the four meets Preview, which requires all process artifacts present (release_management.rst:64–75) and none in draft or template state (:150–159) (A7 section 2)
      - Verification and safety analysis: component inspections, DFA, FMEA
      - Documents are created from templates but not completed; nothing ties maturity or release to their status.
-     - per-document issues in the module repositories, e.g. `baselibs#1130 <https://github.com/eclipse-score/baselibs/issues/1130>`__; `persistency#321 <https://github.com/eclipse-score/persistency/issues/321>`__
+     - `score#3612 <https://github.com/eclipse-score/score/issues/3612>`__; per-document issues in the module repositories, e.g. `baselibs#1130 <https://github.com/eclipse-score/baselibs/issues/1130>`__; `persistency#321 <https://github.com/eclipse-score/persistency/issues/321>`__
    * - I-22
      - Baselibs: module safety plan, safety manual and component safety classes state different tailorings, no rationale for hash, scope_exit, json_wrapper, containers_rust, memory; the SafeCpp implementation inspection links the architecture inspection. Crypto: one unfilled component set for 4 components. Time (ASIL B) and Diagnostics: no module safety plan (A7 section 2)
      - Safety management: :need:`wp__module_safety_plan`
      - The tailoring is stated in three places, and nothing compares them.
-     - 
+     - `baselibs#1204 <https://github.com/eclipse-score/baselibs/issues/1204>`__; crypto#540; time#489; diagnostics#129
    * - I-23
      - The verification overview counts component work products against five per component regardless of tailoring and safety class, matches documents by title instead of ``belongs_to``, and counts draft and invalid documents (Persistency 0/5 and Lifecycle 10/10 where 5 exist and 0 are valid); it colours coverage green from 85 % for all components, while safety-related ones need 100 % (A7 section 2)
      - Verification: ``doc__verification_overview`` (docs-as-code)
      - Tailoring and plan targets were not input to the overview.
-     - 
+     - `docs-as-code#1189 <https://github.com/eclipse-score/docs-as-code/issues/1189>`__
    * - I-24
      - Communication 0.7.0 and Configuration Management 0.3.8 are in the release note, but the build has no ``mod`` need, components or verification report for them (A7 section 1)
      - Release management: verification evidence of integrated modules
      - Their documentation is not included in the reference integration build.
-     - 
+     - `reference_integration#594 <https://github.com/eclipse-score/reference_integration/issues/594>`__
    * - I-25
      - Step 10 of :need:`gd_guidl__safety_analysis` asks for a mitigation issue for every insufficient mitigation, :need:`gd_req__saf_attr_mitigation_issue` only when a new mitigation is needed; :need:`gd_req__saf_attr_mitigated_by` does not define "not yet implemented" (A3)
      - Process description: safety analysis
      - Guideline and requirement were written separately.
-     - 
+     - `process_description#923 <https://github.com/eclipse-score/process_description/issues/923>`__
    * - I-26
      - The configuration management plan describes retrieval of other artifacts by forking (config_management.rst:100), not the Bazel registry and pinned versions used; the versioning reference (:98) has no target; the long-term storage of :need:`gd_req__config_workproducts_storage` (:172) names no measure, location or owner and is not evidenced; GitHub Actions and the S-CORE Bazel registry are not listed as tools (A2 CMP_00_03, CMP_00_05, CMP_00_06)
      - Configuration management: :need:`doc__config_mgt_plan`
      - The plan was not compared with the configuration control as performed.
-     - 
+     - `score#3613 <https://github.com/eclipse-score/score/issues/3613>`__
 
 5. Improvements
 
