@@ -144,9 +144,11 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
     * - REQ_07_01
       - Is the *safety* attribute set correctly?
       - For the top level requirements (and also all AoU) this needs to be checked manually for correctness.
-      - YES
+      - NO
       - - All requirements in scope are ASIL_B and describe safety-related capabilities or safety mechanisms.
-        - The ASIL_B :need:`stkh_req__time__vehicle_time_api` relies on the QM :need:`stkh_req__time__vehicle_time_sync`; covered by :need:`aou_req__platform__veh_time_e2e_integrity`.
+        - **Finding**: The ASIL_B :need:`stkh_req__time__vehicle_time_api` relies on the QM :need:`stkh_req__time__vehicle_time_sync`; covered by :need:`aou_req__platform__veh_time_e2e_integrity`.
+          That AoU asks external components to support integrity protection, but how are faults in the platform’s own synchronization handled?
+          It is not clear if :need:`stkh_req__time__vehicle_time_api` just defines "FFI" for the API as ASIL_B but provides QM data as this relies on a QM sync (:need:`stkh_req__time__vehicle_time_sync`).
       -
     * - REQ_07_02
       - Is the *security* attribute set correctly?
@@ -163,10 +165,10 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
     * - REQ_09_01
       - Do those requirements cover assumed safety mechanisms needed by the hardware and system?
       - Note that stakeholder requirements covering safety mechanisms come from rationales.
-      - YES
+      - NO
       - - Hardware: :need:`stkh_req__safety__hw_self_test`, :need:`stkh_req__safety__safe_startup_reset`, :need:`stkh_req__safety__mem_error_correction`, :need:`stkh_req__safety__memory_protection`, :need:`stkh_req__safety__dma_protection`, :need:`stkh_req__safety__external_supervision`, as listed in :need:`aou_req__platform__hardware_safety`.
         - System: :need:`stkh_req__safety__safe_state`, :need:`stkh_req__safety__error_report_timing`, :need:`stkh_req__safety__e2e_protection`.
-        - Interference on shared hardware resources is left to the platform DFA (reason for the invalid :need:`stkh_req__safety__shared_resource_protection`).
+        - **Finding**: Interference on shared hardware resources is covered in platform DFA, need to check if the invalid :need:`stkh_req__safety__shared_resource_protection` should be set to valid to completely cover the platform DFA.
         - The AoUs this assessment relies on (:need:`aou_req__platform__hardware_safety`, :need:`aou_req__platform__veh_time_e2e_integrity`, :need:`aou_req__platform__os_safety_functions`) are not in the scope of this inspection; they have to be covered by the AoU inspection.
       -
 
