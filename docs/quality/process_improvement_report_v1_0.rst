@@ -35,7 +35,7 @@ Result in brief
   draft (I-02), the verification criteria are not met (I-03), and 16 of 112 planned component inspections and safety
   analyses are valid (I-21). The release note names none of the findings.
 - None of the four Preview modules meets Preview (I-21); the maturity has no decided basis and no check (I-18).
-- 24 findings, improvements planned in the score milestones v1.01 to v1.05 (section 5). A process-conforming next
+- 25 findings, improvements planned in the score milestones v1.01 to v1.05 (section 5). A process-conforming next
   official release needs each finding resolved or listed as a known deviation in the release note of the module, and
   the release verification and approval performed.
 - The audit rests on samples and is not complete (section 1).
@@ -165,8 +165,8 @@ Columns of ``gd_chklst__qlm_platform_process_audit`` PPA_01: 01 workflows perfor
      - P
      - –
      - –
-     - A2 CMP_00_04, CMP_00_05, A6
-     - I-06, I-19, I-20
+     - A2 CMP_00_03 to 06, A6
+     - I-06, I-19, I-20, I-26
    * - Release management
      - P
      - N
@@ -289,7 +289,7 @@ Columns of ``gd_chklst__qlm_platform_process_audit`` PPA_01: 01 workflows perfor
      - Cause
      - Issue
    * - I-01
-     - Quality activities 1–4 of the QMS plan neither planned nor performed for v1.0; :need:`wp__qms_report` draft, all activities "Open"; the release note references neither it nor any open non-conformance (A2 QMP_02_01, QMP_03_01, QMP_05_01)
+     - Quality activities 1–4 of the QMS plan neither planned nor performed for v1.0; :need:`wp__qms_report` draft, all activities "Open"; the release note references neither it nor any open non-conformance; committer skill check not recorded (A2 QMP_00_03, QMP_02_01, QMP_03_01, QMP_05_01)
      - Quality management: quality activities, :need:`wp__qms_report`
      - The quality activities are not planned as issues in the release milestones, so nobody is assigned to them.
      - `score#3592 <https://github.com/eclipse-score/score/issues/3592>`__ to `score#3595 <https://github.com/eclipse-score/score/issues/3595>`__; `score#3541 <https://github.com/eclipse-score/score/issues/3541>`__
@@ -299,17 +299,17 @@ Columns of ``gd_chklst__qlm_platform_process_audit`` PPA_01: 01 workflows perfor
      - Bringing the plans to valid is tracked in one issue without owner.
      - `score#3043 <https://github.com/eclipse-score/score/issues/3043>`__
    * - I-03
-     - Verification quality criteria not met and not evaluated against the plan targets: no ASIL B component reaches 100 % line and branch coverage; no coverage data for Time, Crypto, Diagnostics, Communication, Configuration Management; 1 % of feature and 14 % of component requirements fully tested; high static analysis findings in 12 of 21 entries; no compiler-warning figures; no deviation rationale (A7 section 3)
+     - Verification quality criteria not met and not evaluated against the plan targets: no ASIL B component reaches 100 % line and branch coverage; no coverage data for Time, Crypto, Diagnostics, Communication, Configuration Management; 1 % of feature and 14 % of component requirements fully tested; high static analysis findings in 12 of 21 entries; no compiler-warning figures; no deviation rationale; inspection, static code analysis, derivation techniques and setups not evidenced (A2 SWV_00_02, SWV_00_03, SWV_00_06; A7 section 3)
      - Verification: platform and module verification reports
      - The reports rate criteria as pass without comparing them with the plan targets (A2 SWV_00_04).
      - `score#3597 <https://github.com/eclipse-score/score/issues/3597>`__
    * - I-04
-     - The three FDRs not performed (templates, no reviewer); the platform DFA in the release is the template, its content merged after the release (`score PR #3545 <https://github.com/eclipse-score/score/pull/3545>`__) and not finished, as the process allows with an open mitigation issue; "Deviations" empty; safety manual draft although `score#2715 <https://github.com/eclipse-score/score/issues/2715>`__ is closed (A3 F-S3, F-S5, F-S10)
+     - The three FDRs not performed (templates, no reviewer); the platform DFA in the release is the template, its content merged after the release (`score PR #3545 <https://github.com/eclipse-score/score/pull/3545>`__) and not finished, as the process allows with an open mitigation issue; "Deviations" empty; safety manual draft although `score#2715 <https://github.com/eclipse-score/score/issues/2715>`__ is closed; further plan and manual items in A3 (A3 F-S1 to F-S5, F-S7 to F-S11, F-S14)
      - Safety management: FDRs, :need:`doc__score_platform_dfa`, safety plan, safety manual
      - The formal reviews are not planned; all safety managers authored the plan, so no independent reviewer is named.
      - `score#2465 <https://github.com/eclipse-score/score/issues/2465>`__, `score#2655 <https://github.com/eclipse-score/score/issues/2655>`__
    * - I-05
-     - 0 of 13 tool verification reports released; TCL LOW tools not qualified; report versions differ from the versions used (docs-as-code 8.1.2 vs 10.0.0, Bazel 8.3.0 vs 8.8.2); security evaluation TBD in 12; Ferrocene/Rust without a report (A4 TM-1 to 4)
+     - 0 of 13 tool verification reports released; TCL LOW tools not qualified; report versions differ from the versions used (docs-as-code 8.1.2 vs 10.0.0, Bazel 8.3.0 vs 8.8.2); security evaluation TBD in 12; Ferrocene/Rust without a report (A4 TM-1 to 4, minor items in section 7)
      - Tool management: :need:`wp__tool_verification_report`
      - The tool verification epic has no assignee; no check compares report and used version.
      - `score#3418 <https://github.com/eclipse-score/score/issues/3418>`__
@@ -329,12 +329,12 @@ Columns of ``gd_chklst__qlm_platform_process_audit`` PPA_01: 01 workflows perfor
      - The plan was not updated after the TLC decision; the templates are not applied.
      - `score#3534 <https://github.com/eclipse-score/score/issues/3534>`__
    * - I-10
-     - The Bug template lacks fields of :need:`gd_temp__problem_template` (stakeholder, detection version, safety-closure rationale, escalation); safety and security relevance never confirmed by the managers in the sample (A4 PR-2, PR-3)
+     - The Bug template lacks fields of :need:`gd_temp__problem_template` (stakeholder, detection version, safety-closure rationale, escalation); safety and security relevance never confirmed by the managers in the sample (A4 PR-2, PR-3, minor items in section 7)
      - Problem resolution: problem reports
      - The template is not derived from :need:`gd_temp__problem_template`; the plan has no confirmation step.
      - `score#3598 <https://github.com/eclipse-score/score/issues/3598>`__
    * - I-11
-     - Component change request not implementable (no issue type or labels); impact analysis and accept/reject missing in 5 of 8; closure conditions not checked; `score PR #3554 <https://github.com/eclipse-score/score/pull/3554>`__ merged before the decision on `score#3552 <https://github.com/eclipse-score/score/issues/3552>`__ (A4 CM-1 to 4)
+     - Component change request not implementable (no issue type or labels); impact analysis and accept/reject missing in 5 of 8; closure conditions not checked; `score PR #3554 <https://github.com/eclipse-score/score/pull/3554>`__ merged before the decision on `score#3552 <https://github.com/eclipse-score/score/issues/3552>`__ (A4 CM-1 to 4, minor items in section 7; A1 PMP_00_00 change_management.rst)
      - Change management: change requests
      - Impact analysis and decision are not required fields.
      - `score#3599 <https://github.com/eclipse-score/score/issues/3599>`__
@@ -407,6 +407,11 @@ Columns of ``gd_chklst__qlm_platform_process_audit`` PPA_01: 01 workflows perfor
      - Step 10 of :need:`gd_guidl__safety_analysis` asks for a mitigation issue for every insufficient mitigation, :need:`gd_req__saf_attr_mitigation_issue` only when a new mitigation is needed; :need:`gd_req__saf_attr_mitigated_by` does not define "not yet implemented" (A3)
      - Process description: safety analysis
      - Guideline and requirement were written separately.
+     - 
+   * - I-26
+     - The configuration management plan describes retrieval of other artifacts by forking (config_management.rst:100), not the Bazel registry and pinned versions used; the versioning reference (:98) has no target; the long-term storage of :need:`gd_req__config_workproducts_storage` (:172) names no measure, location or owner and is not evidenced; GitHub Actions and the S-CORE Bazel registry are not listed as tools (A2 CMP_00_03, CMP_00_05, CMP_00_06)
+     - Configuration management: :need:`doc__config_mgt_plan`
+     - The plan was not compared with the configuration control as performed.
      - 
 
 5. Improvements
@@ -536,6 +541,11 @@ committing are in the issue of each finding.
      - v1.04
      - Project Lead
      - Every module of the release note has a ``mod`` need and a verification report
+   * - I-26
+     - Describe retrieval, long-term storage and tools as performed; store every platform release
+     - v1.04
+     - Project Lead
+     - Every platform release retrievable from the described long-term storage
    * - I-03
      - Report every criterion with target, actual value and result, for every integrated module; record the deviation rationale (software_verification.rst:575–579)
      - v1.05
