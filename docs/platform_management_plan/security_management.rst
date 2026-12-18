@@ -339,8 +339,8 @@ Security Specific SW Platform Work Products
 
     * - :need:`wp__tailoring_work_products` (generic)
       - :ndf:`copy('status', need_id='wf__def_app_process_description')`
-      - :need:`doc__platform_security_plan`
-      - :ndf:`copy('status', need_id='doc__platform_security_plan')`
+      - :need:`doc__score_platform_security_plan`
+      - :ndf:`copy('status', need_id='doc__score_platform_security_plan')`
 
     * - :need:`wp__sw_platform_sbom`
       - :ndf:`copy('status', need_id='wf__cr_mt_security_sbom')`

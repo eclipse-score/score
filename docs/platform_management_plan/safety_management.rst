@@ -15,7 +15,7 @@
 .. document:: Platform Safety Plan
    :id: doc__score_platform_safety_plan
    :status: draft
-   :version: 2
+   :version: 3
    :safety: ASIL_B
    :security: NO
    :realizes: wp__platform_safety_plan[version==1], wp__safety_tailoring[version==1]
@@ -196,8 +196,7 @@ Project role assignment is documented in dedicated documents.
 
 *Critical dependencies*
 
-The project has not implemented a quality management system yet.
-But it aims to be conform to ASPICE, as defined in the management system.
+The project has implemented a quality management system, aiming to be conform to ASPICE, as defined in the management system.
 Continuous improvement is part to all processes. Improvements are handled in the scope of Quality Management.
 
 *Risk*
