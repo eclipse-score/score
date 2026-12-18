@@ -37,15 +37,17 @@ SOME/IP Communication
    service_discovery/overview.rst
 
 
-Feature flag
-============
+Feature flags
+=============
 
-To activate the gateway feature, use the following feature flag:
+The SOME/IP components have the following feature flags:
 
-``experimental_some-ip-gateway``
+- SOME/IP daemon: ``//score/someip/flags:experimental_enable_someip_daemon``
+- SOME/IP binding: ``//score/mw/com/flags:experimental_enable_someip_binding``
+- SOME/IP gateway: ``experimental_some-ip-gateway``
 
-The SOME/IP binding is enabled separately; see the `communication middleware feature flags
-<https://github.com/eclipse-score/communication/blob/main/score/mw/com/README.md#feature-flags>`_.
+The daemon and binding flags are Bazel build settings in the Communication repository.
+There, ``--config=someip`` enables both.
 
 Abstract
 ========
