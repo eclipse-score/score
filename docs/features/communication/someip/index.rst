@@ -46,9 +46,6 @@ The SOME/IP components have the following feature flags:
 - SOME/IP binding: ``//score/mw/com/flags:experimental_enable_someip_binding``
 - SOME/IP gateway: ``experimental_some-ip-gateway``
 
-The daemon and binding flags are Bazel build settings in the Communication repository.
-There, ``--config=someip`` enables both.
-
 Abstract
 ========
 
