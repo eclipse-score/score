@@ -70,7 +70,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="SOME/IP Gateway Architecture" href="index.html" />
+    <link rel="next" title="SOME/IP Communication Requirements" href="../requirements/index.html" />
     <link rel="prev" title="SOME/IP Communication" href="../index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -568,10 +568,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../requirements/index.html">Communication Requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../ipc/index.html">Inter-process Communication</a></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="../index.html">SOME/IP Communication</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l3 current active has-children"><a aria-current="page" class="current reference internal" href="#">SOME/IP Communication Architecture</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="index.html">SOME/IP Gateway Architecture</a></li>
-</ul>
-</details></li>
+<li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">SOME/IP Communication Architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../requirements/index.html">SOME/IP Communication Requirements</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../service_discovery/overview.html">SOME/IP Service Discovery</a></li>
 </ul>
@@ -664,13 +661,6 @@
                   
   <section id="some-ip-communication-architecture">
 <span id="id1"></span><h1>SOME/IP Communication Architecture<a class="headerlink" href="#some-ip-communication-architecture" title="Link to this heading">#</a></h1>
-<div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="index.html">SOME/IP Gateway Architecture</a><ul class="simple">
-</ul>
-</li>
-</ul>
-</div>
 <p>The feature supports two ways to connect S-CORE applications to SOME/IP participants.
 Both use the binding-agnostic communication API and the SOME/IP functionality integrated into S-CORE.
 Deployment configuration determines the services and communication path used.</p>
@@ -687,9 +677,7 @@ describes the current implementation and its limitations.</p>
 <p>A gateway connects local IPC services to SOME/IP services on the network.
 It participates in both communication contexts, adapts data between them and makes configured services available across the boundary.
 The S-CORE reference gateway covers simple bridging; an OEM-specific gateway is implemented and integrated by the user
-and may apply additional processing.
-<a class="reference internal" href="index.html#some-ip-gateway-architecture"><span class="std std-ref">Gateway design considerations</span></a> describe an earlier gateway-specific design.
-Its diagrams and stack references may not reflect the current implementation.</p>
+and may apply additional processing.</p>
 </section>
 <section id="shared-considerations">
 <h2>Shared considerations<a class="headerlink" href="#shared-considerations" title="Link to this heading">#</a></h2>
@@ -724,11 +712,11 @@ gateway-specific allocations do not prescribe those of the binding.</p>
       </div>
     </a>
     <a class="right-next"
-       href="index.html"
+       href="../requirements/index.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">SOME/IP Gateway Architecture</p>
+        <p class="prev-next-title">SOME/IP Communication Requirements</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
