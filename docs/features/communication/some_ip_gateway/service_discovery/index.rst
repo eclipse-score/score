@@ -17,6 +17,11 @@
 SOME/IP Gateway Service Discovery
 #################################
 
+.. note::
+   This page records earlier gateway-specific design considerations.
+   The diagrams and implementation choices are illustrative and may not reflect the current implementation.
+   They do not prescribe the SOME/IP binding.
+
 The implementation shall be fully compatible and complying with the SOME/IP Service Discovery Protocol specification from `Open SOME/IP <https://github.com/some-ip-com/open-someip-spec>`_.
 Service discovery deals with discovery and connection setup of services.
 The basic summary of service discovery is as follows:
@@ -175,8 +180,6 @@ If a service is configured to be needed and no OfferService has been received ye
    participant "SOME/IP Gateway" as Someipgateway
 
    loop required Service
-      alt no OfferService received
-         Someipgateway -> Network: FindService
-      end
+      Someipgateway -> Network: FindService
    end
    @enduml

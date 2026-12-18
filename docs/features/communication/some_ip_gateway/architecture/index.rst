@@ -17,6 +17,11 @@
 SOME/IP Gateway Architecture
 ############################
 
+.. note::
+   This page records earlier gateway-specific design considerations.
+   The diagrams and allocation of responsibilities are illustrative and may not reflect the current implementation.
+   They do not prescribe the SOME/IP binding or OEM-specific gateway behavior.
+
 .. toctree::
    :titlesonly:
 
@@ -27,10 +32,8 @@ data or to subscribe to data. As such it will need to know and understand the da
 the IPC network.
 
 It also is a participant in the SOME/IP network and provides services for the service oriented communication.
-This functionality is enabled through the inclusion of the `vsomeip <https://github.com/COVESA/vsomeip>`_ stack,
-which is based on the publicly released `Open SOME/IP <https://github.com/some-ip-com/open-someip-spec>`_ Specification
-and serves as a reference implementation that may be substituted with alternative solutions, including proprietary
-commercial SOME/IP stacks.
+S-CORE integrates the `lg-someip <https://github.com/LGE-OSS/lg-someip>`_ stack for SOME/IP communication.
+The feature also considers support for alternative protocol stack implementations.
 
 There need to be some components between the two communication networks as data types and their according representations and
 transmission cadence can be different. Translation of data types could be handled in some translation module
