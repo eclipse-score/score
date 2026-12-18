@@ -32,9 +32,9 @@ SOME/IP Communication
 .. toctree::
    :hidden:
 
-   architecture/overview.rst
+   architecture/index.rst
    requirements/index.rst
-   service_discovery/overview.rst
+   service_discovery/index.rst
 
 
 Feature flags
