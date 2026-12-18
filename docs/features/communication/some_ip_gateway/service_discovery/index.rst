@@ -180,6 +180,8 @@ If a service is configured to be needed and no OfferService has been received ye
    participant "SOME/IP Gateway" as Someipgateway
 
    loop required Service
-      Someipgateway -> Network: FindService
+      alt no OfferService received
+         Someipgateway -> Network: FindService
+      end
    end
    @enduml
