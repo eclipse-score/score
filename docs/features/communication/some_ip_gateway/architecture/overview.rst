@@ -27,7 +27,7 @@ Both use the binding-agnostic communication API and the SOME/IP functionality in
 Deployment configuration determines the services and communication path used.
 
 Binding
-=======
+========
 
 An application uses the SOME/IP binding to provide or consume services on the network through the communication API.
 The binding adapts application data to and from the SOME/IP representation and participates in service discovery.
@@ -36,7 +36,7 @@ The `SOME/IP element documentation <https://github.com/eclipse-score/communicati
 describes the current implementation and its limitations.
 
 Gateway
-=======
+========
 
 A gateway connects local IPC services to SOME/IP services on the network.
 It participates in both communication contexts, adapts data between them and makes configured services available across the boundary.
@@ -57,4 +57,3 @@ even when the SOME/IP stack or network is not safety qualified.
 Applications need sufficient E2E status information to assess received data.
 The placement of protection, checks and application responsibilities depends on the communication path and safety concept;
 gateway-specific allocations do not prescribe those of the binding.
-

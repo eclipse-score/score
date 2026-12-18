@@ -163,7 +163,7 @@ A gateway must not start its own processes; their launch and monitoring must be 
 
 
 SOME/IP Security Goals
----------------------
+----------------------
 
 The security approach for SOME/IP communication shall achieve the following security goals:
 
@@ -239,4 +239,3 @@ How to Teach This
 =================
 
 TBD
-

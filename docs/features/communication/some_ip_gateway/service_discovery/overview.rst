@@ -29,7 +29,7 @@ communication settings.
 Availability changes, including withdrawal or loss of a service, must be reflected for the affected consumers.
 
 Binding
-=======
+========
 
 An application provides or searches for services through the binding-agnostic communication API.
 The SOME/IP binding makes configured local services discoverable on the network and exposes matching remote services
@@ -39,7 +39,7 @@ The `SOME/IP element documentation <https://github.com/eclipse-score/communicati
 describes the current implementation and its limitations.
 
 Gateway
-=======
+========
 
 A gateway discovers configured local IPC services and makes them discoverable to network participants.
 It also makes matching remote SOME/IP services available to local IPC applications.
@@ -48,4 +48,3 @@ an OEM-specific gateway.
 :ref:`Gateway service discovery design considerations <some_ip_gateway_service_discovery>` provide an earlier
 gateway-specific example without prescribing the binding's design.
 The diagrams and implementation choices may not reflect the current implementation.
-
