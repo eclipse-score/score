@@ -35,7 +35,7 @@ Communication
    architecture/index
    requirements/index
    ipc/index
-   some_ip_gateway/index
+   someip/index
 
 Feature flag
 ============
