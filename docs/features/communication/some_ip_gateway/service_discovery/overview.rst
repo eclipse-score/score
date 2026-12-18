@@ -17,11 +17,6 @@
 SOME/IP Service Discovery
 #########################
 
-.. toctree::
-   :titlesonly:
-
-   index
-
 Service discovery makes configured services available to local applications and SOME/IP network participants.
 It must comply with the `Open SOME/IP Service Discovery specification <https://github.com/some-ip-com/open-someip-spec>`_.
 For both the binding and gateway use cases, deployment identifies the services provided and required and their
@@ -45,6 +40,3 @@ A gateway discovers configured local IPC services and makes them discoverable to
 It also makes matching remote SOME/IP services available to local IPC applications.
 The reference and OEM-specific gateways follow this role, while the user is responsible for implementing and integrating
 an OEM-specific gateway.
-:ref:`Gateway service discovery design considerations <some_ip_gateway_service_discovery>` provide an earlier
-gateway-specific example without prescribing the binding's design.
-The diagrams and implementation choices may not reflect the current implementation.

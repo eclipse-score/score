@@ -17,11 +17,6 @@
 SOME/IP Communication Architecture
 ##################################
 
-.. toctree::
-   :titlesonly:
-
-   index
-
 The feature supports two ways to connect S-CORE applications to SOME/IP participants.
 Both use the binding-agnostic communication API and the SOME/IP functionality integrated into S-CORE.
 Deployment configuration determines the services and communication path used.
@@ -42,8 +37,6 @@ A gateway connects local IPC services to SOME/IP services on the network.
 It participates in both communication contexts, adapts data between them and makes configured services available across the boundary.
 The S-CORE reference gateway covers simple bridging; an OEM-specific gateway is implemented and integrated by the user
 and may apply additional processing.
-:ref:`Gateway design considerations <some_ip_gateway_architecture>` describe an earlier gateway-specific design.
-Its diagrams and stack references may not reflect the current implementation.
 
 Shared considerations
 =====================
