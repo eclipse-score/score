@@ -32,9 +32,9 @@ SOME/IP Communication
 .. toctree::
    :hidden:
 
-   architecture/index.rst
+   architecture/overview.rst
    requirements/index.rst
-   service_discovery/index.rst
+   service_discovery/overview.rst
 
 
 Feature flag
@@ -127,8 +127,7 @@ Specification
 =============
 
 The requirements from Communication generally apply to SOME/IP communication.
-The existing :ref:`gateway architecture <some_ip_gateway_architecture>` describes a gateway-based approach;
-it does not prescribe the architecture of the SOME/IP binding or the additional behavior of an OEM-specific gateway.
+The :ref:`architecture <some_ip_communication_architecture>` describes the binding and gateway approaches and their shared concerns.
 
 
 SOME/IP protocol implementation
@@ -150,7 +149,7 @@ Deployment configuration identifies the services and communication settings need
 
 The feature shall support SOME/IP Service Discovery for services provided and consumed through either use case.
 This includes making service availability known to the relevant local applications and network participants.
-The :ref:`gateway service discovery page <some_ip_gateway_service_discovery>` discusses the gateway use case in more detail.
+The :ref:`service discovery page <some_ip_service_discovery>` describes discovery for both use cases.
 
 ..
    # fix #1424 SOME/IP Gateway in lifecycle-management
@@ -220,7 +219,7 @@ E2E protection and checking shall be supported for SOME/IP Events, Methods and F
 The feature shall support the applicable E2E profiles, including their integrity and sequence checks.
 Protection and checking for ASIL-B communication must take place in an ASIL-B context, even when the SOME/IP stack is QM.
 Where a gateway provides E2E checks as a central service, channels to that service must be qualified for ASIL-B and protected against data loss / loss of samples.
-The :ref:`gateway architecture <some_ip_gateway_architecture>` discusses E2E considerations for the gateway use case.
+The :ref:`architecture <some_ip_communication_architecture>` discusses E2E considerations for both use cases.
 
 
 License Impact
