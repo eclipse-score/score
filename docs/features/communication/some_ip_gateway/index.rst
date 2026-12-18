@@ -179,7 +179,7 @@ Backwards Compatibility
 =======================
 
 As there is currently no previous solution for gateways in S-CORE, no backwards compatibility is required for the gateway.
-Subsequent changes to the SOME/IP communication feature shall keep the API stable where possible and introduce breaking APIs only with approval from tech lead circle.
+Subsequent changes to the SOME/IP communication feature shall keep the API stable where possible.
 Applications shall stay stable on API layer, need to recompile is acceptable.
 
 Security Impact
