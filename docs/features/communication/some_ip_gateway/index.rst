@@ -52,7 +52,7 @@ It supports direct communication through a SOME/IP binding as well as gateway-ba
 
 This feature request includes:
   - A SOME/IP binding for applications using the communication API
-  - Support for OEM-specific gateways with application-specific processing
+  - Support for user-implemented and integrated OEM-specific gateways with application-specific processing
   - An S-CORE reference gateway for simple use cases and as an example for gateway implementations
   - Integration of service discovery and End-to-End protection
 
@@ -71,6 +71,7 @@ OEM-specific gateway
 
 An OEM-specific gateway exchanges data between S-CORE applications using IPC and SOME/IP counterparts.
 In addition to bridging communication, it can perform OEM-specific processing, such as transforming data, retiming messages or setting diagnostic trouble codes (DTCs).
+The user implements and integrates the OEM-specific gateway; it is not supplied by S-CORE.
 The OEM defines the gateway's additional behavior to suit its system.
 
 S-CORE reference gateway
