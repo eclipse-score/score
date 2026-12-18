@@ -658,7 +658,7 @@
                   
   <section id="some-ip-communication">
 <span id="some-ip-gateway-feature"></span><h1>SOME/IP Communication<a class="headerlink" href="#some-ip-communication" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-25a54f8e">
+<div class="need_container docutils container" id="SNCB-f6df931b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__some_ip_gateway">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -705,11 +705,16 @@
 </div>
 <div class="toctree-wrapper compound">
 </div>
-<section id="feature-flag">
-<h2>Feature flag<a class="headerlink" href="#feature-flag" title="Link to this heading">#</a></h2>
-<p>To activate the gateway feature, use the following feature flag:</p>
-<p><code class="docutils literal notranslate"><span class="pre">experimental_some-ip-gateway</span></code></p>
-<p>The SOME/IP binding is enabled separately; see the <a class="reference external" href="https://github.com/eclipse-score/communication/blob/main/score/mw/com/README.md#feature-flags">communication middleware feature flags</a>.</p>
+<section id="feature-flags">
+<h2>Feature flags<a class="headerlink" href="#feature-flags" title="Link to this heading">#</a></h2>
+<p>The SOME/IP components have the following feature flags:</p>
+<ul class="simple">
+<li><p>SOME/IP daemon: <code class="docutils literal notranslate"><span class="pre">//score/someip/flags:experimental_enable_someip_daemon</span></code></p></li>
+<li><p>SOME/IP binding: <code class="docutils literal notranslate"><span class="pre">//score/mw/com/flags:experimental_enable_someip_binding</span></code></p></li>
+<li><p>SOME/IP gateway: <code class="docutils literal notranslate"><span class="pre">experimental_some-ip-gateway</span></code></p></li>
+</ul>
+<p>The daemon and binding flags are Bazel build settings in the Communication repository.
+There, <code class="docutils literal notranslate"><span class="pre">--config=someip</span></code> enables both.</p>
 </section>
 <section id="abstract">
 <h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">#</a></h2>
@@ -915,7 +920,7 @@ the E2E protection of data, and the integration into S-CORE mw::com.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#feature-flag">Feature flag</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#feature-flags">Feature flags</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract">Abstract</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#use-cases">Use cases</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#some-ip-binding">SOME/IP binding</a></li>
