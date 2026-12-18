@@ -12,9 +12,15 @@
    # SPDX-License-Identifier: Apache-2.0
    # *******************************************************************************
 
-SOME/IP Gateway Requirements
-############################
+SOME/IP Communication Requirements
+##################################
 
+The following protocol, service discovery and E2E requirements apply to SOME/IP communication in both the binding
+and gateway use cases. The plug-in interface requirements below are specific to the gateway.
+Existing Communication requirements also cover the :need:`binding-agnostic API <feat_req__com__binding_agnostic_api>`,
+:need:`multi-binding support <feat_req__com__multi_binding_support>`,
+:need:`deployment configuration <feat_req__com__multi_binding_depl>` and
+:need:`service discovery <feat_req__com__service_discovery>`.
 
 Functional Requirements
 =======================
