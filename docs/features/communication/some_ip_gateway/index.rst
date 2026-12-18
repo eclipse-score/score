@@ -16,7 +16,7 @@
 
 .. _some_ip_gateway_feature:
 
-SOME/IP-Gateway
+SOME/IP Communication
 ###########################
 
 .. document:: SOME_IP-Gateway
@@ -47,16 +47,38 @@ To activate this feature, use the following feature flag:
 Abstract
 ========
 
-This contribution describes how data-exchange that is outside the scope of internal communication (IPC) shall be handled in modules that service data-input and data-output to a platform.
-Services handling data in this context can be considered as gateways.
-The focus is on a gateway to handle SOME/IP communication with external devices or counterparts, therefore this feature request is called: SOME/IP-Gateway
+This feature describes SOME/IP communication between S-CORE applications and external devices or counterparts.
+It supports direct communication through a SOME/IP binding as well as gateway-based communication.
 
 This feature request includes:
-  - A description of how a SOME/IP gateway service (or data broker) shall be implemented
-  - How the SOME/IP gateway services shall integrate with the zero-copy communication from IPC
-  - How data shall be mapped or translated between SOME/IP protocol and IPC communication
-  - How service discovery should be integrated, also for services that are offered by IPC-Clients
-  - How End-to-End protection and checking shall be realized
+  - A SOME/IP binding for applications using the communication API
+  - Support for OEM-specific gateways with application-specific processing
+  - An S-CORE reference gateway for simple use cases and as an example for gateway implementations
+  - Integration of service discovery and End-to-End protection
+
+Use cases
+---------
+
+SOME/IP binding
+^^^^^^^^^^^^^^^
+
+An application uses the communication API to exchange data with SOME/IP counterparts through a SOME/IP binding.
+The application does not need a separate gateway to access SOME/IP services.
+The binding allows applications to use the same communication API with different bindings, as determined by deployment configuration.
+
+OEM-specific gateway
+^^^^^^^^^^^^^^^^^^^^
+
+An OEM-specific gateway exchanges data between S-CORE applications using IPC and SOME/IP counterparts.
+In addition to bridging communication, it can perform OEM-specific processing, such as transforming data, retiming messages or setting diagnostic trouble codes (DTCs).
+The OEM defines the gateway's additional behavior to suit its system.
+
+S-CORE reference gateway
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+S-CORE provides a reference gateway that bridges IPC and SOME/IP for simple gateway use cases out of the box.
+It also demonstrates how a gateway can be implemented using S-CORE, serving as a starting point for OEM-specific solutions.
+It is not intended to prescribe or replace OEM-specific gateway logic.
 
 .. _Motivation:
 
@@ -65,9 +87,9 @@ Motivation
 
 S-CORE is targeting high-performance automotive systems with safety impact. Applications integrated on S-CORE will be distributed across multiple processes and frameworks (like FEO)
 that schedule software components (i.e. activities) with the need to exchange data.
-For data-exchange between applications the IPC feature is providing high-speed communication capabilities, but when it comes to communication with applications outside the scope of
-the S-CORE platform, services are required that will handle protocols for communication with both side. This is for instance the case when communication with rest of vehicle or sensors
-needs to be realized with the SOME/IP protocol.
+For data-exchange between applications the IPC feature is providing high-speed communication capabilities.
+Communication with the rest of the vehicle or sensors may instead require the SOME/IP protocol.
+Depending on the use case, applications need either direct SOME/IP access or a gateway that bridges communication and can apply additional processing.
 
 For software component developers it should be unrecognized that data is originated from a SOME/IP communication channel, the data should be provided with the same API as in IPC.
 Nonetheless integrators and architects will have to configure the system to receive or send data over SOME/IP.
@@ -78,12 +100,11 @@ Nonetheless integrators and architects will have to configure the system to rece
 Rationale
 ==========
 
-SOME/IP and IPC use different mechanisms and data representations to communicate. Therefor it's not only a task of this gateway
-to adapt the communication, but also to transform from one representation to another. This includes changing data layout, filling in missing data, filtering traffic, error handling, service discovery and further steps.
-
-Hence the gateway shall be a transparent bridge between IPC and SOME/IP. On the one side it should act as a participant in IPC and fulfill all requirements to this accordingly, where providing data or consuming it.
-Whereas on the other side it shall participate in SOME/IP communication acting as a SOME/IP service and client fulfilling all SOME/IP requirements and defined communication.
-Between these two contexts developers shall be able to create signal or data mappings and translate the different data-types and representations of the two contexts.
+SOME/IP and IPC use different communication mechanisms and data representations.
+The SOME/IP binding makes SOME/IP communication available through the communication API.
+For gateway use cases, a gateway participates in both IPC and SOME/IP and bridges the two contexts.
+Depending on the use case, it may also map or transform data, filter traffic or apply other processing.
+The reference gateway covers simple bridging needs, while an OEM-specific gateway can provide behavior tailored to an OEM.
 
 
 This module shall fulfill the following requirements:
@@ -97,7 +118,9 @@ This module shall fulfill the following requirements:
 Specification
 =============
 
-The requirements from Communication generally apply to the SOME/IP Gateway.
+The requirements from Communication generally apply to SOME/IP communication.
+The existing :ref:`gateway architecture <some_ip_gateway_architecture>` describes a gateway-based approach;
+it does not prescribe the architecture of the SOME/IP binding or the additional behavior of an OEM-specific gateway.
 
 
 SOME/IP protocol implementation
@@ -105,38 +128,35 @@ SOME/IP protocol implementation
 
 
 
-For reference purpose, the gateway shall use the `vsomeip <https://github.com/COVESA/vsomeip>`_ protocol
+For reference purpose, the reference implementation shall use the `vsomeip <https://github.com/COVESA/vsomeip>`_ protocol
 implementation that is compatible and complying with the SOME/IP specification from `Open SOME/IP <https://github.com/some-ip-com/open-someip-spec>`_ (:need:`feat_req__some_ip_gateway__someip_protocol`)
 
 Protocol implementations shall be wrapped in an abstraction API, that stays stable and allows implementations may be exchanged, potentially even by binary only libraries.
 
-The SOME/IP Gateway shall support SOME/IP Events, Fields and Methods and shall map these accordingly into IPC.
+The feature shall support SOME/IP Events, Fields and Methods.
+Gateways shall map these between SOME/IP and IPC as appropriate.
 
-The SOME/IP Gateway shall support SOME/IP Service Discovery. Please refer to the Service Discovery page for detailed discussions on how SD shall be realized with IPC-Clients.
+The feature shall support SOME/IP Service Discovery. Please refer to the Service Discovery page for detailed discussions of the gateway use case with IPC-Clients.
 
 ..
    # fix #1424 SOME/IP Gateway in lifecycle-management
 
-SOME/IP Gateway processes and life cycle management
----------------------------------------------------
+Processes and life cycle management
+-----------------------------------
 
-The implementation of a gateway likely requires using one or multiple processes. Startup of processes for the gateway, as with any other
-process in the S-CORE system, need to be put under the control of lifecycle-management (see feature Lifecycle).
-Hence the SOME/IP Gateway must not start any processes on its own, but configure the lifecycle launch and health-monitoring accordingly.
-Specifically for the integration of the SOME/IP Stack "plug-in", which is expected to be QM, whereas the rest of the gateway is ASIL-B,
-if one or more additional processes need to be spawned and additional executables need to be involved with the implementation,
-all need to go into launch control in health monitoring and must not be setup (fork()) by the gateway.
+Processes needed for SOME/IP communication, including those used by a gateway or binding, are subject to S-CORE lifecycle management and health monitoring (see feature Lifecycle).
+The gateway must not start its own processes; their launch and monitoring must be configured through lifecycle management.
 
 
 
-SOME/IP Gateway Security Goals
-------------------------------
+SOME/IP Security Goals
+---------------------
 
-The security approach for SOME/IP gateway shall achieve the following security goals:
+The security approach for SOME/IP communication shall achieve the following security goals:
 
 - access control (:need:`feat_req__com__acl_per_service_instance`)
 
-The SOME/IP Gateway service instance shall be defined in the deployment configuration.
+The relevant service instances shall be defined in the deployment configuration.
 
 - :need:`ACL Placement <feat_req__com__acl_placement>`
 
@@ -144,15 +164,15 @@ The SOME/IP Gateway service instance shall be defined in the deployment configur
 Backwards Compatibility
 =======================
 
-As there is currently no previous solution for gateways in S-CORE, no backwards compatibility is required.
-Subsequent changes to the SOME/IP gateway module shall keep the API stable where possible and introduce breaking APIs only with approval from tech lead circle.
+As there is currently no previous solution for gateways in S-CORE, no backwards compatibility is required for the gateway.
+Subsequent changes to the SOME/IP communication feature shall keep the API stable where possible and introduce breaking APIs only with approval from tech lead circle.
 Applications shall stay stable on API layer, need to recompile is acceptable.
 
 Security Impact
 ===============
 
 Be aware, communication with SOME/IP generally is considered to be not secure. Integrators may apply measures that are outside the
-scope of the SOME/IP gateway to secure the communication (IPsec, MACsec, ...).
+scope of this feature to secure the communication (IPsec, MACsec, ...).
 
 .. note::
    it is expected that a feature request for crypto and security will cover the necessary measures.
@@ -212,8 +232,8 @@ Access Control acts on OSI Layer 5-7. It shall fulfill the following:
 Safety Impact
 =============
 
-SOME/IP stack and underlying OS network stacks are typically QM only. Freedom from interference needs to be respected between the
-safety classified IPC component (mw::com) and the SOME/IP stack which is part of the gateway. The SOME/IP communication itself needs
+SOME/IP stack and underlying OS network stacks are typically QM only. Freedom from interference needs to be respected between
+safety classified communication components and the SOME/IP stack. The SOME/IP communication itself needs
 to be properly protected by E2E to maintain a safe communication via the grey SOME/IP channel.
 
 End-to-End (E2E) protection with CRC and counters
@@ -222,11 +242,11 @@ End-to-End (E2E) protection with CRC and counters
 Applications communicating over the network may have to protect data with end-to-end protection (E2E), which may involve
 CRC-protection and checks, and message counters.
 
-There are several E2E (= End-to-End) profiles, which utilize various CRC routines as part of E2E Protocol Specification, that shall be supported with the SOME/IP Gateway.
+There are several E2E (= End-to-End) profiles, which utilize various CRC routines as part of E2E Protocol Specification, that shall be supported for SOME/IP communication.
 
 Though the implementation of the SOME/IP protocol itself is likely not going to be ASIL-B compliant and have a safety consideration of QM rather,
-E2E-checks and protection need to happen in an ASIL-B context. The gateway may perform the CRC routines as a central service.
-All communication channels (IPC) to this central service must be qualified for ASIL-B, and protected against data loss / loss of samples.
+E2E-checks and protection need to happen in an ASIL-B context. Where a gateway performs these checks as a central service,
+the communication channels to that service must be qualified for ASIL-B and protected against data loss / loss of samples.
 
 SOME/IP Events, Methods, and Fields need to be supported with E2E protection.
 
@@ -241,7 +261,7 @@ License Impact
 SOME/IP is a protocol, including applied E2E protection and the according profile (polynom, etc.),
 which is defined by multiple organizations, here we refer to the use of `vsomeip <https://github.com/COVESA/vsomeip>`_ implementation that refers to `some-ip.com <https://some-ip.com/>`_ and
 the associated protocol specification of `Open SOME/IP <https://github.com/some-ip-com/open-someip-spec>`_.
-The gateway implementation shall carefully distinguish between the SOME/IP communication stack,
+The feature shall carefully distinguish between the SOME/IP communication stack,
 the E2E protection of data, and the integration into S-CORE mw::com.
 
 Anybody requiring specific SOME/IP versions needs to make sure to follow the license conditions and rules of the underlying standards or specifications.
@@ -250,3 +270,4 @@ How to Teach This
 =================
 
 TBD
+
