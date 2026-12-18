@@ -36,7 +36,9 @@ Gateway
 ========
 
 A gateway connects local IPC services to SOME/IP services on the network.
-It participates in both communication contexts, adapts data between them and makes configured services available across the boundary.
+Like other applications, it uses the communication API with the IPC and SOME/IP bindings.
+The SOME/IP binding communicates with the separate SOME/IP stack.
+The gateway adapts data between the communication contexts and makes configured services available across the boundary.
 The S-CORE reference gateway covers simple bridging; an OEM-specific gateway is implemented and integrated by the user
 and may apply additional processing.
 

@@ -109,7 +109,7 @@ Rationale
 
 SOME/IP and IPC use different communication mechanisms and data representations.
 The SOME/IP binding makes SOME/IP communication available through the communication API.
-For gateway use cases, a gateway participates in both IPC and SOME/IP and bridges the two contexts.
+For gateway use cases, a gateway uses the communication API with the IPC and SOME/IP bindings to bridge the two contexts.
 Depending on the use case, it may also map or transform data, filter traffic or apply other processing.
 The reference gateway covers simple bridging needs, while an OEM-specific gateway can provide behavior tailored to an OEM.
 

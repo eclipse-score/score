@@ -100,19 +100,6 @@ Gateway
    The communication framework shall allow a user-implemented gateway to provide and consume services using
    IPC and SOME/IP through the binding-agnostic communication API.
 
-.. feat_req:: SOME/IP protocol stack plug-in interface
-   :id: feat_req__some_ip_gateway__stack_plugin_ifc
-   :reqtype: Functional
-   :security: NO
-   :safety: QM
-   :derived_from: stkh_req__communication__extensible_external[version==1], stkh_req__communication__technologies[version==1], stkh_req__communication__someip[version==1]
-   :satisfied_by: feat__com_communication[version==1]
-   :status: valid
-   :version: 1
-   :valid_from: v1.0.0
-
-   The S-CORE gateway shall provide an interface through which a SOME/IP stack implementation can be plugged in.
-
 .. feat_req:: E2E protection service plug-in interface
    :id: feat_req__some_ip_gateway__e2e_plugin_ifc
    :reqtype: Functional
@@ -128,6 +115,19 @@ Gateway
 
 Shared communication
 --------------------
+
+.. feat_req:: SOME/IP protocol stack interface
+   :id: feat_req__some_ip_gateway__stack_plugin_ifc
+   :reqtype: Functional
+   :security: NO
+   :safety: QM
+   :derived_from: stkh_req__communication__extensible_external[version==1], stkh_req__communication__technologies[version==1], stkh_req__communication__someip[version==1]
+   :satisfied_by: feat__com_communication[version==1]
+   :status: valid
+   :version: 1
+   :valid_from: v1.0.0
+
+   The SOME/IP integration shall provide a stable interface that allows the SOME/IP stack implementation to be replaced.
 
 .. feat_req:: SOME/IP communication elements
    :id: feat_req__someip__communication_elements
