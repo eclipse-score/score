@@ -40,9 +40,12 @@ SOME/IP Communication
 Feature flag
 ============
 
-To activate this feature, use the following feature flag:
+To activate the gateway feature, use the following feature flag:
 
 ``experimental_some-ip-gateway``
+
+The SOME/IP binding is enabled separately; see the `communication middleware feature flags
+<https://github.com/eclipse-score/communication/blob/main/score/mw/com/README.md#feature-flags>`_.
 
 Abstract
 ========
@@ -63,13 +66,16 @@ SOME/IP binding
 ^^^^^^^^^^^^^^^
 
 An application uses the communication API to exchange data with SOME/IP counterparts through a SOME/IP binding.
-The application does not need a separate gateway to access SOME/IP services.
-The binding allows applications to use the same communication API with different bindings, as determined by deployment configuration.
+It can provide services to the network and consume services offered by remote participants without a separate gateway application.
+The binding handles the adaptation between application data and the SOME/IP representation.
+Deployment configuration selects the binding and identifies the services used or provided by the application.
+This allows application developers to use the same communication API as for IPC.
 
 OEM-specific gateway
 ^^^^^^^^^^^^^^^^^^^^
 
 An OEM-specific gateway exchanges data between S-CORE applications using IPC and SOME/IP counterparts.
+It can expose local services to the network and make remote services available locally, according to deployment configuration.
 In addition to bridging communication, it can perform OEM-specific processing, such as transforming data, retiming messages or setting diagnostic trouble codes (DTCs).
 The user implements and integrates the OEM-specific gateway; it is not supplied by S-CORE.
 The OEM defines the gateway's additional behavior to suit its system.
@@ -77,7 +83,8 @@ The OEM defines the gateway's additional behavior to suit its system.
 S-CORE reference gateway
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-S-CORE provides a reference gateway that bridges IPC and SOME/IP for simple gateway use cases out of the box.
+S-CORE provides a reference gateway that bridges IPC and SOME/IP in both directions for simple gateway use cases out of the box.
+It uses deployment configuration to determine which services are exposed and provides the data adaptation needed for bridging.
 It also demonstrates how a gateway can be implemented using S-CORE, serving as a starting point for OEM-specific solutions.
 It is not intended to prescribe or replace OEM-specific gateway logic.
 
@@ -134,10 +141,16 @@ The SOME/IP implementation uses the lg-someip stack integrated into S-CORE and s
 
 Protocol implementations shall be wrapped in an abstraction API, that stays stable and allows implementations may be exchanged, potentially even by binary only libraries.
 
-The feature shall support SOME/IP Events, Fields and Methods.
-Gateways shall map these between SOME/IP and IPC as appropriate.
+Communication and deployment
+----------------------------
 
-The feature shall support SOME/IP Service Discovery. Please refer to the Service Discovery page for detailed discussions of the gateway use case with IPC-Clients.
+The feature shall support SOME/IP Events, Fields and Methods for both the binding and gateway use cases.
+The binding adapts application data to and from the SOME/IP representation; gateways adapt data between IPC and SOME/IP.
+Deployment configuration identifies the services and communication settings needed for each use case.
+
+The feature shall support SOME/IP Service Discovery for services provided and consumed through either use case.
+This includes making service availability known to the relevant local applications and network participants.
+The :ref:`gateway service discovery page <some_ip_gateway_service_discovery>` discusses the gateway use case in more detail.
 
 ..
    # fix #1424 SOME/IP Gateway in lifecycle-management
@@ -145,8 +158,8 @@ The feature shall support SOME/IP Service Discovery. Please refer to the Service
 Processes and life cycle management
 -----------------------------------
 
-Processes needed for SOME/IP communication, including those used by a gateway or binding, are subject to S-CORE lifecycle management and health monitoring (see feature Lifecycle).
-The gateway must not start its own processes; their launch and monitoring must be configured through lifecycle management.
+Processes needed for either use case are subject to S-CORE lifecycle management and health monitoring (see feature Lifecycle).
+A gateway must not start its own processes; their launch and monitoring must be configured through lifecycle management.
 
 
 
@@ -156,10 +169,10 @@ SOME/IP Security Goals
 The security approach for SOME/IP communication shall achieve the following security goals:
 
 - access control (:need:`feat_req__com__acl_per_service_instance`)
-
-The relevant service instances shall be defined in the deployment configuration.
-
 - :need:`ACL Placement <feat_req__com__acl_placement>`
+
+These goals apply to both binding and gateway use cases.
+The relevant service instances shall be defined in the deployment configuration.
 
 
 Backwards Compatibility
@@ -183,75 +196,31 @@ scope of this feature to secure the communication (IPsec, MACsec, ...).
 Access Control List (ACL)
 -------------------------
 
-The gateway shall only forward selective service instances originating from IP addresses configured in an allow-list.
-The logic required for this is protocol specific and therefore part of this feature request.
+Access control limits communication according to the deployed security policy.
+For the binding, access control applies to the services used or provided by applications.
+For gateways, the ACL shall only allow forwarding of selected service instances from IP addresses in an allow-list.
+The deployment configuration shall support service versioning and switching ACL checks or individual parameters on or off.
+Disallowed traffic shall be silently dropped when the ACL is active, and ACL drop actions shall be persistently loggable.
 
-Be aware that an additional security mechanism may be necessary that ensures that IP addresses are not forged. This mechanism is out of scope of this feature.
-
-An access control mechanism is part of a firewall solution, which states that only the traffic defined in the security policy is allowed onto the network and all other traffic must be silently dropped.
-Access Control acts on OSI Layer 5-7. It shall fulfill the following:
-
-- What SOME/IP service instances to forward
-- What IP address is allowed to offer a SOME/IP service instance
-- Configuration of ACL is done at deployment
-- Versioning of services
-- ACL, or single parameters of it, shall be able to be switched on/off
-- It shall be possible to persistently log ACL drop actions
-
-.. note::
-  - Checking SOME/IP-SD messages with the ACL is optional because no functional data is transported.
-  - SOME/IP-SD messages are not protected as per specification.
-
-
-.. uml::
-   :name: doc__acl_activity_diagram
-   :scale: 80
-   :align: center
-   :caption: Simplified Access Control Activity Diagram
-
-   !include assets/puml-theme-score.puml
-
-   start
-
-   :Ingress SOME/IP;
-   :ACL Check;
-
-   if (Packet matches ACL entry?) then (Yes)
-      :Process Packet;
-   else (No)
-      :Log Event;
-      if (ACL is active?) then (Yes)
-         :Drop Packet;
-      else (No)
-         :Process Packet;
-      endif
-   endif
-
-   stop
+IP addresses alone do not prevent forgery; additional protection may be needed outside this feature.
+Checking SOME/IP Service Discovery messages against the ACL is optional; they do not carry functional data and are not protected as per the specification.
 
 
 Safety Impact
 =============
 
-SOME/IP stack and underlying OS network stacks are typically QM only. Freedom from interference needs to be respected between
-safety classified communication components and the SOME/IP stack. The SOME/IP communication itself needs
-to be properly protected by E2E to maintain a safe communication via the grey SOME/IP channel.
+For both use cases, the SOME/IP stack and underlying OS network stacks are typically QM only.
+Freedom from interference needs to be respected between safety classified communication components and the SOME/IP stack.
+SOME/IP communication needs appropriate End-to-End (E2E) protection to maintain safe communication over the network.
 
 End-to-End (E2E) protection with CRC and counters
 -------------------------------------------------
 
-Applications communicating over the network may have to protect data with end-to-end protection (E2E), which may involve
-CRC-protection and checks, and message counters.
-
-There are several E2E (= End-to-End) profiles, which utilize various CRC routines as part of E2E Protocol Specification, that shall be supported for SOME/IP communication.
-
-Though the implementation of the SOME/IP protocol itself is likely not going to be ASIL-B compliant and have a safety consideration of QM rather,
-E2E-checks and protection need to happen in an ASIL-B context. Where a gateway performs these checks as a central service,
-the communication channels to that service must be qualified for ASIL-B and protected against data loss / loss of samples.
-
-SOME/IP Events, Methods, and Fields need to be supported with E2E protection.
-
-Please refer to the SOME/IP Gateway architecture for further details.
+E2E protection and checking shall be supported for SOME/IP Events, Methods and Fields in both use cases.
+The feature shall support the applicable E2E profiles, including their integrity and sequence checks.
+Protection and checking for ASIL-B communication must take place in an ASIL-B context, even when the SOME/IP stack is QM.
+Where a gateway provides E2E checks as a central service, channels to that service must be qualified for ASIL-B and protected against data loss / loss of samples.
+The :ref:`gateway architecture <some_ip_gateway_architecture>` discusses E2E considerations for the gateway use case.
 
 
 License Impact
