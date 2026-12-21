@@ -29,7 +29,7 @@ Module Documents Orchestrator
    :id: mod__orchestrator
    :includes: comp__orchestrator
    :status: valid
-   :maturity: preview
+   :maturity: experimental
    :version: 1
    :safety: ASIL_B
    :security: YES

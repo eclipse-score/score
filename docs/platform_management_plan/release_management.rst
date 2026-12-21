@@ -15,7 +15,7 @@
 .. document:: Release Management Plan
    :id: doc__platform_release_management_plan
    :status: draft
-   :version: 1
+   :version: 2
    :safety: ASIL_B
    :security: NO
    :tags: platform_management
@@ -54,20 +54,60 @@ It does not contain the binary produced in the CI build, as this is not a qualif
 the user will need to re-build in the context of their system. Furthermore the binary build with Bazel
 is reproducible, so this can be re-created from source any time.
 
-Release Types
-^^^^^^^^^^^^^
+Release Types and Maturity
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Release types are strongly associated with the release version numbering, which is explained in
-"Identification" section below.
+A release has two independent properties:
 
-S-CORE has two major kinds of releases: experimental and official. These correspond with the "feature flags"
-defined in :need:`doc__project_mgt_plan`.
+* **Version type:** a pre-release (``MAJOR.MINOR.PATCH-<pre-release-tag>``) or an official release, see
+  "Identification" below. Pre-releases are done during development to sync between the module repositories.
+* **Maturity** of a module, as defined in :need:`dec_rec__strat__module_maturity_levels`:
 
-* **Experimental** means that the development artifacts needed for the safety package work products may be incomplete.
-  These releases are done during development phase to be able to sync between the module repositories.
-* **Official** means that the processes are fully executed to produce all work products and are documented
-  with a release note as in :need:`gd_temp__rel_plat_rel_note` or :need:`gd_temp__rel_mod_rel_note`.
-  For an official release also consider `Eclipse Project Handbook - Releases <https://www.eclipse.org/projects/handbook/#release-releases>`_.
+  * **Experimental:** the process artifacts are missing or incomplete, so no statement about the quality of the
+    module is possible.
+  * **Preview:** all process artifacts are present, and they document the major deviations that still exist,
+    e.g. requirements not yet implemented or not yet tested.
+  * **Release:** all process artifacts are present, all requirements are implemented and verified, only minor
+    deviations remain.
+
+Each module declares its maturity in the ``maturity`` option of its ``mod`` need. The module release note
+(:need:`gd_temp__rel_mod_rel_note`) states it, and the platform release note (:need:`gd_temp__rel_plat_rel_note`)
+lists it for every module.
+
+Every official release, of every maturity, is verified and approved as described in
+"Release Verification and Approval" below. The maturity tells how complete the evidence is, not whether the
+process was followed.
+
+Independent of its maturity, a module can contain experimental features behind feature flags with the
+``experimental_`` prefix, see :ref:`feature_flags`.
+
+Maturity of a Platform Release
+""""""""""""""""""""""""""""""
+
+A platform release has no maturity of its own. It integrates modules of different maturity and lists the
+maturity of each module.
+
+The verification evidence of the platform release is the consistent set of verifications, see
+"Consistent Set of Verifications" in :need:`doc__verification_plan`.
+
+Relation to the Eclipse Release Process
+"""""""""""""""""""""""""""""""""""""""
+
+The maturity is an S-CORE classification. It does not change what the
+`Eclipse Project Handbook - Releases <https://www.eclipse.org/projects/handbook/#release-releases>`_
+requires:
+
+* The Eclipse IP Due Diligence Process is an ongoing obligation of the project team, not a review
+  per release or per module. All content of an official release, of every maturity, must be vetted
+  by it, including module versions published in the S-CORE Bazel registry.
+* Major and minor releases are allowed for one year after a successful Eclipse release or progress review.
+  This review covers the project, not a single release or maturity. Service releases (PATCH) based on such a
+  release need no review.
+* Pre-releases correspond to Eclipse milestone builds: they need no review and may contain content whose IP
+  review is not yet finished, but its licenses must be known and compatible, and they must be clearly labelled as
+  pre-release.
+* While S-CORE is in the incubation phase, it follows the
+  `incubation branding <https://www.eclipse.org/projects/handbook/#incubation-branding>`_.
 
 
 Release Planning and Execution
@@ -85,8 +125,11 @@ time-span defined for this, but for the first releases a period of four weeks is
 With increasing maturity of the modules it is expected that this period can be reduced.
 
 As defined in the process, the releases on module and platform level need to be coordinated.
-Major version updates denote API incompatibility, so the modules in a platform release are expected to have the same
-major version.
+Modules follow semantic versioning, see "Identification" below. Platform releases (1.0, 1.1, ...) follow a release
+train, not semantic versioning: there is no compatibility guarantee between platform versions, and every platform
+release may contain breaking API changes. The reference integration may carry temporary patches against module
+releases; each of them is proposed to the module first (upstream first). This was decided by the Technical Lead
+Circle on 2026-11-23 (`minutes <https://github.com/orgs/eclipse-score/discussions/516>`_).
 
 For the release execution follow the steps described in :ref:`module_release_manual`.
 The platform release is prepared on a release branch of the
@@ -110,8 +153,8 @@ Release Verification and Approval
 Before a module or platform release is finalized, it is verified and approved by the
 :need:`rl__quality_manager` and the :need:`rl__project_lead` (:need:`wf__vy_ap_modrelease`,
 :need:`wf__vy_ap_pltrelease`). This confirms that the process conformance check
-(:need:`wp__qms_report`) has been performed and the :need:`wp__qms_plan` is up to date, as
-described in the Quantitative Quality Goals of the :need:`doc__platform_quality_plan`.
+(:need:`wp__qms_report`) has been performed where the Quantitative Quality Goals of the
+:need:`doc__platform_quality_plan` require it, and that the :need:`wp__qms_plan` is up to date.
 
 This also confirms that the required Work Product Reviews (:need:`wf__exe_wp_review`) have been
 performed and passed, as documented in :need:`wp__verification_platform_ver_report` or
@@ -123,7 +166,8 @@ Identification
 
 1. Semantic Versioning Format
 
-   Use the format MAJOR.MINOR.PATCH for version numbers.
+   Use the format MAJOR.MINOR.PATCH for version numbers. Platform releases use the same format, but without the
+   compatibility meaning of the components below, see "Release Planning and Execution".
 
 
 2. Version Components

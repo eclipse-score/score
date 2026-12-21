@@ -11,7 +11,7 @@
   SPDX-License-Identifier: Apache-2.0
 ----------------------------------------------------------------------------- -->
 
-# DR-003-Strat: Module Maturity Classification (Release / Experimental / Preview)
+# DR-003-Strat: Module Maturity Classification (Release / Preview / Experimental)
 
 - **Date:** 2026-07-27
 
@@ -19,8 +19,8 @@
 :id: dec_rec__strat__module_maturity_levels
 :status: proposed
 :context: Strategy
-:decision: Classify every module into one of three maturity levels — Release, Experimental, or Preview — based on requirement coverage and S-CORE process artifact completeness.
-:version: 1
+:decision: Classify every module into one of three maturity levels — Release, Preview, or Experimental — based on requirement coverage and S-CORE process artifact completeness.
+:version: 2
 ```
 
 ---
@@ -69,7 +69,7 @@ dimensions:
   process (e.g. verification and traceability reports, inspection checklists), possibly with a
   few **minor deviations**.
 
-**Experimental**
+**Preview**
 
 - The module provides **all artifacts** mandated by the current state of the S-CORE developer
   process.
@@ -78,7 +78,7 @@ dimensions:
 - The artifacts make it **clear what the module offers and what it does not**, so users can
   make an informed decision.
 
-**Preview**
+**Experimental**
 
 - **None or not all** of the artifacts required by the S-CORE process are present.
 - Therefore the current status of the module **cannot be determined** and **no statement about
@@ -86,7 +86,7 @@ dimensions:
 
 ### Summary
 
-| Aspect | Preview | Experimental | Release |
+| Aspect | Experimental | Preview | Release |
 |---|:---:|:---:|:---:|
 | S-CORE process artifacts present | none / incomplete | complete | complete (minor deviations allowed) |
 | Deviations from process | undetermined | major, but transparent | minor only |
@@ -103,13 +103,13 @@ clear, comparable indicator of each module's maturity and intended usage.
   released together. A maturity label lets us keep that promise without overstating the quality
   of early modules.
 - **Two independent dimensions matter.** A module can have complete process artifacts yet still
-  be functionally incomplete (Experimental), or be functionally advanced yet lack the artifacts
-  needed to *prove* it (which keeps it at Preview). The classification deliberately gates on
+  be functionally incomplete (Preview), or be functionally advanced yet lack the artifacts
+  needed to *prove* it (which keeps it at Experimental). The classification deliberately gates on
   **artifact completeness first**, because without artifacts no quality statement is possible
   at all.
-- **Transparency over exclusion.** Experimental explicitly requires that the artifacts make the
+- **Transparency over exclusion.** Preview explicitly requires that the artifacts make the
   gaps visible. Users are guided, not surprised.
-- **Minor vs. major deviations** distinguish Release from Experimental. The precise threshold
+- **Minor vs. major deviations** distinguish Release from Preview. The precise threshold
   between "minor" and "major" is left to the process/quality governance to define (see Open
   Points) rather than hard-coded here.
 
@@ -133,5 +133,5 @@ clear, comparable indicator of each module's maturity and intended usage.
 - Governance: who assigns/approves a module's classification and at which point in the process.
 - Representation: where and how the classification is stored and displayed (module metadata,
   release notes, documentation badges).
-- Whether and how a module can be **downgraded** (e.g. Release → Experimental) when the process
+- Whether and how a module can be **downgraded** (e.g. Release → Preview) when the process
   requirements evolve and new mandatory artifacts appear.
