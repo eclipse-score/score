@@ -91,12 +91,34 @@ docs(
             "mount_at": "features/crypto",
         },
         {
+            "bundle": "//docs/features/smon:docs",
+            "mount_at": "features/smon",
+        },
+        {
             "bundle": "//docs/features/time:docs",
             "mount_at": "features/time",
+        },
+        {
+            "bundle": "//docs/modules/os:docs",
+            "mount_at": "modules/os",
+        },
+        {
+            "bundle": "//docs/platform_management_plan:docs",
+            "mount_at": "platform_management_plan",
+        },
+        {
+            "bundle": "//docs/requirements:docs",
+            "mount_at": "requirements",
         },
     ],
     external_needs = [
         "@score_docs_as_code//:needs_json_file",
         "@score_process_description//:needs_json_file",
+    ],
+    project = "S-CORE",
+    project_url = "https://eclipse-score.github.io/score",
+    required_in_id = [
+        "logging",
+        "tracing",
     ],
 )

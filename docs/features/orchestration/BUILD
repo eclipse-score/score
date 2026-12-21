@@ -16,6 +16,12 @@ load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 # Export only this feature so consumers can select their implemented scope.
 docs_bundle(
     name = "docs",
+    external_needs = [
+        "//docs/features/communication:docs",
+        "//docs/requirements:docs",
+        "@score_process_description//:docs",
+    ],
+    root_docs = "//:docs",
     source_dir = ".",
     visibility = ["//visibility:public"],
 )
