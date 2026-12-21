@@ -20,14 +20,14 @@ Platform Quality Report
 .. document:: Platform Quality Report
    :id: doc__score_qms_report
    :status: draft
-   :version: 1
+   :version: 2
    :safety: ASIL_B
    :security: YES
    :realizes: wp__qms_report[version==1]
    :tags:
 
 
-This document implements :need:`wp__qms_report` and based on the :need:`doc__platform_quality_plan` (version 2), which realizes :need:`wp__qms_plan`. It summarizes
+This document implements :need:`wp__qms_report` and based on the :need:`doc__platform_quality_plan` (version 3), which realizes :need:`wp__qms_plan`. It summarizes
 the results of the quality related activities. It shall be referred in the :need:`wp__platform_sw_release_note`
 of a platform release.
 
@@ -129,20 +129,23 @@ Quantitative Quality Goals
     * - 2
       - One process conformance check for every feature release
       - :need:`stkh_req__safety__asil_b_support`, :doc:`../requirements/stakeholder/index`
-      - One process conformance check has been done for every stable feature release
-      - Feature is released as experimental
+      - One process conformance check has been done for every feature release of a module with maturity Preview or
+        Release
+      - Module with maturity Experimental (:need:`dec_rec__strat__module_maturity_levels`): no conformance check,
+        the release note states the maturity
       - Ensured by the process quality management, :need:`wp__qms_report` - Process conformance is available
     * - 3
       - Only quality-assured project/platform work products are delivered to the community
       - :need:`stkh_req__safety__asil_b_support`, :doc:`../requirements/stakeholder/index`
       - 100% of project/platform work products are quality-assured
-      - Feature is released as experimental
+      - Module with maturity Experimental or Preview (:need:`dec_rec__strat__module_maturity_levels`): the work
+        products that are not quality-assured are stated as deviations in the module release note
       - Ensured by the process verification, :need:`wp__verification_platform_ver_report` - Verification report contains the verification results of the work products
     * - 4
       - Only quality-assured project/platform releases are delivered to the community
       - :need:`stkh_req__safety__asil_b_support`, :doc:`../requirements/stakeholder/index`
       - 100% of project/platform releases delivered to the community are quality-assured
-      - Feature is released as experimental
+      - Pre-releases, which are not verified and approved, see :need:`doc__platform_release_management_plan`
       - Ensured by the process release management, :need:`wp__platform_sw_release_note` contain the verification and approval of the quality-assurance
     * - 5
       - Only quality-trained personnel are part of the :need:`rl__committer`

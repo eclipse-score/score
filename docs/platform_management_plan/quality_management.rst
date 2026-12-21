@@ -18,7 +18,7 @@ Quality Management / Platform Quality Management Plan
 .. document:: Platform Quality Management Plan
    :id: doc__platform_quality_plan
    :status: valid
-   :version: 2
+   :version: 3
    :safety: ASIL_B
    :security: YES
    :realizes: wp__qms_plan[version==1]
@@ -127,20 +127,23 @@ Objectives and scope
     * - 2
       - One process conformance check for every feature release
       - :need:`stkh_req__safety__asil_b_support`, :doc:`../requirements/stakeholder/index`
-      - One process conformance check has been done for every stable feature release
-      - Feature is released as experimental
+      - One process conformance check has been done for every feature release of a module with maturity Preview or
+        Release
+      - Module with maturity Experimental (:need:`dec_rec__strat__module_maturity_levels`): no conformance check,
+        the release note states the maturity
       - Ensured by the process quality management, :need:`wp__qms_report` - Process conformance is available
     * - 3
       - Only quality-assured project/platform work products are delivered to the community
       - :need:`stkh_req__safety__asil_b_support`, :doc:`../requirements/stakeholder/index`
       - 100% of project/platform work products are quality-assured
-      - Feature is released as experimental
+      - Module with maturity Experimental or Preview (:need:`dec_rec__strat__module_maturity_levels`): the work
+        products that are not quality-assured are stated as deviations in the module release note
       - Ensured by the process verification, :need:`wp__verification_platform_ver_report` - Verification report contains the verification results of the work products
     * - 4
       - Only quality-assured project/platform releases are delivered to the community
       - :need:`stkh_req__safety__asil_b_support`, :doc:`../requirements/stakeholder/index`
       - 100% of project/platform releases delivered to the community are quality-assured
-      - Feature is released as experimental
+      - Pre-releases, which are not verified and approved, see :need:`doc__platform_release_management_plan`
       - Ensured by the process release management, :need:`wp__platform_sw_release_note` contain
         the verification and approval of the quality-assurance, performed as part of
         :need:`wf__vy_ap_modrelease`/:need:`wf__vy_ap_pltrelease`, see

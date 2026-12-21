@@ -11,7 +11,6 @@
   SPDX-License-Identifier: Apache-2.0
 ----------------------------------------------------------------------------- -->
 
-
 # DR-010-Arch: Introduce System Monitoring (SMon) Middleware Feature
 
 - **Date:**
