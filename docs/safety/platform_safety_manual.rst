@@ -149,3 +149,17 @@ Safety Anomalies
 ----------------
 
 Anomalies (bugs in ASIL SW, detected by testing or by users, which could not be fixed) known before release are documented in the platform/module release notes.
+
+
+References
+----------
+
+:need:`doc__platform_handbook`
+
+`BaseLibs Safety Manual <https://eclipse-score.github.io/baselibs/main/module/manuals/safety_manual.html>`_
+
+:doc:`Communication Safety Manual <../modules/temp_communication/docs/manual/safety_manual>`
+
+`Lifecycle Safety Manual <https://eclipse-score.github.io/lifecycle/main/module/manuals/safety_manual.html>`_
+
+`Persistency Safety Manual <https://eclipse-score.github.io/persistency/main/module/manuals/safety_manual.html>`_
