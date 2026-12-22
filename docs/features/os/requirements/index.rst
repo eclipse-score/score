@@ -26,6 +26,19 @@ OS Requirements
 Generally the OS (as an external SW element) is expected by the S-CORE project to fulfill the following requirements,
 defined in the SW-platform assumptions (and partly even in the Stakeholder requirements).
 
+.. feat_req:: POSIX Operating System Compatibility
+   :id: feat_req__os__posix_compatibility
+   :reqtype: Non-Functional
+   :security: NO
+   :safety: QM
+   :status: invalid
+   :version: 1
+   :covers: aou_req__platform__posix_operating_system[version==1]
+   :satisfied_by: feat__os[version==1]
+
+   The operating system used for S-CORE shall comply with
+   IEEE Std 1003.1 (2004 Edition or newer).
+
 .. feat_req:: Non-Privileged Process Execution
    :id: feat_req__os__nonroot
    :reqtype: Functional
@@ -35,6 +48,7 @@ defined in the SW-platform assumptions (and partly even in the Stakeholder requi
    :status: valid
    :version: 1
    :valid_from: v1.0.0
+   :covers: aou_req__os__nonroot[version==1]
 
    The Operating System shall support the execution of software components
    without root privileges.
@@ -48,6 +62,7 @@ defined in the SW-platform assumptions (and partly even in the Stakeholder requi
    :status: valid
    :version: 1
    :valid_from: v1.0.0
+   :covers: aou_req__platform__os_safety_functions[version==1]
 
    The Operating System shall provide an identifiable set of OS functions
    suitable for use by safety-relevant software components.
@@ -61,6 +76,7 @@ defined in the SW-platform assumptions (and partly even in the Stakeholder requi
    :status: valid
    :version: 1
    :valid_from: v1.0.0
+   :covers: aou_req__os__public_api[version==1]
 
    The Operating System shall provide a defined public API for use by
    software components.
