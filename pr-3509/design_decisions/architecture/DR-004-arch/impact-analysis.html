@@ -649,8 +649,8 @@
 <section id="type-of-change-request">
 <h2>Type of Change Request<a class="headerlink" href="#type-of-change-request" title="Link to this heading">#</a></h2>
 <p>Change type: Feature Modification</p>
-<p>The change improves performance, efficiency, and user experience of the key-value storage. The modifications are API compatible.</p>
-<p>Improvements of user experience and performance as direct comparision with exisintg implementation are documented <a class="reference external" href="https://github.com/user-attachments/files/35339296/PersistencyImprovements_2026_11_02.pdf">here</a>.</p>
+<p>The change replaces the C++ implementation of the key-value storage. It closes gaps in the coverage of the existing feature requirements (write amplification, multiple-process protection, integrity check, reset resistance) and improves performance and usability. API compatibility is the goal; the remaining API deltas are listed under “API &amp; Storage Format Deltas”.</p>
+<p>The limitations of the existing implementation, the solution concept and the measured performance are documented in the DR, section “Context / Problem”; the coverage of the feature requirements is in “Feature requirement coverage” below.</p>
 </section>
 <section id="dependencies-on-other-change-requests">
 <h2>Dependencies on other Change Requests<a class="headerlink" href="#dependencies-on-other-change-requests" title="Link to this heading">#</a></h2>
@@ -660,20 +660,28 @@
 <h2>Estimates for Realization<a class="headerlink" href="#estimates-for-realization" title="Link to this heading">#</a></h2>
 <section id="baselines-repositories">
 <h3>Baselines &amp; Repositories<a class="headerlink" href="#baselines-repositories" title="Link to this heading">#</a></h3>
-<p>The target repository is the existing <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency</span></code> repository.</p>
+<p>The target repository is the existing <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency</span></code> repository. The ETAS C++ KVS is published there in January 2027 under <code class="docutils literal notranslate"><span class="pre">score/kvs_etas</span></code> (<a class="reference external" href="https://github.com/eclipse-score/persistency/tree/main/score/kvs_etas">code</a>), side-by-side with the existing C++ implementation under <code class="docutils literal notranslate"><span class="pre">score/kvs</span></code>. This impact analysis refers to that published code; file references below are relative to <code class="docutils literal notranslate"><span class="pre">score/kvs_etas</span></code>.</p>
 <p>Baselines:</p>
 <ul class="simple">
-<li><p>For the initial integration (side-by-side delivery after FEP acceptance, not part of the v1.0.0 release), the baseline is v1.0.0.</p></li>
-<li><p>For the full cutover (conditional on the readiness gates in the DR, decision 5 and section “Readiness gates”), the baseline is v1.1.0.</p></li>
+<li><p>For the publication and side-by-side delivery (January 2027, before the FCP, not part of the v1.0.0 release), the baseline is v1.0.0.</p></li>
+<li><p>For the cutover (rename of <code class="docutils literal notranslate"><span class="pre">score/kvs_etas</span></code> to <code class="docutils literal notranslate"><span class="pre">score/kvs</span></code> and deletion of the existing C++ implementation), the baseline is the latest release after v1.0.0 at the time the readiness gates are met; the target release is v1.1.0 (DR, decision 5). If the gates are not met in time, the cutover moves to a later release.</p></li>
 </ul>
 </section>
 <section id="affected-elements-and-work-products">
 <h3>Affected elements and work products<a class="headerlink" href="#affected-elements-and-work-products" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>C++ source code and Bazel build files: the ETAS C++ KVS is added side-by-side under <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency/score/kvs/</span></code>; the existing C++ implementation is replaced only at cutover (v1.1.0, conditional, see below).</p></li>
+<li><p>C++ source code and Bazel build files: the ETAS C++ KVS is added side-by-side under <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency/score/kvs_etas/</span></code>; the existing C++ implementation under <code class="docutils literal notranslate"><span class="pre">score/kvs/</span></code> is replaced only at cutover (v1.1.0, conditional, see below), when <code class="docutils literal notranslate"><span class="pre">score/kvs_etas</span></code> is renamed to <code class="docutils literal notranslate"><span class="pre">score/kvs</span></code>.</p></li>
 <li><p>Rust implementation: the existing Rust implementation, its tests and its consumers are retained unchanged in parallel to the ETAS C++ KVS; no Rust sources or tests are removed by this change.</p></li>
 <li><p>Rust binding to the ETAS C++ KVS (FFI bindings, e.g., cxx/bindgen, and the related Bazel rules): added as an additional, optional implementation next to the existing Rust one. Scope, FFI build dependencies, Rust consumer impact, and verification are assessed in <a class="reference external" href="https://github.com/eclipse-score/persistency/issues/772">eclipse-score/persistency#772</a>. Replacing the Rust implementation by the binding is not part of this change and requires a separate decision and impact analysis.</p></li>
-<li><p>Feature requirements: Not affected, as the ETAS C++ KVS is implemented against the existing feature requirements.</p></li>
+<li><p>Feature requirements: affected. No change to the wording of any feature requirement is proposed by this DR, but their realization and coverage change (“Feature requirement coverage”). Requirements whose coverage changes, and how each is handled:</p>
+<ul>
+<li><p>Improved by the ETAS C++ KVS (DR, “What and how”, group A): <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__write_amplification" title="feat_req__persistency__write_amplification"><em class="xref need">Write amplification minimiz... (feat_req__persistency__write_amplification)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__integrity_check" title="feat_req__persistency__integrity_check"><em class="xref need">Integrity check (feat_req__persistency__integrity_check)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__multiple_app" title="feat_req__persistency__multiple_app"><em class="xref need">Access from multiple applic... (feat_req__persistency__multiple_app)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__reset_resistant" title="feat_req__persistency__reset_resistant"><em class="xref need">Reset resistant storage (feat_req__persistency__reset_resistant)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__recovery_from_reset" title="feat_req__persistency__recovery_from_reset"><em class="xref need">Recovery from reset (feat_req__persistency__recovery_from_reset)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__atomic_store" title="feat_req__persistency__atomic_store"><em class="xref need">Atomic store operation (feat_req__persistency__atomic_store)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__async_api" title="feat_req__persistency__async_api"><em class="xref need">Asynchronous operation (feat_req__persistency__async_api)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__async_completion" title="feat_req__persistency__async_completion"><em class="xref need">Signalling completion of as... (feat_req__persistency__async_completion)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__support_datatype_keys" title="feat_req__persistency__support_datatype_keys"><em class="xref need">Supported datatypes (Keys) (feat_req__persistency__support_datatype_keys)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__support_datatype_value" title="feat_req__persistency__support_datatype_value"><em class="xref need">Supported datatypes (Values) (feat_req__persistency__support_datatype_value)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__variant_management" title="feat_req__persistency__variant_management"><em class="xref need">Variant management support (feat_req__persistency__variant_management)</em></a>, and partially <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__dynamic_memory_alloc" title="feat_req__persistency__dynamic_memory_alloc"><em class="xref need">Dynamic memory allocation d... (feat_req__persistency__dynamic_memory_alloc)</em></a>.</p></li>
+<li><p>Not yet met by the ETAS C++ KVS and closed before the cutover (group C): <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__default_values" title="feat_req__persistency__default_values"><em class="xref need">Default values (feat_req__persistency__default_values)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__default_value_file" title="feat_req__persistency__default_value_file"><em class="xref need">Provisioning of default val... (feat_req__persistency__default_value_file)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__default_value_get" title="feat_req__persistency__default_value_get"><em class="xref need">Retrieval of default values (feat_req__persistency__default_value_get)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__reset_to_default" title="feat_req__persistency__reset_to_default"><em class="xref need">Reset to default values (feat_req__persistency__reset_to_default)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__cfg" title="feat_req__persistency__cfg"><em class="xref need">Configuration (feat_req__persistency__cfg)</em></a> (gap C2), and <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__tooling" title="feat_req__persistency__tooling"><em class="xref need">Tooling (feat_req__persistency__tooling)</em></a> (gap C4).</p></li>
+<li><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__tooling" title="feat_req__persistency__tooling"><em class="xref need">Tooling (feat_req__persistency__tooling)</em></a> and the binary format: viewing and modifying key-value pairs during development and debugging requires a tool for the binary format, because the files are no longer human-readable. This tool is a readiness gate for the cutover (gap C4). It also covers the “easily debuggable” expectation in the rationale of the feature description (<code class="docutils literal notranslate"><span class="pre">docs/features/persistency/index.rst</span></code>). This DR does not propose a change to that feature description.</p></li>
+<li><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__storage_backends" title="feat_req__persistency__storage_backends"><em class="xref need">Multiple storage backends (feat_req__persistency__storage_backends)</em></a>: fulfilled by neither implementation (one storage format each, no compile-time selection). The change does not make the coverage worse. This DR does not propose a requirement change; if one is needed, it follows as a separate change request.</p></li>
+<li><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__update_mechanism" title="feat_req__persistency__update_mechanism"><em class="xref need">Update Mechanism (feat_req__persistency__update_mechanism)</em></a> (valid from v2.0.0) and <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__versioning" title="feat_req__persistency__versioning"><em class="xref need">Versioning (feat_req__persistency__versioning)</em></a> (valid from v1.5.0) do not bind the v1.1.0 cutover. The one-time format change from JSON to the binary format at the cutover is handled by the migration described in “Migration of persisted data”.</p></li>
+</ul>
+</li>
 <li><p>Component requirements: A new set of component requirements is part of the published solution.</p></li>
 <li><p>Architecture and detailed design: Part of the published solution.</p></li>
 <li><p>Component tests, feature integration tests: Tests using GoogleTest/FIT are included as part of the pitch and will be executed to validate the integration.</p></li>
@@ -681,19 +689,267 @@
 </section>
 <section id="api-storage-format-deltas">
 <h3>API &amp; Storage Format Deltas<a class="headerlink" href="#api-storage-format-deltas" title="Link to this heading">#</a></h3>
-<p>The C++ public headers from the ETAS C++ KVS implementation are 100% compatible with the current implementation. Although the ETAS implementation uses native types from the standard type library, the serialization for <code class="docutils literal notranslate"><span class="pre">KvsValue</span></code> is implemented. This is a precondition for seamless migration.</p>
+<p>API compatibility is the goal of the integration, but it is not complete today:</p>
+<ul class="simple">
+<li><p>The ETAS public headers (<code class="docutils literal notranslate"><span class="pre">kvs.hpp</span></code>, <code class="docutils literal notranslate"><span class="pre">kvsbuilder.hpp</span></code>, <code class="docutils literal notranslate"><span class="pre">kvsvalue.hpp</span></code>, <code class="docutils literal notranslate"><span class="pre">kvserror.hpp</span></code>) implement the earlier snake_case S-CORE API in namespace <code class="docutils literal notranslate"><span class="pre">score::mw::per::kvs</span></code>, including <code class="docutils literal notranslate"><span class="pre">KvsValue</span></code> and its serialization. Upstream has since moved to <code class="docutils literal notranslate"><span class="pre">score::kvs</span></code> with a PascalCase API and keeps the snake_case methods as deprecated wrappers.</p></li>
+<li><p>Missing compared with upstream: <code class="docutils literal notranslate"><span class="pre">is_value_default</span></code>, <code class="docutils literal notranslate"><span class="pre">remove_all_keys</span></code>, <code class="docutils literal notranslate"><span class="pre">discard_pending_changes</span></code>, <code class="docutils literal notranslate"><span class="pre">get_storage_file_size</span></code>, <code class="docutils literal notranslate"><span class="pre">calculate_potential_size</span></code>, a configurable snapshot max count, and <code class="docutils literal notranslate"><span class="pre">need_defaults_flag(KvsDefaults)</span></code> (ETAS takes a <code class="docutils literal notranslate"><span class="pre">bool</span></code>).</p></li>
+<li><p>Present but not functional yet: <code class="docutils literal notranslate"><span class="pre">get_default_value</span></code>, <code class="docutils literal notranslate"><span class="pre">reset_key</span></code>, <code class="docutils literal notranslate"><span class="pre">has_default_value</span></code>, <code class="docutils literal notranslate"><span class="pre">get_kvs_filename</span></code> and <code class="docutils literal notranslate"><span class="pre">get_hash_filename</span></code> return an error; the <code class="docutils literal notranslate"><span class="pre">need_defaults</span></code> and <code class="docutils literal notranslate"><span class="pre">need_kvs</span></code> flags are ignored.</p></li>
+<li><p>Additional in ETAS: <code class="docutils literal notranslate"><span class="pre">snapshot_create</span></code> and <code class="docutils literal notranslate"><span class="pre">snapshot_delete</span></code> with explicit IDs, <code class="docutils literal notranslate"><span class="pre">init_finished(timeout)</span></code>, typed <code class="docutils literal notranslate"><span class="pre">set_value&lt;T&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">get_value&lt;T&gt;</span></code>, and the builder options <code class="docutils literal notranslate"><span class="pre">cache_medium_values</span></code> and <code class="docutils literal notranslate"><span class="pre">deferred_loading</span></code>. <code class="docutils literal notranslate"><span class="pre">KvsBuilder::dir()</span></code> accepts either a directory (configuration-less mode) or the path of a binary configuration file.</p></li>
+</ul>
+<p>Aligning the ETAS headers with the then-current upstream API, and implementing the missing methods, is a readiness gate for the C++ default switch (DR, “What and how”, gap C3). Consumers that use only <code class="docutils literal notranslate"><span class="pre">KvsValue</span></code>-based calls then need no source changes.</p>
 <p>The on-disk format of the persisted data differs from the current implementation. The JSON serialization used by the existing S-CORE implementation is human-readable, while the ETAS implementation uses a binary serialization format that is more efficient but not human-readable. If the persisted data is read bypassing the Persistency layer, it will not be interpretable without the ETAS serialization logic.
 This shall be considered, e.g., when an application reads the data directly from the on-disk storage.</p>
 </section>
+<section id="feature-requirement-coverage">
+<h3>Feature requirement coverage<a class="headerlink" href="#feature-requirement-coverage" title="Link to this heading">#</a></h3>
+<p>Assessment of both C++ implementations against <a class="reference internal" href="../../../features/persistency/requirements/index.html#doc__feature_persistency_requirements" title="doc__feature_persistency_requirements"><em class="xref need">Persistency Requirements (doc__feature_persistency_requirements)</em></a>. Existing C++: <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency</span></code> at commit <code class="docutils literal notranslate"><span class="pre">f26ad42</span></code> (2026-12-21); file references are relative to <code class="docutils literal notranslate"><span class="pre">score/kvs</span></code>. ETAS C++: the code published under <code class="docutils literal notranslate"><span class="pre">score/kvs_etas</span></code>; references name its components. TODO DR004-22: replace the component names with permalinks into the published baseline.</p>
+<p>F = fulfilled, P = partially fulfilled, N = not fulfilled, n.a. = valid from a later release than v1.1.0.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 6.0%" />
+<col style="width: 30.0%" />
+<col style="width: 30.0%" />
+<col style="width: 16.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Requirement</p></th>
+<th class="head"><p>ASIL</p></th>
+<th class="head"><p>Existing C++</p></th>
+<th class="head"><p>ETAS C++</p></th>
+<th class="head"><p>Change</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__cpp_rust" title="feat_req__persistency__cpp_rust"><em class="xref need">C++ and Rust language support (feat_req__persistency__cpp_rust)</em></a></p></td>
+<td><p>QM</p></td>
+<td><p>F: C++ <code class="docutils literal notranslate"><span class="pre">score/kvs</span></code> and Rust <code class="docutils literal notranslate"><span class="pre">rust_kvs</span></code>.</p></td>
+<td><p>N: C++ only.</p></td>
+<td><p>Existing Rust implementation retained (DR decision 4).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__os_agnostic" title="feat_req__persistency__os_agnostic"><em class="xref need">Operating system agnostic i... (feat_req__persistency__os_agnostic)</em></a></p></td>
+<td><p>QM</p></td>
+<td><p>F: POSIX via <code class="docutils literal notranslate"><span class="pre">score::os</span></code>; Linux and QNX in CI.</p></td>
+<td><p>F: POSIX via the <code class="docutils literal notranslate"><span class="pre">fileio</span></code> abstraction; Linux and QNX 8, x86_64 and aarch64, in CI.</p></td>
+<td><p>Equal.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__variant_management" title="feat_req__persistency__variant_management"><em class="xref need">Variant management support (feat_req__persistency__variant_management)</em></a></p></td>
+<td><p>QM</p></td>
+<td><p>N: no version information in data files (FIT strict xfail, #440).</p></td>
+<td><p>P: versioned model factory; format version in value files and configuration; only version 1 exists.</p></td>
+<td><p>Improved.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__dynamic_memory_alloc" title="feat_req__persistency__dynamic_memory_alloc"><em class="xref need">Dynamic memory allocation d... (feat_req__persistency__dynamic_memory_alloc)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>N: <code class="docutils literal notranslate"><span class="pre">std::unordered_map</span></code>, <code class="docutils literal notranslate"><span class="pre">std::string</span></code> and a JSON DOM allocate at runtime (<code class="docutils literal notranslate"><span class="pre">dfa.rst:278</span></code>).</p></td>
+<td><p>P: central structures reserved at initialization; type aliases (<code class="docutils literal notranslate"><span class="pre">types/</span></code>) switch all containers and strings to <code class="docutils literal notranslate"><span class="pre">score::cpp::pmr</span></code> variants with a custom allocator; default build uses <code class="docutils literal notranslate"><span class="pre">std</span></code>, no preallocating memory resource yet.</p></td>
+<td><p>Improved; gap remains.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__multiple_kvs" title="feat_req__persistency__multiple_kvs"><em class="xref need">Multiple KVS per application (feat_req__persistency__multiple_kvs)</em></a></p></td>
+<td><p>QM</p></td>
+<td><p>F: up to 10 instances per process.</p></td>
+<td><p>F: one directory, file set and lock per instance.</p></td>
+<td><p>Equal.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__multiple_app" title="feat_req__persistency__multiple_app"><em class="xref need">Access from multiple applic... (feat_req__persistency__multiple_app)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>N: no inter-process lock (#794).</p></td>
+<td><p>F: exclusive <code class="docutils literal notranslate"><span class="pre">lockf</span></code> lock per instance (advisory) and in-process registry; error <code class="docutils literal notranslate"><span class="pre">ResourceBusy</span></code>.</p></td>
+<td><p>Solved.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__access_control" title="feat_req__persistency__access_control"><em class="xref need">Separate data stores (feat_req__persistency__access_control)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>P: files 0640, directory 01750; relies on OS access control.</p></td>
+<td><p>P: owner-only permissions (files 0600, directories 0700); relies on OS access control; verified by a QNX DAC/MAC security integration test.</p></td>
+<td><p>Improved (stricter defaults, tested).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__cfg" title="feat_req__persistency__cfg"><em class="xref need">Configuration (feat_req__persistency__cfg)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>P: optional JSON configuration; no “Access Mode”.</p></td>
+<td><p>P: optional FlatBuffers configuration, verified on load, plus configuration-less mode; no “Access Mode”; “Need Defaults” and “Need Kvs” missing; snapshot count fixed at 3; <code class="docutils literal notranslate"><span class="pre">max_storage</span></code> not enforced.</p></td>
+<td><p>Gap C2.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__cfg_priority" title="feat_req__persistency__cfg_priority"><em class="xref need">Configuration (feat_req__persistency__cfg_priority)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>F</p></td>
+<td><p>F: a configuration file replaces the builder options; not yet traced.</p></td>
+<td><p>Gap C2 (traceability).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__support_datatype_keys" title="feat_req__persistency__support_datatype_keys"><em class="xref need">Supported datatypes (Keys) (feat_req__persistency__support_datatype_keys)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>P: printable ASCII only, at most 32 bytes.</p></td>
+<td><p>P: any byte string of 1 to 32 bytes (UTF-8 accepted, not validated).</p></td>
+<td><p>Improved.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__support_datatype_value" title="feat_req__persistency__support_datatype_value"><em class="xref need">Supported datatypes (Values) (feat_req__persistency__support_datatype_value)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>P: <code class="docutils literal notranslate"><span class="pre">KvsValue</span></code> only (nested arrays and objects); each element wrapped in a <code class="docutils literal notranslate"><span class="pre">KvsValue</span></code>.</p></td>
+<td><p>F: <code class="docutils literal notranslate"><span class="pre">KvsValue</span></code> plus typed serialization of all standard library types.</p></td>
+<td><p>Improved.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__default_values" title="feat_req__persistency__default_values"><em class="xref need">Default values (feat_req__persistency__default_values)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>F</p></td>
+<td><p>N: storage layout prepared, not implemented.</p></td>
+<td><p>Gap C1.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__default_value_file" title="feat_req__persistency__default_value_file"><em class="xref need">Provisioning of default val... (feat_req__persistency__default_value_file)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>F: JSON plus Adler-32 hash file.</p></td>
+<td><p>N</p></td>
+<td><p>Gap C1.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__default_value_get" title="feat_req__persistency__default_value_get"><em class="xref need">Retrieval of default values (feat_req__persistency__default_value_get)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>F</p></td>
+<td><p>N: <code class="docutils literal notranslate"><span class="pre">get_default_value</span></code> returns an error.</p></td>
+<td><p>Gap C1.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__reset_to_default" title="feat_req__persistency__reset_to_default"><em class="xref need">Reset to default values (feat_req__persistency__reset_to_default)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>F</p></td>
+<td><p>N: <code class="docutils literal notranslate"><span class="pre">reset_key</span></code> returns an error.</p></td>
+<td><p>Gap C1.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__store_data" title="feat_req__persistency__store_data"><em class="xref need">Store persistent data (feat_req__persistency__store_data)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>F</p></td>
+<td><p>F</p></td>
+<td><p>Equal.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__reset_resistant" title="feat_req__persistency__reset_resistant"><em class="xref need">Reset resistant storage (feat_req__persistency__reset_resistant)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>P: data and hash committed by two renames (<code class="docutils literal notranslate"><span class="pre">kvs.cpp:1042-1055</span></code>).</p></td>
+<td><p>F: metadata and small values by the A/B commit; medium and large values with the configurable write strategy <code class="docutils literal notranslate"><span class="pre">kCopyOnWrite</span></code> (default <code class="docutils literal notranslate"><span class="pre">kInPlace</span></code>).</p></td>
+<td><p>Solved (configurable).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__recovery_from_reset" title="feat_req__persistency__recovery_from_reset"><em class="xref need">Recovery from reset (feat_req__persistency__recovery_from_reset)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>P: detection only; recovery by opening a snapshot manually.</p></td>
+<td><p>F: automatic recovery of metadata from the second file; medium and large values with <code class="docutils literal notranslate"><span class="pre">kCopyOnWrite</span></code> (with <code class="docutils literal notranslate"><span class="pre">kInPlace</span></code> detected, not recovered).</p></td>
+<td><p>Solved (configurable).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__atomic_store" title="feat_req__persistency__atomic_store"><em class="xref need">Atomic store operation (feat_req__persistency__atomic_store)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>P: data file atomic, data plus hash not.</p></td>
+<td><p>F: all metadata of one <code class="docutils literal notranslate"><span class="pre">flush()</span></code> atomic; medium and large values with <code class="docutils literal notranslate"><span class="pre">kCopyOnWrite</span></code>.</p></td>
+<td><p>Solved (configurable).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__write_amplification" title="feat_req__persistency__write_amplification"><em class="xref need">Write amplification minimiz... (feat_req__persistency__write_amplification)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>N: whole file rewritten on every flush (<code class="docutils literal notranslate"><span class="pre">fmea.rst:186</span></code>).</p></td>
+<td><p>F: only modified 4 KiB blocks and changed values written; LZ4 for large values.</p></td>
+<td><p>Solved.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__load_data" title="feat_req__persistency__load_data"><em class="xref need">Load persistent data (feat_req__persistency__load_data)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>F</p></td>
+<td><p>F</p></td>
+<td><p>Equal.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__cached_access" title="feat_req__persistency__cached_access"><em class="xref need">Cached access (feat_req__persistency__cached_access)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>F: full cache only.</p></td>
+<td><p>F: cached, direct and deferred access.</p></td>
+<td><p>Extended.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__integrity_check" title="feat_req__persistency__integrity_check"><em class="xref need">Integrity check (feat_req__persistency__integrity_check)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>P: one Adler-32 per file.</p></td>
+<td><p>F: CRC32C per metadata record, Murmur3-128 per header and medium/large value.</p></td>
+<td><p>Solved.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__confidential_storage" title="feat_req__persistency__confidential_storage"><em class="xref need">Confidential storage (feat_req__persistency__confidential_storage)</em></a></p></td>
+<td><p>QM</p></td>
+<td><p>n.a. (v2.0.0)</p></td>
+<td><p>n.a. (v2.0.0)</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__storage_backends" title="feat_req__persistency__storage_backends"><em class="xref need">Multiple storage backends (feat_req__persistency__storage_backends)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>N: JSON hard-wired.</p></td>
+<td><p>N: one binary format.</p></td>
+<td><p>Gap in both.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__async_api" title="feat_req__persistency__async_api"><em class="xref need">Asynchronous operation (feat_req__persistency__async_api)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>N</p></td>
+<td><p>P: asynchronous initialization (deferred loading) only.</p></td>
+<td><p>Improved.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__async_completion" title="feat_req__persistency__async_completion"><em class="xref need">Signalling completion of as... (feat_req__persistency__async_completion)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>N</p></td>
+<td><p>P: <code class="docutils literal notranslate"><span class="pre">init_finished(timeout)</span></code>; no callback.</p></td>
+<td><p>Improved.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__snapshot_create" title="feat_req__persistency__snapshot_create"><em class="xref need">Snapshot create (feat_req__persistency__snapshot_create)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>P: full data copy into reusable slots; no layout version.</p></td>
+<td><p>P: metadata-only copy into reusable slots; no layout version.</p></td>
+<td><p>Improved efficiency; gap in both.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__snapshot_restore" title="feat_req__persistency__snapshot_restore"><em class="xref need">Snapshot restore (feat_req__persistency__snapshot_restore)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>F: snapshot file is read and parsed into memory; <code class="docutils literal notranslate"><span class="pre">Flush()</span></code> needed to persist.</p></td>
+<td><p>F: metadata-only restore, committed atomically.</p></td>
+<td><p>Improved efficiency.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__snapshot_remove" title="feat_req__persistency__snapshot_remove"><em class="xref need">Snapshot remove (feat_req__persistency__snapshot_remove)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>F</p></td>
+<td><p>F</p></td>
+<td><p>Equal.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__concurrency" title="feat_req__persistency__concurrency"><em class="xref need">Intra-Process data access (feat_req__persistency__concurrency)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>F: one mutex per instance.</p></td>
+<td><p>F: one mutex per instance; stress tests.</p></td>
+<td><p>Equal.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__bounded_execution" title="feat_req__persistency__bounded_execution"><em class="xref need">Bounded execution time (feat_req__persistency__bounded_execution)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>P: storage quota optional (default unlimited), checked at flush only.</p></td>
+<td><p>P: statically bounded structures (keys, record blocks, snapshots, arena size); timeouts while loading; <code class="docutils literal notranslate"><span class="pre">max_storage</span></code> not enforced; no WCET analysis; not yet traced.</p></td>
+<td><p>Improved; gap remains (C2).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__versioning" title="feat_req__persistency__versioning"><em class="xref need">Versioning (feat_req__persistency__versioning)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>n.a. (v1.5.0); not implemented.</p></td>
+<td><p>n.a. (v1.5.0); groundwork only.</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__update_mechanism" title="feat_req__persistency__update_mechanism"><em class="xref need">Update Mechanism (feat_req__persistency__update_mechanism)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>n.a. (v2.0.0)</p></td>
+<td><p>n.a. (v2.0.0)</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__fast_access" title="feat_req__persistency__fast_access"><em class="xref need">Random access time (feat_req__persistency__fast_access)</em></a></p></td>
+<td><p>QM</p></td>
+<td><p>F: hash map, average O(1).</p></td>
+<td><p>F: hash map, average O(1).</p></td>
+<td><p>Equal.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__tooling" title="feat_req__persistency__tooling"><em class="xref need">Tooling (feat_req__persistency__tooling)</em></a></p></td>
+<td><p>B</p></td>
+<td><p>P: Rust <code class="docutils literal notranslate"><span class="pre">kvs_tool</span></code> for the JSON format.</p></td>
+<td><p>N: configuration generator only.</p></td>
+<td><p>Gap C4.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="dependencies">
 <h3>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading">#</a></h3>
-<p>The following dependencies are used by the ETAS C++ KVS. Only <code class="docutils literal notranslate"><span class="pre">lz4</span></code> is a new third-party dependency.</p>
+<p>The following runtime and build-time dependencies are used by the ETAS C++ KVS. Test-only dependencies (<code class="docutils literal notranslate"><span class="pre">googletest</span></code>, <code class="docutils literal notranslate"><span class="pre">google_benchmark</span></code>, ITF) are already used by <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency</span></code> or are dev dependencies that do not reach consumers. The only new dependency compared with the existing C++ implementation is <code class="docutils literal notranslate"><span class="pre">lz4</span></code> (runtime); FlatBuffers is already a transitive dependency through <code class="docutils literal notranslate"><span class="pre">score_baselibs</span></code>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 20.0%" />
+<col style="width: 18.0%" />
 <col style="width: 15.0%" />
-<col style="width: 20.0%" />
-<col style="width: 45.0%" />
+<col style="width: 47.0%" />
 </colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>Dependency</p></th>
@@ -711,12 +967,22 @@ This shall be considered, e.g., when an application reads the data directly from
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">score_baselibs</span></code></p></td>
 <td><p>Runtime</p></td>
 <td><p>Apache-2.0</p></td>
-<td><p>S-CORE Bazel registry; already used by the existing implementation. The ETAS C++ KVS is aligned to the version used by <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency</span></code> during integration; local patches are upstreamed or removed.</p></td>
+<td><p>S-CORE Bazel registry; already used by the existing implementation. The ETAS C++ KVS currently uses 0.2.19, <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency</span></code> uses 0.4.0; the ETAS C++ KVS is aligned to the version used by <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency</span></code> with the publication, and local patches are upstreamed or removed.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lz4</span></code> (library only)</p></td>
-<td><p>Runtime (compression)</p></td>
+<tr class="row-even"><td><p>FlatBuffers (<code class="docutils literal notranslate"><span class="pre">flatbufferscpp</span></code> runtime library, <code class="docutils literal notranslate"><span class="pre">flatc</span></code> code generator)</p></td>
+<td><p>Runtime (verification and access of the binary configuration); build time (C++ header and JSON schema generation from <code class="docutils literal notranslate"><span class="pre">per_config.fbs</span></code>)</p></td>
+<td><p>Apache-2.0</p></td>
+<td><p>Not a direct dependency: used through <code class="docutils literal notranslate"><span class="pre">&#64;score_baselibs//score/flatbuffers</span></code>, which declares the BCR module <code class="docutils literal notranslate"><span class="pre">flatbuffers</span></code> 25.12.19.bcr.1. Every consumer of <code class="docutils literal notranslate"><span class="pre">score_baselibs</span></code> resolves it already.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lz4</span></code> (library only)</p></td>
+<td><p>Runtime (compression of large values)</p></td>
 <td><p>BSD-2-Clause</p></td>
-<td><p>BCR module <code class="docutils literal notranslate"><span class="pre">lz4</span></code> 1.10.0.bcr.2; not available in the S-CORE Bazel registry, resolved via the BCR fallback already configured in <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency</span></code>.</p></td>
+<td><p>BCR module <code class="docutils literal notranslate"><span class="pre">lz4</span></code> 1.10.0.bcr.2; not available in the S-CORE Bazel registry. Resolution by consumers: see “Toolchain Impact”.</p></td>
+</tr>
+<tr class="row-even"><td><p>Python 3</p></td>
+<td><p>Build time only (embedding of the default configuration as a C++ header)</p></td>
+<td><p>PSF-2.0</p></td>
+<td><p>Host interpreter, as already required by the S-CORE documentation and tooling build.</p></td>
 </tr>
 <tr class="row-odd"><td><p>MurmurHash3</p></td>
 <td><p>Runtime (hashing)</p></td>
@@ -729,27 +995,48 @@ This shall be considered, e.g., when an application reads the data directly from
 </section>
 <section id="verification-and-realization">
 <h3>Verification and realization<a class="headerlink" href="#verification-and-realization" title="Link to this heading">#</a></h3>
-<p>Each component integration PR includes unit tests using GoogleTest and component integration tests (CIT) using ITF. Reuse or adapt the existing feature integration tests (FIT) and, where feasible, run CIT/FIT against both implementations for comparison and regression testing; the <a class="reference external" href="https://github.com/eclipse-score/persistency/issues/441">KVS tool</a> may support this. Rust-binding verification is planned in <a class="reference external" href="https://github.com/eclipse-score/persistency/issues/772">eclipse-score/persistency#772</a>.</p>
-<p>Component integration issues define test targets and acceptance criteria; their PRs provide verification evidence.</p>
-<p>The DR records the rough release schedule. The Persistency Feature Team owns detailed implementation and verification planning under <a class="reference external" href="https://github.com/eclipse-score/persistency/issues/735">eclipse-score/persistency#735</a>; component integration issues capture effort, resources, risks, responsible GitHub usernames, cross-organization responsibilities, ongoing maintenance, milestones, and dependencies.</p>
+<p>The published code includes unit tests (GoogleTest, about 1,300 test cases), component tests, feature integration tests, crash-recovery tests with injected process termination, and a QNX security integration test. These run in CI on x86_64 Linux (with ASan, UBSan, LSan and LLVM coverage) and x86_64 QNX, and on aarch64 QNX and Linux for main and release builds. The coverage figures of the presentation (2026-11-02: unit test line/branch coverage 76% / 88% for ETAS against 90% / 95% for the existing implementation) are re-measured on the published baseline; reaching at least the coverage level of the existing implementation is part of the readiness gates. Reuse or adapt the existing feature integration tests (FIT) and, where feasible, run CIT/FIT against both implementations for comparison and regression testing; the <a class="reference external" href="https://github.com/eclipse-score/persistency/issues/441">KVS tool</a> may support this. Rust-binding verification is planned in <a class="reference external" href="https://github.com/eclipse-score/persistency/issues/772">eclipse-score/persistency#772</a>.</p>
+<p>Follow-up issues for the readiness gates (DR, “What and how”, group C) define test targets and acceptance criteria; their PRs provide verification evidence.</p>
+<p>The DR records the rough release schedule. The Persistency Feature Team owns detailed implementation and verification planning under <a class="reference external" href="https://github.com/eclipse-score/persistency/issues/735">eclipse-score/persistency#735</a>; its sub-issues capture effort, resources, risks, responsible GitHub usernames, cross-organization responsibilities, ongoing maintenance, milestones, and dependencies.</p>
 </section>
 </section>
 <section id="potential-impact-on-the-platform">
 <h2>Potential Impact on the platform<a class="headerlink" href="#potential-impact-on-the-platform" title="Link to this heading">#</a></h2>
-<p>The goal is to preserve the C++/Rust APIs; any later breaking change follows the applicable S-CORE process. Stored data and snapshots, configuration, and runtime behavior will change, with documentation and tests reviewed during integration.
-The transition may use conversion where feasible and needed, or recreation/reset where acceptable to affected consumers, explicitly accounting for data loss.</p>
+<p>The goal is to preserve the C++ API (remaining deltas: “API &amp; Storage Format Deltas”); the Rust API is not affected. Stored data and snapshots, the configuration file format and runtime behavior change.</p>
+<section id="migration-of-persisted-data">
+<h3>Migration of persisted data<a class="headerlink" href="#migration-of-persisted-data" title="Link to this heading">#</a></h3>
+<p>Data persisted by the existing C++ implementation (JSON data files, default-value files and snapshots, each with its Adler-32 hash file) cannot be read by the ETAS C++ KVS. At the cutover, the data is migrated as follows:</p>
+<ul class="simple">
+<li><p>Conversion: a migration tool reads an existing JSON instance (data, defaults, snapshots), verifies its hash, and writes the key-value pairs through the <code class="docutils literal notranslate"><span class="pre">KvsValue</span></code> API of the ETAS C++ KVS into a new instance; the source files are kept unchanged until the conversion has been committed. The tool is provided and tested against the existing FIT data before the cutover (DR, “What and how”, gap C6).</p></li>
+<li><p>Version detection: the ETAS C++ KVS is extended (part of gap C6) to recognize the files of the existing implementation in an instance directory and to report this as a dedicated error instead of treating the instance as empty, so that the application or the integrator runs the conversion and existing data is never silently lost.</p></li>
+<li><p>Rollback: because the source files are kept, a downgrade to the existing implementation reads the unchanged JSON data. Changes made after the conversion are not transferred back; this downgrade restriction is documented in the release notes of the cutover release.</p></li>
+<li><p>Reset instead of conversion is allowed only for consumers that explicitly accept the loss of persisted data. TODO DR004-24: confirm per known consumer (see “Affected Consumers”) whether conversion is needed or a reset is acceptable.</p></li>
+</ul>
 <p>The ETAS C++ KVS is not part of the S-CORE v1.0.0 release; v1.0.0 ships and uses only the existing C++ KVS and is therefore unaffected.
-After FEP acceptance, the ETAS implementation is integrated side-by-side with the existing one under <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency/score/kvs/</span></code>, inactive by default, so the integration is non-breaking.
+From January 2027, the ETAS implementation is available side-by-side with the existing one under <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency/score/kvs_etas/</span></code>, inactive by default, so the publication is non-breaking.
 Switching to the ETAS implementation and retiring the legacy C++ implementation is targeted for v1.1.0, conditional on the readiness gates in the DR (decision 5 and section “Readiness gates”) being met. If the gates are not met, the legacy C++ implementation is retained and the switch is deferred.</p>
+</section>
 <section id="affected-consumers">
 <h3>Affected Consumers<a class="headerlink" href="#affected-consumers" title="Link to this heading">#</a></h3>
-<p>Known consumers: <a class="reference external" href="https://github.com/eclipse-score/config_management">config_management</a> and <a class="reference external" href="https://github.com/eclipse-score/reference_integration">reference_integration</a>; the impact is to be assessed during module and integration builds.
-Neither of these consumers reads the persisted data directly from the disk storage. Therefore, no immediate changes are required for these components to accommodate the new ETAS C++ KVS implementation.</p>
+<p>Known consumers:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/eclipse-score/config_management">config_management</a></p></li>
+<li><p><a class="reference external" href="https://github.com/eclipse-score/reference_integration">reference_integration</a></p></li>
+<li><p><a class="reference external" href="https://github.com/eclipse-score/os_autosd">os_autosd</a>: two examples depend on <code class="docutils literal notranslate"><span class="pre">&#64;score_persistency//:kvs_cpp</span></code> (<code class="docutils literal notranslate"><span class="pre">examples/score_os_autosd_example_persistency</span></code> and <code class="docutils literal notranslate"><span class="pre">examples/hello_world_arm</span></code>), and its CI builds persistency from <code class="docutils literal notranslate"><span class="pre">main</span></code> (<code class="docutils literal notranslate"><span class="pre">tests/score-modules/bazel/score_target_modules.MODULE.bazel</span></code>).</p></li>
+</ul>
+<p>None of these consumers reads the persisted data directly from the disk storage.</p>
+<p>Impact of the publication on <code class="docutils literal notranslate"><span class="pre">main</span></code> (side-by-side phase), which reaches os_autosd immediately and the other consumers with their next update:</p>
+<ul class="simple">
+<li><p>Build targets: <code class="docutils literal notranslate"><span class="pre">score/kvs_etas</span></code> adds new targets only; <code class="docutils literal notranslate"><span class="pre">:kvs_cpp</span></code> and the other existing targets keep their sources and dependencies. No consumer references the new targets, so no consumer binary changes.</p></li>
+<li><p>Module graph: <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency</span></code> gains the <code class="docutils literal notranslate"><span class="pre">bazel_dep</span></code> on <code class="docutils literal notranslate"><span class="pre">lz4</span></code>. Bazel resolves the complete module graph of the root module, including modules of targets that are never built, so every consumer has to resolve <code class="docutils literal notranslate"><span class="pre">lz4</span></code> from the publication onwards (see “Toolchain Impact”).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">score_baselibs</span></code> version: unchanged, because the ETAS C++ KVS is aligned to the version used by <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency</span></code> (see “Dependencies”).</p></li>
+</ul>
+<p>Impact of the cutover: <code class="docutils literal notranslate"><span class="pre">:kvs_cpp</span></code> then builds the ETAS C++ KVS. Consumers need source changes only if they use API deltas that are not closed by gap C3, and their persisted data is migrated as described in “Migration of persisted data”.</p>
 </section>
 <section id="toolchain-impact">
 <h3>Toolchain Impact<a class="headerlink" href="#toolchain-impact" title="Link to this heading">#</a></h3>
-<p>No impact for the C++ side, as the ETAS C++ KVS does not introduce new OS, compiler, or build-flag requirements across supported S-CORE targets (Linux and QNX x86_64/aarch64).</p>
-<p>Build impact: <code class="docutils literal notranslate"><span class="pre">lz4</span></code> is resolved from the BCR, which is already configured as fallback registry in <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency</span></code>; no change to the S-CORE Bazel registry is needed.</p>
+<p>No impact on OS, compiler or build flags: the ETAS C++ KVS builds with the S-CORE toolchains already used by <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency</span></code> for the supported targets (Linux and QNX, x86_64 and aarch64).</p>
+<p>Registry resolution: Bazel uses the registry list of the root module, not that of <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency</span></code>. <code class="docutils literal notranslate"><span class="pre">lz4</span></code> and <code class="docutils literal notranslate"><span class="pre">flatbuffers</span></code> are available only in the BCR, not in the S-CORE Bazel registry. All known consumers list the BCR after the S-CORE registry in their <code class="docutils literal notranslate"><span class="pre">.bazelrc</span></code> (verified on 2026-12-22: <code class="docutils literal notranslate"><span class="pre">reference_integration/.bazelrc:5-6</span></code>, <code class="docutils literal notranslate"><span class="pre">config_management/.bazelrc:15-16</span></code>, <code class="docutils literal notranslate"><span class="pre">os_autosd/.bazelrc:8-9</span></code>), so they resolve <code class="docutils literal notranslate"><span class="pre">lz4</span></code> without changes, as they already resolve <code class="docutils literal notranslate"><span class="pre">flatbuffers</span></code> for <code class="docutils literal notranslate"><span class="pre">score_baselibs</span></code>. Consumers without a BCR fallback would need to add it, or <code class="docutils literal notranslate"><span class="pre">lz4</span></code> is added to the S-CORE Bazel registry. This is checked again with the publication.</p>
 <p>The optional Rust binding to the ETAS C++ KVS may add FFI tooling and a C++/Rust interop build dependency to the Rust toolchain. This is assessed in <a class="reference external" href="https://github.com/eclipse-score/persistency/issues/772">eclipse-score/persistency#772</a>; as the existing Rust implementation is retained in parallel, Rust consumers are not affected until they opt in to the binding.</p>
 </section>
 </section>
@@ -761,14 +1048,14 @@ Neither of these consumers reads the persisted data directly from the disk stora
 <p>The change introduces two new inputs compared to the existing KVS:</p>
 <ul class="simple">
 <li><p>New parsers for data from storage: The persisted files (binary format), the binary configuration file and LZ4-compressed values are read from the file system and parsed by new code. An attacker with write access to the storage could provide manipulated files to trigger out-of-bounds reads, excessive memory or CPU consumption, or a misinterpretation of data. This replaces the JSON parsing of the existing KVS; the storage remains an input of the same trust level.</p></li>
-<li><p>New third-party dependency (supply chain): <code class="docutils literal notranslate"><span class="pre">lz4</span></code> is added as a runtime dependency. The MurmurHash3 implementation is public-domain code included in the ETAS sources and is not an external dependency. <code class="docutils literal notranslate"><span class="pre">rules_cc</span></code> and <code class="docutils literal notranslate"><span class="pre">score_baselibs</span></code> are already used by the existing implementation.</p></li>
+<li><p>New third-party dependency (supply chain): <code class="docutils literal notranslate"><span class="pre">lz4</span></code> is added as a runtime dependency (see “Dependencies”). FlatBuffers is already a transitive dependency through <code class="docutils literal notranslate"><span class="pre">score_baselibs</span></code>, but its runtime verifier now processes an input from storage (the binary configuration file). The MurmurHash3 implementation is public-domain code included in the ETAS sources and is not an external dependency. <code class="docutils literal notranslate"><span class="pre">rules_cc</span></code> and <code class="docutils literal notranslate"><span class="pre">score_baselibs</span></code> are already used by the existing implementation.</p></li>
 </ul>
 <p>Mitigations already provided:</p>
 <ul class="simple">
 <li><p>The binary configuration file is validated with the FlatBuffers verifier before use; invalid or oversized configuration files are rejected.</p></li>
-<li><p>File headers and checksums (CRC32, MurmurHash3) of persisted data are verified on read; data with an invalid header, checksum or size is rejected with an error via <code class="docutils literal notranslate"><span class="pre">score::result</span></code>.</p></li>
+<li><p>File headers and checksums (CRC32C, MurmurHash3) of persisted data are verified on read; data with an invalid header, checksum or size is rejected with an error via <code class="docutils literal notranslate"><span class="pre">score::result</span></code>.</p></li>
 <li><p>LZ4 decompression uses the LZ4 frame API with a fixed-size output buffer, which bounds the memory consumption per decompression step.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">lz4</span></code> is consumed as a pinned version from the Bazel Central Registry (<code class="docutils literal notranslate"><span class="pre">lz4</span></code> 1.10.0) and is included in the SBOM (<code class="docutils literal notranslate"><span class="pre">score_sbom</span></code>); it is subject to the S-CORE dependency and license review of the integration PRs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lz4</span></code> is consumed as a pinned version from the Bazel Central Registry (<code class="docutils literal notranslate"><span class="pre">lz4</span></code> 1.10.0.bcr.2) and is included in the SBOM (<code class="docutils literal notranslate"><span class="pre">score_sbom</span></code>); it is subject to the S-CORE dependency and license review.</p></li>
 </ul>
 <p>The checksums detect accidental corruption but are not cryptographic; they do not protect against intentional manipulation by an attacker with write access to the storage (see below).</p>
 </section>
@@ -776,32 +1063,37 @@ Neither of these consumers reads the persisted data directly from the disk stora
 <h3>Which security requirements are affected or have to be changed?<a class="headerlink" href="#which-security-requirements-are-affected-or-have-to-be-changed" title="Link to this heading">#</a></h3>
 <p>No change to the wording of a security-relevant feature requirement is proposed. The realization of the following security-relevant requirements changes and their verification has to be re-established for the ETAS C++ KVS:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">feat_req__persistency__cfg</span></code> and <code class="docutils literal notranslate"><span class="pre">feat_req__persistency__cfg_priority</span></code>: configuration via a new binary configuration file with a new parser.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">feat_req__persistency__reset_resistant</span></code>: new write and recovery mechanism (file header as transaction-complete indicator).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">feat_req__persistency__access_control</span></code>: unchanged realization; files and folders inherit the permissions of the hosting process and rely on OS access control, as in the existing implementation.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">feat_req__persistency__confidential_storage</span></code> (QM): not implemented, as in the existing implementation.</p></li>
+<li><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__cfg" title="feat_req__persistency__cfg"><em class="xref need">Configuration (feat_req__persistency__cfg)</em></a> and <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__cfg_priority" title="feat_req__persistency__cfg_priority"><em class="xref need">Configuration (feat_req__persistency__cfg_priority)</em></a>: configuration via a new binary configuration file with a new parser.</p></li>
+<li><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__reset_resistant" title="feat_req__persistency__reset_resistant"><em class="xref need">Reset resistant storage (feat_req__persistency__reset_resistant)</em></a>: new write and recovery mechanism (file header as transaction-complete indicator).</p></li>
+<li><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__access_control" title="feat_req__persistency__access_control"><em class="xref need">Separate data stores (feat_req__persistency__access_control)</em></a>: realization still based on OS access control, as in the existing implementation; the ETAS C++ KVS creates files with mode 0600 and directories with mode 0700 (existing implementation: 0640 and 01750).</p></li>
+<li><p><a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__confidential_storage" title="feat_req__persistency__confidential_storage"><em class="xref need">Confidential storage (feat_req__persistency__confidential_storage)</em></a> (QM): not implemented, as in the existing implementation.</p></li>
 </ul>
 </section>
 <section id="could-the-change-enable-new-threat-scenarios-or-attack-paths">
 <h3>Could the change enable new threat scenarios or attack paths?<a class="headerlink" href="#could-the-change-enable-new-threat-scenarios-or-attack-paths" title="Link to this heading">#</a></h3>
-<p>No new attack path is introduced: manipulating the persisted data or configuration still requires write access to the storage, as for the existing KVS. The threat scenario “malformed file from storage” is shifted from the JSON parser to the new binary, configuration and LZ4 parsers, and the supply-chain scenario is extended by <code class="docutils literal notranslate"><span class="pre">lz4</span></code>. Both are mitigated as described above and are verified by robustness tests with corrupted, truncated and oversized input. Fuzz testing of the parsers is evaluated as part of the component integration.</p>
+<p>No new attack path is introduced: manipulating the persisted data or configuration still requires write access to the storage, as for the existing KVS. The threat scenario “malformed file from storage” is shifted from the JSON parser to the new binary, configuration and LZ4 parsers, and the supply-chain scenario is extended by <code class="docutils literal notranslate"><span class="pre">lz4</span></code>. Both are mitigated as described above and are verified by robustness tests with corrupted, truncated and oversized input. Fuzz testing of the parsers is evaluated before the cutover.</p>
 </section>
 <section id="could-the-change-impact-functional-safety">
 <h3>Could the change impact functional safety?<a class="headerlink" href="#could-the-change-impact-functional-safety" title="Link to this heading">#</a></h3>
-<p>Yes, a manipulated file that is not detected would affect data integrity (<code class="docutils literal notranslate"><span class="pre">feat_req__persistency__integrity_check</span></code>). The non-cryptographic checks detect accidental corruption only. Protection against intentional manipulation relies on OS access control, as for the existing KVS. See “Potential Impact on Safety”.</p>
+<p>Yes, a manipulated file that is not detected would affect data integrity (<a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__integrity_check" title="feat_req__persistency__integrity_check"><em class="xref need">Integrity check (feat_req__persistency__integrity_check)</em></a>). The non-cryptographic checks detect accidental corruption only. Protection against intentional manipulation relies on OS access control, as for the existing KVS. See “Potential Impact on Safety”.</p>
 </section>
 <section id="are-the-cybersecurity-claims-and-assumptions-still-valid-after-the-change">
 <h3>Are the cybersecurity claims and assumptions still valid after the change?<a class="headerlink" href="#are-the-cybersecurity-claims-and-assumptions-still-valid-after-the-change" title="Link to this heading">#</a></h3>
-<p>Yes, with the extensions above. The existing assumptions remain valid: the KVS runs within the hosting process, the storage is protected by OS access control, and no confidentiality is provided. The claim that only data from the trusted local storage is parsed is unchanged; the parsers that process it are new and are covered by the mitigations and verification above. The security analyses (trust boundary, vulnerability analysis) are not yet available and are improved iteratively with the component integration, as allowed by <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/change_management/guidance/change_management_impact_analysis_template.html#gd_temp__change_impact_analysis">gd_temp__change_impact_analysis</a>.</p>
+<p>Yes, with the extensions above. The existing assumptions remain valid: the KVS runs within the hosting process, the storage is protected by OS access control, and no confidentiality is provided. The claim that only data from the trusted local storage is parsed is unchanged; the parsers that process it are new and are covered by the mitigations and verification above. The security analyses (trust boundary, vulnerability analysis) are not yet available. ETAS provides them for the published code and improves them iteratively, as allowed by <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/change_management/guidance/change_management_impact_analysis_template.html#gd_temp__change_impact_analysis">gd_temp__change_impact_analysis</a>; they are a readiness gate for the cutover.</p>
 </section>
 <section id="which-additional-security-measures-must-be-implemented-to-mitigate-the-risk">
 <h3>Which additional security measures must be implemented to mitigate the risk?<a class="headerlink" href="#which-additional-security-measures-must-be-implemented-to-mitigate-the-risk" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>Robustness tests (corrupted, truncated, oversized input) for all new parsers as part of each component batch.</p></li>
+<li><p>Robustness tests (corrupted, truncated, oversized input) for all new parsers (persisted files, binary configuration, LZ4) before the cutover.</p></li>
 <li><p>Evaluation of fuzz testing for the binary format, configuration and LZ4 parsers.</p></li>
 <li><p>Inclusion of <code class="docutils literal notranslate"><span class="pre">lz4</span></code> in the SBOM and in the S-CORE dependency and vulnerability monitoring.</p></li>
 </ul>
 <p>Cryptographic tamper protection and confidential storage are out of scope of this change, as for the existing KVS.</p>
+<p>Security work products and plan:</p>
+<ul class="simple">
+<li><p>The Persistency Security Manager (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/security_management/security_management_roles.html#rl__security_manager">rl__security_manager</a>) is involved in the review of this impact analysis and of the security analyses, because the change has security impact (new parsers for input from storage, new supply-chain dependency <code class="docutils literal notranslate"><span class="pre">lz4</span></code>).</p></li>
+<li><p>The security analyses and the measures above are tracked in TODO DR004-23: create the persistency issue for the security analyses, analogous to <a class="reference external" href="https://github.com/eclipse-score/persistency/issues/854">eclipse-score/persistency#854</a> for safety, and link it here.</p></li>
+</ul>
 </section>
 </section>
 <section id="potential-impact-on-safety">
@@ -810,54 +1102,64 @@ Neither of these consumers reads the persisted data directly from the disk stora
 <p>Current status: Neither the existing KVS implementation nor the ETAS C++ KVS provides full ASIL_B qualification evidence yet. The change therefore does not lower the current safety status, but the ASIL_B suitability of the ETAS C++ KVS has to be demonstrated by the safety work products listed at the end of this chapter. The platform DFA (<code class="docutils literal notranslate"><span class="pre">docs/safety/platform_dfa.rst</span></code> in <code class="docutils literal notranslate"><span class="pre">eclipse-score/score</span></code>) analyses <code class="docutils literal notranslate"><span class="pre">feat__persistency</span></code> and has to be re-checked for the changed implementation.</p>
 <section id="which-safety-requirements-are-affected-or-have-to-be-changed">
 <h3>Which safety requirements are affected or have to be changed?<a class="headerlink" href="#which-safety-requirements-are-affected-or-have-to-be-changed" title="Link to this heading">#</a></h3>
-<p>The ETAS C++ KVS is implemented against the existing feature requirements; no change to the wording of an ASIL_B feature requirement is proposed. Because the implementation fulfilling them is replaced, the verification evidence of all ASIL_B <code class="docutils literal notranslate"><span class="pre">feat_req__persistency__*</span></code> has to be re-established for the ETAS C++ KVS. New component requirements are added with the integration (see “Affected elements and work products”).</p>
+<p>No change to the wording of an ASIL_B feature requirement is proposed. Because the implementation fulfilling them is replaced, the verification evidence of all ASIL_B feature requirements has to be re-established for the ETAS C++ KVS. The ETAS component requirements are part of the published code (see “Affected elements and work products”).</p>
 <p>The following ASIL_B feature requirements are directly affected by a changed realization and need particular attention:</p>
 <ul class="simple">
-<li><p>Changed fault detection and data integrity mechanisms: <code class="docutils literal notranslate"><span class="pre">integrity_check</span></code>, <code class="docutils literal notranslate"><span class="pre">reset_resistant</span></code>, <code class="docutils literal notranslate"><span class="pre">recovery_from_reset</span></code>, <code class="docutils literal notranslate"><span class="pre">atomic_store</span></code>, <code class="docutils literal notranslate"><span class="pre">snapshot_create</span></code>, <code class="docutils literal notranslate"><span class="pre">snapshot_restore</span></code>, <code class="docutils literal notranslate"><span class="pre">snapshot_remove</span></code>. The ETAS C++ KVS uses checksums (CRC32, MurmurHash3), the file header as transaction-complete indicator, and snapshot fallback, with error reporting via <code class="docutils literal notranslate"><span class="pre">score::result</span></code>.</p></li>
-<li><p>Changed on-disk format (binary instead of JSON): <code class="docutils literal notranslate"><span class="pre">versioning</span></code>, <code class="docutils literal notranslate"><span class="pre">update_mechanism</span></code>, <code class="docutils literal notranslate"><span class="pre">tooling</span></code>, <code class="docutils literal notranslate"><span class="pre">default_value_file</span></code>. Migration from the JSON format and tool support (<a class="reference external" href="https://github.com/eclipse-score/persistency/issues/441">KVS tool</a>) have to be demonstrated.</p></li>
-<li><p>Changed configuration (binary configuration file selectable via <code class="docutils literal notranslate"><span class="pre">open()</span></code>): <code class="docutils literal notranslate"><span class="pre">cfg</span></code>, <code class="docutils literal notranslate"><span class="pre">cfg_priority</span></code>.</p></li>
-<li><p>Changed backend architecture (direct storage access instead of the S-CORE backend interface): <code class="docutils literal notranslate"><span class="pre">storage_backends</span></code>. Compliance with the compile-time backend selection has to be confirmed; if it cannot be met, a requirement change is proposed via the S-CORE change process.</p></li>
-<li><p>Changed memory, concurrency and timing behavior: <code class="docutils literal notranslate"><span class="pre">dynamic_memory_alloc</span></code>, <code class="docutils literal notranslate"><span class="pre">concurrency</span></code>, <code class="docutils literal notranslate"><span class="pre">cached_access</span></code>, <code class="docutils literal notranslate"><span class="pre">bounded_execution</span></code>, <code class="docutils literal notranslate"><span class="pre">write_amplification</span></code>, <code class="docutils literal notranslate"><span class="pre">async_api</span></code>, <code class="docutils literal notranslate"><span class="pre">async_completion</span></code>.</p></li>
+<li><p>Changed fault detection and data integrity mechanisms: <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__integrity_check" title="feat_req__persistency__integrity_check"><em class="xref need">Integrity check (feat_req__persistency__integrity_check)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__reset_resistant" title="feat_req__persistency__reset_resistant"><em class="xref need">Reset resistant storage (feat_req__persistency__reset_resistant)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__recovery_from_reset" title="feat_req__persistency__recovery_from_reset"><em class="xref need">Recovery from reset (feat_req__persistency__recovery_from_reset)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__atomic_store" title="feat_req__persistency__atomic_store"><em class="xref need">Atomic store operation (feat_req__persistency__atomic_store)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__snapshot_create" title="feat_req__persistency__snapshot_create"><em class="xref need">Snapshot create (feat_req__persistency__snapshot_create)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__snapshot_restore" title="feat_req__persistency__snapshot_restore"><em class="xref need">Snapshot restore (feat_req__persistency__snapshot_restore)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__snapshot_remove" title="feat_req__persistency__snapshot_remove"><em class="xref need">Snapshot remove (feat_req__persistency__snapshot_remove)</em></a>. The ETAS C++ KVS uses checksums (CRC32C, MurmurHash3), a dual-file metadata commit with the file header as transaction-complete indicator, and automatic recovery from the second file, with error reporting via <code class="docutils literal notranslate"><span class="pre">score::Result</span></code>. For medium and large values, reset resistance requires the write strategy <code class="docutils literal notranslate"><span class="pre">kCopyOnWrite</span></code> (see DR, “What and how”, group A).</p></li>
+<li><p>Changed on-disk format (binary instead of JSON): <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__tooling" title="feat_req__persistency__tooling"><em class="xref need">Tooling (feat_req__persistency__tooling)</em></a> and <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__default_value_file" title="feat_req__persistency__default_value_file"><em class="xref need">Provisioning of default val... (feat_req__persistency__default_value_file)</em></a>. Tool support for the binary format (gap C4), default-value import (gap C1) and the migration of JSON data (gap C6, “Migration of persisted data”) are readiness gates for the cutover.</p></li>
+<li><p>Changed configuration (binary FlatBuffers configuration file, or configuration-less mode): <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__cfg" title="feat_req__persistency__cfg"><em class="xref need">Configuration (feat_req__persistency__cfg)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__cfg_priority" title="feat_req__persistency__cfg_priority"><em class="xref need">Configuration (feat_req__persistency__cfg_priority)</em></a>.</p></li>
+<li><p>Changed process protection: <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__multiple_app" title="feat_req__persistency__multiple_app"><em class="xref need">Access from multiple applic... (feat_req__persistency__multiple_app)</em></a> is newly realized by an exclusive file lock per instance.</p></li>
+<li><p>Changed memory, concurrency and timing behavior: <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__dynamic_memory_alloc" title="feat_req__persistency__dynamic_memory_alloc"><em class="xref need">Dynamic memory allocation d... (feat_req__persistency__dynamic_memory_alloc)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__concurrency" title="feat_req__persistency__concurrency"><em class="xref need">Intra-Process data access (feat_req__persistency__concurrency)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__cached_access" title="feat_req__persistency__cached_access"><em class="xref need">Cached access (feat_req__persistency__cached_access)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__bounded_execution" title="feat_req__persistency__bounded_execution"><em class="xref need">Bounded execution time (feat_req__persistency__bounded_execution)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__write_amplification" title="feat_req__persistency__write_amplification"><em class="xref need">Write amplification minimiz... (feat_req__persistency__write_amplification)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__async_api" title="feat_req__persistency__async_api"><em class="xref need">Asynchronous operation (feat_req__persistency__async_api)</em></a>, <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__async_completion" title="feat_req__persistency__async_completion"><em class="xref need">Signalling completion of as... (feat_req__persistency__async_completion)</em></a>.</p></li>
+<li><p>Unchanged coverage: <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__storage_backends" title="feat_req__persistency__storage_backends"><em class="xref need">Multiple storage backends (feat_req__persistency__storage_backends)</em></a> is fulfilled by neither implementation (see “Affected elements and work products”); <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__access_control" title="feat_req__persistency__access_control"><em class="xref need">Separate data stores (feat_req__persistency__access_control)</em></a> still relies on OS access control.</p></li>
 </ul>
-<p>Not affected by the change: <code class="docutils literal notranslate"><span class="pre">multiple_app</span></code> and <code class="docutils literal notranslate"><span class="pre">access_control</span></code>, which rely on process isolation and file system permissions as in the existing implementation. QM requirements are out of scope for this assessment.</p>
-<p>Whether any of the requirements above has to be changed is confirmed by the safety analyses and the component requirement review per component batch.</p>
+<p>QM requirements are out of scope for this assessment. Whether any of the requirements above has to be changed is confirmed by the safety analyses and the review of the ETAS component requirements.</p>
 </section>
 <section id="could-the-change-be-a-potential-common-cause-or-cascading-failure-initiator">
 <h3>Could the change be a potential common cause or cascading failure initiator?<a class="headerlink" href="#could-the-change-be-a-potential-common-cause-or-cascading-failure-initiator" title="Link to this heading">#</a></h3>
 <p>No new common cause or cascading failure initiator is identified. Rationale:</p>
 <ul class="simple">
-<li><p>Exclusive implementation per binary: Both C++ implementations provide the same public API in the same namespace (<code class="docutils literal notranslate"><span class="pre">score::mw::per::kvs</span></code>) and are selected via distinct build targets. They cannot be linked into the same binary, so they never run in the same process; side-by-side coexistence exists at repository and build level only.</p></li>
-<li><p>No shared persisted data: The implementations use different on-disk formats. The ETAS C++ KVS verifies the file header and checksums of all persisted data and configuration and rejects foreign or corrupted data with an error via <code class="docutils literal notranslate"><span class="pre">score::result</span></code>; it neither misinterprets nor silently overwrites data written by the existing implementation. Access to a KVS instance from multiple OS processes is excluded by <code class="docutils literal notranslate"><span class="pre">feat_req__persistency__multiple_app</span></code>.</p></li>
+<li><p>Exclusive implementation per binary: Both C++ implementations provide their public API in namespace <code class="docutils literal notranslate"><span class="pre">score::mw::per::kvs</span></code> (in the existing implementation as an alias of <code class="docutils literal notranslate"><span class="pre">score::kvs</span></code>). If both were linked into one binary, duplicate non-inline symbols would fail the link, but inline and template code would be an undetected ODR violation. This is prevented by the build, not by the linker:</p>
+<ul>
+<li><p>A single Bazel build setting selects the C++ implementation, for example <code class="docutils literal notranslate"><span class="pre">--//score:kvs_impl=legacy|etas</span></code> with <code class="docutils literal notranslate"><span class="pre">legacy</span></code> as default during coexistence. <code class="docutils literal notranslate"><span class="pre">:kvs_cpp</span></code> becomes an alias that selects the implementation from this setting, and the library targets of each implementation carry <code class="docutils literal notranslate"><span class="pre">target_compatible_with</span></code> on the matching setting value. A target that depends on both implementations is therefore incompatible in every configuration and cannot be built.</p></li>
+<li><p>CI builds and runs the FIT in both configurations, and a build test checks that a target depending on both implementations is reported as incompatible.</p></li>
+<li><p>The mechanism is delivered with the publication. TODO DR004-26: reference the targets and the CI job once published. Until then, “do not link both C++ KVS implementations into one binary” is an assumption of use for integrators.</p></li>
+</ul>
+</li>
+<li><p>No shared persisted data: The implementations use different file names and on-disk formats, and a KVS instance is accessed by one implementation only. The ETAS C++ KVS verifies the file header and checksums of all persisted data and configuration and rejects corrupted data with an error via <code class="docutils literal notranslate"><span class="pre">score::Result</span></code>. Existing JSON data in an instance directory is reported instead of being silently ignored or overwritten (gap C6, “Migration of persisted data”). Access to a KVS instance from multiple OS processes is prevented by <a class="reference internal" href="../../../features/persistency/requirements/index.html#feat_req__persistency__multiple_app" title="feat_req__persistency__multiple_app"><em class="xref need">Access from multiple applic... (feat_req__persistency__multiple_app)</em></a>.</p></li>
 <li><p>No propagation of undetected corruption: Data corruption, incomplete writes and invalid reads are detected and reported to the application, so corrupted data is not passed on to consumers.</p></li>
 <li><p>Unchanged platform dependencies: The remaining shared elements (base libraries <code class="docutils literal notranslate"><span class="pre">score_baselibs</span></code>, OS, file system and storage medium) are the same as for the existing implementation and are covered by the platform DFA.</p></li>
 </ul>
-<p>This assessment is confirmed by re-checking the platform DFA and by the DFA of each component batch.</p>
+<p>This assessment is confirmed by re-checking the platform DFA and by the DFA of the ETAS C++ KVS.</p>
 </section>
 <section id="which-additional-safety-measures-must-be-implemented-to-mitigate-the-risk">
 <h3>Which additional safety measures must be implemented to mitigate the risk?<a class="headerlink" href="#which-additional-safety-measures-must-be-implemented-to-mitigate-the-risk" title="Link to this heading">#</a></h3>
-<p>No additional safety measures are required beyond the mechanisms already provided by the ETAS C++ KVS and the integration approach. These mechanisms are verified as part of the integration:</p>
+<p>No additional safety measures are identified so far; the DFA of the ETAS C++ KVS confirms this (see below). The following existing and planned mechanisms are verified before the cutover:</p>
 <ul class="simple">
-<li><p>Explicit implementation selection via distinct build targets, with the ETAS C++ KVS inactive by default (see DR, decision 3).</p></li>
-<li><p>Integrity checks on all persisted data and configuration, including rejection of data in a foreign format, with error reporting via <code class="docutils literal notranslate"><span class="pre">score::result</span></code> and snapshot fallback.</p></li>
+<li><p>Exclusive selection of one C++ implementation per build, with the existing implementation as default during coexistence (see “Could the change be a potential common cause or cascading failure initiator?” and DR, decision 3).</p></li>
+<li><p>Integrity checks on all persisted data and configuration, with error reporting via <code class="docutils literal notranslate"><span class="pre">score::Result</span></code> and automatic metadata recovery.</p></li>
 <li><p>Verification of the requirements listed above against both implementations using the shared FIT, where feasible (see “Verification and realization”).</p></li>
 </ul>
-<p>Should the DFA of a component batch identify further risks, the resulting measures are added as component requirements.</p>
+<p>Should the DFA identify further risks, the resulting measures are added as component requirements.</p>
 <p>Whether these mechanisms are sufficient, and how they compare to the current KVS safety concept, is assessed in the safety analyses; no claim of improved safety is made before that.</p>
 <p>Safety work products and plan:</p>
 <ul class="simple">
-<li><p>Safety analyses (DFA, Safety Software Criticality Analysis), safety requirement traceability, and verification evidence are not yet available. ETAS provides them per component batch together with the corresponding integration PR, and improves them iteratively as allowed by <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/change_management/guidance/change_management_impact_analysis_template.html#gd_temp__change_impact_analysis">gd_temp__change_impact_analysis</a>.</p></li>
+<li><p>Safety analyses (DFA, Safety Software Criticality Analysis), safety requirement traceability, and verification evidence are not yet available. ETAS provides them for the published code in follow-up PRs and improves them iteratively as allowed by <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/change_management/guidance/change_management_impact_analysis_template.html#gd_temp__change_impact_analysis">gd_temp__change_impact_analysis</a>.</p></li>
 <li><p>The complete set of safety work products is a readiness gate for the C++ default switch targeted for v1.1.0 (see DR, decision 5 and section “Readiness gates”).</p></li>
-<li><p>The Persistency Safety Manager (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_management/safety_management_roles.html#rl__safety_manager">rl__safety_manager</a>) is involved in the review of this impact analysis and of each component batch with safety impact. Planning is tracked in <a class="reference external" href="https://github.com/eclipse-score/persistency/issues/854">eclipse-score/persistency#854</a>.</p></li>
+<li><p>The Persistency Safety Manager (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_management/safety_management_roles.html#rl__safety_manager">rl__safety_manager</a>) is involved in the review of this impact analysis and of every follow-up PR with safety impact. Planning is tracked in <a class="reference external" href="https://github.com/eclipse-score/persistency/issues/854">eclipse-score/persistency#854</a>.</p></li>
 </ul>
 </section>
 </section>
 <section id="license-impact">
 <h2>License impact<a class="headerlink" href="#license-impact" title="Link to this heading">#</a></h2>
-<p>ETAS contributes the implementation under Apache-2.0, the license of <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency</span></code>. ETAS committers confirm the contribution authorization.</p>
+<p>License transition in two steps:</p>
+<ol class="arabic simple">
+<li><p>Publication for review (January 2027): The code under <code class="docutils literal notranslate"><span class="pre">score/kvs_etas</span></code> carries the ETAS GmbH copyright notice until this FEP has been accepted. This allows the code-based review of the proposal before the contribution decision is taken. It is not selected by default and not part of any S-CORE release while under ETAS copyright.</p></li>
+<li><p>Contribution (after FEP acceptance): ETAS re-licenses the code under Apache-2.0, the license of <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency</span></code>, replaces the ETAS copyright header with the Eclipse Foundation contributor header (SPDX <code class="docutils literal notranslate"><span class="pre">Apache-2.0</span></code>), and renames <code class="docutils literal notranslate"><span class="pre">score/kvs_etas</span></code> to <code class="docutils literal notranslate"><span class="pre">score/kvs</span></code> with the C++ default switch. ETAS committers confirm the contribution authorization.</p></li>
+</ol>
 <p>Eclipse IP due diligence:</p>
 <ul class="simple">
-<li><p>Initial contribution: Due to its size, the ETAS C++ KVS is an initial contribution that is reviewed by the Eclipse IP Team in an IPLab issue before it is merged, according to the Eclipse IP Policy and the Eclipse Project Handbook. The IPLab issue will be created for each applicable PR.</p></li>
-<li><p>Third-party content: The licenses of all dependencies (see “Dependencies”) are compatible with Apache-2.0 (Apache-2.0, BSD-2-Clause, public domain). They are vetted with the Eclipse Dash License Tool; dependencies not yet approved will be submitted to the Eclipse IP Team for review.</p></li>
+<li><p>Initial contribution: Due to its size, the ETAS C++ KVS is an initial contribution that is reviewed by the Eclipse IP Team in an IPLab issue according to the Eclipse IP Policy and the Eclipse Project Handbook. TODO DR004-21: confirm with the Eclipse IP Team and the project leads that the publication under ETAS copyright in step 1 is acceptable in <code class="docutils literal notranslate"><span class="pre">eclipse-score/persistency</span></code> (alternative: a review branch or an ETAS-owned mirror referenced from this DR); open the IPLab issue no later than the re-licensing in step 2.</p></li>
+<li><p>Third-party content: The licenses of the runtime and build-time dependencies (see “Dependencies”) are compatible with Apache-2.0 (Apache-2.0 for <code class="docutils literal notranslate"><span class="pre">rules_cc</span></code>, <code class="docutils literal notranslate"><span class="pre">score_baselibs</span></code> and FlatBuffers; BSD-2-Clause for <code class="docutils literal notranslate"><span class="pre">lz4</span></code>; PSF-2.0 for the Python 3 host interpreter; public domain for MurmurHash3). They are vetted with the Eclipse Dash License Tool; dependencies not yet approved will be submitted to the Eclipse IP Team for review.</p></li>
 <li><p>Included third-party source: The MurmurHash3 source included in the ETAS C++ KVS keeps its original public-domain attribution and is reported as third-party content in the IP review.</p></li>
 </ul>
 <p>Each integration PR undergoes the standard S-CORE contribution and license checks.</p>
@@ -917,11 +1219,13 @@ Neither of these consumers reads the persisted data directly from the disk stora
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#baselines-repositories">Baselines &amp; Repositories</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#affected-elements-and-work-products">Affected elements and work products</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api-storage-format-deltas">API &amp; Storage Format Deltas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#feature-requirement-coverage">Feature requirement coverage</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dependencies">Dependencies</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verification-and-realization">Verification and realization</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#potential-impact-on-the-platform">Potential Impact on the platform</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#migration-of-persisted-data">Migration of persisted data</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#affected-consumers">Affected Consumers</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#toolchain-impact">Toolchain Impact</a></li>
 </ul>
