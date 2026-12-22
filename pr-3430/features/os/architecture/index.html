@@ -71,7 +71,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="OS Requirements" href="../requirements/index.html" />
-    <link rel="prev" title="OS" href="../index.html" />
+    <link rel="prev" title="Operating System" href="../index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -579,7 +579,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../lifecycle/index.html">Lifecycle</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../log_and_trace/index.html">Log and Trace</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../orchestration/index.html">Orchestration</a></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">OS</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Operating System</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">OS Architecture</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../requirements/index.html">OS Requirements</a></li>
 </ul>
@@ -631,7 +631,7 @@
     <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Platform Features and Logical Interfaces</a></li>
     
     
-    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">OS</a></li>
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Operating System</a></li>
     
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">OS Architecture</span></li>
   </ul>
@@ -652,7 +652,7 @@
                   
   <section id="os-architecture">
 <span id="id1"></span><h1>OS Architecture<a class="headerlink" href="#os-architecture" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-6fc0e6da">
+<div class="need_container docutils container" id="SNCB-c139e53d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__os_architecture">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -698,7 +698,7 @@
 </div>
 <section id="os-feature">
 <h2>OS Feature<a class="headerlink" href="#os-feature" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-633d10a4">
+<div class="need_container docutils container" id="SNCB-aa86ad2b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat table" id="feat__os">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -720,8 +720,9 @@
 <div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">satisfies: <span class="satisfied_by"><span><a class="reference internal" href="../requirements/index.html#feat_req__os__libc" title="feat__os">feat_req__os__libc</a>, <a class="reference internal" href="../requirements/index.html#feat_req__os__nonroot" title="feat__os">feat_req__os__nonroot</a>, <a class="reference internal" href="../requirements/index.html#feat_req__os__public_api" title="feat__os">feat_req__os__public_api</a>, <a class="reference internal" href="../requirements/index.html#feat_req__os__safe_functions" title="feat__os">feat_req__os__safe_functions</a></span></span></div>
-<div class="line">includes: <span class="included_by"><span><a class="reference internal" href="#logic_arc_int__os__fcntl" title="feat__os">logic_arc_int__os__fcntl</a>, <a class="reference internal" href="#logic_arc_int__os__libcpp" title="feat__os">logic_arc_int__os__libcpp</a>, <a class="reference internal" href="#logic_arc_int__os__mman" title="feat__os">logic_arc_int__os__mman</a>, <a class="reference internal" href="#logic_arc_int__os__stat" title="feat__os">logic_arc_int__os__stat</a>, <a class="reference internal" href="#logic_arc_int__os__unistd" title="feat__os">logic_arc_int__os__unistd</a></span></span></div>
+<div class="line"><span><div class="line">has: <span class="belongs_to"><span><a class="reference internal" href="../../../modules/external_os/components/operating_systems/docs/community/autosd.html#comp__os_autosd" title="feat__os">comp__os_autosd</a>, <a class="reference internal" href="../../../modules/external_os/components/operating_systems/docs/community/ebclfsa.html#comp__os_ebclfsa" title="feat__os">comp__os_ebclfsa</a>, <a class="reference internal" href="../../../modules/external_os/components/libc/architecture/index.html#comp__os_libc" title="feat__os">comp__os_libc</a>, <a class="reference internal" href="../../../modules/external_os/components/libcpp/architecture/index.html#comp__os_libcpp" title="feat__os">comp__os_libcpp</a>, <a class="reference internal" href="../../../modules/external_os/components/message_passing/architecture/index.html#comp__os_message_passing" title="feat__os">comp__os_message_passing</a></span></span></div>
+<div class="line">satisfies: <span class="satisfied_by"><span><a class="reference internal" href="../requirements/index.html#feat_req__os__libc" title="feat__os">feat_req__os__libc</a>, <a class="reference internal" href="../requirements/index.html#feat_req__os__nonroot" title="feat__os">feat_req__os__nonroot</a>, <a class="reference internal" href="../requirements/index.html#feat_req__os__public_api" title="feat__os">feat_req__os__public_api</a>, <a class="reference internal" href="../requirements/index.html#feat_req__os__safe_functions" title="feat__os">feat_req__os__safe_functions</a></span></span></div>
+<div class="line">includes: <span class="included_by"><span><a class="reference internal" href="#logic_arc_int__os__fcntl" title="feat__os">logic_arc_int__os__fcntl</a>, <a class="reference internal" href="#logic_arc_int__os__libcpp" title="feat__os">logic_arc_int__os__libcpp</a>, <a class="reference internal" href="#logic_arc_int__os__message_passing" title="feat__os">logic_arc_int__os__message_passing</a>, <a class="reference internal" href="#logic_arc_int__os__mman" title="feat__os">logic_arc_int__os__mman</a>, <a class="reference internal" href="#logic_arc_int__os__stat" title="feat__os">logic_arc_int__os__stat</a>, <a class="reference internal" href="#logic_arc_int__os__unistd" title="feat__os">logic_arc_int__os__unistd</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -748,7 +749,7 @@
 <h2>Logical Interfaces<a class="headerlink" href="#logical-interfaces" title="Link to this heading">#</a></h2>
 <section id="libc">
 <h3>libc<a class="headerlink" href="#libc" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-a790fa4a">
+<div class="need_container docutils container" id="SNCB-086470e6">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int table" id="logic_arc_int__os__fcntl">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -770,7 +771,8 @@
 <div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#feat__os" title="logic_arc_int__os__fcntl">feat__os</a></span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="../../../modules/external_os/components/libc/architecture/index.html#comp__os_libc" title="logic_arc_int__os__fcntl">comp__os_libc</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#feat__os" title="logic_arc_int__os__fcntl">feat__os</a></span></span></div>
 <div class="line">includes: <span class="included_by"><span><a class="reference internal" href="#logic_arc_int_op__os__fallocate" title="logic_arc_int__os__fcntl">logic_arc_int_op__os__fallocate</a>, <a class="reference internal" href="#logic_arc_int_op__os__flock" title="logic_arc_int__os__fcntl">logic_arc_int_op__os__flock</a>, <a class="reference internal" href="#logic_arc_int_op__os__open" title="logic_arc_int__os__fcntl">logic_arc_int_op__os__open</a></span></span></div>
 </span></div>
 </div>
@@ -796,7 +798,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-ecba6b22">
+<div class="need_container docutils container" id="SNCB-2a17ffd2">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__os__open">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -840,7 +842,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-d6daef8a">
+<div class="need_container docutils container" id="SNCB-9c5accdc">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__os__fallocate">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -884,7 +886,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-60effd39">
+<div class="need_container docutils container" id="SNCB-c781af83">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__os__flock">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -928,7 +930,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-dec7ce05">
+<div class="need_container docutils container" id="SNCB-baecfd69">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int table" id="logic_arc_int__os__mman">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -950,7 +952,8 @@
 <div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#feat__os" title="logic_arc_int__os__mman">feat__os</a></span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="../../../modules/external_os/components/libc/architecture/index.html#comp__os_libc" title="logic_arc_int__os__mman">comp__os_libc</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#feat__os" title="logic_arc_int__os__mman">feat__os</a></span></span></div>
 <div class="line">includes: <span class="included_by"><span><a class="reference internal" href="#logic_arc_int_op__os__shm_open" title="logic_arc_int__os__mman">logic_arc_int_op__os__shm_open</a>, <a class="reference internal" href="#logic_arc_int_op__os__shm_unlink" title="logic_arc_int__os__mman">logic_arc_int_op__os__shm_unlink</a></span></span></div>
 </span></div>
 </div>
@@ -976,7 +979,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-0909e74a">
+<div class="need_container docutils container" id="SNCB-aae244fd">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__os__shm_open">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1020,7 +1023,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-c2329f8b">
+<div class="need_container docutils container" id="SNCB-cef1dfb0">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__os__shm_unlink">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1064,7 +1067,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-2e414556">
+<div class="need_container docutils container" id="SNCB-a839ca76">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int table" id="logic_arc_int__os__stat">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1086,7 +1089,8 @@
 <div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#feat__os" title="logic_arc_int__os__stat">feat__os</a></span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="../../../modules/external_os/components/libc/architecture/index.html#comp__os_libc" title="logic_arc_int__os__stat">comp__os_libc</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#feat__os" title="logic_arc_int__os__stat">feat__os</a></span></span></div>
 <div class="line">includes: <span class="included_by"><span><a class="reference internal" href="#logic_arc_int_op__os__chmod" title="logic_arc_int__os__stat">logic_arc_int_op__os__chmod</a>, <a class="reference internal" href="#logic_arc_int_op__os__fchmod" title="logic_arc_int__os__stat">logic_arc_int_op__os__fchmod</a>, <a class="reference internal" href="#logic_arc_int_op__os__fcomask" title="logic_arc_int__os__stat">logic_arc_int_op__os__fcomask</a>, <a class="reference internal" href="#logic_arc_int_op__os__fstat" title="logic_arc_int__os__stat">logic_arc_int_op__os__fstat</a>, <a class="reference internal" href="#logic_arc_int_op__os__mkdir" title="logic_arc_int__os__stat">logic_arc_int_op__os__mkdir</a>, <a class="reference internal" href="#logic_arc_int_op__os__umask" title="logic_arc_int__os__stat">logic_arc_int_op__os__umask</a></span></span></div>
 </span></div>
 </div>
@@ -1111,7 +1115,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-7720af2a">
+<div class="need_container docutils container" id="SNCB-6c1c8819">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__os__fstat">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1155,7 +1159,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-86010c44">
+<div class="need_container docutils container" id="SNCB-24f05eef">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__os__mkdir">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1199,7 +1203,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-8b2b2825">
+<div class="need_container docutils container" id="SNCB-c16d20d9">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__os__chmod">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1243,7 +1247,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-792e1d09">
+<div class="need_container docutils container" id="SNCB-8e48acb8">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__os__fchmod">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1287,7 +1291,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-1bc6bc9c">
+<div class="need_container docutils container" id="SNCB-b2ac3185">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__os__umask">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1331,7 +1335,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f730d875">
+<div class="need_container docutils container" id="SNCB-1952cb79">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__os__fcomask">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1375,7 +1379,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-1b7d6a89">
+<div class="need_container docutils container" id="SNCB-a1fb98d1">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int table" id="logic_arc_int__os__unistd">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1397,7 +1401,8 @@
 <div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#feat__os" title="logic_arc_int__os__unistd">feat__os</a></span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="../../../modules/external_os/components/libc/architecture/index.html#comp__os_libc" title="logic_arc_int__os__unistd">comp__os_libc</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#feat__os" title="logic_arc_int__os__unistd">feat__os</a></span></span></div>
 <div class="line">includes: <span class="included_by"><span><a class="reference internal" href="#logic_arc_int_op__os__fork" title="logic_arc_int__os__unistd">logic_arc_int_op__os__fork</a></span></span></div>
 </span></div>
 </div>
@@ -1422,7 +1427,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-e1469346">
+<div class="need_container docutils container" id="SNCB-288e92d7">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__os__fork">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1469,7 +1474,7 @@
 </section>
 <section id="libcpp">
 <h3>libcpp<a class="headerlink" href="#libcpp" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-e56cc90b">
+<div class="need_container docutils container" id="SNCB-949bf703">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int table" id="logic_arc_int__os__libcpp">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1491,7 +1496,8 @@
 <div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#feat__os" title="logic_arc_int__os__libcpp">feat__os</a></span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="../../../modules/external_os/components/libcpp/architecture/index.html#comp__os_libcpp" title="logic_arc_int__os__libcpp">comp__os_libcpp</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#feat__os" title="logic_arc_int__os__libcpp">feat__os</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -1518,7 +1524,7 @@
 </section>
 <section id="message-passing">
 <h3>message_passing<a class="headerlink" href="#message-passing" title="Link to this heading">#</a></h3>
-<div class="need_container docutils container" id="SNCB-7cd92cb9">
+<div class="need_container docutils container" id="SNCB-c2867873">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int table" id="logic_arc_int__os__message_passing">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1540,7 +1546,9 @@
 <div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">includes: <span class="included_by"><span><a class="reference internal" href="#logic_arc_int_op__os__notify" title="logic_arc_int__os__message_passing">logic_arc_int_op__os__notify</a>, <a class="reference internal" href="#logic_arc_int_op__os__reply" title="logic_arc_int__os__message_passing">logic_arc_int_op__os__reply</a>, <a class="reference internal" href="#logic_arc_int_op__os__requestdisconnect" title="logic_arc_int__os__message_passing">logic_arc_int_op__os__requestdisconnect</a></span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="../../../modules/external_os/components/message_passing/architecture/index.html#comp__os_message_passing" title="logic_arc_int__os__message_passing">comp__os_message_passing</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#feat__os" title="logic_arc_int__os__message_passing">feat__os</a></span></span></div>
+<div class="line">includes: <span class="included_by"><span><a class="reference internal" href="#logic_arc_int_op__os__notify" title="logic_arc_int__os__message_passing">logic_arc_int_op__os__notify</a>, <a class="reference internal" href="#logic_arc_int_op__os__reply" title="logic_arc_int__os__message_passing">logic_arc_int_op__os__reply</a>, <a class="reference internal" href="#logic_arc_int_op__os__requestdisconnect" title="logic_arc_int__os__message_passing">logic_arc_int_op__os__requestdisconnect</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -1564,7 +1572,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-3c45dc6a">
+<div class="need_container docutils container" id="SNCB-1e3a465a">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__os__reply">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1608,7 +1616,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-fdc78373">
+<div class="need_container docutils container" id="SNCB-976195aa">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__os__notify">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1652,7 +1660,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-59ed2564">
+<div class="need_container docutils container" id="SNCB-62c1c29f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_logic_arc_int_op table" id="logic_arc_int_op__os__requestdisconnect">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1716,7 +1724,7 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">OS</p>
+        <p class="prev-next-title">Operating System</p>
       </div>
     </a>
     <a class="right-next"

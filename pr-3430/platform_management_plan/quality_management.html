@@ -644,7 +644,7 @@
                   
   <section id="quality-management-platform-quality-management-plan">
 <h1>Quality Management / Platform Quality Management Plan<a class="headerlink" href="#quality-management-platform-quality-management-plan" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-bd3aad11">
+<div class="need_container docutils container" id="SNCB-7bad7506">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__platform_quality_plan">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -665,7 +665,7 @@
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
 <div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">platform_management</span></span></span></div>
 <div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
-<div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>3</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workproducts.html#wp__qms_plan">wp__qms_plan</a></span></span></div>
 </span></div>
@@ -716,7 +716,7 @@ This is another strong independent mechanism to ensure quality.</p>
 <section id="quality-objectives">
 <h3>3.1 Quality Objectives<a class="headerlink" href="#quality-objectives" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table" id="id2">
-<caption><span class="caption-number">Table 68 </span><span class="caption-text">Standards to comply with</span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 72 </span><span class="caption-text">Standards to comply with</span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 13.0%" />
 <col style="width: 73.9%" />
@@ -752,7 +752,7 @@ This is another strong independent mechanism to ensure quality.</p>
 <section id="quality-performance-objectives">
 <h3>3.2 Quality Performance Objectives<a class="headerlink" href="#quality-performance-objectives" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table" id="id3">
-<caption><span class="caption-number">Table 69 </span><span class="caption-text">Quality assurance activities and frequency of performing them</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 73 </span><span class="caption-text">Quality assurance activities and frequency of performing them</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>#</p></th>
 <th class="head"><p><strong>Activities</strong></p></th>
@@ -791,7 +791,7 @@ This is another strong independent mechanism to ensure quality.</p>
 <section id="quantitative-quality-goals">
 <h3>3.3 Quantitative Quality Goals<a class="headerlink" href="#quantitative-quality-goals" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table" id="id4">
-<caption><span class="caption-number">Table 70 </span><span class="caption-text">Quantitative Quality Goals</span><a class="headerlink" href="#id4" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 74 </span><span class="caption-text">Quantitative Quality Goals</span><a class="headerlink" href="#id4" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>#</p></th>
 <th class="head"><p><strong>Quality Criteria</strong></p></th>
@@ -812,22 +812,25 @@ This is another strong independent mechanism to ensure quality.</p>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>One process conformance check for every feature release</p></td>
 <td><p><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__safety__asil_b_support" title="stkh_req__safety__asil_b_support"><em class="xref need">ASIL-B SW-platform Support (stkh_req__safety__asil_b_support)</em></a>, <a class="reference internal" href="../requirements/stakeholder/index.html"><span class="doc">Stakeholder Requirements</span></a></p></td>
-<td><p>One process conformance check has been done for every stable feature release</p></td>
-<td><p>Feature is released as experimental</p></td>
+<td><p>One process conformance check has been done for every feature release of a module with maturity Preview or
+Release</p></td>
+<td><p>Module with maturity Experimental (<a class="reference internal" href="../design_decisions/strategy/DR-003-strat.html#dec_rec__strat__module_maturity_levels" title="dec_rec__strat__module_maturity_levels"><em class="xref need">Module Maturity Classification (dec_rec__strat__module_maturity_levels)</em></a>): no conformance check,
+the release note states the maturity</p></td>
 <td><p>Ensured by the process quality management, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/quality_management/quality_workproducts.html#wp__qms_report">wp__qms_report</a> - Process conformance is available</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p>Only quality-assured project/platform work products are delivered to the community</p></td>
 <td><p><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__safety__asil_b_support" title="stkh_req__safety__asil_b_support"><em class="xref need">ASIL-B SW-platform Support (stkh_req__safety__asil_b_support)</em></a>, <a class="reference internal" href="../requirements/stakeholder/index.html"><span class="doc">Stakeholder Requirements</span></a></p></td>
 <td><p>100% of project/platform work products are quality-assured</p></td>
-<td><p>Feature is released as experimental</p></td>
+<td><p>Module with maturity Experimental or Preview (<a class="reference internal" href="../design_decisions/strategy/DR-003-strat.html#dec_rec__strat__module_maturity_levels" title="dec_rec__strat__module_maturity_levels"><em class="xref need">Module Maturity Classification (dec_rec__strat__module_maturity_levels)</em></a>): the work
+products that are not quality-assured are stated as deviations in the module release note</p></td>
 <td><p>Ensured by the process verification, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/verification/verification_workproducts.html#wp__verification_platform_ver_report">wp__verification_platform_ver_report</a> - Verification report contains the verification results of the work products</p></td>
 </tr>
 <tr class="row-odd"><td><p>4</p></td>
 <td><p>Only quality-assured project/platform releases are delivered to the community</p></td>
 <td><p><a class="reference internal" href="../requirements/stakeholder/index.html#stkh_req__safety__asil_b_support" title="stkh_req__safety__asil_b_support"><em class="xref need">ASIL-B SW-platform Support (stkh_req__safety__asil_b_support)</em></a>, <a class="reference internal" href="../requirements/stakeholder/index.html"><span class="doc">Stakeholder Requirements</span></a></p></td>
 <td><p>100% of project/platform releases delivered to the community are quality-assured</p></td>
-<td><p>Feature is released as experimental</p></td>
+<td><p>Pre-releases, which are not verified and approved, see <a class="reference internal" href="release_management.html#doc__platform_release_management_plan" title="doc__platform_release_management_plan"><em class="xref need">Release Management Plan (doc__platform_release_management_plan)</em></a></p></td>
 <td><p>Ensured by the process release management, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/release_management/release_workproducts.html#wp__platform_sw_release_note">wp__platform_sw_release_note</a> contain
 the verification and approval of the quality-assurance, performed as part of
 <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/release_management/release_workflow.html#wf__vy_ap_modrelease">wf__vy_ap_modrelease</a>/<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/release_management/release_workflow.html#wf__vy_ap_pltrelease">wf__vy_ap_pltrelease</a>, see
@@ -1047,7 +1050,7 @@ and the module safety/security plans (see <a class="external_link reference exte
 <h4>Platform Work Products<a class="headerlink" href="#platform-work-products" title="Link to this heading">#</a></h4>
 <p>Needed once for the platform.</p>
 <div class="pst-scrollable-table-container"><table class="table" id="id5">
-<caption><span class="caption-number">Table 71 </span><span class="caption-text">Quality relevant platform work products</span><a class="headerlink" href="#id5" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 75 </span><span class="caption-text">Quality relevant platform work products</span><a class="headerlink" href="#id5" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Workproduct Id</p></th>
 <th class="head"><p>Link to WP</p></th>
@@ -1146,7 +1149,7 @@ and the module safety/security plans (see <a class="external_link reference exte
 <h4>Feature Work Products<a class="headerlink" href="#feature-work-products" title="Link to this heading">#</a></h4>
 <p>Needed for each feature.</p>
 <div class="pst-scrollable-table-container"><table class="table" id="id6">
-<caption><span class="caption-number">Table 72 </span><span class="caption-text">Quality relevant feature work products</span><a class="headerlink" href="#id6" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 76 </span><span class="caption-text">Quality relevant feature work products</span><a class="headerlink" href="#id6" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Workproduct Id</p></th>
 <th class="head"><p>Link to WP</p></th>
@@ -1176,7 +1179,7 @@ and the module safety/security plans (see <a class="external_link reference exte
 <h4>Module Work Products<a class="headerlink" href="#module-work-products" title="Link to this heading">#</a></h4>
 <p>Needed for each module.</p>
 <div class="pst-scrollable-table-container"><table class="table" id="id7">
-<caption><span class="caption-number">Table 73 </span><span class="caption-text">Quality relevant module work products</span><a class="headerlink" href="#id7" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 77 </span><span class="caption-text">Quality relevant module work products</span><a class="headerlink" href="#id7" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Workproduct Id</p></th>
 <th class="head"><p>Link to WP</p></th>
@@ -1203,7 +1206,7 @@ and the module safety/security plans (see <a class="external_link reference exte
 <h4>Component Work Products<a class="headerlink" href="#component-work-products" title="Link to this heading">#</a></h4>
 <p>Needed for each component of a module.</p>
 <div class="pst-scrollable-table-container"><table class="table" id="id8">
-<caption><span class="caption-number">Table 74 </span><span class="caption-text">Quality relevant component work products</span><a class="headerlink" href="#id8" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 78 </span><span class="caption-text">Quality relevant component work products</span><a class="headerlink" href="#id8" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Workproduct Id</p></th>
 <th class="head"><p>Link to WP</p></th>

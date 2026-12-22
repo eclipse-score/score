@@ -642,7 +642,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <div class="need_container docutils container" id="SNCB-806dd0ba">
+  <div class="need_container docutils container" id="SNCB-86b5cdbf">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__documentation_mgt_plan">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1179,17 +1179,35 @@ documents of these repositories and the section “Further documents” lists th
 <td class="needs_security"><p>YES</p></td>
 <td class="needs_status"><p>draft</p></td>
 </tr>
-<tr class="need row-odd" data-need-id="doc__platform_assumptions"><td class="needs_title"><p>SW-platform Assumptions</p></td>
+<tr class="need row-odd" data-need-id="doc__stakeholder_req_inspection_aou"><td class="needs_title"><p>Stakeholder Requirements Inspection Checklist - AoU</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../requirements/platform_assumptions/aou_inspection.html#doc__stakeholder_req_inspection_aou">doc__stakeholder_req_inspection_aou</a></p></td>
+<td class="needs_safety"><p>ASIL_B</p></td>
+<td class="needs_security"><p>YES</p></td>
+<td class="needs_status"><p>valid</p></td>
+</tr>
+<tr class="need row-even" data-need-id="doc__platform_assumptions"><td class="needs_title"><p>SW-platform Assumptions</p></td>
 <td class="needs_id"><p><a class="reference internal" href="../requirements/platform_assumptions/index.html#doc__platform_assumptions">doc__platform_assumptions</a></p></td>
 <td class="needs_safety"><p>ASIL_B</p></td>
 <td class="needs_security"><p>YES</p></td>
 <td class="needs_status"><p>draft</p></td>
 </tr>
-<tr class="need row-even" data-need-id="doc__stakeholder_requirements"><td class="needs_title"><p>SW-platform stakeholder requirements</p></td>
+<tr class="need row-odd" data-need-id="doc__stakeholder_requirements"><td class="needs_title"><p>SW-platform stakeholder requirements</p></td>
 <td class="needs_id"><p><a class="reference internal" href="../requirements/stakeholder/index.html#doc__stakeholder_requirements">doc__stakeholder_requirements</a></p></td>
 <td class="needs_safety"><p>ASIL_B</p></td>
 <td class="needs_security"><p>YES</p></td>
 <td class="needs_status"><p>draft</p></td>
+</tr>
+<tr class="need row-even" data-need-id="doc__stakeholder_req_inspection_asil"><td class="needs_title"><p>Stakeholder Requirements Inspection - ASIL</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../requirements/stakeholder/req_inspection.html#doc__stakeholder_req_inspection_asil">doc__stakeholder_req_inspection_asil</a></p></td>
+<td class="needs_safety"><p>ASIL_B</p></td>
+<td class="needs_security"><p>YES</p></td>
+<td class="needs_status"><p>valid</p></td>
+</tr>
+<tr class="need row-odd" data-need-id="doc__stakeholder_req_inspection_qm"><td class="needs_title"><p>Stakeholder Requirements Inspection - QM</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../requirements/stakeholder/req_inspection_qm.html#doc__stakeholder_req_inspection_qm">doc__stakeholder_req_inspection_qm</a></p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>YES</p></td>
+<td class="needs_status"><p>valid</p></td>
 </tr>
 </tbody>
 </table>
@@ -1624,13 +1642,19 @@ or a table is empty, the corresponding documentation is missing in the build.</p
 <td class="needs_security"><p>YES</p></td>
 <td class="needs_status"><p>valid</p></td>
 </tr>
-<tr class="need row-even" data-need-id="doc__communication_requirements"><td class="needs_title"><p>Communication Requirements</p></td>
+<tr class="need row-even" data-need-id="doc__com_ipc_safety_wp"><td class="needs_title"><p>Communication IPC Safety WPs</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../features/communication/ipc/safety_planning/index.html#doc__com_ipc_safety_wp">doc__com_ipc_safety_wp</a></p></td>
+<td class="needs_safety"><p>ASIL_B</p></td>
+<td class="needs_security"><p>YES</p></td>
+<td class="needs_status"><p>draft</p></td>
+</tr>
+<tr class="need row-odd" data-need-id="doc__communication_requirements"><td class="needs_title"><p>Communication Requirements</p></td>
 <td class="needs_id"><p><a class="reference internal" href="../features/communication/requirements/index.html#doc__communication_requirements">doc__communication_requirements</a></p></td>
 <td class="needs_safety"><p>ASIL_B</p></td>
 <td class="needs_security"><p>YES</p></td>
 <td class="needs_status"><p>valid</p></td>
 </tr>
-<tr class="need row-odd" data-need-id="doc__some_ip_gateway"><td class="needs_title"><p>SOME_IP-Gateway</p></td>
+<tr class="need row-even" data-need-id="doc__some_ip_gateway"><td class="needs_title"><p>SOME_IP-Gateway</p></td>
 <td class="needs_id"><p><a class="reference internal" href="../features/communication/some_ip_gateway/index.html#doc__some_ip_gateway">doc__some_ip_gateway</a></p></td>
 <td class="needs_safety"><p>ASIL_B</p></td>
 <td class="needs_security"><p>YES</p></td>
@@ -1932,24 +1956,119 @@ or a table is empty, the corresponding documentation is missing in the build.</p
 </section>
 <section id="operating-system">
 <span id="documents-docs-features-os"></span><h3>Operating system<a class="headerlink" href="#operating-system" title="Link to this heading">#</a></h3>
-<p>Modules: <code class="docutils literal notranslate"><span class="pre">os</span></code></p>
+<p>The operating system is an external software element, not an S-CORE module.
+S-CORE documents the OS interfaces, integration requirements, and reference
+operating system environments.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The repository <code class="docutils literal notranslate"><span class="pre">operating_system</span></code> was archived on 2026-03-10. The module documentation still available in the platform repository (<code class="docutils literal notranslate"><span class="pre">docs/modules/os</span></code>) is kept.</p>
+<p>The repository <code class="docutils literal notranslate"><span class="pre">operating_system</span></code> was archived on 2026-03-10. The module documentation still available in the platform repository (<code class="docutils literal notranslate"><span class="pre">docs/modules/external_os</span></code>) is kept.</p>
 </div>
 <p class="rubric">Feature documents</p>
-<p>There is no dedicated feature for the operating system.</p>
-<p class="rubric">Module documents</p>
-<p class="needs_filter_warning" id="needtable-platform_management_plan/documentation_management-35">No needs passed the filters</p>
+<div class="needstable_wrapper docutils container" id="needtable-platform_management_plan/documentation_management-35">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-platform_management_plan/documentation_management-35-table_node">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 45.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head needs_col_title" data-col="title" scope="col"><p>Title</p></th>
+<th class="head needs_col_id" data-col="id" scope="col"><p>ID</p></th>
+<th class="head needs_col_safety" data-col="safety" scope="col"><p>Safety</p></th>
+<th class="head needs_col_security" data-col="security" scope="col"><p>Security</p></th>
+<th class="head needs_col_status" data-col="status" scope="col"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even" data-need-id="doc__os_architecture"><td class="needs_title"><p>OS Architecture</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../features/os/architecture/index.html#doc__os_architecture">doc__os_architecture</a></p></td>
+<td class="needs_safety"><p>ASIL_B</p></td>
+<td class="needs_security"><p>YES</p></td>
+<td class="needs_status"><p>draft</p></td>
+</tr>
+<tr class="need row-odd" data-need-id="doc__operating_system"><td class="needs_title"><p>Operating System</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../features/os/index.html#doc__operating_system">doc__operating_system</a></p></td>
+<td class="needs_safety"><p>ASIL_B</p></td>
+<td class="needs_security"><p>YES</p></td>
+<td class="needs_status"><p>draft</p></td>
+</tr>
+<tr class="need row-even" data-need-id="doc__os_requirements"><td class="needs_title"><p>OS Requirements</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../features/os/requirements/index.html#doc__os_requirements">doc__os_requirements</a></p></td>
+<td class="needs_safety"><p>ASIL_B</p></td>
+<td class="needs_security"><p>YES</p></td>
+<td class="needs_status"><p>draft</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="rubric">OS Integration Documents</p>
+<div class="needstable_wrapper docutils container" id="needtable-platform_management_plan/documentation_management-36">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-platform_management_plan/documentation_management-36-table_node">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 45.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head needs_col_title" data-col="title" scope="col"><p>Title</p></th>
+<th class="head needs_col_id" data-col="id" scope="col"><p>ID</p></th>
+<th class="head needs_col_safety" data-col="safety" scope="col"><p>Safety</p></th>
+<th class="head needs_col_security" data-col="security" scope="col"><p>Security</p></th>
+<th class="head needs_col_status" data-col="status" scope="col"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even" data-need-id="doc__os_aou_qnx"><td class="needs_title"><p>QNX Assumptions of Use</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../modules/external_os/docs/requirements/aou_req_qnx.html#doc__os_aou_qnx">doc__os_aou_qnx</a></p></td>
+<td class="needs_safety"><p>ASIL_B</p></td>
+<td class="needs_security"><p>YES</p></td>
+<td class="needs_status"><p>draft</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <p class="rubric">Component documents</p>
-<p class="needs_filter_warning" id="needtable-platform_management_plan/documentation_management-36">No needs passed the filters</p>
+<div class="needstable_wrapper docutils container" id="needtable-platform_management_plan/documentation_management-37">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-platform_management_plan/documentation_management-37-table_node">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 45.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head needs_col_title" data-col="title" scope="col"><p>Title</p></th>
+<th class="head needs_col_id" data-col="id" scope="col"><p>ID</p></th>
+<th class="head needs_col_safety" data-col="safety" scope="col"><p>Safety</p></th>
+<th class="head needs_col_security" data-col="security" scope="col"><p>Security</p></th>
+<th class="head needs_col_status" data-col="status" scope="col"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even" data-need-id="doc__os_onboarding"><td class="needs_title"><p>[OS Name]</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../modules/external_os/components/operating_systems/docs/onboarding/os_onboard_template.html#doc__os_onboarding">doc__os_onboarding</a></p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>YES</p></td>
+<td class="needs_status"><p>draft</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </section>
 <section id="persistency">
 <span id="documents-docs-features-persistency"></span><h3>Persistency<a class="headerlink" href="#persistency" title="Link to this heading">#</a></h3>
 <p>Modules: <code class="docutils literal notranslate"><span class="pre">score_persistency</span></code></p>
 <p class="rubric">Feature documents</p>
-<div class="needstable_wrapper docutils container" id="needtable-platform_management_plan/documentation_management-37">
-<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-platform_management_plan/documentation_management-37-table_node">
+<div class="needstable_wrapper docutils container" id="needtable-platform_management_plan/documentation_management-38">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-platform_management_plan/documentation_management-38-table_node">
 <colgroup>
 <col style="width: 25.0%" />
 <col style="width: 45.0%" />
@@ -1995,26 +2114,26 @@ or a table is empty, the corresponding documentation is missing in the build.</p
 </div>
 </div>
 <p class="rubric">Module documents</p>
-<p class="needs_filter_warning" id="needtable-platform_management_plan/documentation_management-38">No needs passed the filters</p>
-<p class="rubric">Component documents</p>
 <p class="needs_filter_warning" id="needtable-platform_management_plan/documentation_management-39">No needs passed the filters</p>
+<p class="rubric">Component documents</p>
+<p class="needs_filter_warning" id="needtable-platform_management_plan/documentation_management-40">No needs passed the filters</p>
 </section>
 <section id="security-and-crypto">
 <span id="documents-docs-features-security-crypto"></span><h3>Security and crypto<a class="headerlink" href="#security-and-crypto" title="Link to this heading">#</a></h3>
 <p>Modules: <code class="docutils literal notranslate"><span class="pre">score_security_crypto</span></code></p>
 <p class="rubric">Feature documents</p>
-<p class="needs_filter_warning" id="needtable-platform_management_plan/documentation_management-40">No needs passed the filters</p>
-<p class="rubric">Module documents</p>
 <p class="needs_filter_warning" id="needtable-platform_management_plan/documentation_management-41">No needs passed the filters</p>
-<p class="rubric">Component documents</p>
+<p class="rubric">Module documents</p>
 <p class="needs_filter_warning" id="needtable-platform_management_plan/documentation_management-42">No needs passed the filters</p>
+<p class="rubric">Component documents</p>
+<p class="needs_filter_warning" id="needtable-platform_management_plan/documentation_management-43">No needs passed the filters</p>
 </section>
 <section id="time">
 <span id="documents-docs-features-time"></span><h3>Time<a class="headerlink" href="#time" title="Link to this heading">#</a></h3>
 <p>Modules: <code class="docutils literal notranslate"><span class="pre">score_time</span></code></p>
 <p class="rubric">Feature documents</p>
-<div class="needstable_wrapper docutils container" id="needtable-platform_management_plan/documentation_management-43">
-<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-platform_management_plan/documentation_management-43-table_node">
+<div class="needstable_wrapper docutils container" id="needtable-platform_management_plan/documentation_management-44">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-platform_management_plan/documentation_management-44-table_node">
 <colgroup>
 <col style="width: 25.0%" />
 <col style="width: 45.0%" />
@@ -2060,17 +2179,104 @@ or a table is empty, the corresponding documentation is missing in the build.</p
 </div>
 </div>
 <p class="rubric">Module documents</p>
-<p class="needs_filter_warning" id="needtable-platform_management_plan/documentation_management-44">No needs passed the filters</p>
-<p class="rubric">Component documents</p>
 <p class="needs_filter_warning" id="needtable-platform_management_plan/documentation_management-45">No needs passed the filters</p>
+<p class="rubric">Component documents</p>
+<p class="needs_filter_warning" id="needtable-platform_management_plan/documentation_management-46">No needs passed the filters</p>
 </section>
 </section>
 <section id="further-documents">
 <span id="documents-further"></span><h2>Further documents<a class="headerlink" href="#further-documents" title="Link to this heading">#</a></h2>
 <p>This section lists all documents which are part of the documentation build but are not assigned to one of
 the sections above, e.g. documents of included dependencies or of modules which are not yet assigned to a feature.</p>
-<p class="needs_filter_warning" id="needtable-platform_management_plan/documentation_management-46">No needs passed the filters</p>
-<p class="needs_filter_warning" id="needtable-platform_management_plan/documentation_management-47">No needs passed the filters</p>
+<div class="needstable_wrapper docutils container" id="needtable-platform_management_plan/documentation_management-47">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-platform_management_plan/documentation_management-47-table_node">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 45.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head needs_col_title" data-col="title" scope="col"><p>Title</p></th>
+<th class="head needs_col_id" data-col="id" scope="col"><p>ID</p></th>
+<th class="head needs_col_safety" data-col="safety" scope="col"><p>Safety</p></th>
+<th class="head needs_col_security" data-col="security" scope="col"><p>Security</p></th>
+<th class="head needs_col_status" data-col="status" scope="col"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even" data-need-id="doc__os_onboarding"><td class="needs_title"><p>[OS Name]</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../modules/external_os/components/operating_systems/docs/onboarding/os_onboard_template.html#doc__os_onboarding">doc__os_onboarding</a></p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_security"><p>YES</p></td>
+<td class="needs_status"><p>draft</p></td>
+</tr>
+<tr class="need row-odd" data-need-id="doc__os_aou_qnx"><td class="needs_title"><p>QNX Assumptions of Use</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../modules/external_os/docs/requirements/aou_req_qnx.html#doc__os_aou_qnx">doc__os_aou_qnx</a></p></td>
+<td class="needs_safety"><p>ASIL_B</p></td>
+<td class="needs_security"><p>YES</p></td>
+<td class="needs_status"><p>draft</p></td>
+</tr>
+<tr class="need row-even" data-need-id="doc__communication_safety_manual"><td class="needs_title"><p>Communication Safety Manual</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../modules/temp_communication/docs/manual/safety_manual.html#doc__communication_safety_manual">doc__communication_safety_manual</a></p></td>
+<td class="needs_safety"><p>ASIL_B</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>draft</p></td>
+</tr>
+<tr class="need row-odd" data-need-id="doc__communication_aou"><td class="needs_title"><p>Communication Assumptions of Use</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../modules/temp_communication/docs/requirements/aou_req.html#doc__communication_aou">doc__communication_aou</a></p></td>
+<td class="needs_safety"><p>ASIL_B</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>valid</p></td>
+</tr>
+<tr class="need row-even" data-need-id="doc__communication_codeowners"><td class="needs_title"><p>Communication Codeowners</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../modules/temp_communication/docs/safety_mgt/module_codeowners.html#doc__communication_codeowners">doc__communication_codeowners</a></p></td>
+<td class="needs_safety"><p>ASIL_B</p></td>
+<td class="needs_security"><p>YES</p></td>
+<td class="needs_status"><p>valid</p></td>
+</tr>
+<tr class="need row-odd" data-need-id="doc__communication_safety_analysis_fdr"><td class="needs_title"><p>Communication Safety Analysis Checklist</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../modules/temp_communication/docs/safety_mgt/module_safety_analysis_fdr.html#doc__communication_safety_analysis_fdr">doc__communication_safety_analysis_fdr</a></p></td>
+<td class="needs_safety"><p>ASIL_B</p></td>
+<td class="needs_security"><p>YES</p></td>
+<td class="needs_status"><p>draft</p></td>
+</tr>
+<tr class="need row-even" data-need-id="doc__communication_safety_package_fdr"><td class="needs_title"><p>Communication Safety Package Formal Review</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../modules/temp_communication/docs/safety_mgt/module_safety_package_fdr.html#doc__communication_safety_package_fdr">doc__communication_safety_package_fdr</a></p></td>
+<td class="needs_safety"><p>ASIL_B</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>draft</p></td>
+</tr>
+<tr class="need row-odd" data-need-id="doc__communication_safety_plan"><td class="needs_title"><p>Communication Safety Plan</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../modules/temp_communication/docs/safety_mgt/module_safety_plan.html#doc__communication_safety_plan">doc__communication_safety_plan</a></p></td>
+<td class="needs_safety"><p>ASIL_B</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>draft</p></td>
+</tr>
+<tr class="need row-even" data-need-id="doc__communication_safety_plan_fdr"><td class="needs_title"><p>Communication Safety Plan Formal Review</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../modules/temp_communication/docs/safety_mgt/module_safety_plan_fdr.html#doc__communication_safety_plan_fdr">doc__communication_safety_plan_fdr</a></p></td>
+<td class="needs_safety"><p>ASIL_B</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>draft</p></td>
+</tr>
+<tr class="need row-odd" data-need-id="doc__lola_comp_class"><td class="needs_title"><p>LoLa Component Classification</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../modules/temp_communication/lola/docs/component_classification.html#doc__lola_comp_class">doc__lola_comp_class</a></p></td>
+<td class="needs_safety"><p>ASIL_B</p></td>
+<td class="needs_security"><p>NO</p></td>
+<td class="needs_status"><p>draft</p></td>
+</tr>
+<tr class="need row-even" data-need-id="doc__lola"><td class="needs_title"><p>LoLa</p></td>
+<td class="needs_id"><p><a class="reference internal" href="../modules/temp_communication/lola/docs/index.html#doc__lola">doc__lola</a></p></td>
+<td class="needs_safety"><p>ASIL_B</p></td>
+<td class="needs_security"><p>YES</p></td>
+<td class="needs_status"><p>draft</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="needs_filter_warning" id="needtable-platform_management_plan/documentation_management-48">No needs passed the filters</p>
 </section>
 </section>
 
