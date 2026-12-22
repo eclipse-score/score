@@ -223,6 +223,7 @@ message_passing
    :safety: ASIL_B
    :status: invalid
    :version: 1
+   :included_by: feat__os
 
    .. needarch::
       :scale: 50

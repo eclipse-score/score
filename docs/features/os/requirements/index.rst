@@ -21,7 +21,7 @@ OS Requirements
    :version: 1
    :safety: ASIL_B
    :security: YES
-   :realizes: wp__requirements_comp[version==1]
+   :realizes: wp__requirements_feat[version==1]
 
 Generally the OS (as an external SW element) is expected by the S-CORE project to fulfill the following requirements,
 defined in the SW-platform assumptions (and partly even in the Stakeholder requirements).

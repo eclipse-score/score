@@ -67,46 +67,63 @@ from the respective ``main`` branch.
      - Status
 
    * - AI Platform
-     - Preview
+     - tbd
 
    * - `Baselibs <https://eclipse-score.github.io/baselibs/main/module/index.html>`_
-     - Experimental
+     - tbd
 
-   * - Communication
-     - Experimental
+   * - `Communication <https://eclipse-score.github.io/score/modules/temp_communication/index.html>`_
+     - tbd
 
    * - Config Management
-     - Preview
+     - tbd
 
    * - `Crypto <https://eclipse-score.github.io/crypto/main/docs/module/index.html>`_
-     - Preview
+     - tbd
 
    * - Daal
-     - Preview
+     - tbd
 
    * - `Diagnostics <https://eclipse-score.github.io/diagnostics/main/module/index.html>`_
-     - Preview
+     - tbd
 
    * - Feo
-     - Preview
+     - tbd
 
    * - Kyron
-     - Preview
+     - tbd
 
    * - `Lifecycle <https://eclipse-score.github.io/lifecycle/main/module/index.html>`_
-     - Experimental
+     - tbd
 
    * - `Logging <https://eclipse-score.github.io/logging/main/module/index.html>`_
-     - Experimental
+     - tbd
 
    * - Orchestrator
-     - Preview
+     - tbd
 
    * - `Persistency <https://eclipse-score.github.io/persistency/main/module/index.html>`_
-     - Experimental
+     - tbd
 
    * - `Time <https://eclipse-score.github.io/time/main/module/index.html>`_
-     - Preview
+     - tbd
 
-   * - Tracing
-     - Preview
+   * - `External OS <https://eclipse-score.github.io/score/main/modules/external_os/index.html>`_
+     - tbd
+
+
+
+.. Future Automated
+  .. needtable::
+     :style: table
+     :types: mod
+     :columns: id;status
+     :filter: id != "mod__example_feature_archex_module_1"
+
+
+.. toctree::
+   :maxdepth: 1
+   :glob:
+   :hidden:
+
+   ./*/index

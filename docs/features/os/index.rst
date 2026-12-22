@@ -12,12 +12,13 @@
    # SPDX-License-Identifier: Apache-2.0
    # *******************************************************************************
 
-.. _os_feature:
-
 .. Review of the Meta model for OS integration or AoU adaptation for OS: https://github.com/eclipse-score/score/issues/3540
 
-OS
-##
+
+.. _os_feature:
+
+Operating System
+################
 
 .. document:: Operating System
    :id: doc__operating_system
@@ -35,42 +36,8 @@ OS
    architecture/index.rst
    requirements/index.rst
 
-
-
 Abstract
 ========
 
 The "Operating System" is not a part of the S-CORE SW-Platform, but it is a crucial external SW element.
 Its interfaces are modelled in S-CORE to be able to describe dependencies of S-CORE features to this external component.
-
-Motivation
-==========
-
-Rationale
-=========
-
-Backwards Compatibility
-=======================
-
-
-
-Security Impact
-===============
-
-Safety Impact
-=============
-
-
-License Impact
-==============
-
-
-How to Teach This
-=================
-
-Rejected Ideas
-==============
-
-
-Open Issues
-===========
