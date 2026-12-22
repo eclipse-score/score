@@ -652,7 +652,7 @@
                   
   <section id="os-requirements">
 <h1>OS Requirements<a class="headerlink" href="#os-requirements" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-be9e7843">
+<div class="need_container docutils container" id="SNCB-f544d401">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__os_requirements">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -698,7 +698,54 @@
 </div>
 <p>Generally the OS (as an external SW element) is expected by the S-CORE project to fulfill the following requirements,
 defined in the SW-platform assumptions (and partly even in the Stakeholder requirements).</p>
-<div class="need_container docutils container" id="SNCB-f12b359e">
+<div class="need_container docutils container" id="SNCB-43e940aa">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__os__posix_compatibility">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">POSIX Operating System Compatibility</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">invalid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_reqtype"><span class="needs_label">reqtype: </span><span class="needs_data">Non-Functional</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">covers: <span class="covers"><span><a class="reference internal" href="../../../requirements/platform_assumptions/index.html#aou_req__platform__posix_operating_system" title="feat_req__os__posix_compatibility">aou_req__platform__posix_operating_system</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/index.html#feat__os" title="feat_req__os__posix_compatibility">feat__os</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>The operating system used for S-CORE shall comply with
+IEEE Std 1003.1 (2004 Edition or newer).</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#feat_req__os__posix_compatibility" title="feat_req__os__posix_compatibility">feat_req__os__posix_compatibility</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Feature Requirement</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-3354ff9e">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__os__nonroot">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -722,7 +769,8 @@ defined in the SW-platform assumptions (and partly even in the Stakeholder requi
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/index.html#feat__os" title="feat_req__os__nonroot">feat__os</a></span></span></div>
+<div class="line"><span><div class="line">covers: <span class="covers"><span><a class="reference internal" href="../../../requirements/external_assumptions/os/index.html#aou_req__os__nonroot" title="feat_req__os__nonroot">aou_req__os__nonroot</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/index.html#feat__os" title="feat_req__os__nonroot">feat__os</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -745,7 +793,7 @@ without root privileges.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f4971ded">
+<div class="need_container docutils container" id="SNCB-cc5c26ab">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__os__safe_functions">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -769,7 +817,8 @@ without root privileges.</p></td>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/index.html#feat__os" title="feat_req__os__safe_functions">feat__os</a></span></span></div>
+<div class="line"><span><div class="line">covers: <span class="covers"><span><a class="reference internal" href="../../../requirements/platform_assumptions/index.html#aou_req__platform__os_safety_functions" title="feat_req__os__safe_functions">aou_req__platform__os_safety_functions</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/index.html#feat__os" title="feat_req__os__safe_functions">feat__os</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -792,7 +841,7 @@ suitable for use by safety-relevant software components.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-815d7c05">
+<div class="need_container docutils container" id="SNCB-5bd34278">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__os__public_api">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -816,7 +865,8 @@ suitable for use by safety-relevant software components.</p></td>
 <div class="line"><span class="needs_valid_from"><span class="needs_label">valid_from: </span><span class="needs_data">v1.0.0</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/index.html#feat__os" title="feat_req__os__public_api">feat__os</a></span></span></div>
+<div class="line"><span><div class="line">covers: <span class="covers"><span><a class="reference internal" href="../../../requirements/external_assumptions/os/index.html#aou_req__os__public_api" title="feat_req__os__public_api">aou_req__os__public_api</a></span></span></div>
+<div class="line">satisfied by: <span class="satisfied_by"><span><a class="reference internal" href="../architecture/index.html#feat__os" title="feat_req__os__public_api">feat__os</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -839,7 +889,7 @@ software components.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-96fa1b6a">
+<div class="need_container docutils container" id="SNCB-f994ed48">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_feat_req table" id="feat_req__os__libc">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
