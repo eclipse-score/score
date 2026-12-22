@@ -1,0 +1,2688 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>AI Platform &#8212; S-CORE  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score.css?v=5737673c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score_needs.css?v=6a6a7ab0" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score_design.css?v=f381fa98" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=c1bc121d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=2e2696d1" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
+    <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
+    <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'features/ai_platform/index';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://eclipse-score.github.io/score/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="AI Platform Architecture" href="architecture/index.html" />
+    <link rel="prev" title="Platform Features and Logical Interfaces" href="../index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/Eclipse-S-CORE-colour-horizontal.png" class="logo__image only-light" alt="Eclipse S-CORE documentation - Home"/>
+    <img src="../../_static/Eclipse-S-CORE-dark.png" class="logo__image only-dark pst-js-only" alt="Eclipse S-CORE documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../users_guide/index.html">
+    User’s Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../architecture/index.html">
+    Platform Architecture
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Platform Features and Logical Interfaces
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../requirements/index.html">
+    Platform Requirements
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../contribute/index.html">
+    Contribute
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../quality/qms_report.html">
+    Quality
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../score_releases/index.html">
+    Releases
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../score_tools/index.html">
+    Tools
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../platform_management_plan/index.html">
+    PMP
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../safety/index.html">
+    Safety
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://projects.eclipse.org/projects/automotive.score">
+    Eclipse
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../design_decisions/index.html">
+    Decision Records
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../introduction/index.html">
+    Eclipse S-CORE (Eclipse Safe Open Vehicle Core)
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../modules/index.html">
+    Modules
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/eclipse-score" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../users_guide/index.html">
+    User’s Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../architecture/index.html">
+    Platform Architecture
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Platform Features and Logical Interfaces
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../requirements/index.html">
+    Platform Requirements
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../contribute/index.html">
+    Contribute
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quality/qms_report.html">
+    Quality
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../score_releases/index.html">
+    Releases
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../score_tools/index.html">
+    Tools
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../platform_management_plan/index.html">
+    PMP
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../safety/index.html">
+    Safety
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://projects.eclipse.org/projects/automotive.score">
+    Eclipse
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design_decisions/index.html">
+    Decision Records
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../introduction/index.html">
+    Eclipse S-CORE (Eclipse Safe Open Vehicle Core)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../modules/index.html">
+    Modules
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/eclipse-score" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">AI Platform</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture/index.html">AI Platform Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gen_ai/index.html">Gen AI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements/index.html">AI Platform Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements/aou_req.html">AI Platform Assumption of Use Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="glossary.html">AI Platform Glossary</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../baselibs/index.html">Baselibs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../code_generation/index.html">Code Generation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../communication/index.html">Communication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../crypto/index.html">Crypto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../daal/index.html">Deterministic App Abstraction Layer</a></li>
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../diagnostics/index.html">Diagnostic and Fault Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../feo/index.html">Fixed Execution Order</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lifecycle/index.html">Lifecycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../log_and_trace/index.html">Log and Trace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../orchestration/index.html">Orchestration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../persistency/index.html">Persistency</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../smon/index.html">System Monitoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../time/index.html">Time</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Platform Features and Logical Interfaces</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">AI Platform</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="ai-platform">
+<span id="ai-platform-feature"></span><h1>AI Platform<a class="headerlink" href="#ai-platform" title="Link to this heading">#</a></h1>
+<div class="need_container docutils container" id="SNCB-0fd3838a">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__ai_platform">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">AI Platform</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">draft</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">YES</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">ASIL_B</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_tags"><span class="needs_label">tags: </span><span class="needs_data_container"><span class="needs_data">feature_request</span></span></span></div>
+<div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_platform</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>2</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/change_management/change_management_workproducts.html#wp__feat_request">wp__feat_request</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#doc__ai_platform" title="doc__ai_platform">doc__ai_platform</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Generic Document</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="toctree-wrapper compound">
+</div>
+<section id="feature-flag">
+<h2>Feature flag<a class="headerlink" href="#feature-flag" title="Link to this heading">#</a></h2>
+<p>To activate this feature, use the following feature flag:</p>
+<p><code class="docutils literal notranslate"><span class="pre">experimental_ai_platform</span></code></p>
+</section>
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">#</a></h2>
+<p>This feature request outlines the foundational requirements for integrating AI workloads into the S-CORE automotive platform,
+with a particular emphasis on enabling inference capabilities across both QNX and Linux operating systems.
+The primary goal is to provide support for ASIL-B compliant use cases on QNX through a thin,
+vendor-agnostic abstraction layer for AI backends such as TensorRT or QNN.
+For non-safety-critical applications, a standardized inference backend—such as ONNX Runtime—should be supported,
+despite its current lack of compatibility with QNX.
+Generative AI (GenAI) workloads are part of the platform scope on Linux,
+enabling on-device LLM inference for intelligent in-vehicle interactions.
+The platform’s support for GenAI is outlined in a seperate feature request <a class="reference internal" href="gen_ai/index.html"><span class="doc">Gen AI</span></a>.</p>
+<p>The document proposes extending S-CORE components (e.g., FEO, Communication, Error Handling)
+to support AI models natively, avoiding duplicate logic across software domains.
+Furthermore, it introduces a scoped investigation into GPU shared memory (SHM) and
+data pipelining mechanisms to abstract communication of GPU-resident objects.</p>
+<p>The platform is a Safety Element out of Context (<a class="reference internal" href="../../platform_management_plan/glossary.html#term-SEooC"><span class="xref std std-term">SEooC</span></a>) that treats on-board inference as a governed platform service.
+The platform owns <strong>admission, model identity, execution health and evidence</strong>. The vehicle function owns <strong>safe state and
+actuation authority</strong>. AI on the high-performance computer (HPC) carries at most ASIL B. Items with ASIL C or D are supported
+by decomposition with an independent element outside the HPC. Abbreviations are explained in the <a class="reference internal" href="glossary.html"><span class="doc">AI Platform Glossary</span></a>.</p>
+</section>
+<section id="motivation">
+<h2>Motivation<a class="headerlink" href="#motivation" title="Link to this heading">#</a></h2>
+<p>The AI Platform is needed to support the industry’s transition from traditional rule-based systems and fixed-function ECUs to
+software-defined and increasingly AI-defined vehicles.
+As automotive platforms evolve, intelligent systems must be able to process perception, planning and driver interaction using machine-learned behavior.
+The AI Platform enables modular, safety-aligned integration of ML and GenAI components
+and provides the foundation for moving from a Software-Defined Vehicle (SDV) architecture to an AI-Defined Vehicle (AIDV).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>SDV / AIDV shift</p></th>
+<th class="head"><p>Consequence for the AI platform</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Distributed ECUs → central HPC + zone controllers</p></td>
+<td><p>ADAS, DMS, cockpit and GenAI share one CPU, NPU, DRAM bus and thermal envelope, so freedom from interference must be engineered</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hardware-coupled function → software-defined feature</p></td>
+<td><p>Models become signed, versioned, updatable and revertible vehicle software artifacts</p></td>
+</tr>
+<tr class="row-even"><td><p>Cloud intelligence → edge/cloud continuum</p></td>
+<td><p>Real-time safety and actuation stay on the vehicle; the cloud trains, validates and aggregates fleet evidence</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rule-based → learned behaviour</p></td>
+<td><p>Evidence expands from code to ODD, data, KPIs, robustness and runtime monitoring</p></td>
+</tr>
+<tr class="row-even"><td><p>Perception-only AI → AI in the driving loop</p></td>
+<td><p>Learned planners and foundation models need deterministic safety envelopes on independent silicon</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="rationale">
+<h2>Rationale<a class="headerlink" href="#rationale" title="Link to this heading">#</a></h2>
+<p>This approach in this Feature Request was selected to ensure a modular, certifiable, and platform-agnostic AI integration layer for automotive applications.
+By abstracting inference backends and structuring data flow through standardized interfaces, the architecture enables safety certification (ASIL-B),
+supports reuse across Linux and QNX, and allows for flexibility in deploying both ML and GenAI models.
+It balances the need for runtime efficiency, safety alignment, and support for future AI-defined vehicle concepts.</p>
+<p>The mechanisms of this feature trace back to the following design goals:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 8.0%" />
+<col style="width: 27.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Goal</p></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>G1</p></td>
+<td><p>Platform service</p></td>
+<td><p>Central inference services and IDL contracts replace per-application runtimes</p></td>
+</tr>
+<tr class="row-odd"><td><p>G2</p></td>
+<td><p>Freedom from interference</p></td>
+<td><p>Time, space, bandwidth and memory are bounded and measured</p></td>
+</tr>
+<tr class="row-even"><td><p>G3</p></td>
+<td><p>Integrity by allocation</p></td>
+<td><p>Never claim an ASIL the silicon cannot carry; C/D by decomposition</p></td>
+</tr>
+<tr class="row-odd"><td><p>G4</p></td>
+<td><p>Portable contract, target evidence</p></td>
+<td><p>One API; every backend artifact validated on target</p></td>
+</tr>
+<tr class="row-even"><td><p>G5</p></td>
+<td><p>Safety / QM split</p></td>
+<td><p>Static QNX SAFETY profile; flexible Linux / Android QM profiles</p></td>
+</tr>
+<tr class="row-odd"><td><p>G6</p></td>
+<td><p>Model = software</p></td>
+<td><p>Signed, versioned, compatible, revertible, linked to evidence</p></td>
+</tr>
+<tr class="row-even"><td><p>G7</p></td>
+<td><p>Observable by construction</p></td>
+<td><p>Latency, memory, fallback, ODD and integrity are outputs</p></td>
+</tr>
+<tr class="row-odd"><td><p>G8</p></td>
+<td><p>Zero-trust actuation</p></td>
+<td><p>AI output is data; the receiving ECU authorizes</p></td>
+</tr>
+<tr class="row-even"><td><p>G9</p></td>
+<td><p>Recoverable</p></td>
+<td><p>A/B slots, safe-state-first rollback, field monitoring</p></td>
+</tr>
+<tr class="row-odd"><td><p>G10</p></td>
+<td><p>Opt-in and open</p></td>
+<td><p>Optional per ECU; reusable core upstream, item policy downstream</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="specification">
+<h2>Specification<a class="headerlink" href="#specification" title="Link to this heading">#</a></h2>
+<p>This feature request aims to extend the S-CORE platform to support AI workloads across both QNX and Linux environments,
+enabling safe and efficient execution of models for both safety-critical and non-critical automotive functions.
+The architectural concept focuses on a modular inference pipeline, supporting a unified abstraction for AI model execution,
+backend integration, and GPU-based communication.</p>
+<p>Claim status used in this specification:</p>
+<ul class="simple">
+<li><p><strong>REQ</strong>: standard or regulatory requirement</p></li>
+<li><p><strong>DEC</strong>: architecture decision</p></li>
+<li><p><strong>PROP</strong>: proposed default value</p></li>
+<li><p><strong>CONFIRM</strong>: OEM, supplier or series project to confirm</p></li>
+</ul>
+<p>Unless marked REQ, numeric timings, diagnostic intervals and test volumes are proposals,
+to be confirmed by HARA, TARA, FMEDA and target measurement.</p>
+<section id="scope-assumptions-and-responsibility-split">
+<h3>Scope, Assumptions and Responsibility Split<a class="headerlink" href="#scope-assumptions-and-responsibility-split" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 22.0%" />
+<col style="width: 48.0%" />
+<col style="width: 12.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Decision</p></th>
+<th class="head"><p>Baseline</p></th>
+<th class="head"><p>Consequence</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Automation</p></td>
+<td><p>L0–L3 designed; L4 outlook</p></td>
+<td><p>Single HPC up to hands-free L2 (driver responsible). L3 adds a fail-operational second channel and an independent MRM / arbitration controller.</p></td>
+<td><p>DEC</p></td>
+</tr>
+<tr class="row-odd"><td><p>Item integrity</p></td>
+<td><p>QM to ASIL D</p></td>
+<td><p>HPC-hosted AI ≤ ASIL B; ASIL C/D only via ISO 26262-9 decomposition with an independent element</p></td>
+<td><p>DEC</p></td>
+</tr>
+<tr class="row-even"><td><p>Supervision vs authority</p></td>
+<td><p>On-die island supervises; external safety MCU decides</p></td>
+<td><p>Island: timing and health, capability per SoC safety manual. External lockstep MCU: ASIL D arbitration, MRM, fencing.</p></td>
+<td><p>DEC, CONFIRM</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cybersecurity</p></td>
+<td><p>CAL-scaled assurance (informative)</p></td>
+<td><p>TARA sets the required CAL per goal; each component states the maximum CAL its evidence supports. The S-CORE stakeholder requirements cover CAL 2 (<a class="reference internal" href="../../requirements/stakeholder/index.html#stkh_req__security__cal_2_support" title="stkh_req__security__cal_2_support"><em class="xref need">Cybersecurity Assurance Lev... (stkh_req__security__cal_2_support)</em></a>).</p></td>
+<td><p>REQ, DEC</p></td>
+</tr>
+<tr class="row-even"><td><p>OS domains</p></td>
+<td><p>QNX for ASIL partitions; Linux QM; Android QM (outlook)</p></td>
+<td><p>ONNX Runtime, LiteRT and GenAI runtimes are never on the ASIL path</p></td>
+<td><p>DEC</p></td>
+</tr>
+<tr class="row-odd"><td><p>Timing and silicon</p></td>
+<td><p>FTTI placeholders; HPC-independent</p></td>
+<td><p>HARA values override all budgets; SoC capabilities confirmed per safety manual</p></td>
+<td><p>PROP, CONFIRM</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>OEM</p></th>
+<th class="head"><p>Tier-1</p></th>
+<th class="head"><p>Eclipse S-CORE</p></th>
+<th class="head"><p>Silicon supplier</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Item integration, vehicle safe states, ODD / KPI ownership, homologation, fleet operation, incident response</p></td>
+<td><p>Platform distribution, SoC integration, safety and cybersecurity evidence, HIL and calibration, supplier coordination</p></td>
+<td><p><strong>Logical interfaces, health states, manifest schema, backend capability contract, reference integration, verification harness</strong></p></td>
+<td><p>Safety manual, FMEDA, runtime and driver evidence, QoS and partitioning capabilities</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="operating-system-support-and-asil-alignment">
+<h3>Operating System Support and ASIL Alignment<a class="headerlink" href="#operating-system-support-and-asil-alignment" title="Link to this heading">#</a></h3>
+<p>The platform must support both Linux and QNX, with differing priorities and use-case profiles.
+QNX is prioritized (Priority 1) due to its relevance in safety applications.
+Linux support (Priority 2) primarily targets non-safety-critical applications.
+Safety use-cases will adhere to the constraints imposed by functional safety requirements,
+whereas Linux allows for more flexible development.
+All features available on QNX will also be available on Linux.
+An Android IVI guest is considered as an additional QM environment. It is an outlook, because no stakeholder requirement for
+Android exists yet.</p>
+<section id="qnx">
+<h4>QNX<a class="headerlink" href="#qnx" title="Link to this heading">#</a></h4>
+<p>The figure below shows the high level scope for the QNX platform with a target of ASIL-B.
+The two main components are the <strong>Vendor Abstraction</strong> (Backend Adapter) and the <strong>Data Pipeline</strong>.</p>
+<img alt="AI Platform Architecture Overview QNX" src="../../_images/score-aip-qnx.drawio.svg" />
+</section>
+<section id="linux">
+<h4>Linux<a class="headerlink" href="#linux" title="Link to this heading">#</a></h4>
+<p>The next figure shows the scope of the Linux-based platform.
+All components running on QNX shall also run on Linux - but not the other way around.
+In addition to the QNX scope, GenAI related components like <strong>MCP Server</strong> a <strong>Context API</strong> included.</p>
+<img alt="AI Platform Architecture Overview Linux" src="../../_images/score-aip-linux.drawio.svg" />
+</section>
+</section>
+<section id="architecture-principles-and-scope-boundary">
+<h3>Architecture Principles and Scope Boundary<a class="headerlink" href="#architecture-principles-and-scope-boundary" title="Link to this heading">#</a></h3>
+<p>The following principles define where the platform standardizes and, equally important, where it does not.</p>
+<ul class="simple">
+<li><p><strong>Standardization above the vendor runtimes</strong>: The platform standardizes model execution on top of vendor inference
+runtimes such as TensorRT, QNN or ONNX Runtime. It does not define a hardware abstraction layer for accelerators
+(NPU, GPU) — that layer remains the responsibility of the hardware vendors.</p></li>
+<li><p><strong>Inference as a platform service</strong>: Applications consume a platform-provided inference interface and remain
+independent of the selected vendor runtime and of the underlying accelerator.</p></li>
+<li><p><strong>Minimal and auditable abstraction</strong>: The abstraction exposes the common denominator of the supported backends only,
+so that it can be analyzed and certified independently of the wrapped runtimes.</p></li>
+<li><p><strong>Reuse of existing platform mechanisms</strong>: Scheduling, communication, error handling and recording of AI workloads
+reuse existing platform components instead of AI-specific parallel mechanisms.</p></li>
+</ul>
+</section>
+<section id="layered-architecture">
+<h3>Layered Architecture<a class="headerlink" href="#layered-architecture" title="Link to this heading">#</a></h3>
+<p>AI services consume S-CORE core middleware. Safety and QM domains are separated from the
+hypervisor upwards.</p>
+<p class="plantuml">
+<object data="../../_images/plantuml-f0ed2ad8a0861c870ec11641cf87b436ed02b0ad.svg" type="image/svg+xml" style="width:1975px;height:985px;background:#FFFFFF;"></object></p>
+<p>Green elements are safety-scoped (QNX, ≤ ASIL B). Blue elements are QM, restartable and
+quota-controlled. Red elements are independent elements outside the HPC and outside the
+S-CORE scope.</p>
+</section>
+<section id="deployment-topology">
+<h3>Deployment Topology<a class="headerlink" href="#deployment-topology" title="Link to this heading">#</a></h3>
+<p>The HPC never carries the ASIL D argument alone.</p>
+<ul class="simple">
+<li><p><strong>Central HPC</strong> (SoC + hypervisor qualified for the highest allocated integrity):
+QNX safety partition (ASIL ≤ B), Linux QM (GenAI, services), Android IVI (QM apps),
+on-die safety island (timing, health), NPU with safety and QM slices, GPU, ISP,
+ECC DRAM, NoC QoS, SMMU, and HSM / TEE.</p></li>
+<li><p><strong>Radar ECU</strong>: independent channel, ASIL B(D). The radar object list also feeds the
+safety MCU directly over CAN-FD + SecOC, so the independent path does not pass through the HPC.</p></li>
+<li><p><strong>External safety MCU</strong> (lockstep, ASIL D per its safety manual): arbitration, safety
+envelope, MRM, fencing.</p></li>
+<li><p><strong>L3 only</strong>: fallback compute channel with reduced perception, its own power supply and MRM capability.</p></li>
+<li><p><strong>Zone controllers</strong> (AUTOSAR Classic): the target-side policy enforcement point for
+AI-requested actions.</p></li>
+<li><p><strong>Links</strong>: Automotive Ethernet TSN + gPTP + MACsec (HPC ↔ zones, sensors); CAN-FD +
+SecOC (safety MCU, radar); island health reports to the external MRM / arbitration
+controller (L3); mTLS via TCU to the backend.</p></li>
+</ul>
+</section>
+<section id="partitioning-and-virtualization">
+<h3>Partitioning and Virtualization<a class="headerlink" href="#partitioning-and-virtualization" title="Link to this heading">#</a></h3>
+<p>Spatial isolation comes first. Every path that crosses a partition boundary is a policed,
+quota-limited conduit.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 20.0%" />
+<col style="width: 58.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Partition</p></th>
+<th class="head"><p>Integrity</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>QNX safety partition</p></td>
+<td><p>ASIL ≤ B, static</p></td>
+<td><p>Safety Inference Service, ADAS perception and DMS sessions, plausibility checker, camera / ISP driver ownership, fixed pools, no runtime heap</p></td>
+</tr>
+<tr class="row-odd"><td><p>Accelerator service partition</p></td>
+<td><p>QM↔safety boundary, CAL 3</p></td>
+<td><p>NPU proxy for QM clients with size, type and ownership checks, per-client quotas and rate limits. Only needed if the NPU lacks hardware contexts.</p></td>
+</tr>
+<tr class="row-even"><td><p>Linux QM partition</p></td>
+<td><p>QM, restartable</p></td>
+<td><p>QM Inference Service, GenAI sandbox (LLM, RAG), tool gateway (decision point), diagnostics / energy advisory</p></td>
+</tr>
+<tr class="row-odd"><td><p>Android IVI guest</p></td>
+<td><p>QM, untrusted apps</p></td>
+<td><p>IVI apps, assistant UI, LiteRT + vendor delegate; AI only via policed IPC; no path to the safety partition</p></td>
+</tr>
+<tr class="row-even"><td><p>On-die safety island</p></td>
+<td><p>Per SoC safety manual</p></td>
+<td><p>Timing, heartbeat and health supervision, KAT result check</p></td>
+</tr>
+<tr class="row-odd"><td><p>TEE / HSM</p></td>
+<td><p>Root of trust</p></td>
+<td><p>Keys, model decryption, attestation quotes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The hypervisor must be qualified for the highest allocated integrity, per its safety
+manual and AoU. It provides the stage-2 MMU, SMMU stream IDs per DMA master, static memory
+carve-outs, MPAM / NoC bandwidth regulation, and interrupt and timer partitioning (DEC).
+The preferred setup gives QM its own NPU context or cores and no request path into the
+safety partition.</p>
+</section>
+<section id="inference-backend-integration-and-abstraction-layer">
+<h3>Inference Backend Integration and Abstraction Layer<a class="headerlink" href="#inference-backend-integration-and-abstraction-layer" title="Link to this heading">#</a></h3>
+<p>The idea of this component is to provide a lightweight and certifiable abstraction layer that decouples applications from vendor specific APIs.</p>
+<p>To provide model execution capability, the system must support inference backends via a thin abstraction layer.
+This layer will expose a unified interface to the upper layers of the stack while delegating execution to optimized
+vendor runtimes underneath — such as TensorRT for NVIDIA, or QNN for Qualcomm-based systems.
+For non-safety use cases, a standardized backend like ONNX Runtime <a class="footnote-reference brackets" href="#s1" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> should be supported to ensure portability and developer accessibility.
+However, ONNX Runtime currently lacks QNX support - which will further be investigated.
+The application-facing form of this interface is specified in <a class="reference internal" href="architecture/index.html"><span class="doc">AI Platform Architecture</span></a>.
+In the architecture, this layer is called Accelerator Abstraction Layer (AAL).</p>
+<section id="concept">
+<h4>Concept<a class="headerlink" href="#concept" title="Link to this heading">#</a></h4>
+<p>The diagram below illustrates the architecture of the AIP Abstraction Layer - here called ModelAPI.
+It highlights how a unified Adapter Interface allows seamless integration with different hardware-dependent inference backends
+(e.g. ONNX Runtime, TensorRT), as well as a mock backend for testing.
+The IOUtils module handles preprocessing and input preparation.
+Keeping IOUtils as a separate library helps isolate input handling logic from inference logic,
+making it easier to test, reuse, and extend preprocessing across different models and backends.
+This structure allows isolating and certifying components independently, which is essential for scalable safety certification.</p>
+<p class="plantuml">
+<object data="../../_images/plantuml-4a2340c82d035e80696b0d67fe86fc14d901f14f.svg" type="image/svg+xml" style="width:823px;height:528px;background:#FFFFFF;"></object></p>
+<p>Key benefits of this concept include:</p>
+<ul class="simple">
+<li><p>Static backend selection at compile time ensures deterministic behavior and reduces runtime complexity</p></li>
+<li><p>Clear separation of responsibilities (e.g., IOUtils vs inference adapters) supports modular safety analysis</p></li>
+<li><p>MockAdapter enables early testing and CI validation without requiring hardware targets</p></li>
+<li><p>Minimal and auditable abstractions make the system easier to verify and validate, especially when wrapping certified inference engines (when used as a Safety Element out of Context, SEooC)</p></li>
+</ul>
+</section>
+<section id="adapter-class">
+<h4>Adapter Class<a class="headerlink" href="#adapter-class" title="Link to this heading">#</a></h4>
+<p>The class diagram below shows the object-oriented structure of the Adapter system.
+All backend adapters inherit from a shared abstract interface, ensuring consistent model loading and inference APIs across implementations.
+One of the main challenges of this approach is to find the common set of features between all backend APIs to be abstracted.
+Finding the right balance between abstraction and feature set may be challenging.</p>
+<p class="plantuml">
+<object data="../../_images/plantuml-35958c159c7d97a3ae9e342b363085a364c48e9c.svg" type="image/svg+xml" style="width:689px;height:243px;background:#FFFFFF;"></object></p>
+</section>
+<section id="backend-selection-mechanism">
+<h4>Backend Selection Mechanism<a class="headerlink" href="#backend-selection-mechanism" title="Link to this heading">#</a></h4>
+<p>The following diagram shows how the backend implementation is selected at compile time via CMake flags.
+Depending on the configuration, either the ONNX Runtime, TensorRT, or a mock adapter is compiled into the application.
+The static backend selection at compile time ensures deterministic behavior and reduces runtime complexity which simplifies certification.
+It is mandatory for the SAFETY profile. QM profiles may select the backend by policy.</p>
+<p class="plantuml">
+<object data="../../_images/plantuml-453be3d2aac002b703d66c05ca8539320cc85596.svg" type="image/svg+xml" style="width:587px;height:267px;background:#FFFFFF;"></object></p>
+</section>
+</section>
+<section id="inference-contract-and-health-states">
+<h3>Inference Contract and Health States<a class="headerlink" href="#inference-contract-and-health-states" title="Link to this heading">#</a></h3>
+<p>A result is a tensor plus status, freshness, identity and integrity. Consumers are obliged
+to act on the status. A tensor without a valid status, a fresh timestamp and a known model
+identity is not a valid input for a vehicle function.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 14.0%" />
+<col style="width: 43.0%" />
+<col style="width: 43.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>State</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Consumer obligation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>OK</p></td>
+<td><p>Valid, fresh, inside ODD</p></td>
+<td><p>Use</p></td>
+</tr>
+<tr class="row-odd"><td><p>DEGRADED</p></td>
+<td><p>Valid but reduced confidence: ODD edge, OOD rising, degraded profile</p></td>
+<td><p>Use with restrictions; no new hands-free engagement</p></td>
+</tr>
+<tr class="row-even"><td><p>INVALID</p></td>
+<td><p>This cycle unusable: deadline, stale, implausible, E2E error</p></td>
+<td><p>Reject; use independent channel; degrade if persistent</p></td>
+</tr>
+<tr class="row-odd"><td><p>LOST</p></td>
+<td><p>Capability lost: KAT failure, attestation mismatch, crash, sensor loss</p></td>
+<td><p>Function off or fallback; DTC; safe state</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">item_goal</span></code> is the ASIL of the safety goal. <code class="docutils literal notranslate"><span class="pre">allocation</span></code> is what the session may claim.
+The HPC SAFETY profile accepts at most B (including B(C) and B(D)). C(D) and D(D) elements
+run outside the HPC. See <a class="reference internal" href="architecture/index.html"><span class="doc">AI Platform Architecture</span></a> for the interface definition.</p>
+</section>
+<section id="runtime-profiles-and-qualification-routes">
+<h3>Runtime Profiles and Qualification Routes<a class="headerlink" href="#runtime-profiles-and-qualification-routes" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 28.0%" />
+<col style="width: 28.0%" />
+<col style="width: 28.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>SAFETY · QNX</p></th>
+<th class="head"><p>QM · Linux</p></th>
+<th class="head"><p>QM · Android IVI</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Runtime</p></td>
+<td><p>Vendor safety runtime or thin static executor</p></td>
+<td><p>ONNX Runtime, ExecuTorch, vendor GenAI SDK</p></td>
+<td><p>LiteRT + vendor delegate (NNAPI deprecated)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Backend binding</p></td>
+<td><p>Static at build time</p></td>
+<td><p>Policy-selected</p></td>
+<td><p>Policy-selected</p></td>
+</tr>
+<tr class="row-even"><td><p>Artifact</p></td>
+<td><p>Precompiled context binary; no runtime graph partitioning</p></td>
+<td><p>Dynamic load after admission</p></td>
+<td><p>App models via store admission only</p></td>
+</tr>
+<tr class="row-odd"><td><p>CPU fallback</p></td>
+<td><p>Forbidden, checked at install and load</p></td>
+<td><p>Inside CPU quota; counted</p></td>
+<td><p>Inside quota; counted</p></td>
+</tr>
+<tr class="row-even"><td><p>Memory</p></td>
+<td><p>Bounded pools at init; zero dynamic allocation in operation</p></td>
+<td><p>memcg quotas; KV-cache cap</p></td>
+<td><p>Static guest budget</p></td>
+</tr>
+<tr class="row-odd"><td><p>Failure reaction</p></td>
+<td><p>INVALID / LOST + vehicle reaction</p></td>
+<td><p>Restart, shed or pause</p></td>
+<td><p>Feature off, UI notice</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 46.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ASIL-path element</p></th>
+<th class="head"><p>Qualification route</p></th>
+<th class="head"><p>Evidence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Hypervisor</p></td>
+<td><p>Qualified / certified as suitable for the highest allocated integrity, per safety manual, configuration and AoU</p></td>
+<td><p>Safety manual, AoU, partition FFI analysis</p></td>
+</tr>
+<tr class="row-odd"><td><p>Safety OS (QNX)</p></td>
+<td><p>Certified SEooC</p></td>
+<td><p>AoU listed in the AI platform safety manual</p></td>
+</tr>
+<tr class="row-even"><td><p>NPU driver, firmware, runtime</p></td>
+<td><p>Vendor safety package (SEooC) or ISO 26262-8 Cl. 12 qualification of the used subset</p></td>
+<td><p>Qualification report; minimal static executor for precompiled binaries</p></td>
+</tr>
+<tr class="row-odd"><td><p>Converter, quantizer, compiler</p></td>
+<td><p>ISO 26262-8 Cl. 11: TI and TD for the exact tool use; target back-to-back may support a high-TD argument</p></td>
+<td><p>TI / TD analysis, TCL report, pinned versions</p></td>
+</tr>
+<tr class="row-even"><td><p>S-CORE middleware</p></td>
+<td><p>S-CORE ASIL B process and safety manual</p></td>
+<td><p>S-CORE work products</p></td>
+</tr>
+<tr class="row-odd"><td><p>Learned model</p></td>
+<td><p>Not qualified as software; argued through ISO/PAS 8800 / ISO 21448</p></td>
+<td><p>ODD, data, KPI, robustness and target validation reports</p></td>
+</tr>
+<tr class="row-even"><td><p>ONNX Runtime, LiteRT, open GenAI runtimes</p></td>
+<td><p>QM only, never linked into the safety partition</p></td>
+<td><p>Dependency analysis of the safety image</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Any change to compiler, quantization, runtime, driver, firmware or backend is a model
+change and reopens target validation.</p>
+</div>
+</section>
+<section id="integrity-allocation-from-qm-to-asil-d">
+<h3>Integrity Allocation from QM to ASIL D<a class="headerlink" href="#integrity-allocation-from-qm-to-asil-d" title="Link to this heading">#</a></h3>
+<p>These reference patterns are illustrative. The HPC AI path carries at most ASIL B. Higher
+integrity comes from decomposition onto independent silicon. The HARA, the safety analysis,
+the DC targets and the DFA set the required independence.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 6.0%" />
+<col style="width: 16.0%" />
+<col style="width: 16.0%" />
+<col style="width: 20.0%" />
+<col style="width: 22.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ASIL</p></th>
+<th class="head"><p>Reference pattern</p></th>
+<th class="head"><p>AI execution</p></th>
+<th class="head"><p>Independent element</p></th>
+<th class="head"><p>Mandatory platform mechanisms</p></th>
+<th class="head"><p>Typical functions (HARA decides)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>QM</p></td>
+<td><p>Single channel</p></td>
+<td><p>QM profile, Linux / Android</p></td>
+<td><p>—</p></td>
+<td><p>Quotas, observability, restart policy</p></td>
+<td><p>Assistant, IVI, personalization, energy advisory</p></td>
+</tr>
+<tr class="row-odd"><td><p>A</p></td>
+<td><p>Single channel + monitor</p></td>
+<td><p>SAFETY profile, QNX</p></td>
+<td><p>Plausibility in the same partition</p></td>
+<td><p>Deadline, data age, E2E, health states</p></td>
+<td><p>Information and warning functions</p></td>
+</tr>
+<tr class="row-even"><td><p>B</p></td>
+<td><p>Single channel + independent supervision</p></td>
+<td><p>SAFETY profile on NPU</p></td>
+<td><p>Safety-island timing and health supervisor</p></td>
+<td><ul class="simple">
+<li><p>KAT, ECC, SMMU, zero CPU fallback, FMEDA share</p></li>
+</ul>
+</td>
+<td><p>DMS for hands-free L2, camera object / lane channel</p></td>
+</tr>
+<tr class="row-odd"><td><p>C</p></td>
+<td><p>B(C) + A(C)</p></td>
+<td><p>Neural B(C) leg on HPC</p></td>
+<td><p>Classical or radar A(C) leg on separate compute</p></td>
+<td><ul class="simple">
+<li><p>DFA, cross-check hook, arbitration outside the HPC</p></li>
+</ul>
+</td>
+<td><p>Lateral control with limited authority</p></td>
+</tr>
+<tr class="row-even"><td><p>D</p></td>
+<td><p>B(D) + B(D) or D(D) + QM(D) <a class="footnote-reference brackets" href="#d1" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p></td>
+<td><p>Neural leg, or QM nominal planner, on HPC</p></td>
+<td><p>Radar / classical B(D) leg, or independent D(D) path on external lockstep MCU</p></td>
+<td><ul class="simple">
+<li><p>diverse sensing, independent power and clock, ASIL D arbiter</p></li>
+</ul>
+</td>
+<td><p>AEB, L3 motion control</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Hardware metrics are not decomposed.</strong> SPFM, LFM and PMHF are evaluated at the
+original ASIL of the safety goal (ISO 26262-9 Cl. 5). Decomposition relaxes only the
+systematic requirements. For ASIL D: SPFM ≥ 99 %, LFM ≥ 90 %, PMHF &lt; 10 FIT (REQ).</p>
+</div>
+<p>Two practical ASIL D patterns:</p>
+<ul class="simple">
+<li><p><strong>Pattern 1, heterogeneous redundancy B(D) + B(D)</strong> for perception-centric functions
+(AEB, ACC, LKA support). Neural perception runs on the HPC NPU, and radar / classical
+perception runs on the radar ECU or safety MCU. Sensors and algorithms are diverse, and
+the two legs use separate silicon, power and clock. The ASIL D arbiter on the safety MCU
+requires both legs to confirm high-authority actions, or a validated single-leg rule.</p></li>
+<li><p><strong>Pattern 2, safety envelope QM(D) + D(D)</strong> for learned planners and end-to-end models.
+The AI nominal planner runs on the HPC as QM. A deterministic safety path on the external
+lockstep MCU checks kinematic limits, free space and TTC / RSS-style gaps and has its own
+MRM trajectory. This is a valid decomposition only if the D(D) path alone enforces the
+goal. It must reject or replace every unsafe output, use an independent world state and
+keep an MRM if the planner is lost. Otherwise the planner is a QM performance component
+outside the safety claim.</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table" id="id4">
+<caption><span class="caption-number">Table 1 </span><span class="caption-text">Dependent-failure initiators (ISO 26262-9 Cl. 7)</span><a class="headerlink" href="#id4" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Initiator</p></th>
+<th class="head"><p>Design response</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Shared sensor or shared camera frame</p></td>
+<td><p>Two NNs on one frame are not by themselves evidence of independence. DFA plus diversity of input, algorithm, training, toolchain and hardware are needed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Shared power, clock, reset, SoC</p></td>
+<td><p>Second leg and arbiter on separate silicon with own supply and clock monitoring</p></td>
+</tr>
+<tr class="row-even"><td><p>Shared toolchain, training data, model family</p></td>
+<td><p>Classical or differently trained algorithm; separate tool qualification evidence</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="redundancy-by-automation-level">
+<h3>Redundancy by Automation Level<a class="headerlink" href="#redundancy-by-automation-level" title="Link to this heading">#</a></h3>
+<p>Pick the row that matches the homologation target. Do not build L3 redundancy into an L2
+project.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 18.0%" />
+<col style="width: 22.0%" />
+<col style="width: 24.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Level</p></th>
+<th class="head"><p>Fallback</p></th>
+<th class="head"><p>Compute topology</p></th>
+<th class="head"><p>AI platform obligations</p></th>
+<th class="head"><p>Transition / MRM</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>L0–L1 (warnings, AEB, ACC)</p></td>
+<td><p>Driver</p></td>
+<td><p>ADAS ECU or single HPC</p></td>
+<td><p>ASIL per HARA; AEB usually via pattern 1</p></td>
+<td><p>Function off + warning</p></td>
+</tr>
+<tr class="row-odd"><td><p>L2</p></td>
+<td><p>Driver supervises</p></td>
+<td><p>Single HPC + independent channel</p></td>
+<td><p>Health states; degrade inside FTTI</p></td>
+<td><p>Degrade / off + driver warning</p></td>
+</tr>
+<tr class="row-even"><td><p>Hands-free L2 (UN R171 DCAS)</p></td>
+<td><p>Driver remains responsible and continuously engaged (REQ)</p></td>
+<td><p>Single HPC + ASIL-scoped DMS + independent MRM-capable controller (DEC)</p></td>
+<td><p>DMS liveness / plausibility; hands-free disabled ≤ 500 ms on DMS loss (PROP)</p></td>
+<td><p>Hands-on request → MRM on safety MCU</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3 (UN R157 ALKS)</p></td>
+<td><p>System inside ODD until takeover</p></td>
+<td><p>Two compute channels, independent power, witness bus</p></td>
+<td><p>State replication; fail-operational for the EOTTI; split-brain fencing</p></td>
+<td><p>Transition demand → MRM if not taken over</p></td>
+</tr>
+<tr class="row-even"><td><p>L4 (outlook)</p></td>
+<td><p>System, no driver</p></td>
+<td><p>≥ 2 independent channels, diverse sensing, 2oo3 where needed</p></td>
+<td><p>Safety case per ISO/TS 5083 / UL 4600; remote assistance</p></td>
+<td><p>Minimal risk condition without a human</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>L3 fail-operational design:</p>
+<ul class="simple">
+<li><p><strong>External authority.</strong> Two nodes cannot vote. An independent MRM / arbitration
+controller (lockstep MCU with its own power and clock) owns channel authorization, fence
+outputs and actuator-source selection. Each safety island only reports the health of its
+own channel, because it shares silicon and power with that channel.</p></li>
+<li><p><strong>Hardware fencing.</strong> The controller fences the losing channel. If health cannot be
+established, both channels are fenced and the controller executes the MRM.</p></li>
+<li><p><strong>Replicated state.</strong> Channel B keeps objects, ego state and plan warm (≈ 20 ms, PROP)
+on its own power domain.</p></li>
+<li><p><strong>EOTTI sizing.</strong> Channel B must drive through the transition demand plus the full MRM.
+That requirement sizes channel B, not the FTTI.</p></li>
+</ul>
+</section>
+<section id="degradation-matrix">
+<h3>Degradation Matrix<a class="headerlink" href="#degradation-matrix" title="Link to this heading">#</a></h3>
+<p>The platform publishes the state and the mode manager of the function executes the
+reaction. MRM behaviour (for example stop in lane) belongs to the vehicle function. The
+platform guarantees that the state reaches the mode manager inside its FRTI.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Fault class</p></th>
+<th class="head"><p>Platform state</p></th>
+<th class="head"><p>L2</p></th>
+<th class="head"><p>Hands-free L2</p></th>
+<th class="head"><p>L3 system active</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Late / missing inference</p></td>
+<td><p>INVALID → LOST if persistent</p></td>
+<td><p>Degrade or off + warning</p></td>
+<td><p>Hands-on request</p></td>
+<td><p>Channel B; transition demand</p></td>
+</tr>
+<tr class="row-odd"><td><p>Stale or desynchronized input</p></td>
+<td><p>INVALID</p></td>
+<td><p>Discard cycle; degrade after 3 cycles</p></td>
+<td><ul class="simple">
+<li><p>hands-on request</p></li>
+</ul>
+</td>
+<td><p>Channel B</p></td>
+</tr>
+<tr class="row-even"><td><p>Implausible output / cross-check disagreement</p></td>
+<td><p>INVALID</p></td>
+<td><p>Independent channel; degrade</p></td>
+<td><p>Hands-on request</p></td>
+<td><p>Arbitration to channel B</p></td>
+</tr>
+<tr class="row-odd"><td><p>NPU, weight or KAT fault</p></td>
+<td><p>LOST + DTC</p></td>
+<td><p>Function unavailable</p></td>
+<td><p>Hands-free unavailable</p></td>
+<td><p>Channel B; MRM if no takeover</p></td>
+</tr>
+<tr class="row-even"><td><p>ODD exit or persistent OOD</p></td>
+<td><p>DEGRADED</p></td>
+<td><p>Warn; limit function</p></td>
+<td><p>No new hands-free; hands-on request</p></td>
+<td><p>Transition demand before ODD exit</p></td>
+</tr>
+<tr class="row-odd"><td><p>DMS invalid or lost</p></td>
+<td><p>INVALID / LOST</p></td>
+<td><p>Distraction-warning-unavailable telltale</p></td>
+<td><p>Hands-free disabled; hands-on request</p></td>
+<td><p>Takeover readiness unknown → MRM path</p></td>
+</tr>
+<tr class="row-even"><td><p>Thermal envelope exit</p></td>
+<td><p>DEGRADED → INVALID</p></td>
+<td><p>Validated degraded profile or degrade</p></td>
+<td><p>Hands-on request</p></td>
+<td><p>Transition demand</p></td>
+</tr>
+<tr class="row-odd"><td><p>Attestation / integrity mismatch</p></td>
+<td><p>LOST + security event</p></td>
+<td><p>Function off; revert only after safe state</p></td>
+<td><p>Same</p></td>
+<td><p>Channel B; MRM if no takeover</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="timing-contract-and-ai-safety-monitor">
+<h3>Timing Contract and AI Safety Monitor<a class="headerlink" href="#timing-contract-and-ai-safety-monitor" title="Link to this heading">#</a></h3>
+<p>Platform FDTI + platform FRTI + function reaction &lt; FTTI. An element that is independent
+of the AI path supervises this. Example for an assumed FTTI of 100 ms for ADAS perception
+(CONFIRM): platform detection ≤ 35 ms (30 ms deadline + 1 ms monitor + 4 ms margin),
+platform reaction ≤ 10 ms, function / vehicle reaction ≤ 55 ms (PROP).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 12.0%" />
+<col style="width: 14.0%" />
+<col style="width: 10.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Function / fault</p></th>
+<th class="head"><p>Assumed FTTI</p></th>
+<th class="head"><p>FDTI</p></th>
+<th class="head"><p>FRTI</p></th>
+<th class="head"><p>Mechanism</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ADAS perception: late / invalid output</p></td>
+<td><p>100 ms</p></td>
+<td><p>≤ 35 ms</p></td>
+<td><p>≤ 10 ms</p></td>
+<td><p>Deadline supervision, plausibility, cross-check</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fusion input stale / desynchronized</p></td>
+<td><p>100 ms</p></td>
+<td><p>≤ 33 ms</p></td>
+<td><p>≤ 10 ms</p></td>
+<td><p>Data age / skew on local monotonic + gPTP clock</p></td>
+</tr>
+<tr class="row-even"><td><p>NPU hang / firmware stall</p></td>
+<td><p>100 ms</p></td>
+<td><p>≤ 2 × WCET</p></td>
+<td><p>≤ 10 ms</p></td>
+<td><p>Job watchdog, bounded context reset</p></td>
+</tr>
+<tr class="row-odd"><td><p>Safety Inference Service crash</p></td>
+<td><p>100 ms</p></td>
+<td><p>≤ 20 ms</p></td>
+<td><p>≤ 10 ms</p></td>
+<td><p>10 ms heartbeat to island</p></td>
+</tr>
+<tr class="row-even"><td><p>DMS missing / frozen / invalid</p></td>
+<td><p>500 ms</p></td>
+<td><p>≤ 200 ms</p></td>
+<td><p>≤ 50 ms</p></td>
+<td><p>Liveness + plausibility (3 frames at 15 fps)</p></td>
+</tr>
+<tr class="row-odd"><td><p>NPU latent permanent fault</p></td>
+<td><p>latent</p></td>
+<td><p>start-up + ≤ 1 s</p></td>
+<td><p>≤ 10 ms</p></td>
+<td><p>Known-answer test</p></td>
+</tr>
+<tr class="row-even"><td><p>AI-initiated body actuation</p></td>
+<td><p>prevented</p></td>
+<td><p>precondition age ≤ 100 ms</p></td>
+<td><p>reject</p></td>
+<td><p>Target-ECU enforcement</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All FTTIs are CONFIRM (HARA) and all budgets are PROP. Per-request security latency (MAC)
+is inside the timing budget. Periodic attestation is inside the resource budget.</p>
+<p>The <strong>AI Safety Monitor is split</strong>:</p>
+<ul class="simple">
+<li><p>Timing, heartbeat, data age and KAT result run on the safety island or safety MCU
+(capability per safety manual).</p></li>
+<li><p>Classical plausibility checks run in an ASIL B QNX process: track continuity,
+kinematics, and radar cross-check in the driving corridor.</p></li>
+<li><p>The HPC → island interface is a mailbox doorbell plus a shared-SRAM ring with one
+E2E-protected record per job (session, sequence, deadline result, data age, KAT status,
+state). Island CPU load is ≤ 50 % at worst-case object count (PROP).</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 40.0%" />
+<col style="width: 32.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Failure mode</p></th>
+<th class="head"><p>Detecting mechanism</p></th>
+<th class="head"><p>Residual / note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>False negative (missed object)</p></td>
+<td><p>Radar or classical cross-check in the driving corridor</p></td>
+<td><p>Weak for stationary, low-RCS targets → SOTIF</p></td>
+</tr>
+<tr class="row-odd"><td><p>False positive (phantom braking)</p></td>
+<td><p>Second-modality confirmation + temporal persistence</p></td>
+<td><p>Arbiter rule for high deceleration</p></td>
+</tr>
+<tr class="row-even"><td><p>Localization error</p></td>
+<td><p>Geometric consistency vs radar range; track continuity</p></td>
+<td><p>Bounded by radar accuracy</p></td>
+</tr>
+<tr class="row-odd"><td><p>Late or stale output</p></td>
+<td><p>Deadline + data age on local monotonic clock</p></td>
+<td><p>Full coverage within FDTI</p></td>
+</tr>
+<tr class="row-even"><td><p>Corrupted output</p></td>
+<td><p>E2E: CRC, counter, data ID</p></td>
+<td><p>Full coverage</p></td>
+</tr>
+<tr class="row-odd"><td><p>Silent hang / crash</p></td>
+<td><p>Heartbeat + alive supervision on island</p></td>
+<td><p>Full coverage within 20 ms</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The monitor never runs as a second network on the same NPU. That would re-create the
+dependency that the decomposition is meant to break.</p>
+</div>
+</section>
+<section id="freedom-from-interference-on-shared-npu-and-memory">
+<h3>Freedom from Interference on Shared NPU and Memory<a class="headerlink" href="#freedom-from-interference-on-shared-npu-and-memory" title="Link to this heading">#</a></h3>
+<p>An NPU cannot be preempted mid-kernel, and the LLM is usually the largest DRAM consumer.
+Both are bounded by design. Temporal FFI on the accelerator uses the first option that the
+silicon supports:</p>
+<ol class="arabic simple">
+<li><p><strong>Spatial partition.</strong> Dedicated cores / contexts for SAFETY; QM never shares them.</p></li>
+<li><p><strong>Else bounded chunks.</strong> The backend declares its maximum non-preemptible chunk;
+violators are rejected.</p></li>
+<li><p><strong>Else exclusive windows.</strong> QM runs only outside SAFETY windows. This option needs no
+vendor feature.</p></li>
+</ol>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Blocking bound for a SAFETY job:  B = C_chunk,max + Σ C_safety,ahead + C_arb + C_dma/cache
+- derived analytically; QM queue depth does not appear (priority queue serves SAFETY first)
+- validated on target under maximum interference: no sample may exceed it (10^6 trials, PROP)
+- protected at runtime: job watchdog at 2 x declared WCET -&gt; abort, bounded context reset, INVALID
+</pre></div>
+</div>
+<p><strong>Memory bandwidth.</strong> A first-order estimate of LLM decode traffic is weight bytes ×
+tokens/s. For example, 3.8 GB (7 B INT4) × 15 tok/s ≈ 57 GB/s. For comparison,
+multi-camera perception is about 35 GB/s and GPU / displays about 30 GB/s (illustrative
+values). Bandwidth is regulated in hardware with MPAM or NoC QoS per master class,
+configured by the hypervisor. The assistant is budgeted in tokens/s, and ADAS or thermal
+demand pauses decode.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id5">
+<caption><span class="caption-number">Table 2 </span><span class="caption-text">Reference resource budget</span><a class="headerlink" href="#id5" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 30.0%" />
+<col style="width: 26.0%" />
+<col style="width: 26.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Resource</p></th>
+<th class="head"><p>Safety reservation</p></th>
+<th class="head"><p>QM pool</p></th>
+<th class="head"><p>Enforcement</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NPU compute</p></td>
+<td><p>Sized at CRITICAL sustained clock</p></td>
+<td><p>Remainder, admission-controlled</p></td>
+<td><p>Spatial slice or exclusive windows</p></td>
+</tr>
+<tr class="row-odd"><td><p>DRAM bandwidth</p></td>
+<td><p>Guaranteed share, measured on target</p></td>
+<td><p>Remainder, throttled first</p></td>
+<td><p>MPAM / NoC QoS regulator</p></td>
+</tr>
+<tr class="row-even"><td><p>CPU</p></td>
+<td><p>Dedicated cores for QNX partition</p></td>
+<td><p>Linux / Android cores</p></td>
+<td><p>Hypervisor pinning</p></td>
+</tr>
+<tr class="row-odd"><td><p>Memory</p></td>
+<td><p>Static pools at boot</p></td>
+<td><p>memcg quotas, KV cap</p></td>
+<td><p>Stage-2 carve-outs</p></td>
+</tr>
+<tr class="row-even"><td><p>Sessions</p></td>
+<td><p>Fixed count (e.g. 4–8)</p></td>
+<td><p>Bounded by memory quota</p></td>
+<td><p>Resource Arbiter</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The thermal state machine is preventive, and its state is published ≤ 100 ms:</p>
+<ul class="simple">
+<li><p><strong>NOMINAL</strong>: full budget.</p></li>
+<li><p><strong>ELEVATED</strong>: shed GenAI and comfort load first; LLM decode pauses.</p></li>
+<li><p><strong>CRITICAL</strong>: run the pre-validated degraded safety profile with its own KPIs and timing.</p></li>
+<li><p><strong>ENVELOPE EXIT</strong>: the degraded profile cannot meet its deadline; function degrade,
+hands-on request or transition demand.</p></li>
+</ul>
+<p>A degraded profile exists only if it has been validated as a released configuration of
+its own.</p>
+</section>
+<section id="data-pipelining-and-gpu-communication-abstraction">
+<h3>Data Pipelining and GPU Communication Abstraction<a class="headerlink" href="#data-pipelining-and-gpu-communication-abstraction" title="Link to this heading">#</a></h3>
+<p>Many models — especially vision-based ones — depend on high-throughput data exchange in GPU memory.
+To support efficient data flow, the architecture should provide a data pipelining layer that abstracts objects in the GPU memory space.</p>
+<p>This may include:</p>
+<ul class="simple">
+<li><p>Shared memory buffers between producer (e.g. camera driver) and consumer (e.g. model preprocessing)</p></li>
+<li><p>Zero-copy mechanisms to minimize CPU-GPU transfers and reduce latency</p></li>
+<li><p>Standardized data contracts for tensor formats and metadata</p></li>
+</ul>
+<p>A key challenge here is observability: current S-CORE recording may not capture GPU-to-GPU data flows.
+A second challenge is the tight coupling of GPU memory object to vendor specific libraries.
+Therefore, the exact scope and feasibilty of this component and its respective gaps must be investigated in-depth by a future feature request.</p>
+<p>The figure below shows the high level concept of a data pipeline and backend adapter.</p>
+<img alt="AI Platform Abstraction" src="../../_images/score-aip-abstraction.drawio.svg" />
+</section>
+<section id="zero-copy-data-exchange-across-criticality-domains">
+<h3>Zero-Copy Data Exchange across Criticality Domains<a class="headerlink" href="#zero-copy-data-exchange-across-criticality-domains" title="Link to this heading">#</a></h3>
+<p>Ownership is decided by who produces the data, never by remapping pages per frame.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 60.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Flow</p></th>
+<th class="head"><p>Rule</p></th>
+<th class="head"><p>Mode</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Sensor → safety</p></td>
+<td><p>The ISP / camera driver is owned by the safety partition. The SMMU limits the ISP to the ring slots, and the consumer reads a slot after a sequence handoff.</p></td>
+<td><p>Zero-copy</p></td>
+</tr>
+<tr class="row-odd"><td><p>Safety → QM</p></td>
+<td><p>QM gets a static read-only mapping of published outputs, set up once at initialization</p></td>
+<td><p>Zero-copy, read-only</p></td>
+</tr>
+<tr class="row-even"><td><p>QM → safety</p></td>
+<td><p>Copy into a safety-owned buffer, then validate. Small payloads only (settings, route hints).</p></td>
+<td><p>Copy-then-validate</p></td>
+</tr>
+<tr class="row-odd"><td><p>Every safety output</p></td>
+<td><p>E2E header (CRC, counter, data ID) plus model identity and data age</p></td>
+<td><p>Integrity-protected</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>mw::com / LoLa shared memory on QNX and Linux is the transport contract. DMA-BUF stays an
+implementation detail inside Linux and Android. Revoking producer write access per frame
+would cost stage-2 / SMMU TLB invalidations on every buffer, so it is not used.</p>
+</section>
+<section id="random-hardware-faults-on-a-non-asil-accelerator">
+<h3>Random Hardware Faults on a Non-ASIL Accelerator<a class="headerlink" href="#random-hardware-faults-on-a-non-asil-accelerator" title="Link to this heading">#</a></h3>
+<p>Plausibility checks alone cannot establish the ISO 26262-5 metrics. SoC diagnostics and
+platform diagnostics are therefore combined and quantified in the SEooC safety manual as
+assumptions of use.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 44.0%" />
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Fault class</p></th>
+<th class="head"><p>Diagnostic mechanism</p></th>
+<th class="head"><p>Interval / cost</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DRAM corruption</p></td>
+<td><p>Inline ECC (SECDED) on safety carve-outs</p></td>
+<td><p>Continuous</p></td>
+<td><p>CONFIRM</p></td>
+</tr>
+<tr class="row-odd"><td><p>NPU SRAM corruption</p></td>
+<td><p>ECC / parity per SoC safety manual</p></td>
+<td><p>Continuous</p></td>
+<td><p>CONFIRM</p></td>
+</tr>
+<tr class="row-even"><td><p>Permanent NPU fault</p></td>
+<td><p>Known-answer tests covering every safety-used context, representative datapaths and operator classes</p></td>
+<td><p>≤ 1 s, ≤ 2 % NPU</p></td>
+<td><p>PROP</p></td>
+</tr>
+<tr class="row-odd"><td><p>Weight corruption</p></td>
+<td><p>Read-only mapping + ECC; background CRC sweep</p></td>
+<td><p>≤ 1 s sweep, ≈ 0.1 GB/s for 100 MB</p></td>
+<td><p>PROP</p></td>
+</tr>
+<tr class="row-even"><td><p>Transient output error</p></td>
+<td><p>Plausibility + independent channel + temporal filter</p></td>
+<td><p>Every frame</p></td>
+<td><p>DEC</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hang / firmware stall</p></td>
+<td><p>Job watchdog 2 × WCET + bounded context reset</p></td>
+<td><p>Every job</p></td>
+<td><p>DEC</p></td>
+</tr>
+<tr class="row-even"><td><p>Wild DMA</p></td>
+<td><p>SMMU per stream ID; negative DMA tests</p></td>
+<td><p>Continuous</p></td>
+<td><p>DEC</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>ISO 26262-5 targets at the ASIL of the safety goal (REQ): ASIL B SPFM ≥ 90 %, LFM ≥ 60 %,
+PMHF &lt; 100 FIT; ASIL C ≥ 97 % / ≥ 80 % / &lt; 100 FIT; ASIL D ≥ 99 % / ≥ 90 % / &lt; 10 FIT.</p>
+</section>
+<section id="driver-monitoring-one-camera-two-safety-roles">
+<h3>Driver Monitoring: One Camera, Two Safety Roles<a class="headerlink" href="#driver-monitoring-one-camera-two-safety-roles" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 30.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Role</p></th>
+<th class="head"><p>Basis</p></th>
+<th class="head"><p>Integrity / failure reaction</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Drowsiness and distraction warning</p></td>
+<td><p>EU GSR DDAW / ADDW</p></td>
+<td><p>Per HARA, typically QM–A; failure → telltale, warning unavailable</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hands-free L2 supervision</p></td>
+<td><p>UN R171 DCAS: driver stays responsible and visually engaged</p></td>
+<td><p>DMS becomes a safety mechanism, ASIL-scoped (typically B per HARA), FTTI 500 ms placeholder. INVALID beyond 200 ms → hands-free disabled ≤ 500 ms (PROP).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The DMS session runs in the QNX partition with a reserved NPU share, static memory and
+camera ownership. It checks exposure, occlusion and frozen frames, and it monitors
+illuminator current and duty cycle (IR shutdown for eye safety, IEC 62471). QM consumers
+get a read-only, lower-priority copy of the DMS output.</p>
+</section>
+<section id="cybersecurity-trust-model-and-cal-scaled-assurance">
+<h3>Cybersecurity Trust Model and CAL-scaled Assurance<a class="headerlink" href="#cybersecurity-trust-model-and-cal-scaled-assurance" title="Link to this heading">#</a></h3>
+<p>Models, data, runtimes, time and update commands are vehicle assets in the TARA.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 30.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Trust domain</p></th>
+<th class="head"><p>Content</p></th>
+<th class="head"><p>Controls on its conduits</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>TD0 Root of trust</p></td>
+<td><p>HSM / TEE, secure boot, keys</p></td>
+<td><p>Backend ↔ vehicle: mTLS, OEM PKI, signed packages, freshness, anti-rollback</p></td>
+</tr>
+<tr class="row-odd"><td><p>TD1 Safety</p></td>
+<td><p>QNX safety partition, island</p></td>
+<td><p>In-vehicle network: MACsec incl. gPTP links; SecOC on AI-triggerable CAN-FD signals</p></td>
+</tr>
+<tr class="row-even"><td><p>TD2 Boundary</p></td>
+<td><p>Accelerator proxy partition</p></td>
+<td><p>QM ↔ safety: own NPU context or fuzzed proxy partition; per-client quotas</p></td>
+</tr>
+<tr class="row-odd"><td><p>TD3 QM services</p></td>
+<td><p>Linux QM, GenAI, tool gateway</p></td>
+<td><p>Diagnostics / debug: UDS authentication; JTAG fused or authenticated; profilers off</p></td>
+</tr>
+<tr class="row-even"><td><p>TD4 Untrusted apps</p></td>
+<td><p>Android IVI, app models</p></td>
+<td><p>Time and detection: local monotonic deadlines; IdsM events → VSOC</p></td>
+</tr>
+<tr class="row-odd"><td><p>TD5 External</p></td>
+<td><p>Cloud LLM, backend, tester</p></td>
+<td><p>(all inbound conduits above)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>CAL is informative (ISO/SAE 21434 Annex E). It scales the rigour and independence of
+activities and is not a certification level. The TARA of the series project sets the
+required CAL per cybersecurity goal, and each component states the maximum CAL its
+evidence supports. The S-CORE stakeholder requirements cover CAL 2. The CAL 3 and CAL 4 examples below
+show what a series project may require. They need additional evidence of that project.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id6">
+<caption><span class="caption-number">Table 3 </span><span class="caption-text">Platform cybersecurity goal examples (CAL values PROP)</span><a class="headerlink" href="#id6" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 55.0%" />
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Cybersecurity goal</p></th>
+<th class="head"><p>Impact · attack vector</p></th>
+<th class="head"><p>CAL</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>No unauthorized actuation via the AI path</p></td>
+<td><p>Severe · network</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>Integrity of deployed ASIL models and update commands</p></td>
+<td><p>Severe · network</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p>Cabin audio / video privacy</p></td>
+<td><p>Major · network</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>Time-base integrity for fusion</p></td>
+<td><p>Severe · adjacent</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p>QM domain cannot disrupt safety inference</p></td>
+<td><p>Severe · local</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>Personalization profile confidentiality</p></td>
+<td><p>Moderate · adjacent</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>Model IP confidentiality (extraction)</p></td>
+<td><p>Major · physical</p></td>
+<td><p>1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="table" id="id7">
+<caption><span class="caption-number">Table 4 </span><span class="caption-text">Verification rigour per CAL (proposal; the series project confirms it in its cybersecurity plan)</span><a class="headerlink" href="#id7" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 12.0%" />
+<col style="width: 88.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CAL</p></th>
+<th class="head"><p>Activities</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CAL 1</p></td>
+<td><p>Requirements-based tests, design and code review, static analysis</p></td>
+</tr>
+<tr class="row-odd"><td><p>CAL 2</p></td>
+<td><ul class="simple">
+<li><p>dependency CVE monitoring, interface fuzzing, vulnerability scanning</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>CAL 3</p></td>
+<td><ul class="simple">
+<li><p>independent penetration test, ≥ 10⁶-case coverage-guided fuzzing, semi-formal review of mechanisms</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>CAL 4</p></td>
+<td><ul class="simple">
+<li><p>high-attack-potential pen test, formal / semi-formal verification of parsers and protocol state machines, independent assessment</p></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Security latency sits in the timing budget and periodic attestation sits in the resource
+budget. Neither is disabled to rescue performance.</p>
+</section>
+<section id="model-package-integrity-chain-and-ota-release">
+<h3>Model Package, Integrity Chain and OTA Release<a class="headerlink" href="#model-package-integrity-chain-and-ota-release" title="Link to this heading">#</a></h3>
+<p>One signed manifest links model engineering, safety, security, diagnostics and R156
+software update.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">model</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">front_object_detection</span>
+<span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4.2.0</span>
+<span class="w">  </span><span class="nt">item_goal</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ASIL_D</span><span class="w">            </span><span class="c1"># safety goal</span>
+<span class="w">  </span><span class="nt">allocation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">B(D)</span>
+<span class="w">  </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NOMINAL</span>
+<span class="w">  </span><span class="nt">artifact_sha256</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9f3c...e1</span>
+<span class="nt">target</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">backend</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">npu_safety_ctx</span><span class="w">      </span><span class="c1"># static</span>
+<span class="w">  </span><span class="nt">runtime</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.1.2</span>
+<span class="w">  </span><span class="nt">driver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5.4</span>
+<span class="w">  </span><span class="nt">fw</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0.7</span>
+<span class="w">  </span><span class="nt">toolchain</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">quantizer</span><span class="p">:</span><span class="w"> </span><span class="nv">1.9</span><span class="p p-Indicator">,</span><span class="nt"> compiler</span><span class="p">:</span><span class="w"> </span><span class="nv">2.18.1</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">timing</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">wcet_ms</span><span class="p">:</span><span class="w"> </span><span class="nv">9.6</span><span class="p p-Indicator">,</span><span class="nt"> cpu_fallback_ops</span><span class="p">:</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">}</span>
+<span class="nt">evidence</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">odd</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">odd/front_od_v4.xodd</span><span class="w">    </span><span class="c1"># ASAM OpenODD</span>
+<span class="w">  </span><span class="nt">kpi_report</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sha256:7a1d...</span>
+<span class="w">  </span><span class="nt">datasets</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ds-hwy-2609@sha256</span><span class="p p-Indicator">:</span><span class="nv">...</span><span class="p p-Indicator">]</span>
+<span class="nt">release</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">approval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FUSA-REL-0412</span>
+<span class="w">  </span><span class="nt">rxswin_impact</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">update</span>
+<span class="w">  </span><span class="nt">min_security_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">7</span>
+<span class="w">  </span><span class="nt">ai_bom</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">aibom.spdx.json</span>
+<span class="nt">signature</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;OEM release key, HSM&gt;</span>
+</pre></div>
+</div>
+<p>Integrity chain:</p>
+<ol class="arabic simple">
+<li><p><strong>Sign</strong> with the release key in the backend HSM.</p></li>
+<li><p><strong>Deliver</strong> as an encrypted R156 SUMS package.</p></li>
+<li><p><strong>Verify</strong> signature, compatibility and minimum security version.</p></li>
+<li><p><strong>Decrypt</strong> in the TEE into protected memory that no QM VM maps.</p></li>
+<li><p><strong>Map read-only</strong> for the NPU (stage-2 + SMMU).</p></li>
+<li><p><strong>Attest</strong> with a hash at load and periodically, using a TEE-signed quote.</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Event / rule</p></th>
+<th class="head"><p>Reaction / practical meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Signature or version check fails</p></td>
+<td><p>Package rejected; previous release stays active; security event</p></td>
+</tr>
+<tr class="row-odd"><td><p>Attestation mismatch at runtime</p></td>
+<td><p>Session LOST → DTC → safe state → revert to a released slot → IdsM event</p></td>
+</tr>
+<tr class="row-even"><td><p>Both A/B slots are safety-released under one RXSWIN</p></td>
+<td><p>Revert is a configured fallback, not an improvisation</p></td>
+</tr>
+<tr class="row-odd"><td><p>Golden copy meets the minimum security version</p></td>
+<td><p>Rollback cannot reintroduce a CVE</p></td>
+</tr>
+<tr class="row-even"><td><p>Load canary rejects any WCET exceedance</p></td>
+<td><p>The declared WCET is the gate</p></td>
+</tr>
+<tr class="row-odd"><td><p>Remote kill / revert command</p></td>
+<td><p>Accepted only if OEM-PKI signed, scoped, fresh (nonce / counter) and anti-rollback checked; audited. Uses the existing OEM update and diagnostic trust chain, never a separate AI channel.</p></td>
+</tr>
+<tr class="row-even"><td><p>Local safety trigger (crash loop, KAT)</p></td>
+<td><p>Needs no remote authentication; safe state first</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The lifecycle is Build → Validate → Package → Shadow → Limited cohort → Full fleet →
+Operate (drift, CVE, IdsM → VSOC) → Recover.</p>
+<ul class="simple">
+<li><p>An incomplete ASIL package is rejected at install.</p></li>
+<li><p>Third-party and app-store models are QM-only by construction.</p></li>
+<li><p>Production hardening: JTAG fused or certificate-gated, NPU profiling and trace disabled,
+no shell or model-dump tools in the safety image.</p></li>
+<li><p>CONFIRM: whether the TEE can decrypt into NPU-only protected memory varies by SoC. The
+fallback is to decrypt in the safety partition into memory with no QM stage-2 mapping.</p></li>
+</ul>
+</section>
+<section id="agentic-ai-and-genai-zero-trust-actuation">
+<h3>Agentic AI and GenAI: Zero-Trust Actuation<a class="headerlink" href="#agentic-ai-and-genai-zero-trust-actuation" title="Link to this heading">#</a></h3>
+<p>The QM assistant proposes. The receiving ECU authorizes with its own signals.</p>
+<p class="plantuml">
+<object data="../../_images/plantuml-25f6509a55e78110a2cc9807a5892f676f31bf16.svg" type="image/svg+xml" style="width:315px;height:544px;background:#FFFFFF;"></object></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 38.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Verb class</p></th>
+<th class="head"><p>Examples</p></th>
+<th class="head"><p>Control</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0 · Information</p></td>
+<td><p>Range, manual Q&amp;A, POI</p></td>
+<td><p>No state change</p></td>
+</tr>
+<tr class="row-odd"><td><p>1 · Comfort, reversible</p></td>
+<td><p>HVAC, media, seat heating</p></td>
+<td><p>Gateway policy + target plausibility</p></td>
+</tr>
+<tr class="row-even"><td><p>2 · Body motion</p></td>
+<td><p>Windows, sunroof, tailgate</p></td>
+<td><p>Target interlocks on own signals</p></td>
+</tr>
+<tr class="row-odd"><td><p>3 · Driving-relevant</p></td>
+<td><p>ADAS settings, drive mode, lights</p></td>
+<td><p>Not exposed to AI; physical controls only</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><strong>Origin rule.</strong> Only a user utterance can create a state-changing call. RAG, cloud and
+transcript content can inform a decision but can never trigger one.</p></li>
+<li><p><strong>Timing (PROP).</strong> Translation + bus + MAC ≤ 100 ms p99.9.</p></li>
+<li><p><strong>Evidence (PROP).</strong> ≥ 500 red-team prompts, 0 executed actuations.</p></li>
+<li><p><strong>Relation to the Action Validator.</strong> The gateway is a QM check in addition to the Action Validator of the GenAI
+feature (<a class="reference internal" href="gen_ai/requirements/index.html#feat_req__gen_ai__validator" title="feat_req__gen_ai__validator"><em class="xref need">GenAI Action Validation (feat_req__gen_ai__validator)</em></a>, ASIL B) and does not replace it.</p></li>
+<li><p>A bypassed or compromised gateway remains harmless, because the gateway is QM
+defense-in-depth and the enforcement point is the safety-rated target.</p></li>
+</ul>
+<p>On-vehicle GenAI serving (QM, optional):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 30.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Request type</p></th>
+<th class="head"><p>Route</p></th>
+<th class="head"><p>Why</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Anything that becomes a tool call</p></td>
+<td><p>Always on-device</p></td>
+<td><p>Privacy, latency, works with zero connectivity</p></td>
+</tr>
+<tr class="row-odd"><td><p>Open knowledge queries</p></td>
+<td><p>Cloud-preferred, on-device fallback</p></td>
+<td><p>Quality; router checks connectivity and residency flag</p></td>
+</tr>
+<tr class="row-even"><td><p>Vehicle manual / RAG</p></td>
+<td><p>On-device, signed corpus</p></td>
+<td><p>Verifiable grounding, offline</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cabin media (voice, video)</p></td>
+<td><p>Never leaves the vehicle by default</p></td>
+<td><p>GDPR / PIPL data minimization</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Serving controls:</p>
+<ul class="simple">
+<li><p>Hard per-session KV-cache cap with a sliding window.</p></li>
+<li><p>Decode pauses when the Arbiter demands capacity.</p></li>
+<li><p>RAII release of buffers on barge-in.</p></li>
+<li><p>Own memcg with a watermark alarm, and a static guest budget at the hypervisor.</p></li>
+</ul>
+<p>UX targets (PROP): wake to listen &lt; 500 ms, first token &lt; 1 s, sustained decode
+10–20 tokens/s capped by the bandwidth budget.</p>
+</section>
+<section id="ai-validity-iso-pas-8800-and-sotif-evidence">
+<h3>AI Validity: ISO/PAS 8800 and SOTIF Evidence<a class="headerlink" href="#ai-validity-iso-pas-8800-and-sotif-evidence" title="Link to this heading">#</a></h3>
+<p>A model is good enough only relative to its ODD, its data and its acceptance criteria, and
+only as deployed.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 72.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Evidence block</p></th>
+<th class="head"><p>Mandatory content · reference</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ODD</p></td>
+<td><p>Road, region, weather, illumination, speed, sensor limits · ISO 34503, ASAM OpenODD</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dataset</p></td>
+<td><p>Provenance hashes, strata with minimum counts, label QA, leakage-free splits · ASPICE 4.0 SUP.11</p></td>
+</tr>
+<tr class="row-even"><td><p>KPIs</p></td>
+<td><p>Per-class / per-stratum limits, calibration, FN / FP bounds · SOTIF acceptance criteria</p></td>
+</tr>
+<tr class="row-odd"><td><p>Robustness + triggering conditions</p></td>
+<td><p>OOD, weather, occlusion, quantization regression; catalogue per release · ISO 21448</p></td>
+</tr>
+<tr class="row-even"><td><p>Target validation</p></td>
+<td><p>Exact artifact hash, timing under interference, back-to-back · MLE.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>Field learning</p></td>
+<td><p>Shadow divergence, drift, change-controlled retraining</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Runtime ODD and OOD monitoring.</strong> A rule-based ODD monitor checks vehicle signals (speed,
+road class, rain / light, sensor health) against the descriptor in the manifest. The OOD
+score and input quality (blur, blockage, frozen frame) pass through an N-frame persistence
+filter, which produces DEGRADED or INVALID with a reason code.</p>
+<p><strong>Validated = deployed.</strong> The chain is FP32 → quantize → compile → target binary hash, and
+the release gate runs on that exact hash on target. The KPI delta is ≤ 1.0 pp per stratum
+(PROP). Each backend is re-validated, and ASIL sessions bind one backend statically. The
+Model Manager refuses an ASIL package without ODD, KPI or validation blocks: release is
+blocked, not just warned about.</p>
+</section>
+<section id="s-core-integration-feo-communication-and-fault-management">
+<h3>S-CORE Integration: FEO, Communication, and Fault Management<a class="headerlink" href="#s-core-integration-feo-communication-and-fault-management" title="Link to this heading">#</a></h3>
+<p>AI model execution should be integrated into existing S-CORE components — not implemented as a standalone subsystem.</p>
+<p>This includes:</p>
+<ul class="simple">
+<li><p>FEO: Integration allows AI tasks to be scheduled and monitored like any other activity</p></li>
+<li><p>Communication: Model inputs and outputs must seamlessly fit into the existing communication model</p></li>
+<li><p>Error Handling: Faults and anomalies during inference (e.g., invalid input tensors, timeout, memory access issues) must be reported and handled using S-CORE’s diagnostic framework</p></li>
+<li><p>Recording: Data between AI/ML nodes with GPU memory object should be recordable in the same manner as regular IPC communication</p></li>
+</ul>
+<p>This unified approach avoids fragmentation and ensures that AI models are treated as first-class citizens within the system.</p>
+<p>The feature is optional per ECU:</p>
+<ul class="simple">
+<li><p>a non-AI ECU links nothing,</p></li>
+<li><p>a perception ECU links the core,</p></li>
+<li><p>only a cockpit ECU links the GenAI extension.</p></li>
+</ul>
+</section>
+<section id="fallbacks-for-missing-soc-capabilities">
+<h3>Fallbacks for Missing SoC Capabilities<a class="headerlink" href="#fallbacks-for-missing-soc-capabilities" title="Link to this heading">#</a></h3>
+<p>The architecture does not depend on a specific SoC. The available mechanisms have to be confirmed with the safety manual of
+the exact part and SDK release. Each mechanism has a fallback that needs no vendor feature:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Mechanism</p></th>
+<th class="head"><p>Fallback if absent</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>On-die safety supervisor</p></td>
+<td><p>External safety MCU</p></td>
+</tr>
+<tr class="row-odd"><td><p>Vendor safety runtime</p></td>
+<td><p>Thin static executor with qualification according to ISO 26262-8 Cl. 12</p></td>
+</tr>
+<tr class="row-even"><td><p>Spatial partitioning of the accelerator</p></td>
+<td><p>Exclusive time windows</p></td>
+</tr>
+<tr class="row-odd"><td><p>Memory-bandwidth regulation</p></td>
+<td><p>Measured interference factor plus margin</p></td>
+</tr>
+<tr class="row-even"><td><p>Inline ECC on safety regions</p></td>
+<td><p>Larger KAT / CRC coverage and a lower ASIL claim</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="verification-gates-and-traceability">
+<h3>Verification Gates and Traceability<a class="headerlink" href="#verification-gates-and-traceability" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Gate</p></th>
+<th class="head"><p>Pass criterion (PROP)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>FFI timing</p></td>
+<td><p>Analytic bound; no target sample above it under maximum interference (10⁶ runs)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fault response</p></td>
+<td><p>100 % of injected faults reach state and reaction in budget</p></td>
+</tr>
+<tr class="row-even"><td><p>ASIL D independence</p></td>
+<td><p>DFA closed; independent path enforces the goal</p></td>
+</tr>
+<tr class="row-odd"><td><p>L3 fail-operational</p></td>
+<td><p>Channel loss → channel B sustains the EOTTI; split-brain → fence or MRM</p></td>
+</tr>
+<tr class="row-even"><td><p>Security</p></td>
+<td><p>Proxy fuzzing 0 escapes; red team 0 unauthorized actions; CAL-scaled evidence</p></td>
+</tr>
+<tr class="row-odd"><td><p>Model release</p></td>
+<td><p>Exact binary meets ODD / KPI / timing; 0 safety CPU fallback</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Trace example for a late perception output:</p>
+<ul class="simple">
+<li><p><strong>Safety goal</strong>: late or invalid perception must not cause hazardous steering or braking
+assistance.</p></li>
+<li><p><strong>Platform requirement</strong>: <a class="reference internal" href="requirements/index.html#feat_req__ai_platform__deadline_supervision" title="feat_req__ai_platform__deadline_supervision"><em class="xref need">Deadline and Data-Age Super... (feat_req__ai_platform__deadline_supervision)</em></a>.</p></li>
+<li><p><strong>Interface fields</strong>: <code class="docutils literal notranslate"><span class="pre">state</span></code>, <code class="docutils literal notranslate"><span class="pre">reason</span></code>, <code class="docutils literal notranslate"><span class="pre">deadline</span></code>, <code class="docutils literal notranslate"><span class="pre">t_sensor</span></code>, <code class="docutils literal notranslate"><span class="pre">data_age</span></code>.</p></li>
+<li><p><strong>Mechanism</strong>: local monotonic deadline supervisor, job watchdog, E2E result contract.</p></li>
+<li><p><strong>Verification</strong>: HIL accelerator-stall injection under maximum QM interference.</p></li>
+<li><p><strong>Acceptance</strong>: 100 % detection, reaction inside the FRTI, no unsafe output consumed.</p></li>
+</ul>
+<p>Work products align with ASPICE 4.0 (SYS, SWE, MLE, SUP.11), ISO 26262, ISO 21448,
+ISO/PAS 8800 and ISO/SAE 21434.</p>
+</section>
+<section id="proposed-phasing">
+<h3>Proposed Phasing<a class="headerlink" href="#proposed-phasing" title="Link to this heading">#</a></h3>
+<p>The capabilities described above are not intended to be built at once. The following order reflects which parts unblock
+the others and which parts depend on decisions that are still open:</p>
+<ol class="arabic simple">
+<li><p><strong>Inference as a platform service</strong>: the application-facing inference interface, executed through the backend
+abstraction and integrated with the platform lifecycle. Every later capability attaches to this interface.</p></li>
+<li><p><strong>Model artifact lifecycle</strong>: models as versioned, signed artifacts with rollback, reusing the existing persistency
+and update mechanisms. This can be developed and tested without accelerator hardware.</p></li>
+<li><p><strong>AI workload observability</strong>: execution metrics such as latency, memory consumption and error rates, reported
+through the existing logging and tracing mechanisms. It provides the measurements the next step depends on.</p></li>
+<li><p><strong>Resource budgets and arbitration</strong> between QM AI workloads and safety-relevant workloads on a shared accelerator.
+This requires measured timing behaviour on target hardware and is therefore sequenced after the previous steps.</p></li>
+<li><p><strong>Agent execution and action gateway</strong>: lifecycle of agents and policy evaluation for agent-initiated vehicle
+actions, building on the structured vehicle interface of the GenAI feature.</p></li>
+</ol>
+<p>The reusable, vendor-neutral content for S-CORE is prioritized as follows. Proprietary datasets, hazards and silicon safety
+cases stay outside S-CORE.</p>
+<ul class="simple">
+<li><p><strong>P0</strong>: inference session and result-status interface, model manifest schema, backend capability contract, vocabulary for
+health states and reason codes</p></li>
+<li><p><strong>P1</strong>: resource-admission framework, QNX / Linux reference integration, proxy-fuzzing harness, interference stress-test
+profile (CPU, NPU, DRAM, thermal)</p></li>
+<li><p><strong>P2</strong>: safety-manual template and assumptions of use, secure tool-gateway framework (with the GenAI feature)</p></li>
+</ul>
+</section>
+<section id="genai">
+<h3>GenAI<a class="headerlink" href="#genai" title="Link to this heading">#</a></h3>
+<p>The platform’s support for Generative AI (GenAI) is outlined in a seperate feature request <a class="reference internal" href="gen_ai/index.html"><span class="doc">Gen AI</span></a>.</p>
+<p>GenAI workloads are QM workloads on this platform: they are budgeted, can be paused, are never part of the ASIL path and act
+only through proposals to the tool gateway.</p>
+</section>
+<section id="requirements">
+<h3>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h3>
+<p>The related requirements can be found in <a class="reference internal" href="requirements/index.html"><span class="doc">AI Platform Requirements</span></a>.
+The assumptions of use for the integrator can be found in <a class="reference internal" href="requirements/aou_req.html"><span class="doc">AI Platform Assumption of Use Requirements</span></a>.</p>
+</section>
+</section>
+<section id="backwards-compatibility">
+<h2>Backwards Compatibility<a class="headerlink" href="#backwards-compatibility" title="Link to this heading">#</a></h2>
+<p>Backwards compatibility to current systems is ensured by supporting established frameworks and only providing light weight abstractions and support-components around it.</p>
+<p>The existing requirement and interface IDs are kept. Their content is extended and their version is increased.</p>
+</section>
+<section id="security-impact">
+<h2>Security Impact<a class="headerlink" href="#security-impact" title="Link to this heading">#</a></h2>
+<p>The AI Platform introduces several new attack surfaces that require security considerationss.
+Therefore, the overall security architecture must be revisited in detail to assess and mitigate potential risks.</p>
+<p>The following non-complete list highlights a few security considerations per component.</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt>Inference Backends</dt><dd><ul>
+<li><p>Ensure that model binaries are verified, authenticated, and integrity-checked before execution</p></li>
+<li><p>Restrict model file loading to trusted paths and signed artifacts to prevent tampering or malicious injection</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+<p>Further security impact of the extended scope:</p>
+<ul class="simple">
+<li><p><strong>New assets.</strong> Models, dataset references, runtimes, the time base and update / revert
+commands are TARA assets. Model integrity and AI-path actuation are
+the goals with the highest proposed CAL.</p></li>
+<li><p><strong>Model integrity chain.</strong> Signed packages, minimum security version, TEE decryption,
+read-only mapping and attestation, each with a defined reaction.</p></li>
+<li><p><strong>QM → safety boundary.</strong> Own NPU context, or a fuzzed and quota-limited proxy partition
+(proposed: CAL 3).</p></li>
+<li><p><strong>Agentic AI.</strong> Prompt injection is contained by origin labelling, capability
+permissions, rate limits, a circuit breaker and target-ECU enforcement.</p></li>
+<li><p><strong>Privacy.</strong> Cabin media stays in the vehicle by default. Audit events are hash-chained
+and have retention classes (GDPR / PIPL).</p></li>
+<li><p><strong>Production hardening.</strong> No debug, trace, shell or model-dump tools in the safety image.</p></li>
+</ul>
+</section>
+<section id="safety-impact">
+<h2>Safety Impact<a class="headerlink" href="#safety-impact" title="Link to this heading">#</a></h2>
+<p>The AI Platform is designed to support both QM and ASIL-B use cases, with a clear separation between safety-relevant and non-safety-relevant functionality.</p>
+<p>The following list gives an idea of safety considerations and is not complete. An in-depth safety analysis must be conducted in the future.</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt>Inference Backends</dt><dd><ul>
+<li><p>For safety-related features (e.g. perception), inference backends must be certified</p></li>
+<li><p>The backend abstraction layer must be minimal and deterministic to allow safety analysis and independent certification - it must achieve at least the same ASIL-level as the backends</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Data Pipelines</dt><dd><ul>
+<li><p>GPU-based data flows used in safety functions must ensure determinism, bounded latency, and isolation from non-safety components</p></li>
+<li><p>Zero-copy paths must ensure safe memory access patterns and partitioning</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+<p>Safety concept summary:</p>
+<ul class="simple">
+<li><p>The S-CORE AI platform is an <strong>ASIL B SEooC</strong>. Items up to ASIL D are supported only by
+allocation and decomposition. The independent element (radar / classical channel,
+external safety MCU, L3 arbitration controller) is outside the HPC and outside the
+S-CORE scope. S-CORE provides the interface hooks and the assumptions of use.</p></li>
+<li><p>Safety-relevant behaviour is carried by:</p>
+<ul>
+<li><p>the health-state contract,</p></li>
+<li><p>deadline and data-age supervision,</p></li>
+<li><p>supervision independent of the AI path,</p></li>
+<li><p>accelerator FFI,</p></li>
+<li><p>hardware-fault diagnostics,</p></li>
+<li><p>static SAFETY profiles.</p></li>
+</ul>
+</li>
+<li><p>Each element on the ASIL path has an explicit qualification route (hypervisor, QNX,
+runtime / driver / firmware, toolchain). The learned model is argued under ISO/PAS 8800
+and ISO 21448.</p></li>
+<li><p>Assumptions of use (FTTI, island capability, SoC QoS / ECC / partitioning) must be
+confirmed per series project.</p></li>
+</ul>
+</section>
+<section id="license-impact">
+<h2>License Impact<a class="headerlink" href="#license-impact" title="Link to this heading">#</a></h2>
+<p>The AI Platform is expected to be implemented primarily using Free and Open Source Software (FOSS), in alignment with the Eclipse Foundation’s licensing principles.</p>
+<ul class="simple">
+<li><p>All new components (e.g. abstraction layers, adapters, GenAI interfaces) developed under this feature shall be licensed under the Apache 2.0 License</p></li>
+<li><p>Third-party runtime dependencies such as ONNX Runtime or llama.cpp are also licensed under permissive FOSS licenses (MIT, Apache 2.0), making them compatible with the overall platform license</p></li>
+<li><p>Any optional use of proprietary or closed-source AI runtimes (e.g. vendor-specific TensorRT libraries) must be isolated behind the backend abstraction and excluded from the FOSS-licensed deliverables</p></li>
+</ul>
+<p>No additional licensing constraints are introduced by this feature request beyond those already adopted in S-CORE.</p>
+</section>
+<section id="how-to-teach-this">
+<h2>How to Teach This<a class="headerlink" href="#how-to-teach-this" title="Link to this heading">#</a></h2>
+<p>The following sources are recommended for onboarding:</p>
+<ul class="simple">
+<li><p>ONNX Runtime GitHub Repo <a class="footnote-reference brackets" href="#s1" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p></li>
+<li><p>Inference contract and health states, followed by the life of a safety inference in <a class="reference internal" href="architecture/index.html"><span class="doc">AI Platform Architecture</span></a></p></li>
+<li><p>Overviews of ISO/PAS 8800, ISO 21448 and ISO/SAE 21434 Annex E (CAL)</p></li>
+</ul>
+<p>And of course: Udemy, Youtube, Google, etc.</p>
+</section>
+<section id="rejected-ideas">
+<h2>Rejected Ideas<a class="headerlink" href="#rejected-ideas" title="Link to this heading">#</a></h2>
+<p>Dynamic runtime backend selection was rejected to ensure deterministic behavior and reduce runtime complexity, particularly for ASIL-B use cases.
+Static backend selection at build time enables better certification and minimizes safety risks.
+Policy-based selection is therefore limited to QM profiles.</p>
+<p>Direct integration of inference logic into applications without a common abstraction layer was rejected to avoid code duplication, maintain modularity and enable cross-platform backend support.
+The adapter-based architecture allows better testability and reuse across QNX and Linux as well has HW platforms.</p>
+<p>Defining a platform-owned hardware abstraction layer for AI accelerators was rejected.
+Such a layer would duplicate the vendor-provided runtimes (e.g. TensorRT, QNN) and their accelerator-specific
+optimizations without adding portability beyond what the backend abstraction already provides,
+while creating a dependency on hardware details that change per SoC generation.</p>
+<p>A platform-owned compiler and IR stack (e.g. OpenXLA, MLIR, IREE) as the accelerator abstraction was rejected for the same
+reason: it would shift the long-term maintenance and safety qualification of a compiler toolchain onto the platform project,
+for a portability gain that the vendor runtimes already provide behind the backend abstraction.</p>
+<p>The following ideas were also rejected:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 38.0%" />
+<col style="width: 62.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Idea</p></th>
+<th class="head"><p>Reason for rejection</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Claiming ASIL C/D for AI on the HPC</p></td>
+<td><p>The silicon and runtimes typically cannot carry the evidence; decomposition onto independent silicon is used instead</p></td>
+</tr>
+<tr class="row-odd"><td><p>Two neural networks on the same camera frame as decomposition</p></td>
+<td><p>Shared input and toolchain; not evidence of independence without DFA and diversity</p></td>
+</tr>
+<tr class="row-even"><td><p>AI safety monitor as a second network on the same NPU</p></td>
+<td><p>Re-creates the dependency that the monitor should break</p></td>
+</tr>
+<tr class="row-odd"><td><p>Safety island as L3 arbiter</p></td>
+<td><p>Shares silicon and power with its channel; acts only as a health witness</p></td>
+</tr>
+<tr class="row-even"><td><p>Per-frame page remapping for zero-copy ownership transfer</p></td>
+<td><p>TLB invalidation on every buffer adds latency on the safety path</p></td>
+</tr>
+<tr class="row-odd"><td><p>CPU fallback for unsupported operators on the ASIL path</p></td>
+<td><p>Unbounded latency (field example: DMS 6 → 85 ms per frame); forbidden and checked at install and load</p></td>
+</tr>
+<tr class="row-even"><td><p>QM gateway as the enforcement point for AI actions</p></td>
+<td><p>A QM element cannot carry the safety argument; enforcement is in the receiving ECU</p></td>
+</tr>
+<tr class="row-odd"><td><p>Longer sensor integration as a thermal degradation measure</p></td>
+<td><p>Changes the validated configuration; only pre-validated degraded profiles are allowed</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="open-issues">
+<h2>Open Issues<a class="headerlink" href="#open-issues" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>GPU shared memory data pipeline and tight coupling of GPU memory object to vendor specific libraries</p></li>
+<li><p>ONNX support on QNX</p></li>
+<li><p>S-CORE recording may not capture GPU-to-GPU data flows</p></li>
+<li><p>Decide on inference engine for QNX (e.g. ONNX, LiteRT, ExecuTorch)</p></li>
+<li><p>Extent of the AI safety layer beyond action validation: action permissions, output validation and audit logging</p></li>
+<li><p>Simulation environment for developing and validating AI-based agents before vehicle deployment</p></li>
+<li><p>Resource arbitration between QM AI workloads and safety-relevant workloads on a shared accelerator, including admission control and freedom from interference</p></li>
+<li><p>Gateway for agent-initiated vehicle actions with a policy evaluation against live vehicle state, beyond the existing action validation</p></li>
+<li><p>Integrity split between the QM tool gateway, the ASIL B Action Validator of the GenAI feature and the authorization in the receiving ECU</p></li>
+<li><p>Stakeholder requirement for Android as QM environment</p></li>
+<li><p>Stakeholder requirement for cybersecurity assurance above CAL 2</p></li>
+<li><p>Availability of a vendor safety runtime on QNX and interference mechanism of the accelerator per SoC</p></li>
+<li><p>Confirmation of the proposed timing budgets, test intervals and FTTI values by HARA, FMEDA and target measurement</p></li>
+<li><p>Decryption of models into accelerator-only protected memory (SoC-specific)</p></li>
+<li><p>Boundary between S-CORE content and series-project content, e.g. safety manual template and stress profiles</p></li>
+<li><p>Legal and homologation confirmation of regulatory references (EU AI Act, UN R171, UN R157)</p></li>
+</ul>
+</section>
+<section id="footnotes">
+<h2>Footnotes<a class="headerlink" href="#footnotes" title="Link to this heading">#</a></h2>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="s1" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id3">2</a>)</span>
+<p>“ONNX Runtime repo”, GitHub Microsoft, <a class="github reference external" href="https://github.com/microsoft/onnxruntime">microsoft/onnxruntime</a>.</p>
+</aside>
+<aside class="footnote brackets" id="d1" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>D(D) + QM(D) only where the D(D) path alone enforces the safety goal.</p>
+</aside>
+</aside>
+<p>Standards referenced: ISO 26262:2018, ISO 21448:2022, ISO/PAS 8800:2024,
+ISO/SAE 21434:2021, ISO 34503, ASAM OpenODD, UN R155 / R156 / R157 / R171,
+EU GSR 2019/2144, EU AI Act 2024/1689, ASPICE 4.0 (incl. MLE). Clause references must be
+verified against licensed copies.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Platform Features and Logical Interfaces</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="architecture/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">AI Platform Architecture</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#feature-flag">Feature flag</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract">Abstract</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motivation">Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rationale">Rationale</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#specification">Specification</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-assumptions-and-responsibility-split">Scope, Assumptions and Responsibility Split</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operating-system-support-and-asil-alignment">Operating System Support and ASIL Alignment</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qnx">QNX</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#linux">Linux</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture-principles-and-scope-boundary">Architecture Principles and Scope Boundary</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#layered-architecture">Layered Architecture</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deployment-topology">Deployment Topology</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#partitioning-and-virtualization">Partitioning and Virtualization</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inference-backend-integration-and-abstraction-layer">Inference Backend Integration and Abstraction Layer</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#concept">Concept</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#adapter-class">Adapter Class</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#backend-selection-mechanism">Backend Selection Mechanism</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inference-contract-and-health-states">Inference Contract and Health States</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-profiles-and-qualification-routes">Runtime Profiles and Qualification Routes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#integrity-allocation-from-qm-to-asil-d">Integrity Allocation from QM to ASIL D</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#redundancy-by-automation-level">Redundancy by Automation Level</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#degradation-matrix">Degradation Matrix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#timing-contract-and-ai-safety-monitor">Timing Contract and AI Safety Monitor</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#freedom-from-interference-on-shared-npu-and-memory">Freedom from Interference on Shared NPU and Memory</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-pipelining-and-gpu-communication-abstraction">Data Pipelining and GPU Communication Abstraction</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-copy-data-exchange-across-criticality-domains">Zero-Copy Data Exchange across Criticality Domains</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#random-hardware-faults-on-a-non-asil-accelerator">Random Hardware Faults on a Non-ASIL Accelerator</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#driver-monitoring-one-camera-two-safety-roles">Driver Monitoring: One Camera, Two Safety Roles</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cybersecurity-trust-model-and-cal-scaled-assurance">Cybersecurity Trust Model and CAL-scaled Assurance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#model-package-integrity-chain-and-ota-release">Model Package, Integrity Chain and OTA Release</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#agentic-ai-and-genai-zero-trust-actuation">Agentic AI and GenAI: Zero-Trust Actuation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-validity-iso-pas-8800-and-sotif-evidence">AI Validity: ISO/PAS 8800 and SOTIF Evidence</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#s-core-integration-feo-communication-and-fault-management">S-CORE Integration: FEO, Communication, and Fault Management</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fallbacks-for-missing-soc-capabilities">Fallbacks for Missing SoC Capabilities</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verification-gates-and-traceability">Verification Gates and Traceability</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proposed-phasing">Proposed Phasing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#genai">GenAI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#requirements">Requirements</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#backwards-compatibility">Backwards Compatibility</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#security-impact">Security Impact</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#safety-impact">Safety Impact</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#license-impact">License Impact</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-teach-this">How to Teach This</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rejected-ideas">Rejected Ideas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#open-issues">Open Issues</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#footnotes">Footnotes</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/eclipse-score/score/edit/main/docs/features/ai_platform/index.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
