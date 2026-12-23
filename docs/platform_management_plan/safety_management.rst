@@ -15,7 +15,7 @@
 .. document:: Platform Safety Plan
    :id: doc__score_platform_safety_plan
    :status: draft
-   :version: 2
+   :version: 3
    :safety: ASIL_B
    :security: NO
    :realizes: wp__platform_safety_plan[version==1], wp__safety_tailoring[version==1]
@@ -210,7 +210,8 @@ The main safety related project roles are the project manager, the safety manage
 As defined in `Committer Training <https://www.eclipse.org/projects/training/>`_ the committers are elected in a meritocratic manner, meaning those have to show their skills and understanding of the project processes in several previous pull requests.
 
 For the :need:`rl__project_lead`, the :need:`rl__safety_manager` and the :need:`rl__safety_engineer` the required skills and experience are described
-in these project role definitions. They are also elected in a meritocratic way and this election is documented including the evidences checked to prove the experience.
+in these project role definitions. They are also elected in a meritocratic way: the project leads by the Eclipse election process, recorded on the `Eclipse S-CORE project page <https://projects.eclipse.org/projects/automotive.score/who>`_,
+the safety managers and safety engineers as documented including the evidences checked to prove the experience in :need:`doc__platform_safety_manager` and :need:`doc__platform_safety_engineer`.
 
 Committers in the S-CORE project can work on the development of safety related or non-safety related SW modules.
 If they work on safety related modules they have to prove (additionally to their committer election, which already shows they are skilled developers):
@@ -227,7 +228,7 @@ One important aspect to this is, that we ensure the identity of the committer by
 Functional Safety Resources
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-A dedicated safety manager is elected for all the S-CORE SEooCs development - see :need:`doc__platform_safety_manager`.
+A pool of platform safety managers is elected for all the S-CORE SEooCs development - see :need:`doc__platform_safety_manager`.
 
 The safety manager, supported by the project manager (:need:`rl__project_lead`) or the assigned Feature team leads, will ensure that
 safety activities are actively planned, developed, analyzed, verified and tested and managed throughout the life cycle of the project.
