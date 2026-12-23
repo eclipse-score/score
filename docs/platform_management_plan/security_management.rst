@@ -15,7 +15,7 @@
 .. document:: Platform Security Plan
    :id: doc__score_platform_security_plan
    :status: draft
-   :version: 1
+   :version: 2
    :safety: ASIL_B
    :security: YES
    :realizes: wp__platform_security_plan[version==1], wp__tailoring_work_products[version==1]
@@ -168,6 +168,9 @@ Organization and management system has not a compliant mature level yet.
 The main security related project roles are the project manager and the security manager and these also have to have the (Eclipse) committer role.
 As defined in `Committer Training <https://www.eclipse.org/projects/training/>`_ the committers are elected in a meritocratic manner, meaning those have to show their skills and understanding of the project processes in several previous pull requests.
 
+For the :need:`rl__project_lead` and the :need:`rl__security_manager` the required skills and experience are described
+in these project role definitions. They are also elected in a meritocratic way and this election is documented including the evidences checked to prove the experience.
+
 As each project can adopt additional criteria for the committers election, we define the following:
 
 each committer has to prove their knowledge in security SW development by
@@ -190,11 +193,11 @@ The `Eclipse Foundation Security Policy <https://www.eclipse.org/security/policy
 Security Resources
 ^^^^^^^^^^^^^^^^^^
 
-Security managers are elected by :need:`rl__project_lead` for all the S-CORE OoCs development.
+A dedicated security manager is elected for all the S-CORE OoCs development - see :need:`doc__platform_security_manager`.
 
 The security manager, supported by the project manager (i.e. the :need:`rl__project_lead`),  will ensure that
 security activities are actively planned, developed, analyzed, verified and tested and managed throughout the life cycle of the project.
-As all the implementation of security functions takes place within module development, there is a security manager appointed in the module's security plan.
+As all the implementation of security functions takes place within module development, there is a responsible security manager documented in the module's security plan.
 
 Resources and milestones are planned in Github Issues for all activities.
 There are issue templates covering one feature development and for covering one development work product each.
