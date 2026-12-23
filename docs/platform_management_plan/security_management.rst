@@ -169,7 +169,8 @@ The main security related project roles are the project manager and the security
 As defined in `Committer Training <https://www.eclipse.org/projects/training/>`_ the committers are elected in a meritocratic manner, meaning those have to show their skills and understanding of the project processes in several previous pull requests.
 
 For the :need:`rl__project_lead` and the :need:`rl__security_manager` the required skills and experience are described
-in these project role definitions. They are also elected in a meritocratic way and this election is documented including the evidences checked to prove the experience.
+in these project role definitions. They are also elected in a meritocratic way: the project leads by the Eclipse election process, recorded on the `Eclipse S-CORE project page <https://projects.eclipse.org/projects/automotive.score/who>`_,
+the security managers as documented including the evidences checked to prove the experience in :need:`doc__platform_security_manager`.
 
 As each project can adopt additional criteria for the committers election, we define the following:
 
@@ -193,7 +194,7 @@ The `Eclipse Foundation Security Policy <https://www.eclipse.org/security/policy
 Security Resources
 ^^^^^^^^^^^^^^^^^^
 
-A dedicated security manager is elected for all the S-CORE OoCs development - see :need:`doc__platform_security_manager`.
+A pool of platform security managers is elected for all the S-CORE OoCs development - see :need:`doc__platform_security_manager`.
 
 The security manager, supported by the project manager (i.e. the :need:`rl__project_lead`),  will ensure that
 security activities are actively planned, developed, analyzed, verified and tested and managed throughout the life cycle of the project.
