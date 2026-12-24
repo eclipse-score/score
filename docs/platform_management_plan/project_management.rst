@@ -288,8 +288,8 @@ Each *Community* has a :term:`Community Lead` to organize the community`s work.
    * - .. _pmp_pm_mcm:
 
        **MCM**
-     - **Integration &**
-     - **Release**
+     - **Marketing &**
+     - **Communication**
      - **Community**
      - **-----------**
      - **-----------**
