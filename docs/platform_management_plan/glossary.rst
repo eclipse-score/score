@@ -14,7 +14,7 @@
 
 .. document:: Platform Management Glossary
    :id: doc__platform_management_glossary
-   :status: draft
+   :status: valid
    :version: 1
    :safety: ASIL_B
    :security: YES
@@ -223,9 +223,23 @@ Standards and Abbreviations
       Infrastructure Community. Cross-functional community responsible for
       common development infrastructure and toolchain topics.
 
+   TST
+      Testing Community. Cross-functional community responsible for the testing
+      strategy and the testing infrastructure.
+
+   INT
+      Integration & Release Community. Cross-functional community responsible
+      for integrating the modules into the reference integrations and for
+      releasing.
+
    MCM
-      Module Community Management. Community function used to coordinate module
-      community management activities in project governance.
+      Marketing and Communication Community. Cross-functional community
+      responsible for public relations, e.g. the website and general events.
+
+   FEP
+      Feature & Enhancement Proposal. Proposal for a new feature or a major
+      feature modification, reviewed in the FEP Track of the change management
+      plan, see :ref:`FEP Track <fep_track>`.
 
    CodeQL
       Static analysis technology used in CI to detect vulnerabilities,
