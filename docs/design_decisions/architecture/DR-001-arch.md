@@ -97,4 +97,4 @@ Feature teams can use Rust for safety-critical components without additional pro
 ## Remaining Risks
 
 - Qualification timeline: Coverage and libcore/libstd work must be ordered latest by July 2026 to make the referenced timeline
-- Assessment is specific to QNX 8 with Ferrocene compiler; other platforms need to be evaluated via the [OS onboarding process](https://eclipse-score.github.io/score/main/modules/os/operating_systems/docs/index.html) when promoting to the Certifiable Level
+- Assessment is specific to QNX 8 with Ferrocene compiler; other platforms need to be evaluated via the {ref}`OS onboarding process <comp_doc_os>` when promoting to the Certifiable Level

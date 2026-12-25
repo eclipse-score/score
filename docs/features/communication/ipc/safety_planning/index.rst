@@ -14,6 +14,12 @@
 
 .. _safety_planning_ipc:
 
+.. note::
+
+   This Element is just temporary here and has to be migrated towardthe local module documentation
+   https://github.com/eclipse-score/communication/issues/1849
+
+
 IPC Safety Work Products List
 #################################
 

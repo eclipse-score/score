@@ -1006,17 +1006,15 @@ Modules: ``score_kyron``, ``orchestrator``
 Operating system
 ################
 
-Modules: ``os``
+The operating system is an external software element, not an S-CORE module.
+S-CORE documents the OS interfaces, integration requirements, and reference
+operating system environments.
 
 .. note::
 
-   The repository ``operating_system`` was archived on 2026-03-10. The module documentation still available in the platform repository (``docs/modules/os``) is kept.
+   The repository ``operating_system`` was archived on 2026-03-10. The module documentation still available in the platform repository (``docs/modules/external_os``) is kept.
 
 .. rubric:: Feature documents
-
-There is no dedicated feature for the operating system.
-
-.. rubric:: Module documents
 
 .. needtable::
    :style: table
@@ -1024,7 +1022,25 @@ There is no dedicated feature for the operating system.
    :colwidths: 25,45,10,10,10
    :sort: docname
 
-   module_paths = ["modules/os/"]
+   feature_paths = ["features/os/"]
+   results = []
+
+   for need in needs.filter_types(["document"]):
+       docname = need["docname"] or ""
+       for feature_path in feature_paths:
+           if feature_path in docname:
+               results.append(need)
+               break
+
+.. rubric:: OS Integration Documents
+
+.. needtable::
+   :style: table
+   :columns: title;id;safety;security;status
+   :colwidths: 25,45,10,10,10
+   :sort: docname
+
+   module_paths = ["modules/external_os/"]
    module_folders = ["docs", "index", "manuals", "module", "release", "safety_mgt", "security_mgt", "verification", "verification_report"]
    results = []
 
@@ -1045,7 +1061,7 @@ There is no dedicated feature for the operating system.
    :colwidths: 25,45,10,10,10
    :sort: docname
 
-   module_paths = ["modules/os/"]
+   module_paths = ["modules/external_os/"]
    module_folders = ["docs", "index", "manuals", "module", "release", "safety_mgt", "security_mgt", "verification", "verification_report"]
    results = []
 
