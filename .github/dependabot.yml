@@ -16,6 +16,14 @@ updates:
     directory: /
     schedule:
       interval: daily
+    # The central Renovate job in eclipse-score/cicd-workflows updates SHA pins
+    # of these component releases using their "# component/vX.Y.Z" comments.
+    # Dependabot ignores those comments and can pick a release of a different
+    # component that is tagged on the same commit. The trailing * covers both
+    # bare repository names and action/workflow paths.
+    ignore:
+      - dependency-name: "eclipse-score/cicd-actions*"
+      - dependency-name: "eclipse-score/cicd-workflows*"
     groups:
       all-in-one:
         patterns:
