@@ -196,8 +196,7 @@ Project role assignment is documented in dedicated documents.
 
 *Critical dependencies*
 
-The project has not implemented a quality management system yet.
-But it aims to be conform to ASPICE, as defined in the management system.
+The project has implemented a quality management system, aiming to be conform to ASPICE, as defined in the management system.
 Continuous improvement is part to all processes. Improvements are handled in the scope of Quality Management.
 
 *Risk*

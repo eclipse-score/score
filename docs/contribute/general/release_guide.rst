@@ -76,7 +76,7 @@ compatibility level inside the MODULE.bazel file.
 
 The compatibility level should be the lowest supported major version that this new version is still compatible with.
 
-1. Create GitHub Release
+3. Create GitHub Release
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
  Create a new release:
@@ -123,7 +123,7 @@ Create a new tag following the format ``vx.y.z`` (e.g., ``v1.2.3``):
       :alt: Creating Tag On Publish
 
 
-5. Write Release Notes
+4. Write Release Notes
 ~~~~~~~~~~~~~~~~~~~~~~
 
 Add meaningful release notes that document the changes you made since your last release.
@@ -146,7 +146,7 @@ For an official release (note) you need to consider the :need:`doc__platform_rel
 and follow the process as in :need:`gd_guidl__rel_management`.
 
 
-6. Set Pre-release Status (if applicable)
+5. Set Pre-release Status (if applicable)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
@@ -156,12 +156,12 @@ Ensure all entered information is correct before you release. Check the pre-rele
       :width: 800
       :alt: Github Repository Overview
 
-7. Register in Bazel Central Registry
+6. Register in Bazel Central Registry
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 After publishing the GitHub release in the Module repository, you need to add the Module to the Bazel Central Registry:
 
-8.1 Copy MODULE.bazel
+6.1 Copy MODULE.bazel
 """""""""""""""""""""
 
 Copy the ``MODULE.bazel`` file from your released version to the registry structure:
@@ -177,7 +177,7 @@ Copy the ``MODULE.bazel`` file from your released version to the registry struct
    # Copy the MODULE.bazel file
    cp /path/to/your/project/MODULE.bazel modules/your_module_name/x.y.z/
 
-8.2 Calculate Archive Hash
+6.2 Calculate Archive Hash
 """""""""""""""""""""""""""
 
 Calculate the SHA256 hash of the release archive via the following command:
@@ -207,7 +207,7 @@ Here is a convenient function to calculate the hash that you can add to your .ba
    # e.g. sha256-s48hf6x3E7XvwgnrDMnKI/97PZju4haQnF0AnPXK9VE=
 
 
-8.3 Create source.json
+6.3 Create source.json
 """""""""""""""""""""""
 
 Create a ``source.json`` file in the module version directory:
@@ -223,8 +223,8 @@ Create a ``source.json`` file in the module version directory:
 
 **Note**: The ``strip_prefix`` should match the top-level directory name in the archive, which is typically ``repository_name-version``.
 
-9 Add Release to metamodel.json
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+7. Add Release to metamodel.json
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Inside `modules/your_module_name/` if not already there create a metamodel.json file,
 add your release version to it.
@@ -257,7 +257,7 @@ Here is an example file
 
 
 
-10. Verify Module Registration & Create a PR
+8. Verify Module Registration & Create a PR
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Before submitting your changes, verify that the Module is correctly configured:
