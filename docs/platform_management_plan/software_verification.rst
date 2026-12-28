@@ -592,9 +592,11 @@ The different environments that can be used for the test development are defined
 Pre-existing test cases
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-The recommendations according to the :need:`gd_guidl__verification_guide` for pre-existing test
-cases is followed. Any pre-existing test case (e.g. from OSS components) is reviewed and adopted
-to follow the :need:`gd_guidl__verification_specification` and :need:`gd_req__verification_link_tests`.
+The recommendations in the section `Reuse of existing test cases
+<https://eclipse-score.github.io/process_description/main/process_areas/verification/guidance/verification_guideline.html#reuse-of-existing-test-cases>`__
+of the :need:`gd_guidl__verification_guide` are followed. Any pre-existing test case (e.g. from OSS components)
+is reviewed and adopted to follow the :need:`gd_guidl__verification_specification` and
+:need:`gd_req__verification_link_tests`.
 
 Test execution and result analysis
 ----------------------------------
